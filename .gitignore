@@ -1,0 +1,49 @@
+# PDFs (Themeneingabe, kompilierte Arbeit, etc.) - nicht versionieren
+*.pdf
+
+# Typst Build-Artefakte
+typst/**/*.pdf
+*.typstcache/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+
+# Jupyter
+*.ipynb_checkpoints
+
+# Daten (Brückendatenbanken können gross/vertraulich sein)
+data/raw/
+data/*.csv
+data/*.xlsx
+data/*.xls
+data/*.json
+data/*.parquet
+data/*.db
+
+# Ergebnisse/Output (reproduzierbar, muss nicht versioniert werden)
+output/
+results/*.png
+results/*.csv
+
+# OS
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Temporäre Dateien
+*.tmp
+*.bak
+~$*

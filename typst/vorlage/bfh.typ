@@ -1,0 +1,301 @@
+// =============================================================================
+//  BFH-Vorlage für studentische Arbeiten (Typst)
+//  Nachgebaut nach «de_Thesisvorlage_mit_Titelbild.dotx»
+//
+//  Diese Datei enthält nur Formatierung – hier musst du normalerweise nichts
+//  ändern. Verwendung: siehe main.typ
+// =============================================================================
+
+
+// ------------------------------------------------------ Masse & Farben (Vorlage)
+
+#let schrift = ("Lucida Sans", "Lucida Sans Unicode", "DejaVu Sans")
+#let groesse = 9.5pt
+#let zeile = 12.2pt                // Zeilenabstand «mindestens 12.2 pt»
+#let durchschuss = zeile - groesse
+#let absatz = 2 * zeile - groesse  // Absätze sind durch eine Leerzeile getrennt
+#let nach-verzeichnis = 10pt
+
+#let farbe-fusszeile = rgb("#697D91")
+#let farbe-linie-inhalt = rgb("#D0D0D0")
+#let farbe-linie-verz = rgb("#C8C8C8")
+#let farbe-tab-kopf = rgb("#A6A6A6")
+#let farbe-tab-zelle = rgb("#E6E6E6")
+
+
+// ---------------------------------------------------------------- Zustände
+
+// Hauptkapitel beginnen auf neuer Seite (ausser in verzeichnisse())
+#let neue-seite = state("bfh-neue-seite", true)
+#let glossar-daten = state("bfh-glossar", (:))
+#let literatur-daten = state("bfh-literatur", none)
+
+
+// ---------------------------------------------------------------- Bausteine
+
+// Titel in der Formatvorlage «Inhaltsverzeichnis»: 14 pt, ohne Nummer
+#let titel-ohne-nummer(body, abstand: 15.3pt) = {
+  pagebreak(weak: true)
+  show heading: it => {
+    set text(size: 14pt, weight: "regular", top-edge: 0.94em)
+    block(below: abstand, sticky: true, it.body)
+  }
+  heading(level: 1, numbering: none, outlined: false, body)
+}
+
+// Zeile mit grauer Linie darunter und rechtsbündiger Seitenzahl
+#let verz-zeile(links, seite, farbe: farbe-linie-verz, oben: 0pt, unten: 1.1pt,
+  abstand: 3.6pt) = block(
+  width: 100%, above: 0pt, below: abstand,
+  inset: (top: oben, bottom: unten),
+  stroke: (bottom: 1pt + farbe),
+  grid(columns: (1fr, auto), column-gutter: 8pt, links, seite),
+)
+
+#let seite-von(loc) = link(loc, numbering("1", ..counter(page).at(loc)))
+
+
+// ---------------------------------------------------------------- Glossar
+
+/// Glossarbegriff im Text verwenden: #gls("api")
+#let gls(schluessel) = context {
+  let daten = glossar-daten.get()
+  assert(schluessel in daten,
+    message: "Glossareintrag «" + schluessel + "» fehlt in glossar.typ")
+  [#daten.at(schluessel).begriff#metadata(schluessel)<bfh-glossar-ref>]
+}
+
+#let glossar() = block(width: 100%, context {
+  let refs = query(<bfh-glossar-ref>)
+  let eintraege = glossar-daten.final().pairs()
+    .sorted(key: p => lower(p.at(1).begriff))
+  for (schluessel, e) in eintraege {
+    let treffer = refs.filter(m => m.value == schluessel)
+    let seite = if treffer.len() > 0 { seite-von(treffer.first().location()) }
+    block(above: 0pt, below: durchschuss, strong(e.begriff))
+    verz-zeile(e.beschreibung, seite)
+  }
+})
+
+
+// ---------------------------------------------------------------- Literatur
+
+// Form wie in der Vorlage: Kurzbeleg fett, Vollbeleg kursiv, Seite der
+// ersten Zitierung. Reihenfolge: erste Zitierung im Text.
+#let literaturverzeichnis(quelle, stil) = {
+  block(width: 100%, context {
+    let zitate = query(cite)
+    let schluessel = ()
+    for z in zitate { if z.key not in schluessel { schluessel.push(z.key) } }
+    for k in schluessel {
+      let loc = zitate.find(z => z.key == k).location()
+      block(above: 0pt, below: durchschuss, strong(cite(k)))
+      verz-zeile(text(style: "italic", cite(k, form: "full")), seite-von(loc))
+    }
+  })
+  show bibliography: none   // liefert nur die Daten
+  bibliography(quelle, style: stil, title: none)
+}
+
+
+// =============================================================================
+//  Öffentliche Funktionen für main.typ
+// =============================================================================
+
+/// Management Summary (ohne Nummer, nicht im Inhaltsverzeichnis)
+#let management-summary(body) = {
+  titel-ohne-nummer[Management Summary]
+  body
+}
+
+/// Inhaltsverzeichnis
+#let inhaltsverzeichnis() = {
+  titel-ohne-nummer(abstand: 25pt)[Inhaltsverzeichnis]
+  outline(title: none, depth: 5)
+}
+
+/// Abbildungs-, Tabellenverzeichnis, Glossar und Literaturverzeichnis –
+/// wie in der Vorlage als nummerierte Kapitel gemeinsam auf einer Seite.
+/// Leere Verzeichnisse werden automatisch weggelassen.
+#let verzeichnisse(literatur: none, zitierstil: "apa") = {
+  pagebreak(weak: true)
+  neue-seite.update(false)
+  context {
+    let hat-abb = query(figure.where(kind: image)).len() > 0
+    let hat-tab = query(figure.where(kind: table)).len() > 0
+    let hat-gls = glossar-daten.final().len() > 0
+    if hat-abb {
+      heading(level: 1)[Abbildungsverzeichnis]
+      outline(title: none, target: figure.where(kind: image))
+      v(nach-verzeichnis)
+    }
+    if hat-tab {
+      heading(level: 1)[Tabellenverzeichnis]
+      outline(title: none, target: figure.where(kind: table))
+      v(nach-verzeichnis)
+    }
+    if hat-gls {
+      heading(level: 1)[Glossar]
+      glossar()
+      v(nach-verzeichnis)
+    }
+  }
+  if literatur != none {
+    heading(level: 1)[Literaturverzeichnis]
+    literaturverzeichnis(literatur, zitierstil)
+  }
+  neue-seite.update(true)
+}
+
+/// Selbständigkeitserklärung (Text aus der Vorlage)
+#let selbststaendigkeitserklaerung() = [
+  = Selbständigkeitserklärung
+
+  Ich bestätige, dass ich die vorliegende Arbeit selbstständig und ohne Benutzung anderer als der im Literaturverzeichnis angegebenen Quellen und Hilfsmittel angefertigt habe. Sämtliche Textstellen, die nicht von mir stammen, sind als Zitate gekennzeichnet und mit dem genauen Hinweis auf ihre Herkunft versehen.
+
+  #v(zeile)
+  Ort, Datum:
+
+  #v(zeile)
+  Unterschrift:
+]
+
+
+/// Hauptfunktion: #show: bfh-arbeit.with(...)
+#let bfh-arbeit(
+  titel: [Titel der Arbeit],
+  autor: "Autor*in",
+  fusszeile: [Titel der Arbeit, Version, Datum],  // max. 1 Zeile
+  erste-seitenzahl: 2,     // Titelseite (PDF) ist Seite 1
+  glossar: (:),
+  body,
+) = {
+  set document(title: titel, author: autor)
+
+  // ---------------------------------------------------------- Seite
+  set page(
+    paper: "a4",
+    margin: (top: 87.9pt, left: 71.75pt, right: 50.2pt, bottom: 50pt),
+    footer-descent: 17pt,
+    footer: {
+      set text(size: 8pt)
+      set par(leading: 0pt)
+      grid(columns: (1fr, auto), column-gutter: 12pt,
+        text(fill: farbe-fusszeile, fusszeile),
+        context counter(page).display("1"))
+    },
+  )
+  if erste-seitenzahl != none { counter(page).update(erste-seitenzahl) }
+  glossar-daten.update(glossar)
+
+  // ---------------------------------------------------------- Text
+  set text(font: schrift, size: groesse, lang: "de", region: "CH",
+    top-edge: 0.8em, bottom-edge: -0.2em)
+  set par(leading: durchschuss, spacing: absatz, justify: false)
+  set block(spacing: absatz)
+  set strong(delta: 300)
+
+  // ---------------------------------------------------------- Überschriften
+  set heading(numbering: "1.1.1.1.1")
+
+  show heading.where(level: 1): it => {
+    context if neue-seite.get() { pagebreak(weak: true) }
+    set text(size: 14pt, weight: "regular", top-edge: 0.94em)
+    set par(leading: 16.8pt - 14pt * 1.14)
+    block(above: 18.6pt, below: 15.3pt, sticky: true, {
+      if it.numbering != none {
+        let nummer = counter(heading).display(it.numbering)
+        let spalte = if measure(nummer).width + 3pt > 17pt { 28.35pt } else { 17pt }
+        grid(columns: (spalte, 1fr), nummer, it.body)
+      } else { it.body }
+    })
+  }
+
+  show heading.where(level: 2): it => {
+    set text(size: groesse, weight: "bold")
+    block(above: 20.7pt, below: 8.7pt, sticky: true, {
+      if it.numbering != none [#counter(heading).display(it.numbering) ]
+      it.body
+    })
+  }
+
+  show heading.where(level: 3).or(heading.where(level: 4)).or(heading.where(level: 5)): it => {
+    set text(size: groesse, weight: "bold")
+    block(above: 20.7pt, below: durchschuss, sticky: true, {
+      if it.numbering != none [#counter(heading).display(it.numbering) ]
+      it.body
+    })
+  }
+
+  // ---------------------------------------------------------- Listen
+  set list(marker: box(width: 14.2pt, align(left)[–]), indent: 0pt,
+    body-indent: 0pt, spacing: durchschuss)
+  set enum(full: true, indent: 0pt, number-align: start + top, body-indent: 0pt,
+    spacing: durchschuss,
+    numbering: (..n) => {
+      let n = n.pos()
+      if n.len() == 1 { box(width: 17pt)[#n.first().] }
+      else { box[#n.map(str).join(".")#h(0.35em)] }
+    })
+
+  // ---------------------------------------------------------- Zitat
+  set quote(block: true)
+  show quote.where(block: true): it => {
+    v(absatz, weak: true)
+    block(above: 0pt, below: 0pt, inset: (x: 11.35pt), {
+      emph[«#it.body»]
+      if it.attribution != none [ #emph(it.attribution)]
+    })
+    v(absatz, weak: true)
+  }
+
+  // ---------------------------------------------------------- Fussnoten
+  set footnote.entry(separator: none, clearance: 14pt, gap: 1.25pt, indent: 0pt)
+  show footnote.entry: it => {
+    set text(size: 8pt)
+    set par(leading: 1.25pt)
+    let nr = numbering(it.note.numbering, ..counter(footnote).at(it.note.location()))
+    grid(columns: (11.35pt, 1fr), link(it.note.location(), super(nr)), it.note.body)
+  }
+
+  // ---------------------------------------------------------- Abbildungen & Tabellen
+  set figure(gap: 10pt)
+  set figure.caption(position: bottom, separator: [: ])
+  show figure.where(kind: table): set figure(supplement: [Tabelle])
+  show figure.where(kind: image): set figure(supplement: [Abbildung])
+  show figure: set align(left)
+  show figure: set block(above: zeile, below: 14.7pt)
+  show figure.caption: set text(size: 8pt)
+  show figure.caption: set align(left)
+
+  set table(
+    fill: (_, y) => if y == 0 { farbe-tab-kopf } else { farbe-tab-zelle },
+    stroke: (_, y) => if y == 0 { (bottom: 1pt + white) } else { 1pt + white },
+    inset: (x: 4.25pt, y: 3.75pt),
+    align: left,
+  )
+  show table.cell.where(y: 0): set text(weight: "bold")
+
+  // ---------------------------------------------------------- Inhaltsverzeichnisse
+  let einzug = (0pt, 17pt, 28.35pt, 39.7pt, 51.05pt)
+  show outline.entry: it => {
+    let el = it.element
+    let seite = link(el.location(), it.page())
+    if el.func() == heading {
+      let nummer = if el.numbering != none {
+        numbering(el.numbering, ..counter(heading).at(el.location()))
+      }
+      let links = if it.level == 1 {
+        grid(columns: (17pt, 1fr), nummer, it.body())
+      } else {
+        pad(left: einzug.at(it.level - 1, default: 51.05pt), [#nummer #it.body()])
+      }
+      verz-zeile(link(el.location(), links), seite,
+        farbe: farbe-linie-inhalt, oben: 1.5pt, unten: 3pt, abstand: 0pt)
+    } else {
+      verz-zeile(link(el.location(), [#it.prefix(): #it.body()]), seite)
+    }
+  }
+
+  body
+}

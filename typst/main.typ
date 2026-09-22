@@ -1,0 +1,35 @@
+// =============================================================================
+//  Hauptdokument – hier nur Einstellungen und Reihenfolge der Kapitel.
+//  Formatierung: vorlage/bfh.typ   Kapitel: kapitel/*.typ
+// =============================================================================
+
+#import "vorlage/bfh.typ": *
+#import "glossar.typ": glossar-eintraege
+
+#show: bfh-arbeit.with(
+  titel: [Titel der Arbeit],
+  autor: "Vorname Nachname",
+  fusszeile: [Titel der Arbeit, Version 1.0, 22.09.2026],
+  erste-seitenzahl: 2,             // Titelseite (PDF) ist Seite 1
+  glossar: glossar-eintraege,
+)
+
+#management-summary[
+  #include "kapitel/00-management-summary.typ"
+]
+
+#inhaltsverzeichnis()
+
+#include "kapitel/01-einleitung.typ"
+#include "kapitel/02-grundlagen.typ"
+#include "kapitel/03-umsetzung.typ"
+#include "kapitel/04-fazit.typ"
+
+#verzeichnisse(
+  literatur: read("bibliography.bib", encoding: none),
+  zitierstil: "apa",               // z. B. "ieee", "harvard-cite-them-right"
+)
+
+#include "kapitel/05-anhang.typ"
+
+#selbststaendigkeitserklaerung()

@@ -8,7 +8,6 @@ typst/**/*.pdf
 # Python
 __pycache__/
 *.py[cod]
-*.pyc
 .ipynb_checkpoints/
 *.egg-info/
 .venv/
@@ -16,22 +15,16 @@ venv/
 env/
 .pytest_cache/
 
-# Jupyter
-*.ipynb_checkpoints
+# Daten (Rohdaten und Parquet, gross/vertraulich)
+data/
 
-# Daten (Brückendatenbanken können gross/vertraulich sein)
-data/raw/
-data/*.csv
-data/*.xlsx
-data/*.xls
-data/*.json
-data/*.parquet
-data/*.db
+# Referenzcode und -daten des Betreuers (KUBA, ASTRA-Daten)
+reference/
 
-# Ergebnisse/Output (reproduzierbar, muss nicht versioniert werden)
-output/
-results/*.png
-results/*.csv
+# Ergebnisse (reproduzierbar aus der Pipeline)
+results/**/*.parquet
+results/**/*.png
+results/**/*.csv
 
 # OS
 Thumbs.db

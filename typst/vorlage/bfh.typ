@@ -151,13 +151,27 @@
 #let selbststaendigkeitserklaerung() = [
   = Selbständigkeitserklärung
 
-  Ich bestätige, dass ich die vorliegende Arbeit selbstständig und ohne Benutzung anderer als der im Literaturverzeichnis angegebenen Quellen und Hilfsmittel angefertigt habe. Sämtliche Textstellen, die nicht von mir stammen, sind als Zitate gekennzeichnet und mit dem genauen Hinweis auf ihre Herkunft versehen.
+Durch meine Unterschrift erkläre ich, dass
+
+  -	ich das Reglement zur wissenschaftlichen Integrität an der Berner Fachhochschule kenne, ich die vorliegende Arbeit in Übereinstimmung mit diesen Grundsätzen erstellt habe und mir die Konsequenzen bei dessen Nichtbeachtung bekannt sind,
+  -	ich diese Arbeit persönlich und selbständig erstellt habe und sämtliche Inhalte, die nicht von mir stammen, als Zitat gekennzeichnet und mit dem genauen Hinweis auf ihre Herkunft versehen habe (auch KI-generierte Textstellen oder Abbildungen),
+  -	ich bei der Erstellung dieser Arbeit durchgehend steuernd gearbeitet habe und allfällige von einer künstlichen Intelligenz erzeugte Inhalte nicht unreflektiert übernommen habe,
+  -	ich allfällige verwendete KI-Werkzeuge inkl. Angaben zu deren Verwendung im Hilfsmittelverzeichnis aufgeführt habe (ein leeres Hilfsmittelverzeichnis bedeutet, dass ich keine solche Werkzeuge verwendet habe).
+
 
   #v(zeile)
   Ort, Datum:
 
   #v(zeile)
   Unterschrift:
+
+  = KI-Hilfsmittelverzeichnis
+
+  #table(
+    columns: (1fr, 1fr, 1fr),
+    table.header([Hilfsmittel], [Verwendungszweck], [Betroffene Stellen der Arbeit]),
+    [], [], [],
+  )
 ]
 
 

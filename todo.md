@@ -6,16 +6,17 @@
 
 - [x] Fehlende Module beim Dozenten holen: `BridgeRisks.py`, `Labels.py`, `ProgressBar.py`
 - [x] ASTRA-Rohdaten holen (`Bauwerksdaten aus KUBA.xlsx`, liegt in `reference/kuba/data/`)
-- [ ] NBI-Rohdaten beschaffen und in `data/raw/` ablegen
+- [x] NBI-Rohdaten beschaffen und in `data/raw/` ablegen (`2024AllRecordsDelimitedAllStates.txt`, dazu `NBI Coding Guide.pdf`)
 - [ ] Mit Betreuer klären:
   - [ ] Welcher Faktorsatz gilt für den Vergleich (gleich für NBI und ASTRA)?
-  - [ ] Erdbebenfaktor K_13: für USA nachbauen (USGS) oder für beide auf 1 setzen? (A10)
+  - [x] Erdbebenfaktor K_13: für beide Datensätze auf 1 gesetzt (A10)
   - [ ] Welche Alterungsmodelle sollen gerechnet werden? (KUBA enthält nur eine H2-Tabelle)
   - [ ] K_11 Robustheit: in KUBA fix 1, für NBI ebenfalls? (A09)
   - [ ] Festes Bezugsjahr für das Alter (A01)
-  - [ ] Welches NBI-Jahr, alle Bundesstaaten oder Auswahl?
-  - [ ] Vergleich mit deutschen Brücken (laut Themeneingabe) Teil der Arbeit?
-  - [ ] Gibt es bereits ein NBI-Skript?
+  - [x] NBI-Jahr und Umfang: NBI 2024, alle Staaten (A13)
+  - [ ] Territorien Puerto Rico, Guam, Virgin Islands in der Auswertung behalten? (A13)
+  - [x] Vergleich vorerst nur mit ASTRA, nicht mit deutschen Brücken (A14)
+  - [x] NBI-Skript: existiert nicht, wird neu erstellt (Phase 5)
 - [x] Git-Repo aufsetzen
 - [ ] Python-Environment aufsetzen (`pandas`, `pyarrow`, `numpy`, `geopandas`, `openpyxl`, `matplotlib`, optional `duckdb`/`polars`)
 - [x] Ordnerstruktur anlegen (`data/raw`, `data/processed`, `src`, `notebooks`, `results`, `typst`)
@@ -32,23 +33,25 @@
 
 ## Phase 2 – NBI einlesen und in Parquet umwandeln
 
-- [ ] txt-Struktur prüfen: Trennzeichen, Quote-Zeichen (oft `'`), Encoding
+- [x] txt-Struktur prüfen: Trennzeichen `,`, Quote-Zeichen `'`, ASCII, Kopfzeile mit 123 Spalten, 739 897 Datenzeilen (289 MB)
+- [ ] Eine Zeile hat eine abweichende Feldanzahl: Ursache suchen und Umgang festlegen
 - [ ] Alles zuerst als String einlesen (`dtype=str`, führende Nullen erhalten)
-- [ ] Nur benötigte Spalten behalten (Feldnamen im FHWA Coding Guide bzw. SNBI prüfen):
+- [ ] Nur benötigte Spalten behalten (Spaltennamen mit der Kopfzeile der Datei abgeglichen, Bedeutung der Codes im Coding Guide prüfen):
   - `STRUCTURE_NUMBER_008`, `STATE_CODE_001`, `RECORD_TYPE_005A`, `OWNER_022`
-  - `YEAR_BUILT_027`, `YEAR_RECONSTRUCTED_106`, `DESIGN_LOAD_031`, `SKEW_034`
+  - `YEAR_BUILT_027`, `YEAR_RECONSTRUCTED_106`, `DESIGN_LOAD_031`
   - `SERVICE_UND_042B`, `STRUCTURE_KIND_043A`, `STRUCTURE_TYPE_043B`
   - `MAIN_UNIT_SPANS_045`, `MAX_SPAN_LEN_MT_048`, `STRUCTURE_LEN_MT_049`
   - `DECK_COND_058`, `SUPERSTRUCTURE_COND_059`, `SUBSTRUCTURE_COND_060`, `CULVERT_COND_062`
-  - `LAT_016`, `LONG_017`
+  - `LAT_016`, `LONG_017` (für Karten und Auswertung pro Region)
+  - `DEGREES_SKEW_034` nur für eine spätere Variante mit K_13 (A10)
 - [ ] Datentypen setzen (Zahlen mit `pd.to_numeric(errors="coerce")`, Codes als `category`)
 - [ ] Als Parquet speichern (einmalig)
 - [ ] Dateigrösse, Zeilenanzahl, Ladezeit txt vs. Parquet dokumentieren
 
 ## Phase 3 – Datensichtung und Bereinigung
 
-- [ ] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden)
-- [ ] Entscheid Durchlässe (`43B == 19`): im ASTRA-Datensatz enthalten? → ausschliessen oder separat
+- [ ] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden): 623 903 von 739 897 Datensätzen
+- [ ] Entscheid Durchlässe (`43B == 19`): im ASTRA-Datensatz enthalten? → ausschliessen oder separat (147 782 Datensätze, A12)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ)
 - [ ] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustandsnoten
 - [ ] Fehlende und unplausible Werte zählen (Tabelle pro Feld)
@@ -66,17 +69,18 @@
 - [ ] Zustand (P_f·K_4): NBI 0–9 → ASTRA 1–5 (H1-Grenzen < 3, < 4, < 5); welche Bauteilnote zählt?
 - [ ] Alter (H2): Baujahr `027` oder Umbaujahr `106`?
 - [ ] Menschliche Fehler (K_1): Normjahr aus Baujahr ableiten, evtl. `DESIGN_LOAD_031`
-- [ ] Erdbeben (K_13): gemäss Entscheid Phase 0 (`SKEW_034` vorhanden; KUBA nutzt zusätzlich Erdbebenüberprüfung und „Rampe" im Namen)
+- [x] Erdbeben (K_13): kein Mapping nötig, K_13 = 1 für beide Datensätze (A10)
 - [ ] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen
 
 ## Phase 5 – Code neu aufbauen (vektorisiert)
 
 - [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
+- [ ] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen, Bereinigung und Mapping für NBI
 - [ ] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben (`.map`, `pd.cut`, `np.select`, `np.where`)
 - [ ] Lookups in Schleifen durch einmaligen `merge` ersetzen
-- [ ] Erdbebenzonen mit `gpd.sjoin` zuordnen (falls K_13 verwendet)
+- [ ] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante
 - [ ] P_c als Produkt der Faktoren (`fillna(1).prod(axis=1)`, nach Anwendung der KUBA-Defaults)
-- [ ] Regressionstest: neuer Code liefert für ASTRA dieselben P_c wie KUBA
+- [ ] Regressionstest: neuer Code liefert für ASTRA dieselben P_c wie KUBA; da KUBA mit K_13 rechnet, Referenz ohne K_13 erzeugen oder K_13 aus dem Referenzwert herausrechnen
 - [ ] Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker
 
 ## Phase 6 – Basisfall rechnen

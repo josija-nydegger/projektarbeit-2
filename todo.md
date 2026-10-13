@@ -18,7 +18,7 @@
   - [x] Vergleich vorerst nur mit ASTRA, nicht mit deutschen Brücken (A14)
   - [x] NBI-Skript: existiert nicht, wird neu erstellt (Phase 5)
 - [x] Git-Repo aufsetzen
-- [ ] Python-Environment aufsetzen (`pandas`, `pyarrow`, `numpy`, `geopandas`, `openpyxl`, `matplotlib`, optional `duckdb`/`polars`)
+- [x] Python-Environment aufsetzen: `.venv` mit Python 3.13, Pakete in `requirements.txt` (`pandas`, `numpy`, `pyarrow`, `openpyxl`, `geopandas`, `matplotlib`)
 - [x] Ordnerstruktur anlegen (`data/raw`, `data/processed`, `src`, `notebooks`, `results`, `typst`)
 - [x] `annahmen.md` starten (jede Annahme mit ID)
 - [ ] `ki-log.md` laufend führen
@@ -29,12 +29,16 @@
 - [ ] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten (Defaults bereits in `annahmen.md` A02–A08)
 - [ ] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c) → Regressionstest
 - [ ] Anzahl übersprungener Brücken ohne Koordinaten festhalten (A11)
+- [x] ASTRA-Rohdaten sichten (`notebooks/astra_rohdaten_sichtung.py`): 4 336 Brücken, 17 Typen, kein Typ „Durchlass"
+- [ ] Mit Betreuer klären: 79 % der ASTRA-Brücken haben keine Funktion „Überquert …" und erhalten K_6 = 8.7 (Default); so gewollt?
+- [ ] Mit Betreuer klären: Zustandsklassen 9 und 91 (18 Brücken) und Baujahr −1 (4 Brücken) im ASTRA-Datensatz
 - [ ] Nicht benötigte Teile markieren: Stützbauwerke (`SupportStructure*`), Schadenskosten (`*DamageParameters`), Verkehrsdaten, Niederschlagszonen, Karten/Widgets (`Interactive*`, `*Plots`, `ProgressBar`)
 
 ## Phase 2 – NBI einlesen und in Parquet umwandeln
 
 - [x] txt-Struktur prüfen: Trennzeichen `,`, Quote-Zeichen `'`, ASCII, Kopfzeile mit 123 Spalten, 739 897 Datenzeilen (289 MB)
-- [ ] Eine Zeile hat eine abweichende Feldanzahl: Ursache suchen und Umgang festlegen
+- [x] Eine Zeile hat eine abweichende Feldanzahl: Ursache ist ein Komma ohne Anführungszeichen im Feld `OTHR_STATE_STRUC_NO_099` (Zeile 542 169, Pennsylvania, Brücke `000000000021795`)
+- [ ] Beim Einlesen die beiden Teilfelder dieser Zeile wieder zusammenfügen (A15)
 - [ ] Alles zuerst als String einlesen (`dtype=str`, führende Nullen erhalten)
 - [ ] Nur benötigte Spalten behalten (Spaltennamen mit der Kopfzeile der Datei abgeglichen, Bedeutung der Codes im Coding Guide prüfen):
   - `STRUCTURE_NUMBER_008`, `STATE_CODE_001`, `RECORD_TYPE_005A`, `OWNER_022`

@@ -1,0 +1,9 @@
+# Python packages for the pipeline (src/) and the exploration scripts (notebooks/).
+# Setup:  py -3.13 -m venv .venv
+#         .venv\Scripts\python -m pip install -r requirements.txt
+pandas
+numpy
+pyarrow      # read and write Parquet
+openpyxl     # read the ASTRA Excel files
+geopandas    # coordinates and maps
+matplotlib   # figures

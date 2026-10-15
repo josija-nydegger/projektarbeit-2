@@ -25,7 +25,6 @@
    - Basisfall USA
    - Vergleich USA–Schweiz (Histogramme, normierte Mediane)
    - Auswertung nach Baustoff, Brückentyp und Alter
-   - Einfluss der Alterungsmodelle
    - Unterauswahlen (Bundesstaaten, Eigentümer, Klima)
 6. **Sensitivitätsanalyse**
    - Definition der Varianten

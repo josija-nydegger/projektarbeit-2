@@ -6,14 +6,17 @@ Anweisungen für Claude Code in diesem Repository.
 
 BSc-Projektarbeit Bauingenieurwesen, Berner Fachhochschule (Betreuer: Prof. Dr. Dirk Proske).
 Thema: Berechnung der **Einsturzwahrscheinlichkeit** amerikanischer Strassenbrücken (National Bridge Inventory, NBI) und Vergleich mit Schweizer Brücken (ASTRA/KUBA).
-Titel laut Themeneingabe: „Risikobewertung amerikanischer Strassenbrücken und Vergleich mit Schweizer Brücken".
+Titel laut Themeneingabe: „Vergleich der Einsturzwahrscheinlichkeit von Strassenbrücken in den USA und der Schweiz".
 Die Themeneingabe erwähnt zusätzlich einen Vergleich mit deutschen Strassenbrücken; dieser wird aktuell nicht durchgeführt sondern nur Vergleich mit ASTRA/KUBA.
 
 - Untersucht wird **ausschliesslich die Einsturzwahrscheinlichkeit P_c**, nicht das finanzielle Risiko.
   Schadenskosten, Verkehrsdaten (AADT) und Risikoranglisten sind nicht Teil der Arbeit.
 - Methode nach Proske et al. (2020) und Proske & Sarokhan (2026), umgesetzt in `reference/kuba/BridgeRisks.py`:
   P_c = (0.7 · H1(Zustandsklasse) + 0.3 · H2(Alter)) × K_1 · K_3 · K_6 · K_7 · K_8 · K_9 · K_11 · K_13.
-  Faktoren: K_1 menschliche Fehler (Normjahr), K_3 statische Bestimmtheit, K_6 Überführung, K_7 Spannweite, K_8 Brückentyp, K_9 Baustoff, K_11 Robustheit (in KUBA fix 1), K_13 Erdbeben.
+  Faktoren: K_1 menschliche Fehler (Normjahr), K_3 statische Bestimmtheit, K_6 Überführung, K_7 Spannweite, K_8 Brückentyp, K_9 Baustoff, K_11 Robustheit, K_13 Erdbeben.
+  K_11 = 1 (in K_1 enthalten) und K_13 = 1 für beide Datensätze (A09, A10); nur das Alterungsmodell aus KUBA (A17).
+- Fachliche Grundlage der Faktoren ist das Quelldokument `reference/kuba/ASTRA-Bericht.pdf` (Entwurf ASTRA-Dokumentation 82025, Proske & Standtke).
+  Im Bericht als „unveröffentlicht" zitieren.
 - NBI und ASTRA müssen mit **demselben Faktorsatz** und derselben Pipeline gerechnet werden, sonst ist der Vergleich ungültig.
 - Ergebnisse sind als **relativer Vergleich** zu interpretieren; die absoluten Werte gelten laut Autoren als überhöht.
 
@@ -28,7 +31,10 @@ annahmen.md      # assumptions with IDs (A01, A02, ...)
 typst/           # Typst report: main.typ, kapitel/, vorlage/bfh.typ, glossar.typ, bilder/, fonts/, bibliography.bib
 src/             # Python pipeline
 notebooks/       # exploration only, no core logic
-reference/kuba/  # original KUBA code and ASTRA data of the supervisor, read-only (not in git)
+mappings/        # mapping and factor tables (CSV/YAML) used by the pipeline
+meetings/        # meeting notes with the supervisor (one file per date)
+reference/kuba/  # original KUBA code, ASTRA data and source document (ASTRA-Bericht.pdf), read-only (not in git)
+reference/betreuer/ # other files from the supervisor (e.g. condition class conversion), read-only (not in git)
 data/raw/        # original NBI data (not in git)
 data/processed/  # parquet files (not in git)
 results/         # computed results and figures (parquet/png/csv not in git)
@@ -86,7 +92,7 @@ Jede Anpassung oder Ergänzung durch Claude wird in `ki-log.md` festgehalten.
 - Fehlende Eingangsdaten erhalten die faktorspezifischen KUBA-Defaults, meist den ungünstigsten Wert (siehe `annahmen.md`, A02–A08).
   Nur ein nicht definierter Faktor (in KUBA `None`, z. B. K_3 bei anderen Systemen als Balken) geht mit 1 ein; P_c als `fillna(1).prod(axis=1)` erst nach Anwendung der Defaults.
 - **Regressionstest:** Der neue Code muss für die ASTRA-Daten dieselben P_c liefern wie das KUBA-Referenzergebnis. Bei Änderungen am Rechenkern Test laufen lassen.
-  KUBA berechnet das Alter mit dem aktuellen Jahr (`datetime.now()`); für den Vergleich dasselbe feste Bezugsjahr verwenden (A01).
+  Das Alter wird wie in KUBA mit dem aktuellen Jahr (`datetime.now()`) berechnet (A01); Regressionstest und Vergleichsrechnungen im selben Kalenderjahr laufen lassen und das Rechenjahr mit den Ergebnissen speichern.
 - KUBA-Spaltennamen enthalten geschützte Leerzeichen (`\xa0`, siehe `reference/kuba/Labels.py`); beim Einlesen der ASTRA-Daten beachten.
 - Kommentare erklären das *Warum* und die fachliche Bedeutung (z. B. welcher Faktor, welche Annahme mit ID aus `annahmen.md`).
 - Ergebnisse (alle Faktoren + P_c pro Brücke) als Parquet in `results/` speichern.
@@ -95,6 +101,10 @@ Jede Anpassung oder Ergänzung durch Claude wird in `ki-log.md` festgehalten.
 ## Fachliche Hinweise NBI
 
 - Nur `RECORD_TYPE_005A == "1"` verwenden (sonst Duplikate).
-- Durchlässe (`STRUCTURE_TYPE_043B == 19`) gesondert behandeln (Entscheid in `annahmen.md`).
+- Durchlässe (`STRUCTURE_TYPE_043B == 19`) werden ganz ausgeschlossen (A12).
+- Zustand: NBI-Noten über `mappings/zustand_nbi_astra.csv` in ASTRA-Zustandsklassen umrechnen (A18).
+- Alter nur aus dem Baujahr `YEAR_BUILT_027`, Umbaujahr `106` nicht verwenden (A16).
+- **K_1 ist eine bewusste Vereinfachung:** Das NBI hat kein Normjahr, deshalb gelten die Schweizer Klassengrenzen (Normgenerationen) mit dem Baujahr (A21).
+  Im Bericht muss diese Vereinfachung dokumentiert und diskutiert werden (Methodik und Grenzen der Methode).
 - Koordinaten `LAT_016` / `LONG_017` liegen in Grad-Minuten-Sekunden vor; Länge in den USA negativ.
 - Feldnamen können sich zwischen altem NBI-Format und SNBI unterscheiden; vor Verwendung prüfen.

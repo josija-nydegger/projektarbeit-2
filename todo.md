@@ -7,16 +7,18 @@
 - [x] Fehlende Module beim Dozenten holen: `BridgeRisks.py`, `Labels.py`, `ProgressBar.py`
 - [x] ASTRA-Rohdaten holen (`Bauwerksdaten aus KUBA.xlsx`, liegt in `reference/kuba/data/`)
 - [x] NBI-Rohdaten beschaffen und in `data/raw/` ablegen (`2024AllRecordsDelimitedAllStates.txt`, dazu `NBI Coding Guide.pdf`)
-- [ ] Mit Betreuer klären:
-  - [ ] Welcher Faktorsatz gilt für den Vergleich (gleich für NBI und ASTRA)?
+- [x] Mit Betreuer klären (Sitzung 14.10.2026, `meetings/2026-10-14.md`):
+  - [x] Faktorsatz: KUBA-Faktoren und KUBA-Vorgehen bei fehlenden Werten für beide Datensätze (A02–A08)
   - [x] Erdbebenfaktor K_13: für beide Datensätze auf 1 gesetzt (A10)
-  - [ ] Welche Alterungsmodelle sollen gerechnet werden? (KUBA enthält nur eine H2-Tabelle)
-  - [ ] K_11 Robustheit: in KUBA fix 1, für NBI ebenfalls? (A09)
-  - [ ] Festes Bezugsjahr für das Alter (A01)
+  - [x] Alterungsmodell: nur die H2-Tabelle aus KUBA (A17)
+  - [x] K_11 Robustheit: für beide 1, weil bereits in K_1 enthalten (A09)
+  - [x] Bezugsjahr für das Alter: aktuelles Jahr wie in KUBA (A01)
   - [x] NBI-Jahr und Umfang: NBI 2024, alle Staaten (A13)
-  - [ ] Territorien Puerto Rico, Guam, Virgin Islands in der Auswertung behalten? (A13)
+  - [x] Territorien Puerto Rico, Guam, Virgin Islands normal berücksichtigen (A13)
   - [x] Vergleich vorerst nur mit ASTRA, nicht mit deutschen Brücken (A14)
   - [x] NBI-Skript: existiert nicht, wird neu erstellt (Phase 5)
+- [x] Quelldokument vom Betreuer erhalten: `reference/kuba/ASTRA-Bericht.pdf` (unveröffentlicht)
+- [x] Zuordnung Zustandsklassen vom Betreuer erhalten: `reference/betreuer/Umrechnung Zustandsklassen Schweiz-USA.xlsx` → `mappings/zustand_nbi_astra.csv` (A18)
 - [x] Git-Repo aufsetzen
 - [x] Python-Environment aufsetzen: `.venv` mit Python 3.13, Pakete in `requirements.txt` (`pandas`, `numpy`, `pyarrow`, `openpyxl`, `geopandas`, `matplotlib`)
 - [x] Ordnerstruktur anlegen (`data/raw`, `data/processed`, `src`, `notebooks`, `results`, `typst`)
@@ -25,27 +27,27 @@
 
 ## Phase 1 – Bestehenden Code verstehen, Referenz sichern
 
-- [ ] `KUBA.py` mit ASTRA-Daten lauffähig machen (mit festem Bezugsjahr statt `datetime.now()`, A01)
+- [ ] `KUBA.py` mit ASTRA-Daten lauffähig machen (Bezugsjahr bleibt `datetime.now()`, A01; Regressionstest im selben Kalenderjahr laufen lassen)
 - [ ] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten (Defaults bereits in `annahmen.md` A02–A08)
 - [ ] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c) → Regressionstest
 - [ ] Anzahl übersprungener Brücken ohne Koordinaten festhalten (A11)
 - [x] ASTRA-Rohdaten sichten (`notebooks/astra_rohdaten_sichtung.py`): 4 336 Brücken, 17 Typen, kein Typ „Durchlass"
-- [ ] Mit Betreuer klären: 79 % der ASTRA-Brücken haben keine Funktion „Überquert …" und erhalten K_6 = 8.7 (Default); so gewollt?
-- [ ] Mit Betreuer klären: Zustandsklassen 9 und 91 (18 Brücken) und Baujahr −1 (4 Brücken) im ASTRA-Datensatz
+- [x] 79 % der ASTRA-Brücken ohne Funktion „Überquert …" erhalten K_6 = 8.7: so belassen (A05)
+- [x] Zustandsklassen 9 und 91 (18 Brücken) und Baujahr −1 (4 Brücken): erhalten den ungünstigsten Wert, im Quelldokument so festgelegt (A03)
 - [ ] Nicht benötigte Teile markieren: Stützbauwerke (`SupportStructure*`), Schadenskosten (`*DamageParameters`), Verkehrsdaten, Niederschlagszonen, Karten/Widgets (`Interactive*`, `*Plots`, `ProgressBar`)
 
 ## Phase 2 – NBI einlesen und in Parquet umwandeln
 
 - [x] txt-Struktur prüfen: Trennzeichen `,`, Quote-Zeichen `'`, ASCII, Kopfzeile mit 123 Spalten, 739 897 Datenzeilen (289 MB)
 - [x] Eine Zeile hat eine abweichende Feldanzahl: Ursache ist ein Komma ohne Anführungszeichen im Feld `OTHR_STATE_STRUC_NO_099` (Zeile 542 169, Pennsylvania, Brücke `000000000021795`)
-- [ ] Beim Einlesen die beiden Teilfelder dieser Zeile wieder zusammenfügen (A15)
+- [ ] Beim Einlesen die beiden Teilfelder dieser Zeile wieder zusammenfügen (A15) und danach kurz prüfen: Zeile hat 123 Felder, Werte ab `STRAHNET_HIGHWAY_100` stimmen mit der Rohzeile überein
 - [ ] Alles zuerst als String einlesen (`dtype=str`, führende Nullen erhalten)
 - [ ] Nur benötigte Spalten behalten (Spaltennamen mit der Kopfzeile der Datei abgeglichen, Bedeutung der Codes im Coding Guide prüfen):
   - `STRUCTURE_NUMBER_008`, `STATE_CODE_001`, `RECORD_TYPE_005A`, `OWNER_022`
-  - `YEAR_BUILT_027`, `YEAR_RECONSTRUCTED_106`, `DESIGN_LOAD_031`
+  - `YEAR_BUILT_027` (Umbaujahr `106` wird nicht verwendet, A16)
   - `SERVICE_UND_042B`, `STRUCTURE_KIND_043A`, `STRUCTURE_TYPE_043B`
   - `MAIN_UNIT_SPANS_045`, `MAX_SPAN_LEN_MT_048`, `STRUCTURE_LEN_MT_049`
-  - `DECK_COND_058`, `SUPERSTRUCTURE_COND_059`, `SUBSTRUCTURE_COND_060`, `CULVERT_COND_062`
+  - `LOWEST_RATING` (A19), dazu `DECK_COND_058`, `SUPERSTRUCTURE_COND_059`, `SUBSTRUCTURE_COND_060`, `CULVERT_COND_062` für Kontrollen und Varianten
   - `LAT_016`, `LONG_017` (für Karten und Auswertung pro Region)
   - `DEGREES_SKEW_034` nur für eine spätere Variante mit K_13 (A10)
 - [ ] Datentypen setzen (Zahlen mit `pd.to_numeric(errors="coerce")`, Codes als `category`)
@@ -55,7 +57,7 @@
 ## Phase 3 – Datensichtung und Bereinigung
 
 - [ ] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden): 623 903 von 739 897 Datensätzen
-- [ ] Entscheid Durchlässe (`43B == 19`): im ASTRA-Datensatz enthalten? → ausschliessen oder separat (147 782 Datensätze, A12)
+- [ ] Durchlässe (`43B == 19`) ausschliessen: 147 782 Datensätze (A12)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ)
 - [ ] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustandsnoten
 - [ ] Fehlende und unplausible Werte zählen (Tabelle pro Feld)
@@ -65,14 +67,15 @@
 
 > Mapping als externe Tabelle (CSV/YAML), nicht hart codiert.
 
-- [ ] Baustoff (K_9) aus `43A`, inkl. Annahme für Holz und Aluminium
-- [ ] Statische Bestimmtheit (K_3) aus `43A` („continuous") + `045`; in KUBA nur für Balken (Einfeld/Gerber = 1, Durchlauf = 0.014), sonst 1 (A04)
-- [ ] Brückentyp (K_8) aus `43B`
+- [ ] Baustoff (K_9) aus `43A`: Holz und Mauerwerk wie KUBA (6.67), Aluminium/Eisen wie Stahl (5.67, A22)
+- [ ] Statische Bestimmtheit (K_3) aus `43A` („continuous") + `045`; nur für Balken (Einfeld/Gerber = 1, Durchlauf = 0.014), sonst 1 (A04)
+- [ ] Brückentyp (K_8) aus `43B`: nach Bezeichnung zuordnen, z. B. Slab → Platte, Beam → Balken (A23)
 - [ ] Überführung/Nutzung (K_6) aus `42B`, Kombinationen → im Zweifel Gewässer (wie KUBA-Default 8.7, A05)
 - [ ] Spannweite (K_7): Fallback `048` → `049` → 25 m (analog KUBA, A06)
-- [ ] Zustand (P_f·K_4): NBI 0–9 → ASTRA 1–5 (H1-Grenzen < 3, < 4, < 5); welche Bauteilnote zählt?
-- [ ] Alter (H2): Baujahr `027` oder Umbaujahr `106`?
-- [ ] Menschliche Fehler (K_1): Normjahr aus Baujahr ableiten, evtl. `DESIGN_LOAD_031`
+- [x] Zustand (P_f·K_4): Zuordnung NBI → ASTRA gemäss Betreuer in `mappings/zustand_nbi_astra.csv` (A18)
+- [x] Zustand: `LOWEST_RATING` als massgebende Note (A19) und Note 0 → Klasse 5 (A20)
+- [x] Alter (H2): nur Baujahr `027` (A16)
+- [ ] Menschliche Fehler (K_1): Schweizer Klassengrenzen mit dem Baujahr (A21); im Bericht dokumentieren und diskutieren
 - [x] Erdbeben (K_13): kein Mapping nötig, K_13 = 1 für beide Datensätze (A10)
 - [ ] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen
 
@@ -91,14 +94,15 @@
 
 - [ ] NBI-Basisfall rechnen, Ergebnisse als Parquet speichern
 - [ ] ASTRA mit demselben Faktorsatz durch dieselbe Pipeline
-- [ ] Mehrere Alterungsmodelle rechnen (analog Bild 3/4 im Paper)
+- [x] ~~Mehrere Alterungsmodelle rechnen~~: entfällt, nur das KUBA-Modell (A17)
+- [ ] Rechenjahr mit den Ergebnissen speichern (A01)
 
 ## Phase 7 – Sensitivitätsanalyse
 
 - [ ] Varianten definieren (jeweils nur eine Annahme ändern):
-  - [ ] Zustandsmapping (Minimum vs. nur Überbau, alternative Klassengrenzen)
-  - [ ] Baujahr vs. Umbaujahr
-  - [ ] Durchlässe ein/aus
+  - [ ] Zustandsmapping (`LOWEST_RATING` vs. nur Überbau `059`, alternative Klassengrenzen)
+  - [ ] K_1 für NBI mit anderen Klassengrenzen (A21)
+  - [ ] Durchlässe ein/aus (Basisfall: aus, A12)
   - [ ] Regel unbekanntes System: 22 m vs. 30 m
   - [ ] Zuordnung Holz / unbekannte Typen
 - [ ] Pro Variante Histogramm und normierter Median (analog Bild 6 / Tab. 2)

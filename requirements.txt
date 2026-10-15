@@ -7,3 +7,4 @@ pyarrow      # read and write Parquet
 openpyxl     # read the ASTRA Excel files
 geopandas    # coordinates and maps
 matplotlib   # figures
+pypdf        # read text from PDF documents (exploration only)

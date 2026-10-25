@@ -2,6 +2,15 @@
 
 = Einleitung
 
-Et ut aut isti repuditis qui ium nonsecturia quis incientiae laborem elliquis et quatur. Die #gls("bfh") stellt diese Vorlage zur Verfügung.
+== Ausgangslage
 
-Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat.
+// TODO: Alternde Brückenbestände, Erhaltung statt Neubau.
+
+== Zielsetzung und Forschungsfragen
+
+// TODO: Ziel und Forschungsfragen.
+
+== Abgrenzung
+
+// TODO: Nur Einsturzwahrscheinlichkeit, kein finanzielles Risiko.
+// TODO: Umgang mit Durchlässen (A12), betrachtete Staaten inkl. Territorien (A13), nur Vergleich mit ASTRA (A14).

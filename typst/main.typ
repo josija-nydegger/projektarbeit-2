@@ -20,16 +20,23 @@
 
 #inhaltsverzeichnis()
 
+// Kapitel gemäss aufbau.md
 #include "kapitel/01-einleitung.typ"
 #include "kapitel/02-grundlagen.typ"
-#include "kapitel/03-umsetzung.typ"
-#include "kapitel/04-fazit.typ"
+#include "kapitel/03-datengrundlagen.typ"
+#include "kapitel/04-methodik.typ"
+#include "kapitel/05-ergebnisse.typ"
+#include "kapitel/06-sensitivitaetsanalyse.typ"
+#include "kapitel/07-diskussion.typ"
+#include "kapitel/08-fazit-ausblick.typ"
+
+// 9-12 Verzeichnisse (Abbildungen, Tabellen, Glossar, Literatur)
 
 #verzeichnisse(
   literatur: read("bibliography.bib", encoding: none),
   zitierstil: "apa",               // z. B. "ieee", "harvard-cite-them-right"
 )
 
-#include "kapitel/05-anhang.typ"
+#include "kapitel/13-anhang.typ"
 
 #selbststaendigkeitserklaerung()

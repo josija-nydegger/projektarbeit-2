@@ -29,7 +29,8 @@ aufbau.md        # report outline
 ki-log.md        # log of all AI assistance (mandatory, see below)
 annahmen.md      # assumptions with IDs (A01, A02, ...)
 typst/           # Typst report: main.typ, kapitel/, vorlage/bfh.typ, glossar.typ, bilder/, fonts/, bibliography.bib
-src/             # Python pipeline
+src/             # Python pipeline (run as module from the root, e.g. python -m src.prepare_nbi)
+tests/           # pytest checks (python -m pytest tests)
 notebooks/       # exploration only, no core logic
 mappings/        # mapping and factor tables (CSV/YAML) used by the pipeline
 meetings/        # meeting notes with the supervisor (one file per date)

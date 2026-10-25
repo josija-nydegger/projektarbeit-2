@@ -2,28 +2,18 @@
 
 = Grundlagen
 
-Et ut aut isti repuditis qui ium nonsecturia quis incientiae laborem elliquis et quatur.
+== Versagenswahrscheinlichkeit, Einsturzhäufigkeit und Einsturzwahrscheinlichkeit
 
-== Unterkapitel
+// TODO
 
-Et ut aut isti repuditis qui ium nonsecturia quis incientiae laborem elliquis.
+== Konzept der Korrekturfaktoren
 
-+ Nummerierung
-+ Nummerierung
-  + Nummerierung
-+ Nummerierung
+// TODO: Proske et al. (2020) @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020
 
-- Aufzählung
-- Aufzählung
-  - Aufzählung
-- Aufzählung
+== Alterungsmodelle
 
-#quote(attribution: [Max Muster])[Ipiet as expe idias iliquat ioribus ma poritatibus voluptiis simusam, quam aut qui to ereped quibus mod etum et vent.]
+// TODO: In dieser Arbeit nur das Alterungsmodell aus KUBA (A17).
 
-Ibusci#footnote[Corerum quatia endebitatiae earum ipietur.] aut laudisitis#footnote[Et ut aut isti repuditis qui ium.] et as dolupta spienimi.
+== Bisherige Anwendungen und Vergleiche
 
-=== Überschrift 3
-==== Überschrift 4
-===== Überschrift 5
-
-Eine #gls("api") ist …
+// TODO: SBB, ASTRA, Proske & Sarokhan, China.

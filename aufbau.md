@@ -2,6 +2,9 @@
 
 > Untersuchungsgegenstand: **Einsturzwahrscheinlichkeit** amerikanischer Strassenbrücken (NBI) im Vergleich mit Schweizer Brücken (ASTRA). Das finanzielle Risiko (Schadenskosten) ist nicht Teil der Arbeit.
 
+Ohne Nummer vor Kapitel 1: Management Summary, Inhaltsverzeichnis.
+Die Kapitel 9 bis 15 nummeriert die Vorlage `typst/vorlage/bfh.typ` automatisch; fehlt ein Verzeichnis, rücken die folgenden Nummern nach.
+
 1. **Einleitung**
    - Ausgangslage: alternde Brückenbestände, Erhaltung statt Neubau
    - Zielsetzung und Forschungsfragen
@@ -37,11 +40,15 @@
 8. **Fazit und Ausblick**
    - Zusammenfassung der Kernaussagen
    - Möglicher Ausbau: Korrelationen zwischen Faktoren, Risikobetrachtung, weitere Länder (Österreich, Japan)
-9. **Verzeichnisse**
-   - Literatur, Abbildungen, Tabellen, Abkürzungen
-10. **Anhang**
+9. **Abbildungsverzeichnis** (automatisch, erscheint erst mit der ersten Abbildung)
+10. **Tabellenverzeichnis** (automatisch)
+11. **Glossar** (automatisch aus `typst/glossar.typ`)
+12. **Literaturverzeichnis** (automatisch aus `typst/bibliography.bib`)
+13. **Anhang**
     - Vollständige Mapping-Tabellen
     - Annahmen-Log
     - Beschreibung des Codes und Anleitung zur Reproduktion
     - KI-Log
     - Zusätzliche Auswertungen
+14. **Selbständigkeitserklärung** (aus der Vorlage)
+15. **KI-Hilfsmittelverzeichnis** (aus der Vorlage, zum Schluss aus `ki-log.md` befüllen)

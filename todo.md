@@ -25,9 +25,21 @@
 - [x] `annahmen.md` starten (jede Annahme mit ID)
 - [ ] `ki-log.md` laufend führen
 
+## Nebenpunkte
+
+- [ ] Sitzung 28.10.: KI-Einsatz beim Betreuer ansprechen (wofür eingesetzt, wie dokumentiert in `ki-log.md`, was er im Bericht erwartet)
+- [x] Zotero: beim Coding Guide die 124 von „Seiten" nach „Anzahl Seiten" verschieben (erscheint sonst als „S. 124" im Literaturverzeichnis)
+- [ ] Umzug auf den Mac (bei Bedarf):
+  - Repo klonen; `data/raw/` und `reference/` über Google Drive kopieren (Repo selbst nicht in den Drive-Ordner legen)
+  - Python-Umgebung neu anlegen: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`
+  - Typst mit `--font-path typst/fonts` kompilieren; sonst fehlt „Lucida Sans" und Typst weicht still auf eine andere Schrift aus (unter Windows auf „Lucida Sans Unicode")
+  - `.gitattributes` für einheitliche Zeilenenden anlegen (Git meldet bereits „LF will be replaced by CRLF")
+  - Vor dem Arbeiten `git pull`, danach `commit` und `push`
+
 ## Phase 1 – Bestehenden Code verstehen, Referenz sichern
 
 - [ ] `KUBA.py` mit ASTRA-Daten lauffähig machen (Bezugsjahr bleibt `datetime.now()`, A01; Regressionstest im selben Kalenderjahr laufen lassen)
+  - Dafür vermutlich eine eigene Python-Umgebung anlegen: KUBA importiert Karten-, Widget- und Übersetzungspakete, die nicht in `requirements.txt` gehören
 - [ ] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten (Defaults bereits in `annahmen.md` A02–A08)
 - [ ] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c) → Regressionstest
 - [ ] Anzahl übersprungener Brücken ohne Koordinaten festhalten (A11)
@@ -38,11 +50,11 @@
 
 ## Phase 2 – NBI einlesen und in Parquet umwandeln
 
-- [x] txt-Struktur prüfen: Trennzeichen `,`, Quote-Zeichen `'`, ASCII, Kopfzeile mit 123 Spalten, 739 897 Datenzeilen (289 MB)
+- [x] txt-Struktur prüfen: Trennzeichen `,`, Quote-Zeichen `'`, UTF-8 (41 Zeilen mit Sonderzeichen in Ortsbeschreibungen), Kopfzeile mit 123 Spalten, 739 897 Datenzeilen (289 MB)
 - [x] Eine Zeile hat eine abweichende Feldanzahl: Ursache ist ein Komma ohne Anführungszeichen im Feld `OTHR_STATE_STRUC_NO_099` (Zeile 542 169, Pennsylvania, Brücke `000000000021795`)
-- [ ] Beim Einlesen die beiden Teilfelder dieser Zeile wieder zusammenfügen (A15) und danach kurz prüfen: Zeile hat 123 Felder, Werte ab `STRAHNET_HIGHWAY_100` stimmen mit der Rohzeile überein
-- [ ] Alles zuerst als String einlesen (`dtype=str`, führende Nullen erhalten)
-- [ ] Nur benötigte Spalten behalten (Spaltennamen mit der Kopfzeile der Datei abgeglichen, Bedeutung der Codes im Coding Guide prüfen):
+- [x] Beim Einlesen die beiden Teilfelder dieser Zeile wieder zusammenfügen (A15) und prüfen: Zeile hat 123 Felder, alle Werte stimmen mit der Rohzeile überein (`tests/test_nbi_load.py`)
+- [x] Alles zuerst als String einlesen (`dtype=str`, führende Nullen erhalten): `src/nbi_load.py`
+- [x] Nur benötigte Spalten behalten (23 Spalten, `src/nbi_clean.py`; Test prüft alle in `annahmen.md` und Sitzungsnotiz erwähnten Spalten):
   - `STRUCTURE_NUMBER_008`, `STATE_CODE_001`, `RECORD_TYPE_005A`, `OWNER_022`
   - `YEAR_BUILT_027` (Umbaujahr `106` wird nicht verwendet, A16)
   - `SERVICE_UND_042B`, `STRUCTURE_KIND_043A`, `STRUCTURE_TYPE_043B`
@@ -50,14 +62,16 @@
   - `LOWEST_RATING` (A19), dazu `DECK_COND_058`, `SUPERSTRUCTURE_COND_059`, `SUBSTRUCTURE_COND_060`, `CULVERT_COND_062` für Kontrollen und Varianten
   - `LAT_016`, `LONG_017` (für Karten und Auswertung pro Region)
   - `DEGREES_SKEW_034` nur für eine spätere Variante mit K_13 (A10)
-- [ ] Datentypen setzen (Zahlen mit `pd.to_numeric(errors="coerce")`, Codes als `category`)
-- [ ] Als Parquet speichern (einmalig)
-- [ ] Dateigrösse, Zeilenanzahl, Ladezeit txt vs. Parquet dokumentieren
+  - `BRIDGE_LEN_IND_112` (Mindestlänge 20 ft, Sitzungsnotiz) und `OTHR_STATE_STRUC_NO_099` (Dokumentation A15)
+- [x] Datentypen setzen: Codes als `category`, Jahre und Feldanzahl als `Int16`, Längen als `float64`, Nummer und Koordinaten als Text; kein Wert geht verloren (Test)
+- [x] Als Parquet speichern: `python -m src.prepare_nbi` schreibt `data/processed/nbi_2024_alle.parquet` (mit Durchlässen) und `nbi_2024.parquet` (Basisfall ohne Durchlässe)
+- [x] Dateigrösse, Zeilenanzahl, Ladezeit: txt 289 MB, 24 s; Parquet 16.9 MB bzw. 13.0 MB, unter 0.2 s
+- [x] Brückennummer mit Staat ist nicht eindeutig (zwei Paare verschiedener Brücken in MA und VA): beide behalten, Identifikation über die Zeile (A24)
 
 ## Phase 3 – Datensichtung und Bereinigung
 
-- [ ] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden): 623 903 von 739 897 Datensätzen
-- [ ] Durchlässe (`43B == 19`) ausschliessen: 147 782 Datensätze (A12)
+- [x] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden): 623 904 von 739 897 Datensätzen (inkl. reparierter Zeile)
+- [x] Durchlässe (`43B == 19`) ausschliessen: 147 782 Datensätze, es bleiben 476 122 Brücken (A12)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ)
 - [ ] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustandsnoten
 - [ ] Fehlende und unplausible Werte zählen (Tabelle pro Feld)
@@ -82,7 +96,7 @@
 ## Phase 5 – Code neu aufbauen (vektorisiert)
 
 - [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
-- [ ] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen, Bereinigung und Mapping für NBI
+- [ ] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung erledigt (`src/nbi_load.py`, `src/nbi_clean.py`, Tests in `tests/`), Mapping offen
 - [ ] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben (`.map`, `pd.cut`, `np.select`, `np.where`)
 - [ ] Lookups in Schleifen durch einmaligen `merge` ersetzen
 - [ ] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante
@@ -124,6 +138,7 @@
 ## Phase 10 – Bericht und Abgabe
 
 - [ ] Bericht schreiben (siehe `aufbau.md`)
+- [ ] KI-Textentwürfe (u. a. Kap. 3.2 und 4.2) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
 - [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang
 - [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen
 - [ ] Kernergebnisse für mögliche Veröffentlichung aufbereiten

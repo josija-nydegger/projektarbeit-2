@@ -1,0 +1,19 @@
+kuba_bauart_code,bezeichnung_kuba,k9_gruppe,begruendung,annahme
+1121,Betonkonstruktion,Beton,BridgeRisks.getMaterialFactor(),
+1122,Verkleidete Betonkonstruktion,Beton,BridgeRisks.getMaterialFactor(),
+1123,Stahlbetonkonstruktion,Beton,BridgeRisks.getMaterialFactor(),
+1124,Verkleidete Stahlbetonkonstruktion,Beton,BridgeRisks.getMaterialFactor(),
+1125,Spannbetonkonstruktion,Beton,BridgeRisks.getMaterialFactor(),
+1126,Spannbetonkonstruktion (ohne Verbund),Beton,BridgeRisks.getMaterialFactor(),
+1141,Stahlkonstruktion,Stahl,BridgeRisks.getMaterialFactor(),A25
+117,Holzkonstruktion,Holz/Mauerwerk,BridgeRisks.getMaterialFactor(),
+1111,Mauerwerk,Holz/Mauerwerk,BridgeRisks.getMaterialFactor(),
+1112,Ausbetoniertes Mauerwerk,Holz/Mauerwerk,BridgeRisks.getMaterialFactor(),
+1114,Trockensteinmauer mit behauenen Steinen aufgebaut,Holz/Mauerwerk,BridgeRisks.getMaterialFactor(),
+1152,Verbundkonstruktion,Verbund,BridgeRisks.getMaterialFactor(),
+1153,Verbundkonstruktion mit Vorspannung,Verbund,BridgeRisks.getMaterialFactor(),
+1133,Wellblechkonstruktion,Sonstiges,BridgeRisks.getMaterialFactor(),
+1135,Erdkonstruktion,Sonstiges,BridgeRisks.getMaterialFactor(),
+1161,Seilkonstruktion,Sonstiges,BridgeRisks.getMaterialFactor(),
+1162,Vorgespannte Seilkonstruktion,Sonstiges,BridgeRisks.getMaterialFactor(),
+\,Andere Bauart,Sonstiges,BridgeRisks.getMaterialFactor() (Code '\' → None → Default),A08

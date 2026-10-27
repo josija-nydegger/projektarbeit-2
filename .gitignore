@@ -25,6 +25,7 @@ reference/
 results/**/*.parquet
 results/**/*.png
 results/**/*.csv
+results/**/*.svg
 
 # OS
 Thumbs.db

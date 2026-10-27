@@ -11,7 +11,8 @@
 
 == Datenaufbereitung
 
-Die Rohdaten des #gls("nbi") werden einmalig eingelesen, bereinigt und für die weitere Berechnung gespeichert.
+Die Rohdaten des #gls("nbi") und des #gls("astra") werden einmalig eingelesen, bereinigt und für die weitere Berechnung gespeichert.
+Die folgenden Abschnitte beschreiben zuerst das #gls("nbi"), danach die Unterschiede bei den ASTRA-Daten.
 Das Ergebnis ist eine Tabelle mit einer Zeile pro Brücke und nur den Angaben, die für die Korrekturfaktoren, die Kontrollen und die Sensitivitätsvarianten benötigt werden.
 Alle folgenden Schritte laden diese gespeicherte Tabelle.
 
@@ -172,7 +173,32 @@ Alle 19 Tests sind bestanden.
 
 Die Kontrollwerte der Tests, etwa die Zahl der Zeilen und Durchlässe, wurden vorab unabhängig mit einem eigenen Auszählskript ermittelt (`notebooks/nbi_rohdaten_sichtung.py`).
 
-== Mapping NBI → KUBA-Kategorien
+=== Aufbereitung der ASTRA-Daten
+
+Die ASTRA-Daten werden nach demselben Muster aufbereitet: einlesen (`src/astra_load.py`), bereinigen (`src/astra_clean.py`) und als Parquet speichern (`src/prepare_astra.py`).
+Gestartet wird sie mit dem Befehl `python -m src.prepare_astra`.
+Gelesen werden die beiden Tabellenblätter der Excel-Datei, die auch KUBA verwendet: „Alle Brücken mit Zusatzinfos" mit einer Zeile pro Brücke und „Alle Bauwerke mit Zusatzinfo" mit der Funktion der Bauwerke.
+Alle Werte werden zuerst als Text eingelesen.
+
+Die Spaltennamen der Excel-Datei enthalten geschützte Leerzeichen.
+Deshalb erhalten die 15 benötigten Spalten bei der Bereinigung einfache Namen, etwa `baujahr` statt „Baujahr" oder `groesste_spannweite_m` statt „Grösste Spannweite [m]".
+Geschützte Leerzeichen in den Werten werden durch normale Leerzeichen ersetzt.
+Wie beim #gls("nbi") werden die Werte nur in ihren Datentyp umgewandelt; eine Zustandsklasse 9 oder ein Baujahr −1 bleibt erhalten und wird erst bei der Berechnung der Faktoren als unbekannt behandelt (A03).
+Alle 4 336 Brücken bleiben im Datensatz, auch die 8 ohne Koordinaten, die KUBA überspringt (A11).
+
+Die Angabe, was eine Brücke überquert (K#sub[6]), steht nicht im Brückenblatt, sondern im zweiten Blatt.
+Sie wird über die Bauwerksnummer zugeordnet, und zwar wie in KUBA: Massgebend ist der erste Eintrag, der mit „Überquert" beginnt.
+Für 897 Brücken (21 %) ist ein solcher Eintrag vorhanden.
+35 Brücken haben mehrere solche Einträge, zum Beispiel „Überquert Strasse / Weg" und „Überquert Gewässer".
+Deshalb werden zusätzlich alle Einträge gespeichert, sodass auch eine Variante mit dem Gewässer als massgebende Überführung möglich ist (A31).
+
+// TODO: A31 nach Sitzung 28.10. (Entscheid Betreuer) nachführen.
+
+Die Prüfung erfolgt wie beim #gls("nbi") mit automatischen Tests (`tests/test_astra.py`).
+Sie stellen sicher, dass alle 4 336 Brücken erhalten bleiben, beim Umwandeln kein Wert verloren geht, die Zahlen mit einem direkten Einlesen der Excel-Datei übereinstimmen und die Funktion für jede Brücke dieselbe ist wie im KUBA-Vorgehen.
+Die gespeicherte Datei ist 0.39 MB gross, die Excel-Datei 4.5 MB.
+
+== Mapping NBI → KUBA-Kategorien <sec:mapping>
 
 // Fliesstext erst nach der Sitzung vom 28.10.2026 ausformulieren (meetings/2026-10-28.md).
 // Zahlen aus data/processed/nbi_2024.parquet (476 122 Brücken ohne Durchlässe).

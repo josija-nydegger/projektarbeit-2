@@ -72,10 +72,14 @@
 
 - [x] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden): 623 904 von 739 897 Datensätzen (inkl. reparierter Zeile)
 - [x] Durchlässe (`43B == 19`) ausschliessen: 147 782 Datensätze, es bleiben 476 122 Brücken (A12)
+- [x] ASTRA wie NBI aufbereiten: Excel nach `data/raw/` kopiert, `src/astra_load.py`, `src/astra_clean.py`, `python -m src.prepare_astra` schreibt `data/processed/astra.parquet` (4 336 Brücken, 17 Spalten mit einfachen Namen, Funktion für K_6 wie KUBA; Tests in `tests/test_astra.py`)
+- [ ] Sitzung 28.10.: mehrere „Überquert"-Einträge bei ASTRA, KUBA nimmt den ersten (A31)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ)
-- [ ] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustandsnoten
-- [ ] Fehlende und unplausible Werte zählen (Tabelle pro Feld)
-- [ ] NBI- und ASTRA-Verteilungen gegenüberstellen (analog Tab. 1 im Paper)
+- [x] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustand (`python -m src.datensichtung` → `results/datensichtung/`, Tests in `tests/test_datensichtung.py`)
+- [x] Fehlende und unplausible Werte zählen (`fehlende_werte.csv`, mit Behandlung nach KUBA-Regel)
+- [x] NBI- und ASTRA-Verteilungen gegenüberstellen: Histogramme mit relativen Häufigkeiten, Baustoff und Typ als KUBA-Gruppen (Basisfall); dafür `mappings/baustoff_astra.csv` und `brueckentyp_astra.csv` aus dem KUBA-Code
+- [x] Abbildungen und Befunde im Bericht: Kap. 3.1 (ASTRA-Daten), 3.3 (Gegenüberstellung, Abbildungen aus `typst/bilder/datensichtung/`, vom Skript kopiert), Kap. 4.2 (Aufbereitung ASTRA)
+- [ ] Nach Sitzung 28.10.: Datensichtung neu laufen lassen, falls sich Zuordnungen ändern; TODO-Kommentare in Kap. 3.3 nachführen
 
 ## Phase 4 – Mapping NBI → KUBA-Kategorien
 
@@ -144,6 +148,7 @@
 
 - [ ] Bericht schreiben (siehe `aufbau.md`)
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2 und 4.2) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
+- [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`), dabei SVG statt PNG und Schrift Lucida Sans
 - [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang
 - [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen
 - [ ] Kernergebnisse für mögliche Veröffentlichung aufbereiten

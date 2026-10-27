@@ -56,6 +56,25 @@ def test_every_group_has_a_factor(factors, name, nbi_column, code_column, group_
         assert set(table[column].dropna()) <= known_groups
 
 
+ASTRA_PARQUET = NBI_PARQUET.with_name("astra.parquet")
+
+# ASTRA uses the same factor table; the KUBA codes are mapped to the same groups.
+ASTRA_TABLES = [
+    ("baustoff_astra.csv", "bauart_code", "kuba_bauart_code", "k9_gruppe", "K_9"),
+    ("brueckentyp_astra.csv", "typ_code", "kuba_typ_code", "k8_gruppe", "K_8"),
+]
+
+
+@pytest.mark.parametrize("name, astra_column, code_column, group_column, factor", ASTRA_TABLES)
+def test_astra_codes_mapped_to_known_groups(factors, name, astra_column, code_column, group_column, factor):
+    table = read_mapping(name)
+    assert table[code_column].is_unique
+    astra = pd.read_parquet(ASTRA_PARQUET, columns=[astra_column])
+    assert set(astra[astra_column].dropna().astype(str)) <= set(table[code_column])
+    known_groups = set(factors.loc[factors["faktor"] == factor, "gruppe"])
+    assert set(table[group_column]) <= known_groups
+
+
 def test_factor_groups_unique(factors):
     assert not factors.duplicated(subset=["faktor", "gruppe"]).any()
     assert factors["wert"].notna().all()

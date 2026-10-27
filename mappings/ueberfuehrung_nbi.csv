@@ -1,0 +1,11 @@
+nbi_042b,bezeichnung_nbi,k6_gruppe,begruendung,annahme
+1,"Highway, with or without pedestrian",Verkehr,Entspricht ASTRA „Überquert Strasse / Weg“,A29
+2,Railroad,Verkehr,Entspricht ASTRA „Überquert Bahnanlage“,A29
+3,Pedestrian-bicycle,Verkehr,Entspricht ASTRA „Überquert Strasse / Weg“,A29
+4,Highway-railroad,Verkehr,Kombination zweier Verkehrswege,A29
+5,Waterway,Wasser,Entspricht ASTRA „Überquert Gewässer“,A29
+6,Highway-waterway,Wasser,Kombination mit Gewässer → Hochwassergefährdung massgebend (Quelldokument S. 45),A29
+7,Railroad-waterway,Wasser,Kombination mit Gewässer → Hochwassergefährdung massgebend (Quelldokument S. 45),A29
+8,Highway-waterway-railroad,Wasser,Kombination mit Gewässer → Hochwassergefährdung massgebend (Quelldokument S. 45),A29
+9,Relief for waterway,Wasser,Entlastungsbrücke im Abflussbereich; bei Hochwasser exponiert,A29
+0,Other,Überquert anderes,Bekannte Angabe ohne passende Kategorie; wie ASTRA „Überquert anderes“ (Tab. 3.25),A29

@@ -1,0 +1,29 @@
+faktor,gruppe,wert,quelle,bemerkung
+K_3,Einfeldträger,1,"Quelldokument Tab. 3.22; BridgeRisks.getStaticalDeterminacyFactor()",Gilt nur für Balken (A04/A28)
+K_3,Gerberträger,1,"Quelldokument Tab. 3.22; BridgeRisks.getStaticalDeterminacyFactor()",Im NBI nicht von Einfeldträger unterscheidbar; gleicher Wert
+K_3,Durchlaufträger,0.014,"Quelldokument Tab. 3.22; BridgeRisks.getStaticalDeterminacyFactor()",Gilt nur für Balken (A04/A28)
+K_6,Verkehr,5,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()","ASTRA: Überquert Bahnanlage, Strasse / Weg, Verkehrsweg, anderes Infrastrukturobjekt, übrige Infrastruktur"
+K_6,Wasser,8.7,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()","ASTRA: Überquert Fluss, Gewässer, Kanal"
+K_6,Überquert anderes,5,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()",Im Dokument als „Unbekannt“ bezeichnet; bekannte Angabe ohne passende Kategorie
+K_6,Natur/Leitungen,1,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()","ASTRA: Überquert Natur, Leitungen; im NBI keine Entsprechung"
+K_6,Fehlend,8.7,"Quelldokument S. 45; BridgeRisks.getOverpassFactor()",Keine Angabe → ungünstigster Wert (A05)
+K_8,Platte,0.5,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()",ASTRA: Plattenbrücke (im Dokument „Plattenbalken“)
+K_8,Balken,1,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Brücke mit Einfeld-, Durchlauf-, Gerberträger"
+K_8,Bogen,2,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Bogentragwerk, Stabbogen, Viadukt, Gewölbe, Rahmen-/Bogenbrücken"
+K_8,Rahmen,0.5,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Rahmentragwerk, Sprengwerk"
+K_8,Andere,3,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Wanne, Schrägseil, Brückenanlage, Spannband, Spezielle Brücke"
+K_8,Hängebrücke,3,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()",
+K_8,Unbekannt,0.4,"Quelldokument S. 46; BridgeRisks.getBridgeTypeFactor()",Kein oder nicht zuordenbarer Typ (A07)
+K_8,Vollplattenbrücke,0.5,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Rippenplattenbrücke,1.2,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Brücke mit Querträgern,0.04,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Kastenbalken,0.04,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Orthotrope Platte,3.21,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Fachwerk mit oben liegender Fahrbahn,2.2,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Fachwerk mit unten liegender Fahrbahn,3.6,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_8,Zugbrücke,1,Quelldokument Tab. 3.27,Nur Variante K_8 (A26); nicht im KUBA-Code
+K_9,Beton,1,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",Inkl. Stahlbeton und Spannbeton
+K_9,Stahl,5.67,BridgeRisks.getMaterialFactor(),Quelldokument Tab. 3.28 nennt 3.67; Basisfall wie KUBA-Code (A25)
+K_9,Holz/Mauerwerk,6.67,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",
+K_9,Verbund,1,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",Im NBI keine eigene Kategorie
+K_9,Sonstiges,6.67,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",Inkl. fehlender Angabe (A08)

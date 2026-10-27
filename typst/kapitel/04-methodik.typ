@@ -174,7 +174,59 @@ Die Kontrollwerte der Tests, etwa die Zahl der Zeilen und Durchlässe, wurden vo
 
 == Mapping NBI → KUBA-Kategorien
 
-// TODO: Faktor für Faktor, Tabellen aus mappings/.
+// Fliesstext erst nach der Sitzung vom 28.10.2026 ausformulieren (meetings/2026-10-28.md).
+// Zahlen aus data/processed/nbi_2024.parquet (476 122 Brücken ohne Durchlässe).
+
+=== Vorgehen
+
+// TODO: Zwei Tabellen pro Faktor: NBI-Code → KUBA-Gruppe (mappings/*_nbi.csv) und Gruppe → Faktorwert (mappings/faktoren.csv).
+// TODO: faktoren.csv gilt für ASTRA und NBI → derselbe Faktorsatz, Voraussetzung für den Vergleich.
+// TODO: Faktorwerte aus KUBA-Code und Quelldokument (Tab. 3.22–3.28), NBI-Codes nach Coding Guide (S. 23–25).
+// TODO: Jede Zuordnung mit Begründung und Annahme-ID; vollständige Tabellen im Anhang.
+// TODO: Prüfung: tests/test_mappings.py (jeder Code im Datensatz zugeordnet, jede Gruppe mit Faktorwert).
+
+=== Zustand und Alter (H1, H2)
+
+// TODO: LOWEST_RATING als massgebende Note (A19), Umrechnung NBI-Note → ASTRA-Zustandsklasse gemäss Betreuer (A18, mappings/zustand_nbi_astra.csv).
+// TODO: Note 0 → Klasse 5, N/leer → ungünstigster Wert (A20).
+// TODO: Alter nur aus Baujahr YEAR_BUILT_027, kein Umbaujahr (A16); Bezugsjahr wie KUBA (A01).
+
+=== Menschliche Fehler (K#sub[1])
+
+// TODO: Kein Normjahr im NBI → Baujahr mit Schweizer Normgenerationen (A21).
+// TODO: Vereinfachung hier nur nennen, Diskussion in Kap. 7.
+
+=== Statische Bestimmtheit (K#sub[3])
+
+// TODO: Nur für K_8-Gruppe Balken, wie KUBA (A04, A28); setzt das Mapping K_8 voraus.
+// TODO: Durchlaufträger = 043A 2, 4, 6 ("continuous"), sonst Einfeldträger; Gerberträger im NBI nicht erkennbar, gleicher Faktor.
+// TODO: Sonderfälle: 043A 7, 8, 9, 0 ohne Angabe → Einfeldträger; 045 = 1 bei "continuous" (3 163) → Einfeldträger (A28).
+// TODO: Durchlaufende Platten (34 028) erhalten 1 wie ASTRA-Plattenbrücken; Antwort Betreuer 28.10. einarbeiten.
+// TODO: Tabelle mappings/statik_nbi.csv.
+
+=== Überführung (K#sub[6])
+
+// TODO: 042B: Verkehr (5), Wasser inkl. Kombinationen und Relief for waterway (8.7), Other → "Überquert anderes" (5), leer → 8.7 (A05, A29).
+// TODO: Begründung Hochwasser dominiert (Quelldokument S. 45); Anteil Wasser NBI vs. fehlende Angaben ASTRA (79 %, A05).
+// TODO: Tabelle mappings/ueberfuehrung_nbi.csv; Bestätigung Betreuer 28.10. einarbeiten.
+
+=== Spannweite (K#sub[7])
+
+// TODO: Kein Mapping, nur Fallback: 048 → 049 → 25 m (A06); Spannweite 0 (430 Brücken) gilt als fehlend (A30).
+// TODO: Abweichung vom KUBA-Code (prüft nur leere Werte) und Folge für den Regressionstest nennen.
+
+=== Brückentyp (K#sub[8])
+
+// TODO: Zuordnung 043B → KUBA-Gruppen (A23), Grenzfälle 00, 08, 18, 20, 22 (A27).
+// TODO: Basisfall nur KUBA-Gruppen, Variante mit US-Typen aus Tab. 3.27 (Kastenbalken 0.04 usw.) (A26) – nach Entscheid Betreuer 28.10.
+// TODO: Tee Beam (04): Basisfall Balken, Variante Rippenplatte (A26) – nach Entscheid Betreuer 28.10.
+// TODO: Zusammenfassende Tabelle (Code, Bezeichnung, Anzahl, Gruppe, Faktor) aus mappings/brueckentyp_nbi.csv.
+
+=== Baustoff (K#sub[9])
+
+// TODO: 043A → Beton, Stahl, Holz/Mauerwerk, Sonstiges; Aluminium/Eisen wie Stahl (A22); kein eigener Code für Verbund.
+// TODO: Stahl 5.67 (KUBA-Code) vs. 3.67 (Quelldokument) (A25) – nach Entscheid Betreuer 28.10.
+// TODO: Tabelle mappings/baustoff_nbi.csv.
 
 == Annahmen bei fehlenden Daten
 

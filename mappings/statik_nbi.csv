@@ -1,0 +1,11 @@
+nbi_043a,bezeichnung_nbi,tragsystem,begruendung,annahme
+1,Concrete,Einfeldträger,Nicht als durchlaufend codiert; Gerberträger sind im NBI nicht getrennt erfasst und haben denselben Faktor,A28
+2,Concrete continuous,Durchlaufträger,„continuous“ kennzeichnet Durchlaufträger,A28
+3,Steel,Einfeldträger,Nicht als durchlaufend codiert,A28
+4,Steel continuous,Durchlaufträger,„continuous“ kennzeichnet Durchlaufträger,A28
+5,Prestressed concrete,Einfeldträger,Nicht als durchlaufend codiert,A28
+6,Prestressed concrete continuous,Durchlaufträger,„continuous“ kennzeichnet Durchlaufträger,A28
+7,Wood or Timber,Einfeldträger,Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1),A28
+8,Masonry,Einfeldträger,Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1),A28
+9,"Aluminum, Wrought Iron, or Cast Iron",Einfeldträger,Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1),A28
+0,Other,Einfeldträger,Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1),A28

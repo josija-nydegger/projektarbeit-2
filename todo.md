@@ -81,17 +81,22 @@
 
 > Mapping als externe Tabelle (CSV/YAML), nicht hart codiert.
 
-- [ ] Baustoff (K_9) aus `43A`: Holz und Mauerwerk wie KUBA (6.67), Aluminium/Eisen wie Stahl (5.67, A22)
-- [ ] Statische Bestimmtheit (K_3) aus `43A` („continuous") + `045`; nur für Balken (Einfeld/Gerber = 1, Durchlauf = 0.014), sonst 1 (A04)
-- [ ] Brückentyp (K_8) aus `43B`: nach Bezeichnung zuordnen, z. B. Slab → Platte, Beam → Balken (A23)
-- [ ] Überführung/Nutzung (K_6) aus `42B`, Kombinationen → im Zweifel Gewässer (wie KUBA-Default 8.7, A05)
-- [ ] Spannweite (K_7): Fallback `048` → `049` → 25 m (analog KUBA, A06)
+- [x] Faktorwerte je KUBA-Gruppe als gemeinsame Tabelle für ASTRA und NBI: `mappings/faktoren.csv`
+- [x] Baustoff (K_9) aus `43A`: `mappings/baustoff_nbi.csv` (A22, A25)
+- [ ] Sitzung 28.10.: Stahl 5.67 (KUBA-Code) oder 3.67 (Quelldokument) klären (A25)
+- [x] Statische Bestimmtheit (K_3) aus `43A` + `045`, nur für Balken: `mappings/statik_nbi.csv` (A04, A28)
+- [x] Brückentyp (K_8) aus `43B`: `mappings/brueckentyp_nbi.csv` mit Basisfall und Variante gemäss Tab. 3.27 (A23, A26, A27)
+- [ ] Sitzung 28.10.: Variante K_8 (Kastenbalken 0.04 usw.) und Tee Beam mit Betreuer klären (A26)
+- [x] Überführung/Nutzung (K_6) aus `42B`: `mappings/ueberfuehrung_nbi.csv` (A29)
+- [x] Spannweite (K_7): `048` → `049` → 25 m, 0 gilt als fehlend (A06, A30); kein Mapping nötig
+- [x] Test: alle NBI-Codes zugeordnet, alle Gruppen mit Faktorwert (`tests/test_mappings.py`)
 - [x] Zustand (P_f·K_4): Zuordnung NBI → ASTRA gemäss Betreuer in `mappings/zustand_nbi_astra.csv` (A18)
 - [x] Zustand: `LOWEST_RATING` als massgebende Note (A19) und Note 0 → Klasse 5 (A20)
 - [x] Alter (H2): nur Baujahr `027` (A16)
 - [ ] Menschliche Fehler (K_1): Schweizer Klassengrenzen mit dem Baujahr (A21); im Bericht dokumentieren und diskutieren
 - [x] Erdbeben (K_13): kein Mapping nötig, K_13 = 1 für beide Datensätze (A10)
-- [ ] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen
+- [x] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen (A25–A30)
+- [ ] ASTRA-Mapping (KUBA-Codes → Gruppen) mit derselben `faktoren.csv` (Phase 5)
 
 ## Phase 5 – Code neu aufbauen (vektorisiert)
 

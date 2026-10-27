@@ -4,7 +4,7 @@
 
 == Mapping-Tabellen
 
-// TODO: Vollständige Tabellen aus mappings/.
+// TODO: Vollständige Tabellen aus mappings/: faktoren.csv, zustand_nbi_astra.csv, baustoff_nbi.csv, statik_nbi.csv, ueberfuehrung_nbi.csv, brueckentyp_nbi.csv (mit Variante K_8).
 
 == Annahmen
 

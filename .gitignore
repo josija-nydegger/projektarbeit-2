@@ -21,6 +21,9 @@ data/
 # Referenzcode und -daten des Betreuers (KUBA, ASTRA-Daten)
 reference/
 
+# Kopie von KUBA für die Referenzrechnung (Code des Betreuers); Änderungen als Patch-Datei im Repo
+kuba_referenz/
+
 # Ergebnisse (reproduzierbar aus der Pipeline)
 results/**/*.parquet
 results/**/*.png

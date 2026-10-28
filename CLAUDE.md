@@ -6,10 +6,11 @@ Anweisungen für Claude Code in diesem Repository.
 
 BSc-Projektarbeit Bauingenieurwesen, Berner Fachhochschule (Betreuer: Prof. Dr. Dirk Proske).
 Thema: Berechnung der **Einsturzwahrscheinlichkeit** amerikanischer Strassenbrücken (National Bridge Inventory, NBI) und Vergleich mit Schweizer Brücken (ASTRA/KUBA).
-Titel laut Themeneingabe: „Vergleich der Einsturzwahrscheinlichkeit von Strassenbrücken in den USA und der Schweiz".
+Titel (gemäss offiziellen Angaben, Sitzung 28.10.2026): „Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken".
 Die Themeneingabe erwähnt zusätzlich einen Vergleich mit deutschen Strassenbrücken; dieser wird aktuell nicht durchgeführt sondern nur Vergleich mit ASTRA/KUBA.
 
 - Untersucht wird **ausschliesslich die Einsturzwahrscheinlichkeit P_c**, nicht das finanzielle Risiko.
+  Stützbauwerke aus KUBA werden nicht einbezogen (A34).
   Schadenskosten, Verkehrsdaten (AADT) und Risikoranglisten sind nicht Teil der Arbeit.
 - Methode nach Proske et al. (2020) und Proske & Sarokhan (2026), umgesetzt in `reference/kuba/BridgeRisks.py`:
   P_c = (0.7 · H1(Zustandsklasse) + 0.3 · H2(Alter)) × K_1 · K_3 · K_6 · K_7 · K_8 · K_9 · K_11 · K_13.

@@ -27,9 +27,9 @@
 
 ## Nebenpunkte
 
-- [ ] Sitzung 28.10.: KI-Einsatz beim Betreuer ansprechen (wofür eingesetzt, wie dokumentiert in `ki-log.md`, was er im Bericht erwartet)
-- [ ] Neues Dokument Taricska ablegen (in Zotero und lokal) und durchgehen betreffend Sitzungsnotizen, Faktoren etc. (Abbildung 3-12)
-- [ ] Notizen von Besprechung in Obsidian zu `meetings/2026-10-28.md` zurückführen
+- [x] Sitzung 28.10.: KI-Einsatz beim Betreuer angesprochen: kein Problem (insbesondere für Code), muss deklariert sein
+- [x] Neues Dokument Taricska ablegen (in Zotero und lokal) und durchgehen betreffend Sitzungsnotizen, Faktoren etc. (Abbildung 3-12): Tab. 3.27 = NBI-Typen aus Abb. 3-12 (A26)
+- [x] Notizen von Besprechung in Obsidian zu `meetings/2026-10-28.md` zurückführen
 - [x] Zotero: beim Coding Guide die 124 von „Seiten" nach „Anzahl Seiten" verschieben (erscheint sonst als „S. 124" im Literaturverzeichnis)
 - [ ] Umzug auf den Mac (bei Bedarf):
   - Repo klonen; `data/raw/` und `reference/` über Google Drive kopieren (Repo selbst nicht in den Drive-Ordner legen)
@@ -40,7 +40,9 @@
 
 ## Phase 1 – Bestehenden Code verstehen, Referenz sichern
 
-- [ ] `KUBA.py` mit ASTRA-Daten lauffähig machen (Bezugsjahr bleibt `datetime.now()`, A01; Regressionstest im selben Kalenderjahr laufen lassen)
+- [ ] **Nächste Priorität (Betreuer 28.10.):** `KUBA.py` mit ASTRA-Daten lauffähig machen (Bezugsjahr bleibt `datetime.now()`, A01; Regressionstest im selben Kalenderjahr laufen lassen)
+  - In einer Kopie rechnen (Ordner `kuba_referenz/`, nicht in Git), Original in `reference/` unverändert; einzige Änderung: bei mehreren „Überquert“-Einträgen ist das Gewässer massgebend (A31), als Patch-Datei im Repo dokumentieren
+  - Stützbauwerke nicht rechnen (A34)
   - Dafür vermutlich eine eigene Python-Umgebung anlegen: KUBA importiert Karten-, Widget- und Übersetzungspakete, die nicht in `requirements.txt` gehören
 - [ ] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten (Defaults bereits in `annahmen.md` A02–A08)
 - [ ] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c) → Regressionstest
@@ -75,13 +77,13 @@
 - [x] Nur `RECORD_TYPE_005A == "1"` behalten (Duplikate vermeiden): 623 904 von 739 897 Datensätzen (inkl. reparierter Zeile)
 - [x] Durchlässe (`43B == 19`) ausschliessen: 147 782 Datensätze, es bleiben 476 122 Brücken (A12)
 - [x] ASTRA wie NBI aufbereiten: Excel nach `data/raw/` kopiert, `src/astra_load.py`, `src/astra_clean.py`, `python -m src.prepare_astra` schreibt `data/processed/astra.parquet` (4 336 Brücken, 17 Spalten mit einfachen Namen, Funktion für K_6 wie KUBA; Tests in `tests/test_astra.py`)
-- [ ] Sitzung 28.10.: mehrere „Überquert"-Einträge bei ASTRA, KUBA nimmt den ersten (A31)
+- [x] Sitzung 28.10.: mehrere „Überquert"-Einträge bei ASTRA → Gewässer massgebend, in `src/astra_clean.py` umgesetzt (A31)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ)
 - [x] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustand (`python -m src.datensichtung` → `results/datensichtung/`, Tests in `tests/test_datensichtung.py`)
 - [x] Fehlende und unplausible Werte zählen (`fehlende_werte.csv`, mit Behandlung nach KUBA-Regel)
 - [x] NBI- und ASTRA-Verteilungen gegenüberstellen: Histogramme mit relativen Häufigkeiten, Baustoff und Typ als KUBA-Gruppen (Basisfall); dafür `mappings/baustoff_astra.csv` und `brueckentyp_astra.csv` aus dem KUBA-Code
 - [x] Abbildungen und Befunde im Bericht: Kap. 3.1 (ASTRA-Daten), 3.3 (Gegenüberstellung, Abbildungen aus `typst/bilder/datensichtung/`, vom Skript kopiert), Kap. 4.2 (Aufbereitung ASTRA)
-- [ ] Nach Sitzung 28.10.: Datensichtung neu laufen lassen, falls sich Zuordnungen ändern; TODO-Kommentare in Kap. 3.3 nachführen
+- [x] Nach Sitzung 28.10.: Datensichtung neu gerechnet (Plattenbalken, Gewässer massgebend), ergänzt um Überführung (K_6) und Tragsystem (K_3); Kap. 3 nachgeführt
 
 ## Phase 4 – Mapping NBI → KUBA-Kategorien
 
@@ -89,20 +91,23 @@
 
 - [x] Faktorwerte je KUBA-Gruppe als gemeinsame Tabelle für ASTRA und NBI: `mappings/faktoren.csv`
 - [x] Baustoff (K_9) aus `43A`: `mappings/baustoff_nbi.csv` (A22, A25)
-- [ ] Sitzung 28.10.: Stahl 5.67 (KUBA-Code) oder 3.67 (Quelldokument) klären (A25)
+- [x] Sitzung 28.10.: Stahl 5.67 wie KUBA-Code, 3.67 nur als Variante (A25); Stahlträgerbrücken als Stahl (A33)
 - [x] Statische Bestimmtheit (K_3) aus `43A` + `045`, nur für Balken: `mappings/statik_nbi.csv` (A04, A28)
 - [x] Brückentyp (K_8) aus `43B`: `mappings/brueckentyp_nbi.csv` mit Basisfall und Variante gemäss Tab. 3.27 (A23, A26, A27)
-- [ ] Sitzung 28.10.: Variante K_8 (Kastenbalken 0.04 usw.) und Tee Beam mit Betreuer klären (A26)
+- [x] Sitzung 28.10.: Basisfall KUBA-Gruppen, Variante Tab. 3.27 nach Taricska (A26); Tee Beam als Plattenbalken 0.5 mit K_3 (A32)
+- [ ] Antwort Betreuer zu Tee Beam ausstehend (Mail 28.10.: A wie Platte ohne K_3, B eigene Gruppe mit K_3 = umgesetzt, C wie Balken 1.0); bei A oder C `brueckentyp_nbi.csv`, A32, Datensichtung und Kap. 3.3/4.3 anpassen
 - [x] Überführung/Nutzung (K_6) aus `42B`: `mappings/ueberfuehrung_nbi.csv` (A29)
 - [x] Spannweite (K_7): `048` → `049` → 25 m, 0 gilt als fehlend (A06, A30); kein Mapping nötig
 - [x] Test: alle NBI-Codes zugeordnet, alle Gruppen mit Faktorwert (`tests/test_mappings.py`)
 - [x] Zustand (P_f·K_4): Zuordnung NBI → ASTRA gemäss Betreuer in `mappings/zustand_nbi_astra.csv` (A18)
 - [x] Zustand: `LOWEST_RATING` als massgebende Note (A19) und Note 0 → Klasse 5 (A20)
 - [x] Alter (H2): nur Baujahr `027` (A16)
-- [ ] Menschliche Fehler (K_1): Schweizer Klassengrenzen mit dem Baujahr (A21); im Bericht dokumentieren und diskutieren
+- [x] Menschliche Fehler (K_1): Schweizer Klassengrenzen mit dem Baujahr (A21), in Kap. 4.3 dokumentiert
+- [ ] K_1: Vereinfachung in Kap. 7 diskutieren
 - [x] Erdbeben (K_13): kein Mapping nötig, K_13 = 1 für beide Datensätze (A10)
-- [x] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen (A25–A30)
-- [ ] ASTRA-Mapping (KUBA-Codes → Gruppen) mit derselben `faktoren.csv` (Phase 5)
+- [x] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen (A25–A34)
+- [x] ASTRA-Mapping (KUBA-Codes → Gruppen) mit derselben `faktoren.csv`: `baustoff_astra.csv`, `brueckentyp_astra.csv`, `ueberfuehrung_astra.csv`, `statik_astra.csv`
+- [x] Kap. 4.3 (Mapping) ausformuliert
 
 ## Phase 5 – Code neu aufbauen (vektorisiert)
 
@@ -125,7 +130,11 @@
 ## Phase 7 – Sensitivitätsanalyse
 
 - [ ] Varianten definieren (jeweils nur eine Annahme ändern):
-  - [ ] Zustandsmapping (`LOWEST_RATING` vs. nur Überbau `059`, alternative Klassengrenzen)
+  - [ ] Zustandsmapping: `LOWEST_RATING` vs. nur Überbau `059` (A19); Umrechnung der Noten bleibt (A18, vom Betreuer als plausibel beurteilt)
+  - [ ] Stahl 3.67 statt 5.67 (A25)
+  - [ ] K_8 nach Tab. 3.27 / Taricska (A26)
+  - [ ] Tee Beam ohne K_3 (A32)
+  - [ ] K_6 bei ASTRA in KUBA-Reihenfolge statt Gewässer massgebend (A31)
   - [ ] K_1 für NBI mit anderen Klassengrenzen (A21)
   - [ ] Durchlässe ein/aus (Basisfall: aus, A12)
   - [ ] Regel unbekanntes System: 22 m vs. 30 m
@@ -149,6 +158,7 @@
 ## Phase 10 – Bericht und Abgabe
 
 - [ ] Bericht schreiben (siehe `aufbau.md`)
+- [ ] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken (Angebot Betreuer 28.10.)
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2 und 4.2) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
 - [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`), dabei SVG statt PNG und Schrift Lucida Sans
 - [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang

@@ -5,7 +5,8 @@ them (for example condition class 9/91 or year built -1 as "unknown") happens la
 in the factor step next to the KUBA defaults (A02-A08).
 
 The function text for K_6 is not in the bridge sheet. It is taken from the building
-sheet in the same way as KUBA does (KUBA.py, __load_bridge).
+sheet as in KUBA (KUBA.py, __load_bridge), except that a water crossing counts
+when a bridge has several entries (A31).
 """
 
 import pandas as pd
@@ -56,6 +57,8 @@ KEEP_COLUMNS = (
 BUILDING_NUMBER = "Nummer"
 BUILDING_FUNCTION = "Funktion"
 CROSSING_PREFIX = "Überquert"
+# Functions that get the water factor 8.7 in KUBA (BridgeRisks.getOverpassFactor()).
+WATER_FUNCTIONS = ["Überquert Fluss", "Überquert Gewässer", "Überquert Kanal"]
 
 
 def _to_text(values: pd.Series) -> pd.Series:
@@ -91,19 +94,28 @@ def set_types(bridges: pd.DataFrame) -> pd.DataFrame:
 def crossing_functions(buildings: pd.DataFrame) -> pd.DataFrame:
     """One row per bridge number with its "Überquert ..." function (K_6).
 
-    funktion:        the first "Überquert" row in sheet order. This is the text KUBA
-                     uses (building[...].iat[0]), needed for the regression test.
-    funktionen_alle: all different "Überquert" texts of the number, separated by "; ".
-                     35 bridges have more than one, e.g. road and water (A31).
+    funktion:        the governing function. If one of the entries crosses water
+                     (river, water body, canal), that one counts, because floods
+                     dominate bridge collapses (A31, same rule as for NBI, A29).
+                     Otherwise the first entry in sheet order, as in KUBA
+                     (building[...].iat[0]).
+    funktionen_alle: all different "Überquert" texts of the number in sheet order,
+                     separated by "; ". 35 bridges have more than one, e.g. road and water.
     """
     numbers = _to_text(buildings[BUILDING_NUMBER])
     functions = _to_text(buildings[BUILDING_FUNCTION])
     crossing = pd.DataFrame({"nummer": numbers, "funktion": functions})
     crossing = crossing[crossing["funktion"].str.startswith(CROSSING_PREFIX, na=False)]
-    grouped = crossing.groupby("nummer", sort=False)["funktion"]
+    all_texts = crossing.groupby("nummer", sort=False)["funktion"].agg(
+        lambda texts: "; ".join(texts.unique()))
+    # Water entries first; a stable sort keeps the sheet order within each group.
+    crosses_water = crossing["funktion"].isin(WATER_FUNCTIONS)
+    governing = (crossing.assign(water=~crosses_water)
+                 .sort_values("water", kind="stable")
+                 .groupby("nummer", sort=False)["funktion"].first())
     return pd.DataFrame({
-        "funktion": grouped.first(),
-        "funktionen_alle": grouped.agg(lambda texts: "; ".join(texts.unique())),
+        "funktion": governing.reindex(all_texts.index),
+        "funktionen_alle": all_texts,
     }).reset_index()
 
 

@@ -1,0 +1,4 @@
+kuba_typ_code,bezeichnung_kuba,tragsystem,begruendung,annahme
+1111,Brücke mit Einfeldträger,Einfeldträger,BridgeRisks.getStaticalDeterminacyFactor(),A04
+1112,Brücke mit Durchlaufträger,Durchlaufträger,BridgeRisks.getStaticalDeterminacyFactor(),A04
+1113,Brücke mit Gerberträger,Gerberträger,BridgeRisks.getStaticalDeterminacyFactor(),A04

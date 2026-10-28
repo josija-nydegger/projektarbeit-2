@@ -20,6 +20,7 @@ EXPECTED_BRIDGES = 4_336
 EXPECTED_WITHOUT_COORDINATES = 8      # A11
 EXPECTED_WITH_FUNCTION = 897          # 21 %, the other 79 % get K_6 = 8.7 (A05)
 EXPECTED_SEVERAL_FUNCTIONS = 35       # A31
+EXPECTED_WATER_SWAPPED = 24           # road or railway first in the sheet, water later (A31)
 
 
 @pytest.fixture(scope="module")
@@ -78,33 +79,47 @@ def test_missing_coordinates(astra):
     assert (astra["koord_e_m"].isna() == astra["koord_n_m"].isna()).all()
 
 
-def test_function_as_in_kuba(astra):
-    """Same function text as KUBA: first 'Überquert' row of the number in sheet order.
+WATER = ("Überquert Fluss", "Überquert Gewässer", "Überquert Kanal")
 
-    Rebuilt here the way KUBA reads the sheets (no dtype, original texts).
+
+def test_function_as_in_kuba_except_water_rule(astra):
+    """KUBA takes the first 'Überquert' row of the number in sheet order.
+
+    Rebuilt here the way KUBA reads the sheets (no dtype, original texts). The
+    pipeline differs only where a later entry crosses water (A31): 24 bridges.
     """
     bridges = pd.read_excel(RAW_FILE, sheet_name=SHEET_BRIDGES)
     buildings = pd.read_excel(RAW_FILE, sheet_name=SHEET_BUILDINGS)
     crossing = buildings[buildings["Funktion"].str.startswith("Überquert", na=False)]
     first = crossing.drop_duplicates("Nummer").set_index("Nummer")["Funktion"]
-    expected = bridges["\xa0Nummer"].map(first).str.replace("\xa0", " ")
-    assert expected.notna().sum() == EXPECTED_WITH_FUNCTION
-    pd.testing.assert_series_equal(
-        astra["funktion"], expected.astype("string"), check_names=False
-    )
+    kuba = bridges["\xa0Nummer"].map(first).str.replace("\xa0", " ").astype("string")
+    assert kuba.notna().sum() == EXPECTED_WITH_FUNCTION
+    differs = (astra["funktion"] != kuba).fillna(False)
+    assert differs.sum() == EXPECTED_WATER_SWAPPED
+    # Every difference is a non-water entry in KUBA replaced by a water entry.
+    assert astra.loc[differs, "funktion"].isin(WATER).all()
+    assert not kuba[differs].isin(WATER).any()
+
+
+def test_water_governs(astra):
+    """If any entry crosses water, the governing function is a water crossing (A31)."""
+    has_water = astra["funktionen_alle"].str.contains("|".join(WATER), na=False)
+    assert astra.loc[has_water, "funktion"].isin(WATER).all()
+    # Without water the first entry in sheet order stays, as in KUBA.
+    no_water = astra["funktion"].notna() & ~has_water
+    starts = [alle.startswith(first) for first, alle in
+              zip(astra.loc[no_water, "funktion"], astra.loc[no_water, "funktionen_alle"])]
+    assert all(starts)
 
 
 def test_several_functions(astra):
     several = astra["funktionen_alle"].str.contains(";", na=False)
     assert several.sum() == EXPECTED_SEVERAL_FUNCTIONS
-    # The first function is always part of the list of all functions.
+    # The governing function is always one of the listed functions.
     with_function = astra["funktion"].notna()
-    starts = [
-        alle.startswith(first)
-        for first, alle in zip(astra.loc[with_function, "funktion"],
-                               astra.loc[with_function, "funktionen_alle"])
-    ]
-    assert all(starts)
+    contained = [first in alle.split("; ") for first, alle in
+                 zip(astra.loc[with_function, "funktion"], astra.loc[with_function, "funktionen_alle"])]
+    assert all(contained)
 
 
 def test_round_trip_keeps_values_and_types(astra, tmp_path):

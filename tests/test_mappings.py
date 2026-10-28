@@ -62,6 +62,7 @@ ASTRA_PARQUET = NBI_PARQUET.with_name("astra.parquet")
 ASTRA_TABLES = [
     ("baustoff_astra.csv", "bauart_code", "kuba_bauart_code", "k9_gruppe", "K_9"),
     ("brueckentyp_astra.csv", "typ_code", "kuba_typ_code", "k8_gruppe", "K_8"),
+    ("ueberfuehrung_astra.csv", "funktion", "kuba_funktion", "k6_gruppe", "K_6"),
 ]
 
 

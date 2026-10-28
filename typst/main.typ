@@ -7,9 +7,9 @@
 #import "glossar.typ": glossar-eintraege
 
 #show: bfh-arbeit.with(
-  titel: [Titel der Arbeit],
+  titel: [Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken],
   autor: "Vorname Nachname",
-  fusszeile: [Titel der Arbeit, Version 1.0, 22.09.2026],
+  fusszeile: [Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken, Version 1.0, 22.09.2026],
   erste-seitenzahl: 2,             // Titelseite (PDF) ist Seite 1
   glossar: glossar-eintraege,
 )

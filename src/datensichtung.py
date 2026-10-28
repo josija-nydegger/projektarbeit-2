@@ -2,7 +2,8 @@
 
 Run from the project root:  .venv\\Scripts\\python -m src.datensichtung
 
-Compares year built, material, bridge type, span and condition. Materials and
+Compares year built, material, bridge type, span, condition, what the bridge
+crosses (K_6) and the structural system (K_3). Materials and
 bridge types are shown as KUBA groups (base case mapping in mappings/), so that
 both datasets use the same categories. Because the NBI has about 100 times more
 bridges than ASTRA, all distributions are relative frequencies in percent.
@@ -43,11 +44,22 @@ DATASETS = [NBI, ASTRA]
 NBI_COLUMNS = [
     "YEAR_BUILT_027", "STRUCTURE_KIND_043A", "STRUCTURE_TYPE_043B",
     "MAX_SPAN_LEN_MT_048", "STRUCTURE_LEN_MT_049", "LOWEST_RATING",
+    "SERVICE_UND_042B", "MAIN_UNIT_SPANS_045",
 ]
 
 # Labels for values that KUBA later replaces by a default (A03, A07, A08).
 NO_DATA = "keine Angabe"
 UNKNOWN_CONDITION = "unbekannt"
+
+# K_6: missing crossing gets the worst value 8.7 (A05).
+MISSING_CROSSING = "Fehlend"
+
+# K_3 applies only to beams (A04, A28, A32); labels with the factor value.
+BEAM_GROUPS = ["Balken", "Plattenbalken"]
+CONTINUOUS = "Durchlaufträger (0.014)"
+SIMPLE = "Einfeld-/Gerberträger (1)"
+NO_BEAM = "kein Balken (1)"
+SYSTEM_CLASSES = [CONTINUOUS, SIMPLE, NO_BEAM]
 
 # K_7 class limits in metres (Quelldokument Tab. 3.26).
 SPAN_LIMITS = [0, 6, 12, 18, np.inf]
@@ -123,6 +135,23 @@ def astra_condition(astra: pd.DataFrame) -> pd.Series:
     return astra["zustandsklasse"].astype("string").where(known, UNKNOWN_CONDITION)
 
 
+def nbi_system(nbi: pd.DataFrame, bridge_type: pd.Series) -> pd.Series:
+    """K_3 class for NBI: continuous codes 2, 4, 6 for beams, but one span counts as simple (A28)."""
+    system = map_codes(nbi["STRUCTURE_KIND_043A"],
+                       read_mapping("statik_nbi.csv", "nbi_043a", "tragsystem"))
+    continuous = (system == "Durchlaufträger") & ~(nbi["MAIN_UNIT_SPANS_045"] == 1).fillna(False)
+    label = pd.Series(np.where(continuous, CONTINUOUS, SIMPLE), index=nbi.index)
+    return label.where(bridge_type.isin(BEAM_GROUPS), NO_BEAM)
+
+
+def astra_system(astra: pd.DataFrame) -> pd.Series:
+    """K_3 class for ASTRA from the KUBA type code (A04)."""
+    system = map_codes(astra["typ_code"],
+                       read_mapping("statik_astra.csv", "kuba_typ_code", "tragsystem"))
+    return pd.Series(np.select([system == "Durchlaufträger", system.isin(["Einfeldträger", "Gerberträger"])],
+                               [CONTINUOUS, SIMPLE], NO_BEAM), index=astra.index)
+
+
 def build_features(nbi: pd.DataFrame, astra: pd.DataFrame) -> pd.DataFrame:
     """One row per bridge of both datasets with the reviewed features."""
     nbi_part = pd.DataFrame({
@@ -133,7 +162,11 @@ def build_features(nbi: pd.DataFrame, astra: pd.DataFrame) -> pd.DataFrame:
         "brueckentyp": map_codes(nbi["STRUCTURE_TYPE_043B"],
                                  read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe")),
         "zustandsklasse": nbi_condition(nbi),
+        "ueberfuehrung": map_codes(nbi["SERVICE_UND_042B"],
+                                   read_mapping("ueberfuehrung_nbi.csv", "nbi_042b", "k6_gruppe")
+                                   ).replace(NO_DATA, MISSING_CROSSING),
     }).join(nbi_span(nbi))
+    nbi_part["tragsystem"] = nbi_system(nbi, nbi_part["brueckentyp"])
     astra_part = pd.DataFrame({
         "datensatz": ASTRA,
         "baujahr": astra["baujahr"],
@@ -142,6 +175,11 @@ def build_features(nbi: pd.DataFrame, astra: pd.DataFrame) -> pd.DataFrame:
         "brueckentyp": map_codes(astra["typ_code"],
                                  read_mapping("brueckentyp_astra.csv", "kuba_typ_code", "k8_gruppe")),
         "zustandsklasse": astra_condition(astra),
+        # Governing function, water first if a bridge has several entries (A31).
+        "ueberfuehrung": map_codes(astra["funktion"],
+                                   read_mapping("ueberfuehrung_astra.csv", "kuba_funktion", "k6_gruppe")
+                                   ).replace(NO_DATA, MISSING_CROSSING),
+        "tragsystem": astra_system(astra),
     }).join(astra_span(astra))
     # NBI "Unbekannt" type (A27) and a missing type both end up as KUBA default 0.4 (A07).
     features = pd.concat([nbi_part, astra_part], ignore_index=True)
@@ -258,6 +296,8 @@ def bar_chart(table: pd.DataFrame, title: str, xlabel: str, path: Path, rotate: 
         ax.spines[side].set_visible(False)
     ax.spines["bottom"].set_color(INK_MUTED)
     ax.tick_params(colors=INK_MUTED, length=0)
+    # Headroom above the highest bar, so the legend never covers a bar.
+    ax.set_ylim(0, ax.get_ylim()[1] * 1.25)
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
     fig.savefig(path)
@@ -317,6 +357,10 @@ def main() -> None:
                                "Spannweite in den Klassen von K₇", "Spannweite", False),
         "zustand": (distribution(features, "zustandsklasse", ["1", "2", "3", "4", "5", UNKNOWN_CONDITION]),
                     "Zustandsklasse (NBI umgerechnet, A18)", "Zustandsklasse", False),
+        "ueberfuehrung": (distribution(features, "ueberfuehrung", group_order("K_6")),
+                          "Überführung (K₆)", "Was die Brücke überquert", True),
+        "tragsystem": (distribution(features, "tragsystem", SYSTEM_CLASSES),
+                       "Tragsystem (K₃, nur für Balken)", "Tragsystem", False),
     }
     for name, (table, title, xlabel, rotate) in tables.items():
         # Drop classes that are empty in both datasets (e.g. "keine Angabe" for NBI materials).

@@ -1,0 +1,12 @@
+kuba_funktion,k6_gruppe,begruendung,annahme
+Überquert anderes Infrastrukturobjekt,Verkehr,BridgeRisks.getOverpassFactor(),
+Überquert Bahnanlage,Verkehr,BridgeRisks.getOverpassFactor(),
+Überquert Strasse / Weg,Verkehr,BridgeRisks.getOverpassFactor(),
+Überquert übrige Infrastruktur,Verkehr,BridgeRisks.getOverpassFactor(),
+Überquert Verkehrsweg,Verkehr,BridgeRisks.getOverpassFactor(),
+Überquert anderes,Überquert anderes,BridgeRisks.getOverpassFactor() (gleicher Wert wie Verkehr; im Quelldokument Tab. 3.25 eigene Zeile),
+Überquert Fluss,Wasser,BridgeRisks.getOverpassFactor(),
+Überquert Gewässer,Wasser,BridgeRisks.getOverpassFactor(),
+Überquert Kanal,Wasser,BridgeRisks.getOverpassFactor(),
+Überquert Natur,Natur/Leitungen,BridgeRisks.getOverpassFactor(),
+Überquert Leitungen,Natur/Leitungen,BridgeRisks.getOverpassFactor(),

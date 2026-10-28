@@ -1,24 +1,24 @@
 nbi_043b,bezeichnung_nbi,k8_gruppe,k8_gruppe_variante,begruendung,annahme
-00,Other,Andere,Andere,Bekannter Typ ohne passende Kategorie; wie ASTRA „Spezielle Brücke“,A27
-01,Slab,Platte,Vollplattenbrücke,Plattenbrücke; Variante: Vollplatte hat denselben Wert,A23
-02,Stringer/Multi-beam or Girder,Balken,Balken,Balkenbrücke; im Dokument keine genauere Kategorie,A23
-03,Girder and Floorbeam System,Balken,Brücke mit Querträgern,Hauptträger mit Querträgern; im KUBA-Code nur als Balken abbildbar,A26
-04,Tee Beam,Balken,Rippenplattenbrücke,Unsicher: T-Träger entspricht dem Plattenbalken; im Dokument zeigt „Plattenbalken“ aber auf die ASTRA-Plattenbrücke (0.5); Rippenplatte (1.2) als Variante,A26
-05,Box Beam or Girders - Multiple,Balken,Kastenbalken,Kastenträger sind Balken; Dokument nennt eigenen Wert,A26
-06,Box Beam or Girders - Single or Spread,Balken,Kastenbalken,Kastenträger sind Balken; Dokument nennt eigenen Wert,A26
+00,Other,Andere,Andere,Bekannter Typ ohne passende Kategorie; wie ASTRA „Spezielle Brücke“; Variante: Other bei Taricska,A27
+01,Slab,Platte,Vollplattenbrücke,Plattenbrücke; Variante: Slab bei Taricska (gleicher Wert),A23
+02,Stringer/Multi-beam or Girder,Balken,Balken,Balkenbrücke; Variante: Stringer/Multi-beam bei Taricska = Balkenbrücke,A23
+03,Girder and Floorbeam System,Balken,Brücke mit Querträgern,Hauptträger mit Querträgern; im KUBA-Code nur als Balken abbildbar; Variante nach Taricska,A26
+04,Tee Beam,Plattenbalken,Plattenbalken,"T-Träger = Plattenbalken (Tab. 3.27, Taricska Abb. 3-12); Faktor 0.5 gemäss Betreuer; K_3 gilt wie bei Balken",A32
+05,Box Beam or Girders - Multiple,Balken,Kastenbalken,Kastenträger sind Balken; Variante: Box Beam/Girder bei Taricska,A26
+06,Box Beam or Girders - Single or Spread,Balken,Kastenbalken,Kastenträger sind Balken; Variante: Box Beam/Girder bei Taricska,A26
 07,Frame (except frame culverts),Rahmen,Rahmen,Entspricht ASTRA „Brücke mit Rahmentragwerk“,A23
-08,Orthotropic,Balken,Orthotrope Platte,"Dokument S. 46–47: orthotrope Platte nicht beim Brückentyp, sondern über den Baustoff Stahl erfasst; deshalb neutral als Balken",A27
-09,Truss - Deck,Andere,Fachwerk mit oben liegender Fahrbahn,Fachwerk kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar,A26
-10,Truss - Thru,Andere,Fachwerk mit unten liegender Fahrbahn,Fachwerk kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar,A26
-11,Arch - Deck,Bogen,Bogen,Entspricht ASTRA „Brücke mit Bogentragwerk“,A23
-12,Arch - Thru,Bogen,Bogen,Entspricht ASTRA „Brücke mit versteiftem Stabbogen“,A23
+08,Orthotropic,Balken,Orthotrope Platte,"Dokument S. 46–47: orthotrope Platte nicht beim Brückentyp, sondern über den Baustoff Stahl erfasst; deshalb neutral als Balken; Variante nach Taricska",A27
+09,Truss - Deck,Andere,Fachwerk mit oben liegender Fahrbahn,Fachwerk kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante nach Taricska,A26
+10,Truss - Thru,Andere,Fachwerk mit unten liegender Fahrbahn,Fachwerk kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante nach Taricska,A26
+11,Arch - Deck,Bogen,Bogen,Entspricht ASTRA „Brücke mit Bogentragwerk“; Variante: Arch bei Taricska,A23
+12,Arch - Thru,Bogen,Bogen,Entspricht ASTRA „Brücke mit versteiftem Stabbogen“; Variante: Arch bei Taricska,A23
 13,Suspension,Hängebrücke,Hängebrücke,Entspricht ASTRA „Hängebrücke“,A23
-14,Stayed Girder,Andere,Andere,Entspricht ASTRA „Schrägseilbrücke“ (Andere),A23
-15,Movable - Lift,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar,A26
-16,Movable - Bascule,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar,A26
-17,Movable - Swing,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar,A26
+14,Stayed Girder,Andere,Andere,Entspricht ASTRA „Schrägseilbrücke“ (Andere); bei Taricska kein eigener Typ,A23
+15,Movable - Lift,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska,A26
+16,Movable - Bascule,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska,A26
+17,Movable - Swing,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska,A26
 18,Tunnel,Unbekannt,Unbekannt,Kein Brückentyp; im Datensatz ohne Durchlässe nicht vorhanden,A27
 19,Culvert (includes frame culverts),,,Durchlässe sind ausgeschlossen,A12
 20,Mixed types,Unbekannt,Unbekannt,Laut Coding Guide nur für Anschlussfelder (Item 44) zulässig; im Hauptfeld kein bestimmter Typ,A27
-21,Segmental Box Girder,Balken,Kastenbalken,Kastenträger sind Balken; Dokument nennt eigenen Wert,A26
-22,Channel Beam,Balken,Balken,U-förmiger Fertigteilträger ist ein Balken; im Dokument keine genauere Kategorie,A27
+21,Segmental Box Girder,Balken,Kastenbalken,Kastenträger sind Balken; bei Taricska kein eigener Typ; Variante wie Box Beam,A26
+22,Channel Beam,Balken,Rippenplattenbrücke,U-förmiger Fertigteilträger ist ein Balken; Variante: Channel Beam bei Taricska = Rippenplattenbrücke,A26

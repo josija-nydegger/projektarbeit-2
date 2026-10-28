@@ -30,8 +30,8 @@ def test_every_bridge_once(data):
     assert features["datensatz"].value_counts().to_dict() == EXPECTED
 
 
-@pytest.mark.parametrize("column", ["baujahr_klasse", "baustoff", "brueckentyp",
-                                    "spannweite_klasse", "zustandsklasse"])
+@pytest.mark.parametrize("column", ["baujahr_klasse", "baustoff", "brueckentyp", "spannweite_klasse",
+                                    "zustandsklasse", "ueberfuehrung", "tragsystem"])
 def test_distribution_complete(data, column):
     """Every bridge falls into exactly one class; shares add up to 100 %."""
     _, _, features = data
@@ -69,3 +69,23 @@ def test_nbi_span_never_zero(data):
     nbi_spans = features.loc[features["datensatz"] == NBI, "spannweite_m"]
     assert (nbi_spans > 0).all()
     assert set(features["spannweite_klasse"]) <= set(SPAN_CLASSES) | {NO_DATA}
+
+
+def test_k3_only_for_beams(data):
+    """K_3 classes: continuous only for beams and T-beams, one span counts as simple (A28, A32)."""
+    nbi, _, features = data
+    part = features[features["datensatz"] == NBI].reset_index(drop=True)
+    beam = part["brueckentyp"].isin(["Balken", "Plattenbalken"])
+    assert (part.loc[~beam, "tragsystem"] == "kein Balken (1)").all()
+    continuous = (nbi["STRUCTURE_KIND_043A"].isin(["2", "4", "6"])
+                  & ~(nbi["MAIN_UNIT_SPANS_045"] == 1).fillna(False)).reset_index(drop=True)
+    assert ((part["tragsystem"] == "Durchlaufträger (0.014)") == (beam & continuous)).all()
+
+
+def test_nbi_crossing_missing_is_worst(data):
+    """Missing 042B is 'Fehlend' (8.7, A05); waterway codes 5-9 are water (A29)."""
+    nbi, _, features = data
+    part = features[features["datensatz"] == NBI].reset_index(drop=True)
+    code = nbi["SERVICE_UND_042B"].astype("string").reset_index(drop=True)
+    assert (part.loc[code.isna(), "ueberfuehrung"] == "Fehlend").all()
+    assert (part.loc[code.isin(["5", "6", "7", "8", "9"]).fillna(False), "ueberfuehrung"] == "Wasser").all()

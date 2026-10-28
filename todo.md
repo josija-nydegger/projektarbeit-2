@@ -28,6 +28,8 @@
 ## Nebenpunkte
 
 - [ ] Sitzung 28.10.: KI-Einsatz beim Betreuer ansprechen (wofür eingesetzt, wie dokumentiert in `ki-log.md`, was er im Bericht erwartet)
+- [ ] Neues Dokument Taricska ablegen (in Zotero und lokal) und durchgehen betreffend Sitzungsnotizen, Faktoren etc. (Abbildung 3-12)
+- [ ] Notizen von Besprechung in Obsidian zu `meetings/2026-10-28.md` zurückführen
 - [x] Zotero: beim Coding Guide die 124 von „Seiten" nach „Anzahl Seiten" verschieben (erscheint sonst als „S. 124" im Literaturverzeichnis)
 - [ ] Umzug auf den Mac (bei Bedarf):
   - Repo klonen; `data/raw/` und `reference/` über Google Drive kopieren (Repo selbst nicht in den Drive-Ordner legen)

@@ -22,7 +22,7 @@ data/
 reference/
 
 # Kopie von KUBA für die Referenzrechnung (Code des Betreuers); Änderungen als Patch-Datei im Repo
-kuba_referenz/
+/kuba_referenz/
 
 # Ergebnisse (reproduzierbar aus der Pipeline)
 results/**/*.parquet

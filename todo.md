@@ -40,13 +40,15 @@
 
 ## Phase 1 – Bestehenden Code verstehen, Referenz sichern
 
-- [ ] **Nächste Priorität (Betreuer 28.10.):** `KUBA.py` mit ASTRA-Daten lauffähig machen (Bezugsjahr bleibt `datetime.now()`, A01; Regressionstest im selben Kalenderjahr laufen lassen)
-  - In einer Kopie rechnen (Ordner `kuba_referenz/`, nicht in Git), Original in `reference/` unverändert; einzige Änderung: bei mehreren „Überquert“-Einträgen ist das Gewässer massgebend (A31), als Patch-Datei im Repo dokumentieren
-  - Stützbauwerke nicht rechnen (A34)
-  - Dafür vermutlich eine eigene Python-Umgebung anlegen: KUBA importiert Karten-, Widget- und Übersetzungspakete, die nicht in `requirements.txt` gehören
+- [x] **Nächste Priorität (Betreuer 28.10.):** `KUBA.py` mit ASTRA-Daten lauffähig machen (Bezugsjahr bleibt `datetime.now()`, A01; Regressionstest im selben Kalenderjahr laufen lassen)
+  - [x] In einer Kopie rechnen (`kuba_referenz/`, nicht in Git, erstellt mit `python kuba/setup_kuba_referenz.py`), Original in `reference/` unverändert; einzige Änderung: Gewässer massgebend (A31), Patch `kuba/a31_gewaesser_massgebend.patch`
+  - [x] Stützbauwerke nicht rechnen (A34)
+  - [x] Eigene Umgebung `kuba_referenz/.venv` (`kuba/requirements-kuba.txt`, pandas 2.x); Karten, Widgets, Tabellen und Plots werden in `kuba/run_kuba_referenz.py` durch Platzhalter ersetzt statt installiert
+  - [x] KUBA-Code gibt bei fehlendem Norm- und Baujahr K_1 = 0.5 statt 9 (17 Brücken): Referenz bleibt wie KUBA, neue Pipeline nach A02 (A35)
+  - [ ] Code und Patch durchsehen (Student)
 - [ ] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten (Defaults bereits in `annahmen.md` A02–A08)
-- [ ] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c) → Regressionstest
-- [ ] Anzahl übersprungener Brücken ohne Koordinaten festhalten (A11)
+- [x] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c mit und ohne K_13, Rechenjahr): `kuba_referenz/.venv/Scripts/python kuba/run_kuba_referenz.py` → `results/kuba_referenz/astra_kuba_referenz.parquet` und `_meta.json` (Rechenjahr 2026)
+- [x] Anzahl übersprungener Brücken ohne Koordinaten festhalten (A11): 8 ohne Koordinaten, mit shapely 2 überspringt KUBA aber 0 (alle 4 336 berechnet); Entscheid über die 8 beim Regressionstest
 - [x] ASTRA-Rohdaten sichten (`notebooks/astra_rohdaten_sichtung.py`): 4 336 Brücken, 17 Typen, kein Typ „Durchlass"
 - [x] 79 % der ASTRA-Brücken ohne Funktion „Überquert …" erhalten K_6 = 8.7: so belassen (A05)
 - [x] Zustandsklassen 9 und 91 (18 Brücken) und Baujahr −1 (4 Brücken): erhalten den ungünstigsten Wert, im Quelldokument so festgelegt (A03)
@@ -95,7 +97,7 @@
 - [x] Statische Bestimmtheit (K_3) aus `43A` + `045`, nur für Balken: `mappings/statik_nbi.csv` (A04, A28)
 - [x] Brückentyp (K_8) aus `43B`: `mappings/brueckentyp_nbi.csv` mit Basisfall und Variante gemäss Tab. 3.27 (A23, A26, A27)
 - [x] Sitzung 28.10.: Basisfall KUBA-Gruppen, Variante Tab. 3.27 nach Taricska (A26); Tee Beam als Plattenbalken 0.5 mit K_3 (A32)
-- [ ] Antwort Betreuer zu Tee Beam ausstehend (Mail 28.10.: A wie Platte ohne K_3, B eigene Gruppe mit K_3 = umgesetzt, C wie Balken 1.0); bei A oder C `brueckentyp_nbi.csv`, A32, Datensichtung und Kap. 3.3/4.3 anpassen
+- [x] Antwort Betreuer zu Tee Beam (29.10.): Option B bestätigt, eigene Gruppe Plattenbalken (0.5) mit K_3 wie umgesetzt (A32)
 - [x] Überführung/Nutzung (K_6) aus `42B`: `mappings/ueberfuehrung_nbi.csv` (A29)
 - [x] Spannweite (K_7): `048` → `049` → 25 m, 0 gilt als fehlend (A06, A30); kein Mapping nötig
 - [x] Test: alle NBI-Codes zugeordnet, alle Gruppen mit Faktorwert (`tests/test_mappings.py`)

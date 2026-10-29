@@ -1,0 +1,21 @@
+{
+  "rechenjahr": 2026,
+  "erstellt": "2026-10-29T13:56:29",
+  "bruecken_im_blatt": 4336,
+  "bruecken_berechnet": 4336,
+  "bruecken_von_kuba_uebersprungen_ohne_koordinaten": 0,
+  "bruecken_mit_fehlenden_koordinaten_im_blatt": 8,
+  "max_abweichung_pc_mal_k13_zu_pc_kuba": 0.0,
+  "patch": "kuba/a31_gewaesser_massgebend.patch",
+  "python": "3.13.14",
+  "pakete": {
+    "pandas": "2.3.3",
+    "numpy": "2.5.4",
+    "geopandas": "1.2.0",
+    "shapely": "2.2.0",
+    "pyproj": "3.8.0",
+    "pyogrio": "0.13.0",
+    "openpyxl": "3.1.5",
+    "pyarrow": "26.0.0"
+  }
+}

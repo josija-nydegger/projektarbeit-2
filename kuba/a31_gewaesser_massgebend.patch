@@ -1,0 +1,23 @@
+diff --git a/KUBA.py b/KUBA.py
+index f9d9ccf..40ae705 100644
+--- a/KUBA.py
++++ b/KUBA.py
+@@ -693,7 +693,17 @@ class KUBA:
+         if building.empty:
+             functionText = None
+         else:
+-            functionText = building[Labels.FUNCTION_LABEL].iat[0]
++            # Patch A31 (Projektarbeit, Sitzung 28.10.2026): if a bridge has
++            # several "Überquert" entries, a water crossing is decisive,
++            # because floods dominate bridge collapses. Otherwise the first
++            # entry is used as before.
++            functions = building[Labels.FUNCTION_LABEL]
++            water = functions[functions.str.replace(u'\xa0', u' ').isin(
++                ['Überquert Fluss', 'Überquert Gewässer', 'Überquert Kanal'])]
++            if water.empty:
++                functionText = functions.iat[0]
++            else:
++                functionText = water.iat[0]
+         overpassFactor = BridgeRisks.getOverpassFactor(functionText)
+         if functionText is None:
+             functionText = _('unknown')

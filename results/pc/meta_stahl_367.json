@@ -1,0 +1,15 @@
+{
+  "variante": {
+    "name": "stahl_367",
+    "stahl_quelldokument": true,
+    "k8_taricska": false,
+    "k6_kuba_reihenfolge": false,
+    "teebeam_ohne_k3": false
+  },
+  "rechenjahr": 2026,
+  "erstellt": "2026-10-29T15:04:49",
+  "bruecken_astra": 4336,
+  "bruecken_nbi": 476122,
+  "median_pc_astra": 9.907794029999997e-05,
+  "median_pc_nbi": 0.00012803592509999997
+}

@@ -1,0 +1,174 @@
+"""Map step: bring ASTRA and NBI to one common table of factor inputs.
+
+This is the only step that differs between the two data sets. Afterwards both
+go through the same factor functions (src/factors.py), so that both are
+calculated with the same factor set.
+
+Common columns (one row per bridge):
+    normjahr        year of the load norm (K_1), only ASTRA, else missing (A02, A21)
+    baujahr         year built; -1 counts as unknown (A03, A16)
+    zustandsklasse  ASTRA condition class 1-5; unknown, 9 and 91 are missing (A03)
+    tragsystem      Einfeldträger / Gerberträger / Durchlaufträger, only for beams (A04, A28)
+    k6_gruppe       group of the crossing (K_6), missing if unknown (A05)
+    k8_gruppe       group of the bridge type (K_8), missing if unknown (A07)
+    k9_gruppe       group of the material (K_9), missing if unknown (A08)
+    spannweite_m    governing span before the 25 m default (A06, A30)
+
+Missing values stay missing here. The KUBA defaults are applied in the factor step.
+"""
+
+from pathlib import Path
+
+import pandas as pd
+
+from src.varianten import BASISFALL, Variante
+
+MAPPINGS_DIR = Path(__file__).resolve().parents[1] / "mappings"
+
+COMMON_COLUMNS = [
+    "normjahr", "baujahr", "zustandsklasse", "tragsystem",
+    "k6_gruppe", "k8_gruppe", "k9_gruppe", "spannweite_m",
+]
+
+# K_8 groups that are beams, so K_3 applies (A04, A28, A32).
+BEAM_GROUPS = ["Balken", "Plattenbalken"]
+TEE_BEAM_GROUP = "Plattenbalken"
+CONTINUOUS = "Durchlaufträger"
+SIMPLE = "Einfeldträger"
+
+# A25: group with the steel value from the source document (3.67).
+STEEL_GROUP = "Stahl"
+STEEL_GROUP_SOURCE_DOCUMENT = "Stahl (Quelldokument)"
+
+# ASTRA condition classes 9 and 91 mean "not assessed" (A03).
+ASTRA_UNKNOWN_CONDITION = [9, 91]
+UNKNOWN_YEAR = -1  # ASTRA year built "-1" (A03)
+
+
+def read_mapping(name: str, code_column: str, group_column: str) -> dict[str, str]:
+    """Mapping table as {code: group}. Codes are read as text to keep leading zeros."""
+    table = pd.read_csv(MAPPINGS_DIR / name, dtype=str).dropna(subset=[group_column])
+    return dict(zip(table[code_column], table[group_column]))
+
+
+def _map_codes(codes: pd.Series, mapping: dict[str, str]) -> pd.Series:
+    """Look up each code in the mapping; unknown or missing codes become missing."""
+    return codes.astype("string").map(mapping).astype("string")
+
+
+def first_valid_span(*candidates: pd.Series) -> pd.Series:
+    """First span that is known and not 0, in the given order (A06, A30)."""
+    span = pd.Series(float("nan"), index=candidates[0].index)
+    for candidate in reversed(candidates):
+        valid = candidate.astype("float64").where(candidate != 0)
+        span = valid.fillna(span)
+    return span
+
+
+def _steel_variant(groups: pd.Series, variante: Variante) -> pd.Series:
+    """A25: in the variant, steel points to the value 3.67."""
+    if variante.stahl_quelldokument:
+        return groups.replace(STEEL_GROUP, STEEL_GROUP_SOURCE_DOCUMENT)
+    return groups
+
+
+def norm_year(norm_text: pd.Series) -> pd.Series:
+    """Norm year from the KUBA text, as BridgeRisks.getNormYear().
+
+    The year is the part before the first comma, e.g. "1970, A: ..." -> 1970.
+    "1913/15" counts as 1913. A text without comma ("Unbekannte Belastungsnorm",
+    "Nur unter Berücksichtigung ...") has no year.
+    """
+    before_comma = norm_text.str.extract(r"^([^,]*),", expand=False)
+    year = before_comma.str.split("/").str[0].str.strip()
+    return pd.to_numeric(year, errors="coerce").astype("float64")
+
+
+def map_astra(astra: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
+    """Factor inputs for the ASTRA bridges (data/processed/astra.parquet)."""
+    mapped = astra[["objekt_id", "nummer", "name"]].copy()
+    mapped["normjahr"] = norm_year(astra["belastungsnorm_text"])
+    year = astra["baujahr"].astype("float64")
+    mapped["baujahr"] = year.mask(year == UNKNOWN_YEAR)
+    condition = astra["zustandsklasse"].astype("float64")
+    mapped["zustandsklasse"] = condition.mask(condition.isin(ASTRA_UNKNOWN_CONDITION))
+
+    # K_3: the static system is part of the KUBA type code (only beams, A04).
+    mapped["tragsystem"] = _map_codes(
+        astra["typ_code"], read_mapping("statik_astra.csv", "kuba_typ_code", "tragsystem"))
+
+    # K_6: governing "Überquert" function, water first (A31); variant: first entry.
+    function = astra["funktion"]
+    if variante.k6_kuba_reihenfolge:
+        function = astra["funktionen_alle"].str.split("; ").str[0]
+    mapped["k6_gruppe"] = _map_codes(
+        function, read_mapping("ueberfuehrung_astra.csv", "kuba_funktion", "k6_gruppe"))
+
+    mapped["k8_gruppe"] = _map_codes(
+        astra["typ_code"], read_mapping("brueckentyp_astra.csv", "kuba_typ_code", "k8_gruppe"))
+    material = _map_codes(
+        astra["bauart_code"], read_mapping("baustoff_astra.csv", "kuba_bauart_code", "k9_gruppe"))
+    mapped["k9_gruppe"] = _steel_variant(material, variante)
+
+    mapped["spannweite_m"] = first_valid_span(
+        astra["groesste_spannweite_m"], astra["spannweite_m"], astra["laenge_m"])
+    return mapped
+
+
+def nbi_condition_class(rating: pd.Series) -> pd.Series:
+    """ASTRA condition class from the NBI rating (A18, A20); "N" and empty are missing."""
+    table = pd.read_csv(MAPPINGS_DIR / "zustand_nbi_astra.csv", dtype=str)
+    mapping = dict(zip(table["nbi_rating"], table["astra_zustandsklasse"].astype(float)))
+    return rating.astype("string").map(mapping).astype("float64")
+
+
+def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
+    """Factor inputs for the NBI bridges (data/processed/nbi_2024.parquet).
+
+    Bridges are identified by their row (zeile), because state plus structure
+    number is not unique (A24).
+    """
+    mapped = pd.DataFrame({
+        "zeile": range(len(nbi)),
+        "STATE_CODE_001": nbi["STATE_CODE_001"].astype("string"),
+        "STRUCTURE_NUMBER_008": nbi["STRUCTURE_NUMBER_008"],
+    }, index=nbi.index)
+    # A21: the NBI has no norm year, K_1 always uses the year built.
+    mapped["normjahr"] = float("nan")
+    mapped["baujahr"] = nbi["YEAR_BUILT_027"].astype("float64")
+    # A19: lowest rating of deck, superstructure, substructure and culvert.
+    mapped["zustandsklasse"] = nbi_condition_class(nbi["LOWEST_RATING"])
+
+    # K_8 in the base case; K_3 always follows the base case groups (A28).
+    k8_base = _map_codes(
+        nbi["STRUCTURE_TYPE_043B"], read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe"))
+
+    # K_3: continuity from 043A (A28). A continuous beam with only one span is
+    # recorded as simple beam (worst value). Only beams get K_3 (A04, A32).
+    system = _map_codes(
+        nbi["STRUCTURE_KIND_043A"], read_mapping("statik_nbi.csv", "nbi_043a", "tragsystem"))
+    one_span = nbi["MAIN_UNIT_SPANS_045"] == 1
+    system = system.mask((system == CONTINUOUS) & one_span.fillna(False), SIMPLE)
+    beam_groups = BEAM_GROUPS
+    if variante.teebeam_ohne_k3:
+        beam_groups = [group for group in BEAM_GROUPS if group != TEE_BEAM_GROUP]
+    mapped["tragsystem"] = system.where(k8_base.isin(beam_groups))
+
+    mapped["k6_gruppe"] = _map_codes(
+        nbi["SERVICE_UND_042B"], read_mapping("ueberfuehrung_nbi.csv", "nbi_042b", "k6_gruppe"))
+
+    if variante.k8_taricska:
+        mapped["k8_gruppe"] = _map_codes(
+            nbi["STRUCTURE_TYPE_043B"],
+            read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe_variante"))
+    else:
+        mapped["k8_gruppe"] = k8_base
+
+    material = _map_codes(
+        nbi["STRUCTURE_KIND_043A"], read_mapping("baustoff_nbi.csv", "nbi_043a", "k9_gruppe"))
+    mapped["k9_gruppe"] = _steel_variant(material, variante)
+
+    # K_7: largest span 048, then total length 049 (A30); 0 counts as missing.
+    mapped["spannweite_m"] = first_valid_span(
+        nbi["MAX_SPAN_LEN_MT_048"], nbi["STRUCTURE_LEN_MT_049"])
+    return mapped

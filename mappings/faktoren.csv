@@ -28,3 +28,4 @@ K_9,Stahl,5.67,BridgeRisks.getMaterialFactor(),Quelldokument Tab. 3.28 nennt 3.6
 K_9,Holz/Mauerwerk,6.67,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",
 K_9,Verbund,1,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",Im NBI keine eigene Kategorie
 K_9,Sonstiges,6.67,"Quelldokument Tab. 3.28; BridgeRisks.getMaterialFactor()",Inkl. fehlender Angabe (A08)
+K_9,Stahl (Quelldokument),3.67,Quelldokument Tab. 3.28,Nur Variante Stahl 3.67 (A25); nicht im KUBA-Code

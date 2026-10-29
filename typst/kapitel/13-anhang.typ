@@ -13,6 +13,7 @@
 == Code und Reproduktion
 
 // TODO: Beschreibung des Codes und Anleitung zur Reproduktion.
+// TODO: KUBA-Referenz: python kuba/setup_kuba_referenz.py, Umgebung aus kuba/requirements-kuba.txt, kuba_referenz/.venv/Scripts/python kuba/run_kuba_referenz.py (im selben Kalenderjahr wie die Vergleichsrechnung, A01); Patch kuba/a31_gewaesser_massgebend.patch wiedergeben.
 
 == KI-Log
 

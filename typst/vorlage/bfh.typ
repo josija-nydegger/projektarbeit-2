@@ -93,8 +93,11 @@
       verz-zeile(text(style: "italic", cite(k, form: "full")), seite-von(loc))
     }
   })
-  show bibliography: none   // liefert nur die Daten
-  bibliography(quelle, style: stil, title: none)
+  // Die Standard-Bibliografie liefert nur die Daten. Sie wird unsichtbar und
+  // ohne Platzbedarf hier gesetzt, damit die Links der Zitate im Text auf
+  // diese Seite springen (mit show bibliography: none zeigten sie auf Seite 1).
+  block(height: 0pt, above: 0pt, below: 0pt, clip: true,
+    hide(bibliography(quelle, style: stil, title: none)))
 }
 
 

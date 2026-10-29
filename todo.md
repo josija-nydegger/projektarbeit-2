@@ -114,20 +114,23 @@
 ## Phase 5 – Code neu aufbauen (vektorisiert)
 
 - [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
-- [ ] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung erledigt (`src/nbi_load.py`, `src/nbi_clean.py`, Tests in `tests/`), Mapping offen
-- [ ] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben (`.map`, `pd.cut`, `np.select`, `np.where`)
-- [ ] Lookups in Schleifen durch einmaligen `merge` ersetzen
-- [ ] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante
-- [ ] P_c als Produkt der Faktoren (`fillna(1).prod(axis=1)`, nach Anwendung der KUBA-Defaults)
-- [ ] Regressionstest: neuer Code liefert für ASTRA dieselben P_c wie KUBA; da KUBA mit K_13 rechnet, Referenz ohne K_13 erzeugen oder K_13 aus dem Referenzwert herausrechnen
+  - [x] `map` (`src/mapping.py`), `factors` (`src/factors.py`), `compute_pc` (`src/compute_pc.py`), `export` (`python -m src.berechnung`, Varianten in `src/varianten.py`)
+  - [ ] `plot` (Phase 8)
+  - [ ] Code durchsehen (Student)
+- [x] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung (`src/nbi_load.py`, `src/nbi_clean.py`), Mapping `map_nbi()` in `src/mapping.py`
+- [x] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben; Klassengrenzen K_1, H1, H2, H3 in `mappings/klassengrenzen.csv`
+- [x] Lookups in Schleifen durch einmaligen `merge` bzw. `.map` ersetzen
+- [ ] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante (Platzhalter `factors.k13()` = 1 vorhanden)
+- [x] P_c als Produkt der Faktoren (`fillna(1).prod(axis=1)`, nach Anwendung der KUBA-Defaults)
+- [x] Regressionstest (`tests/test_regression_astra.py`): alle Faktoren und P_c (ohne K_13) für alle 4 336 Brücken gleich wie KUBA, einzige Abweichung die 17 Brücken nach A35 (K_1 9 statt 0.5, P_c × 18); Liste pro Brücke in `results/regression/astra_abweichungen.csv`
 - [ ] Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker
 
 ## Phase 6 – Basisfall rechnen
 
-- [ ] NBI-Basisfall rechnen, Ergebnisse als Parquet speichern
-- [ ] ASTRA mit demselben Faktorsatz durch dieselbe Pipeline
+- [x] NBI-Basisfall rechnen, Ergebnisse als Parquet speichern (`results/pc/nbi_basisfall.parquet`)
+- [x] ASTRA mit demselben Faktorsatz durch dieselbe Pipeline (`results/pc/astra_basisfall.parquet`)
 - [x] ~~Mehrere Alterungsmodelle rechnen~~: entfällt, nur das KUBA-Modell (A17)
-- [ ] Rechenjahr mit den Ergebnissen speichern (A01)
+- [x] Rechenjahr mit den Ergebnissen speichern (A01): Spalte `rechenjahr` und `results/pc/meta_<variante>.json`
 
 ## Phase 7 – Sensitivitätsanalyse
 

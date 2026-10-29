@@ -184,6 +184,7 @@ Beim Vergleich der Ergebnisse ist das zu berücksichtigen.
     [Zustandsklasse (H1)], [572], [201], [ungünstigster Wert (A03, A20)],
     [Spannweite (K#sub[7])], [–], [51], [25 m (A06)],
     [Baujahr (H2, K#sub[1])], [25], [38], [ungünstigster Wert (A03)],
+    [Normjahr und Baujahr (K#sub[1])], [25], [17], [9 (A02); im KUBA-Code 0.5 (A35)],
   ),
   caption: [Brücken ohne verwertbare Angabe pro Faktor],
 ) <tab:fehlende-angaben>

@@ -1,0 +1,33 @@
+faktor,vergleich,obergrenze,wert,quelle,bemerkung
+K_1,<,1967,9,"Quelldokument Tab. 3.21; BridgeRisks.getHumanErrorFactor()",Normjahr oder Baujahr (A02/A21)
+K_1,<,1973,6,"Quelldokument Tab. 3.21; BridgeRisks.getHumanErrorFactor()",
+K_1,<,1979,4,"Quelldokument Tab. 3.21; BridgeRisks.getHumanErrorFactor()",
+K_1,<,1985,2,"Quelldokument Tab. 3.21; BridgeRisks.getHumanErrorFactor()",
+K_1,<,2003,1,"Quelldokument Tab. 3.21; BridgeRisks.getHumanErrorFactor()",
+K_1,sonst,,0.5,"Quelldokument Tab. 3.21; BridgeRisks.getHumanErrorFactor()",
+K_1,fehlend,,9,"BridgeRisks.getHumanErrorFactor()",Norm- und Baujahr fehlen → ungünstigster Wert (A02; KUBA-Code liefert 0.5: A35)
+H1,<,3,1e-6,"Quelldokument Tab. 3.23; BridgeRisks.__getConditionFactorH1()",Zustandsklasse 1 und 2
+H1,<,4,3e-6,"Quelldokument Tab. 3.23; BridgeRisks.__getConditionFactorH1()",Zustandsklasse 3
+H1,<,5,1e-5,"Quelldokument Tab. 3.23; BridgeRisks.__getConditionFactorH1()",Zustandsklasse 4
+H1,sonst,,3e-5,"Quelldokument Tab. 3.23; BridgeRisks.__getConditionFactorH1()",Zustandsklasse 5
+H1,fehlend,,3e-5,"BridgeRisks.__getConditionFactorH1()",Unbekannt und Klasse 9/91 → ungünstigster Wert (A03)
+H2,<=,1,1.128e-6,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",Alter in Jahren (A01)
+H2,<=,2,2.112e-6,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,5,5.067e-6,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,10,9.712e-6,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,15,1.612e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,20,2.066e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,30,3.148e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,40,4.025e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,50,5.102e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,60,6.079e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,70,7.235e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,80,8.117e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,<=,90,9.095e-5,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,sonst,,1.019e-4,"Quelldokument Tab. 3.24; BridgeRisks.__getConditionFactorH2()",
+H2,fehlend,,1.019e-4,"BridgeRisks.__getConditionFactorH2()","Baujahr unbekannt, −1 oder in der Zukunft → ungünstigster Wert (A03)"
+H3,<,6,0.0023,"Quelldokument S. 46, Tab. 3.26; BridgeRisks.getStaticCalculationFactor()",Spannweite in m; K_7 = 0.7 + 5 · H3
+H3,<,12,0.0047,"Quelldokument S. 46, Tab. 3.26; BridgeRisks.getStaticCalculationFactor()",
+H3,<,18,0.0291,"Quelldokument S. 46, Tab. 3.26; BridgeRisks.getStaticCalculationFactor()",
+H3,sonst,,0.0238,"Quelldokument S. 46, Tab. 3.26; BridgeRisks.getStaticCalculationFactor()",
+H3,fehlend,,0.0023,"BridgeRisks.getStaticCalculationFactor()",Tritt nicht auf: fehlende Spannweite wird vorher durch 25 m ersetzt (A06)

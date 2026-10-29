@@ -184,7 +184,10 @@ Die Spaltennamen der Excel-Datei enthalten geschützte Leerzeichen.
 Deshalb erhalten die 15 benötigten Spalten bei der Bereinigung einfache Namen, etwa `baujahr` statt „Baujahr" oder `groesste_spannweite_m` statt „Grösste Spannweite [m]".
 Geschützte Leerzeichen in den Werten werden durch normale Leerzeichen ersetzt.
 Wie beim #gls("nbi") werden die Werte nur in ihren Datentyp umgewandelt; eine Zustandsklasse 9 oder ein Baujahr −1 bleibt erhalten und wird erst bei der Berechnung der Faktoren als unbekannt behandelt (A03).
-Alle 4 336 Brücken bleiben im Datensatz, auch die 8 ohne Koordinaten, die KUBA überspringt (A11).
+Alle 4 336 Brücken bleiben im Datensatz, auch die 8 ohne Koordinaten (A11).
+Die Koordinaten werden nur für die Erdbebenzone (K#sub[13]) benötigt, die in dieser Arbeit nicht berücksichtigt wird (A10).
+KUBA überspringt solche Brücken, weil sich ohne Koordinaten kein Punkt auf der Karte setzen lässt; für die Einsturzwahrscheinlichkeit spielt das keine Rolle.
+Auch im #gls("nbi") wird keine Brücke allein wegen fehlender Koordinaten ausgeschlossen.
 
 Die Angabe, was eine Brücke überquert (K#sub[6]), steht nicht im Brückenblatt, sondern im zweiten Blatt.
 Sie wird über die Bauwerksnummer zugeordnet; berücksichtigt werden nur Einträge, die mit „Überquert" beginnen.
@@ -192,9 +195,9 @@ Für 897 Brücken (21 %) ist ein solcher Eintrag vorhanden.
 35 Brücken haben mehrere solche Einträge, zum Beispiel „Überquert Strasse / Weg" und „Überquert Gewässer".
 KUBA verwendet in diesem Fall den ersten Eintrag in der Reihenfolge des Tabellenblatts.
 In dieser Arbeit ist dagegen das Gewässer massgebend, sobald einer der Einträge ein Gewässer ist, weil Hochwasser die Einstürze dominiert @proskeASTRABericht (A31).
-Das betrifft 24 Brücken, bei denen Strasse oder Bahn vor dem Gewässer steht.
+Das betrifft 24 Brücken, bei denen ein anderer Eintrag vor dem Gewässer steht: bei 22 Strasse oder Bahn, bei 2 „Überquert Natur".
 Dieselbe Regel gilt für Kombinationen im #gls("nbi") (A29).
-Für den Vergleich mit KUBA wird deshalb auch die Referenzrechnung mit dieser Regel durchgeführt.
+Für den Vergleich mit KUBA wird deshalb auch die Referenzrechnung mit dieser Regel durchgeführt (@sec:kuba-referenz).
 Zusätzlich werden alle Einträge gespeichert, damit die Reihenfolge von KUBA als Variante möglich bleibt.
 
 Die Prüfung erfolgt wie beim #gls("nbi") mit automatischen Tests (`tests/test_astra.py`).
@@ -433,7 +436,85 @@ In KUBA erhalten Verbundbrücken den Wert 1.
 == Annahmen bei fehlenden Daten
 
 // TODO: KUBA-Defaults (A02–A08), Sonderwerte wie Baujahr 0 oder Umbaujahr 9999.
+// TODO: Fehlen Normjahr und Baujahr, gilt K_1 = 9 (A02); der KUBA-Code ergibt 0.5 (A35, @sec:kuba-referenz).
 
 == Umsetzung in Python
 
 // TODO: Vektorisierung, Verifikation am ASTRA-Referenzergebnis.
+// TODO: Pipeline map → factors → compute_pc (src/mapping.py, src/factors.py, src/compute_pc.py); nur der map-Schritt unterscheidet ASTRA und NBI.
+// TODO: Klassengrenzen und Faktorwerte als Tabellen (mappings/klassengrenzen.csv, mappings/faktoren.csv); Varianten A25, A26, A31, A32 schaltbar (src/varianten.py).
+// TODO: Ergebnis Regressionstest (results/regression/astra_abweichungen.csv): alle Faktoren und P_c ohne K_13 für 4 336 Brücken gleich wie KUBA (relative Toleranz 1e-12); einzige Abweichung 17 Brücken nach A35 (K_1 9 statt 0.5, P_c 18-mal höher).
+//
+// Orientierung für den Abschnitt (vom Studenten selbst zu schreiben):
+// 1. Aufbau der Pipeline: map → factors → compute_pc.
+//    Nur der map-Schritt unterscheidet ASTRA und NBI; damit ist sichergestellt, dass beide mit demselben Faktorsatz gerechnet werden.
+// 2. Warum vektorisiert: über 600 000 Brücken.
+//    Statt Brücke für Brücke werden ganze Spalten auf einmal berechnet.
+// 3. Werte in Tabellen statt im Code: Klassengrenzen und Faktorwerte stehen in mappings/.
+//    Dadurch lassen sich die Varianten einfach umschalten (A25, A26, A31, A32).
+// 4. Verifikation: Vergleich Brücke für Brücke mit der KUBA-Referenz über objekt_id.
+//    Alle 4 336 Brücken stimmen überein, ausser den 17 nach A35.
+//    Bei diesen ist der Unterschied begründet und begrenzt: nur K_1, P_c genau 18-mal höher.
+//    Toleranz 1e-12 erwähnen oder weglassen; für Nicht-Programmierer reicht „bis auf Rundungsfehler identisch".
+// Zahlen nur aus results/regression/astra_abweichungen.csv bzw. results/pc/meta_basisfall.json.
+// Laufzeit (python -m src.laufzeit → results/laufzeit/laufzeit.csv, Rechner in laufzeit_meta.json):
+//    NBI-Basisfall map + factors + compute_pc rund 0.9 s für 476 122 Brücken (rund 2 µs pro Brücke); Gesamtlauf aller 5 Varianten für ASTRA und NBI rund 7.6 s.
+//    Einmalig vorher: NBI-Rohdaten einlesen rund 24 s, ASTRA-Excel rund 2 s.
+//    Kein direkter Vergleich mit KUBA gemessen; K_13 wird nicht gerechnet (A10).
+
+=== Referenzrechnung mit KUBA <sec:kuba-referenz>
+
+// Zahlen aus results/kuba_referenz/astra_kuba_referenz_meta.json und der Prüfung der Referenz (ki-log.md, 2026-10-29).
+
+Die neue Berechnung wird an einem Referenzergebnis geprüft, das mit dem Programm KUBA selbst erzeugt wird.
+KUBA ist für die Anzeige in einem Jupyter-Notebook geschrieben: Es rechnet jede Brücke einzeln und zeigt das Ergebnis direkt auf einer Karte, in einer Tabelle und in Grafiken an, speichert es aber nicht.
+Für die Referenz wird KUBA deshalb mit einem eigenen Steuerskript ausgeführt (@tab:kuba-referenz-dateien).
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    table.header([Datei], [Aufgabe]),
+    [`kuba/setup_kuba_referenz.py`], [Kopie des KUBA-Codes und der Daten im Ordner `kuba_referenz/` anlegen; das Original bleibt unverändert],
+    [`kuba/a31_gewaesser_massgebend.patch`], [einzige Änderung am KUBA-Code: Gewässer massgebend bei K#sub[6] (A31)],
+    [`kuba/run_kuba_referenz.py`], [KUBA ohne Karten und Grafiken ausführen und alle Faktoren pro Brücke speichern],
+    [`kuba/requirements-kuba.txt`], [Python-Pakete der separaten Umgebung für KUBA],
+  ),
+  caption: [Dateien der Referenzrechnung mit KUBA],
+) <tab:kuba-referenz-dateien>
+
+KUBA läuft in einer eigenen Python-Umgebung, getrennt von der Umgebung dieser Arbeit.
+Die Pakete für Karten, interaktive Tabellen und Grafiken werden nicht installiert; das Steuerskript ersetzt diese Teile durch leere Platzhalter.
+Der Platzhalter der Brückentabelle zeichnet dabei alle Werte auf, die KUBA für jede Brücke berechnet.
+Die Berechnung selbst läuft unverändert im Code von KUBA.
+Stützbauwerke werden nicht gerechnet (A34), Schadenskosten und Verkehrsdaten werden nicht gespeichert.
+
+Am Code von KUBA wird nur die Regel für mehrere „Überquert"-Einträge geändert (A31).
+Die Änderung ist als Patch-Datei dokumentiert und wird beim Anlegen der Kopie automatisch angewendet.
+Sie betrifft 24 Brücken, die dadurch K#sub[6] = 8.7 erhalten, 22 davon statt 5 und 2 statt 1.
+
+KUBA berechnet die Einsturzwahrscheinlichkeit mit K#sub[13].
+Gespeichert werden deshalb beide Werte: die Einsturzwahrscheinlichkeit von KUBA mit K#sub[13] und das Produkt aller übrigen Faktoren ohne K#sub[13] (A10).
+Das zweite ist das Referenzergebnis für diese Arbeit.
+Weil das Alter vom aktuellen Jahr abhängt, wird das Rechenjahr 2026 mit den Ergebnissen gespeichert (A01).
+
+Bei der Ausführung zeigten sich zwei technische Unterschiede zur ursprünglichen Umgebung von KUBA:
+
+- KUBA speichert die Erdbebenzone jeder Brücke in einer Zwischendatei, deren Schlüssel die Koordinaten als Text sind.
+  Mit einer neueren Version der Koordinatenumrechnung unterscheiden sich die letzten Nachkommastellen, sodass die Schlüssel nicht mehr passen.
+  KUBA bestimmt die Zonen deshalb mit seinem eigenen Code neu; für alle 4 212 Koordinaten der ursprünglichen Zwischendatei ergibt sich dieselbe Zone.
+- KUBA soll Brücken ohne Koordinaten überspringen.
+  In der aktuellen Version der Geometriebibliothek gilt ein Punkt ohne Koordinaten aber nicht mehr als leer, deshalb rechnet KUBA hier alle 4 336 Brücken.
+  In der ursprünglichen Umgebung wurden die 8 Brücken ohne Koordinaten übersprungen.
+  Da sie in dieser Arbeit ohnehin berücksichtigt werden (A11), ist das Referenzergebnis für alle Brücken vorhanden.
+
+Fehlen bei einer Brücke sowohl das Normjahr als auch das Baujahr, erhält sie im KUBA-Code K#sub[1] = 0.5, also den günstigsten Wert.
+Vorgesehen ist in diesem Fall der ungünstigste Wert 9 (A02).
+Die Ursache ist, dass ein fehlendes Baujahr im Code nicht als fehlend erkannt wird, sodass keine der Jahresgrenzen zutrifft.
+Das betrifft 17 ASTRA-Brücken.
+Die Referenz rechnet bewusst wie KUBA, damit sie nur in der dokumentierten Regel A31 vom Original abweicht.
+Die neue Berechnung verwendet für diese Brücken den Wert 9; im Vergleich mit der Referenz werden sie gesondert behandelt (A35).
+
+Die Referenz wurde wie folgt geprüft:
+Alle 4 336 Brücken sind berechnet.
+Die massgebende Funktion für K#sub[6] stimmt für alle Brücken mit der eigenen Aufbereitung der ASTRA-Daten überein.
+Das Produkt der Faktoren ohne K#sub[13], multipliziert mit K#sub[13], ergibt exakt die Einsturzwahrscheinlichkeit von KUBA.

@@ -1,0 +1,14 @@
+{
+  "astra_bruecken": 4336,
+  "astra_mit_normjahr": 3152,
+  "astra_k1_gleich": 1063,
+  "astra_k1_hoeher_nur_baujahr": 686,
+  "astra_k1_tiefer_nur_baujahr": 1403,
+  "astra_median_pc_basisfall": 9.907794029999997e-05,
+  "astra_median_pc_nur_baujahr": 0.00011404755179999998,
+  "astra_median_verhaeltnis_k1_bei_aenderung": 0.6666666666666666,
+  "astra_median_baujahr_minus_normjahr": 7.0,
+  "astra_baujahr_vor_normjahr": 705,
+  "astra_k1_9_anteil": 0.20641143911439114,
+  "nbi_k1_9_anteil": 0.33365607974426725
+}

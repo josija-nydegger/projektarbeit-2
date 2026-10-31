@@ -23,6 +23,9 @@ class Variante:
     k6_kuba_reihenfolge: bool = False
     # A32: NBI Tee Beams (Plattenbalken) get no K_3, only real beams do.
     teebeam_ohne_k3: bool = False
+    # A21: ASTRA also uses only the year built for K_1, as the NBI must. Shows how
+    # much the simplification for the NBI changes K_1 where the norm year is known.
+    k1_nur_baujahr: bool = False
 
 
 BASISFALL = Variante("basisfall")
@@ -34,4 +37,5 @@ VARIANTEN = [
     Variante("k8_taricska", k8_taricska=True),
     Variante("k6_kuba_reihenfolge", k6_kuba_reihenfolge=True),
     Variante("teebeam_ohne_k3", teebeam_ohne_k3=True),
+    Variante("k1_nur_baujahr", k1_nur_baujahr=True),
 ]

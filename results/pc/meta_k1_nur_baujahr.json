@@ -1,0 +1,16 @@
+{
+  "variante": {
+    "name": "k1_nur_baujahr",
+    "stahl_quelldokument": false,
+    "k8_taricska": false,
+    "k6_kuba_reihenfolge": false,
+    "teebeam_ohne_k3": false,
+    "k1_nur_baujahr": true
+  },
+  "rechenjahr": 2026,
+  "erstellt": "2026-10-31T22:35:36",
+  "bruecken_astra": 4336,
+  "bruecken_nbi": 476122,
+  "median_pc_astra": 0.00011404755179999998,
+  "median_pc_nbi": 0.00014612156319033
+}

@@ -163,3 +163,17 @@ def test_astra_k6_variant_changes_24_bridges():
     assert changed.sum() == 24
     assert (base.loc[changed, "k6"] == 8.7).all()
     assert kuba_order.loc[changed, "k6"].value_counts().to_dict() == {5.0: 22, 1.0: 2}
+
+
+def test_k1_variant_only_changes_astra_k1(nbi, nbi_base):
+    # A21 variant: NBI has no norm year anyway, so nothing changes there.
+    from src.berechnung import load_astra
+    from src.mapping import map_astra
+    variant = Variante("k1", k1_nur_baujahr=True)
+    pd.testing.assert_frame_equal(compute_pc(map_nbi(nbi, variant)), nbi_base)
+    astra = load_astra()
+    base = compute_pc(map_astra(astra, BASISFALL))
+    only_year = compute_pc(map_astra(astra, variant))
+    assert only_year["normjahr"].isna().all()
+    others = ["k3", "pf_k4", "k6", "k7", "k8", "k9"]
+    pd.testing.assert_frame_equal(only_year[others], base[others])

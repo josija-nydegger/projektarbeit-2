@@ -295,7 +295,7 @@ Ein Drittel der amerikanischen Brücken erhält damit den höchsten Wert 9.
 Diese Vereinfachung unterstellt, dass die amerikanischen Normen sich ungefähr zur gleichen Zeit entwickelt haben wie die schweizerischen.
 Sie wird in Kapitel 7 diskutiert.
 
-// TODO: Bezug zur Lastklasse DESIGN_LOAD_031 in der Diskussion (Kap. 7) prüfen.
+// TODO: Verweis auf Kap. 7.3.1 (Diskussion K_1, inkl. DESIGN_LOAD_031) mit Label ergänzen, sobald der Abschnitt überarbeitet ist.
 
 === Statische Bestimmtheit (K#sub[3]) <sec:mapping-k3>
 
@@ -434,6 +434,8 @@ Die 140 450 Stahlträgerbrücken (`043A` = 3, 4 und `043B` = 02) werden deshalb 
 In KUBA erhalten Verbundbrücken den Wert 1.
 
 == Annahmen bei fehlenden Daten
+
+Die Werte bei fehlenden Angaben sind für alle Faktoren in @tab:faktoruebersicht im Anhang zusammengestellt.
 
 // TODO: KUBA-Defaults (A02–A08), Sonderwerte wie Baujahr 0 oder Umbaujahr 9999.
 // TODO: Fehlen Normjahr und Baujahr, gilt K_1 = 9 (A02); der KUBA-Code ergibt 0.5 (A35, @sec:kuba-referenz).

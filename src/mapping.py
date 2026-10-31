@@ -88,6 +88,9 @@ def map_astra(astra: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFra
     """Factor inputs for the ASTRA bridges (data/processed/astra.parquet)."""
     mapped = astra[["objekt_id", "nummer", "name"]].copy()
     mapped["normjahr"] = norm_year(astra["belastungsnorm_text"])
+    if variante.k1_nur_baujahr:
+        # A21 variant: ignore the norm year, as for the NBI.
+        mapped["normjahr"] = float("nan")
     year = astra["baujahr"].astype("float64")
     mapped["baujahr"] = year.mask(year == UNKNOWN_YEAR)
     condition = astra["zustandsklasse"].astype("float64")

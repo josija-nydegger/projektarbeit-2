@@ -4,10 +4,11 @@
     "stahl_quelldokument": false,
     "k8_taricska": false,
     "k6_kuba_reihenfolge": false,
-    "teebeam_ohne_k3": true
+    "teebeam_ohne_k3": true,
+    "k1_nur_baujahr": false
   },
   "rechenjahr": 2026,
-  "erstellt": "2026-10-29T15:04:54",
+  "erstellt": "2026-10-31T22:35:35",
   "bruecken_astra": 4336,
   "bruecken_nbi": 476122,
   "median_pc_astra": 9.907794029999997e-05,

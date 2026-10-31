@@ -45,14 +45,14 @@
   - [x] Stützbauwerke nicht rechnen (A34)
   - [x] Eigene Umgebung `kuba_referenz/.venv` (`kuba/requirements-kuba.txt`, pandas 2.x); Karten, Widgets, Tabellen und Plots werden in `kuba/run_kuba_referenz.py` durch Platzhalter ersetzt statt installiert
   - [x] KUBA-Code gibt bei fehlendem Norm- und Baujahr K_1 = 0.5 statt 9 (17 Brücken): Referenz bleibt wie KUBA, neue Pipeline nach A02 (A35)
-  - [ ] Code und Patch durchsehen (Student)
-- [ ] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten (Defaults bereits in `annahmen.md` A02–A08)
+  - [x] Code und Patch durchsehen (Student)
+- [x] Faktortabelle erstellen: pro Faktor Eingangsspalte, Funktion, Klassengrenzen, Default bei fehlenden Daten: Tabelle im Anhang (`@tab:faktoruebersicht`), Werte aus `mappings/klassengrenzen.csv` und `faktoren.csv`
 - [x] Referenzergebnisse speichern (pro Brücke alle Faktoren + P_c mit und ohne K_13, Rechenjahr): `kuba_referenz/.venv/Scripts/python kuba/run_kuba_referenz.py` → `results/kuba_referenz/astra_kuba_referenz.parquet` und `_meta.json` (Rechenjahr 2026)
 - [x] Anzahl übersprungener Brücken ohne Koordinaten festhalten (A11): 8 ohne Koordinaten, mit shapely 2 überspringt KUBA aber 0 (alle 4 336 berechnet); Entscheid über die 8 beim Regressionstest
 - [x] ASTRA-Rohdaten sichten (`notebooks/astra_rohdaten_sichtung.py`): 4 336 Brücken, 17 Typen, kein Typ „Durchlass"
 - [x] 79 % der ASTRA-Brücken ohne Funktion „Überquert …" erhalten K_6 = 8.7: so belassen (A05)
 - [x] Zustandsklassen 9 und 91 (18 Brücken) und Baujahr −1 (4 Brücken): erhalten den ungünstigsten Wert, im Quelldokument so festgelegt (A03)
-- [ ] Nicht benötigte Teile markieren: Stützbauwerke (`SupportStructure*`), Schadenskosten (`*DamageParameters`), Verkehrsdaten, Niederschlagszonen, Karten/Widgets (`Interactive*`, `*Plots`, `ProgressBar`)
+- [x] Nicht benötigte Teile markieren: Übersicht aller KUBA-Dateien, Daten, Faktorfunktionen und Abschnitte mit Status und neuer Umsetzung in `kuba/kuba_module.md` (Original in `reference/` unverändert)
 
 ## Phase 2 – NBI einlesen und in Parquet umwandeln
 
@@ -80,7 +80,6 @@
 - [x] Durchlässe (`43B == 19`) ausschliessen: 147 782 Datensätze, es bleiben 476 122 Brücken (A12)
 - [x] ASTRA wie NBI aufbereiten: Excel nach `data/raw/` kopiert, `src/astra_load.py`, `src/astra_clean.py`, `python -m src.prepare_astra` schreibt `data/processed/astra.parquet` (4 336 Brücken, 17 Spalten mit einfachen Namen, Funktion für K_6 wie KUBA; Tests in `tests/test_astra.py`)
 - [x] Sitzung 28.10.: mehrere „Überquert"-Einträge bei ASTRA → Gewässer massgebend, in `src/astra_clean.py` umgesetzt (A31)
-- [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ)
 - [x] Deskriptive Statistik: Baujahr, Baustoff, Typ, Spannweite, Zustand (`python -m src.datensichtung` → `results/datensichtung/`, Tests in `tests/test_datensichtung.py`)
 - [x] Fehlende und unplausible Werte zählen (`fehlende_werte.csv`, mit Behandlung nach KUBA-Regel)
 - [x] NBI- und ASTRA-Verteilungen gegenüberstellen: Histogramme mit relativen Häufigkeiten, Baustoff und Typ als KUBA-Gruppen (Basisfall); dafür `mappings/baustoff_astra.csv` und `brueckentyp_astra.csv` aus dem KUBA-Code
@@ -105,7 +104,7 @@
 - [x] Zustand: `LOWEST_RATING` als massgebende Note (A19) und Note 0 → Klasse 5 (A20)
 - [x] Alter (H2): nur Baujahr `027` (A16)
 - [x] Menschliche Fehler (K_1): Schweizer Klassengrenzen mit dem Baujahr (A21), in Kap. 4.3 dokumentiert
-- [ ] K_1: Vereinfachung in Kap. 7 diskutieren
+- [ ] K_1: Vereinfachung in Kap. 7 diskutieren: KI-Entwurf in Kap. 7.3.1 (Zahlen aus `python -m src.auswertung_k1`), vom Studenten umzuformulieren
 - [x] Erdbeben (K_13): kein Mapping nötig, K_13 = 1 für beide Datensätze (A10)
 - [x] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen (A25–A34)
 - [x] ASTRA-Mapping (KUBA-Codes → Gruppen) mit derselben `faktoren.csv`: `baustoff_astra.csv`, `brueckentyp_astra.csv`, `ueberfuehrung_astra.csv`, `statik_astra.csv`
@@ -115,7 +114,7 @@
 
 - [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
   - [x] `map` (`src/mapping.py`), `factors` (`src/factors.py`), `compute_pc` (`src/compute_pc.py`), `export` (`python -m src.berechnung`, Varianten in `src/varianten.py`)
-  - [ ] `plot` (Phase 8)
+  - [ ] `plot`: verschoben nach Phase 8
   - [ ] Code durchsehen (Student)
 - [x] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung (`src/nbi_load.py`, `src/nbi_clean.py`), Mapping `map_nbi()` in `src/mapping.py`
 - [x] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben; Klassengrenzen K_1, H1, H2, H3 in `mappings/klassengrenzen.csv`
@@ -123,7 +122,6 @@
 - [ ] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante (Platzhalter `factors.k13()` = 1 vorhanden)
 - [x] P_c als Produkt der Faktoren (`fillna(1).prod(axis=1)`, nach Anwendung der KUBA-Defaults)
 - [x] Regressionstest (`tests/test_regression_astra.py`): alle Faktoren und P_c (ohne K_13) für alle 4 336 Brücken gleich wie KUBA, einzige Abweichung die 17 Brücken nach A35 (K_1 9 statt 0.5, P_c × 18); Liste pro Brücke in `results/regression/astra_abweichungen.csv`
-- [ ] Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker
 
 ## Phase 6 – Basisfall rechnen
 
@@ -141,6 +139,7 @@
   - [ ] Tee Beam ohne K_3 (A32)
   - [ ] K_6 bei ASTRA in KUBA-Reihenfolge statt Gewässer massgebend (A31)
   - [ ] K_1 für NBI mit anderen Klassengrenzen (A21)
+  - [ ] K_1 bei ASTRA nur mit Baujahr wie NBI (A21): umgesetzt und gerechnet (`k1_nur_baujahr`), Auswertung offen
   - [ ] Durchlässe ein/aus (Basisfall: aus, A12)
   - [ ] Regel unbekanntes System: 22 m vs. 30 m
   - [ ] Zuordnung Holz / unbekannte Typen
@@ -149,6 +148,8 @@
 
 ## Phase 8 – Vergleich und Auswertung
 
+- [ ] `plot`-Schritt der Pipeline: Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker (aus Phase 5)
+- [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3)
 - [ ] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA
 - [ ] Mediane auf ASTRA normieren
 - [ ] Auswertung pro Baustoff

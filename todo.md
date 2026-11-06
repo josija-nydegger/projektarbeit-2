@@ -152,6 +152,7 @@
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3)
 - [ ] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA
 - [ ] Mediane auf ASTRA normieren
+- [ ] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen: Median, Mittelwert, Standardabweichung, Standardfehler und Vertrauensbereich (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
 - [ ] Auswertung pro Baustoff
 - [ ] Unterauswahlen: Bundesstaat/Klimazone, Eigentümer (`OWNER_022`), angeglichene Alters- und Typverteilung
 - [ ] Bimodalität prüfen und Ursache untersuchen

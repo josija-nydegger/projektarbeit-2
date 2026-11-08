@@ -1,14 +1,10 @@
 {
-  "variante": {
-    "name": "k1_nur_baujahr",
-    "stahl_quelldokument": false,
-    "k8_taricska": false,
-    "k6_kuba_reihenfolge": false,
-    "teebeam_ohne_k3": false,
+  "variante": "k1_nur_baujahr",
+  "geaenderte_schalter": {
     "k1_nur_baujahr": true
   },
   "rechenjahr": 2026,
-  "erstellt": "2026-10-31T22:35:36",
+  "erstellt": "2026-11-09T00:01:22",
   "bruecken_astra": 4336,
   "bruecken_nbi": 476122,
   "median_pc_astra": 0.00011404755179999998,

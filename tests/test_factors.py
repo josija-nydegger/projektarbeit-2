@@ -12,7 +12,7 @@ from src import factors
 from src.berechnung import load_nbi
 from src.compute_pc import compute_pc
 from src.mapping import first_valid_span, map_nbi, norm_year
-from src.varianten import BASISFALL, VARIANTEN, Variante
+from src.varianten import BASISFALL, VARIANTEN, Variante, changed_switches
 
 NAN = float("nan")
 
@@ -99,8 +99,16 @@ def test_variant_names_unique_and_one_switch_each():
     names = [variante.name for variante in VARIANTEN]
     assert len(names) == len(set(names))
     for variante in VARIANTEN:
-        switches = [value for key, value in variante.__dict__.items() if key != "name"]
-        assert sum(switches) == (0 if variante == BASISFALL else 1)
+        assert len(changed_switches(variante)) == (0 if variante == BASISFALL else 1)
+    # every variant except the base case has a description for its Markdown file
+    from src.sensitivitaet import BESCHREIBUNG
+    from src.varianten import KOMBINATIONEN
+    combination_names = [variante.name for variante in KOMBINATIONEN]
+    assert set(BESCHREIBUNG) == (set(names) | set(combination_names)) - {BASISFALL.name}
+    # A40: combinations change several assumptions and do not reuse a variant name.
+    assert not set(combination_names) & set(names)
+    for variante in KOMBINATIONEN:
+        assert len(changed_switches(variante)) >= 2
 
 
 @pytest.fixture(scope="module")
@@ -177,3 +185,71 @@ def test_k1_variant_only_changes_astra_k1(nbi, nbi_base):
     assert only_year["normjahr"].isna().all()
     others = ["k3", "pf_k4", "k6", "k7", "k8", "k9"]
     pd.testing.assert_frame_equal(only_year[others], base[others])
+
+
+FACTORS = ["k1", "k3", "pf_k4", "k6", "k7", "k8", "k9"]
+
+
+def _changed_factors(result: pd.DataFrame, base: pd.DataFrame) -> set[str]:
+    """Factors that differ from the base case for at least one bridge."""
+    return {c for c in FACTORS
+            if not np.allclose(result[c], base[c], rtol=1e-12, atol=0, equal_nan=True)}
+
+
+def test_nbi_condition_variant_superstructure_only(nbi, nbi_base):
+    # A19 variant: only H1 and with it P_f * K_4 change.
+    result = compute_pc(map_nbi(nbi, Variante("z", zustand_nur_ueberbau=True)))
+    assert _changed_factors(result, nbi_base) == {"pf_k4"}
+    from src.mapping import nbi_condition_class
+    expected = nbi_condition_class(nbi["SUPERSTRUCTURE_COND_059"])
+    pd.testing.assert_series_equal(result["zustandsklasse"], expected, check_names=False)
+
+
+def test_nbi_k1_shift_direction(nbi, nbi_base):
+    # A39: limits 5 years earlier -> later classes reached sooner -> K_1 never higher.
+    earlier = compute_pc(map_nbi(nbi, Variante("m", k1_verschiebung_nbi=-5)))
+    later = compute_pc(map_nbi(nbi, Variante("p", k1_verschiebung_nbi=5)))
+    assert _changed_factors(earlier, nbi_base) == {"k1"}
+    assert _changed_factors(later, nbi_base) == {"k1"}
+    assert (earlier["k1"] <= nbi_base["k1"]).all() and (later["k1"] >= nbi_base["k1"]).all()
+    # Example: built 1964 -> base 9 (< 1967), limits earlier: 1964 >= 1962 -> 6.
+    built_1964 = nbi_base["baujahr"] == 1964
+    assert set(earlier.loc[built_1964, "k1"]) == {6}
+    # The age (H2) still uses the real year built.
+    pd.testing.assert_series_equal(earlier["alter"], nbi_base["alter"])
+
+
+def test_nbi_span_rule_22m(nbi, nbi_base):
+    # A37: only beams without information on continuity, from 22 m continuous.
+    result = compute_pc(map_nbi(nbi, Variante("e", einfeld_bis_spannweite_m=22.0)))
+    assert _changed_factors(result, nbi_base) == {"k3"}
+    changed = result["k3"].fillna(1) != nbi_base["k3"].fillna(1)
+    assert changed.sum() == 115
+    assert (result.loc[changed, "k3"] == 0.014).all()
+    assert (result.loc[changed, "spannweite_m"] >= 22).all()
+    assert nbi.loc[changed, "STRUCTURE_KIND_043A"].astype(str).isin(["7", "8", "9", "0"]).all()
+
+
+@pytest.mark.parametrize("group, k8_value", [("Balken", 1.0), ("Plattenbalken", 0.5), ("Platte", 0.5)])
+def test_nbi_unknown_type_variants(nbi, nbi_base, group, k8_value):
+    # A38: the 64 bridges with unknown type (043B 18, 20 or empty) get the chosen group.
+    result = compute_pc(map_nbi(nbi, Variante("u", unbekannter_typ_als=group)))
+    unknown = nbi_base["k8"] == 0.4
+    assert unknown.sum() == 64
+    assert (result.loc[unknown, "k8"] == k8_value).all()
+    assert _changed_factors(result, nbi_base) <= {"k8", "k3"}
+    pd.testing.assert_frame_equal(result.loc[~unknown, FACTORS], nbi_base.loc[~unknown, FACTORS])
+    if group == "Platte":
+        assert result.loc[unknown, "k3"].isna().all()
+
+
+def test_nbi_with_culverts():
+    # A12, A36: all record type 1 bridges; culverts get K_8 = 0.4 and no K_3.
+    nbi_all = load_nbi(with_culverts=True)
+    result = compute_pc(map_nbi(nbi_all, Variante("d", mit_durchlaessen=True)))
+    assert len(result) == 623_904
+    culvert = nbi_all["STRUCTURE_TYPE_043B"] == "19"
+    assert culvert.sum() == 147_782
+    assert (result.loc[culvert, "k8"] == 0.4).all()
+    assert result.loc[culvert, "k3"].isna().all()
+    assert result["pc"].notna().all()

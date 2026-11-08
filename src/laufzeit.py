@@ -83,7 +83,7 @@ def main() -> None:
 
     with tempfile.TemporaryDirectory() as folder:
         for data_set, bridges, map_step in [("ASTRA", astra, map_astra), ("NBI", nbi, map_nbi)]:
-            for variante in VARIANTEN:
+            for variante in [v for v in VARIANTEN if not v.mit_durchlaessen]:
                 label = f"{data_set} ({variante.name})"
                 seconds, mapped = measure(lambda: map_step(bridges, variante), REPETITIONS)
                 rows.append(row("map", label, len(bridges), seconds))
@@ -102,7 +102,7 @@ def main() -> None:
         # The whole run as in "python -m src.berechnung --alle-varianten", without raw files.
         def whole_run():
             astra_run, nbi_run = load_astra(), load_nbi()
-            for variante in VARIANTEN:
+            for variante in [v for v in VARIANTEN if not v.mit_durchlaessen]:
                 for name, data, map_step in [("a", astra_run, map_astra), ("n", nbi_run, map_nbi)]:
                     compute_pc(map_step(data, variante)).to_parquet(
                         Path(folder) / f"{name}.parquet", index=False)
@@ -125,7 +125,7 @@ def main() -> None:
         "numpy": np.__version__,
         "wiederholungen": REPETITIONS,
         "hinweis": "Median der Wiederholungen; Rohdaten nur einmal eingelesen; K_13 = 1 (A10), "
-                   "keine Erdbebenzonen bestimmt.",
+                   "keine Erdbebenzonen bestimmt; ohne Variante mit Durchlässen.",
     }
     (OUTPUT_DIR / "laufzeit_meta.json").write_text(
         json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")

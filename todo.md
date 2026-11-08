@@ -115,7 +115,7 @@
 - [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
   - [x] `map` (`src/mapping.py`), `factors` (`src/factors.py`), `compute_pc` (`src/compute_pc.py`), `export` (`python -m src.berechnung`, Varianten in `src/varianten.py`)
   - [ ] `plot`: verschoben nach Phase 8
-  - [ ] Code durchsehen (Student)
+  - [x] Code durchsehen (Student)
 - [x] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung (`src/nbi_load.py`, `src/nbi_clean.py`), Mapping `map_nbi()` in `src/mapping.py`
 - [x] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben; Klassengrenzen K_1, H1, H2, H3 in `mappings/klassengrenzen.csv`
 - [x] Lookups in Schleifen durch einmaligen `merge` bzw. `.map` ersetzen
@@ -132,25 +132,29 @@
 
 ## Phase 7 – Sensitivitätsanalyse
 
-- [ ] Varianten definieren (jeweils nur eine Annahme ändern):
-  - [ ] Zustandsmapping: `LOWEST_RATING` vs. nur Überbau `059` (A19); Umrechnung der Noten bleibt (A18, vom Betreuer als plausibel beurteilt)
-  - [ ] Stahl 3.67 statt 5.67 (A25)
-  - [ ] K_8 nach Tab. 3.27 / Taricska (A26)
-  - [ ] Tee Beam ohne K_3 (A32)
-  - [ ] K_6 bei ASTRA in KUBA-Reihenfolge statt Gewässer massgebend (A31)
-  - [ ] K_1 für NBI mit anderen Klassengrenzen (A21)
-  - [ ] K_1 bei ASTRA nur mit Baujahr wie NBI (A21): umgesetzt und gerechnet (`k1_nur_baujahr`), Auswertung offen
-  - [ ] Durchlässe ein/aus (Basisfall: aus, A12)
-  - [ ] Regel unbekanntes System: 22 m vs. 30 m
-  - [ ] Zuordnung Holz / unbekannte Typen
-- [ ] Pro Variante Histogramm und normierter Median (analog Bild 6 / Tab. 2)
-- [ ] Optional: Stabilität der Rangliste (analog Bild 5)
+- [x] Varianten definieren und rechnen (jeweils nur eine Annahme ändern; `src/varianten.py`, `python -m src.berechnung --alle-varianten`, Kennwerte und ein Markdown pro Variante mit `python -m src.sensitivitaet` in `results/sensitivitaet/`):
+  - [x] Zustandsmapping: `LOWEST_RATING` vs. nur Überbau `059` (A19): `zustand_nur_ueberbau`
+  - [x] Stahl 3.67 statt 5.67 (A25): `stahl_367`
+  - [x] K_8 nach Tab. 3.27 / Taricska (A26): `k8_taricska`
+  - [x] Tee Beam ohne K_3 (A32): `teebeam_ohne_k3`
+  - [x] K_6 bei ASTRA in KUBA-Reihenfolge statt Gewässer massgebend (A31): `k6_kuba_reihenfolge`
+  - [x] K_1 für NBI mit anderen Klassengrenzen (A21): Grenzen ±5 Jahre (A39), `k1_grenzen_minus5`, `k1_grenzen_plus5`; echte US-Normgenerationen nur mit Quelle
+  - [x] K_1 bei ASTRA nur mit Baujahr wie NBI (A21): `k1_nur_baujahr`
+  - [x] Durchlässe ein/aus (Basisfall: aus, A12): `mit_durchlaessen`, Durchlässe als Brückentyp Unbekannt (A36)
+  - [x] Regel unbekanntes System: nur 22 m (A37), `einfeld_bis_22m`; 30 m nicht gerechnet (Entscheid Student)
+  - [x] Unbekannte Typen als Balken, Plattenbalken, Platte wie Proske & Sarokhan (2026) (A38): `unbekannt_als_*`
+- [x] Pro Variante Histogramm und normierter Median (analog Bild 6 / Tab. 2): `python -m src.plot_sensitivitaet` → `results/sensitivitaet/abbildungen/histogramme_varianten` und `median_normiert` (PNG und SVG)
+- [x] Optional: Stabilität der Rangliste (analog Bild 5): `abbildungen/rangliste_stabilitaet` (ASTRA Punkte, NBI Hexbin), Zahlen pro Fünftel der Rangliste in `rangliste_stabilitaet.csv`
+- [x] Abbildungen und Ergebnisse der Sensitivitätsanalyse in den Bericht übernehmen (Kap. 6): Variantentabelle, drei Abbildungen (Kopie in `typst/bilder/sensitivitaet/`) und Text als KI-Entwurf
+- [x] Kritische Durchsicht (09.11.): ein Tornado (Median NBI/ASTRA mit 95 %-Vertrauensbereichen), Taricska als einseitig gekennzeichnet, Anteil ab 10⁻³ mit Vertrauensbereich (Tabelle), ungünstige Kombinationen (A40), Differenz-Histogramme statt aller Histogramme, Rangliste in den Anhang
+- [ ] ASTRA-Varianten (K_6 unbekannt A05, Baustoff unbekannt A08, Umrechnung Zustand A18): vorerst nicht gerechnet (Entscheid Student 09.11.)
+- [ ] Kap. 6 in eigenen Worten überarbeiten und TODO-Hinweise erledigen (u. a. Vergleich mit Tab. 2 des Papers, Text zu Taricska ergänzen); Median-Verhältnis kehrt sich in der Kombination um
 
 ## Phase 8 – Vergleich und Auswertung
 
 - [ ] `plot`-Schritt der Pipeline: Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker (aus Phase 5)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3)
-- [ ] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA
+- [ ] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA: Basisfall erstellt (`results/sensitivitaet/abbildungen/histogramm_basisfall`), Auswertung und Bericht offen
 - [ ] Mediane auf ASTRA normieren
 - [ ] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen: Median, Mittelwert, Standardabweichung, Standardfehler und Vertrauensbereich (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
 - [ ] Auswertung pro Baustoff

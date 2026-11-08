@@ -22,9 +22,10 @@ from src.prepare_astra import ASTRA_FILE
 from src.prepare_nbi import PROCESSED_DIR
 from src.regression_astra import (
     PROJECT_ROOT, load_reference, unexplained, vergleich_mit_referenz)
-from src.varianten import BASISFALL, VARIANTEN, Variante
+from src.varianten import BASISFALL, KOMBINATIONEN, VARIANTEN, Variante, changed_switches
 
 NBI_FILE = PROCESSED_DIR / "nbi_2024.parquet"   # base case without culverts (A12)
+NBI_FILE_WITH_CULVERTS = PROCESSED_DIR / "nbi_2024_alle.parquet"   # variant with culverts
 RESULTS_DIR = PROJECT_ROOT / "results" / "pc"
 REGRESSION_DIR = PROJECT_ROOT / "results" / "regression"
 
@@ -35,6 +36,7 @@ ASTRA_COLUMNS = [
 ]
 NBI_COLUMNS = [
     "STATE_CODE_001", "STRUCTURE_NUMBER_008", "YEAR_BUILT_027", "LOWEST_RATING",
+    "SUPERSTRUCTURE_COND_059",
     "STRUCTURE_KIND_043A", "STRUCTURE_TYPE_043B", "MAIN_UNIT_SPANS_045",
     "SERVICE_UND_042B", "MAX_SPAN_LEN_MT_048", "STRUCTURE_LEN_MT_049",
 ]
@@ -44,13 +46,18 @@ def load_astra() -> pd.DataFrame:
     return pd.read_parquet(ASTRA_FILE, columns=ASTRA_COLUMNS)
 
 
-def load_nbi() -> pd.DataFrame:
-    return pd.read_parquet(NBI_FILE, columns=NBI_COLUMNS)
+def load_nbi(with_culverts: bool = False) -> pd.DataFrame:
+    """NBI bridges without culverts (base case, A12) or with them (variant)."""
+    return pd.read_parquet(NBI_FILE_WITH_CULVERTS if with_culverts else NBI_FILE,
+                           columns=NBI_COLUMNS)
 
 
 def compute_variant(astra: pd.DataFrame, nbi: pd.DataFrame, variante: Variante,
                     rechenjahr: int) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """ASTRA and NBI result for one variant, both with the same calculation year."""
+    """ASTRA and NBI result for one variant, both with the same calculation year.
+
+    nbi must match the variant: with culverts only for mit_durchlaessen.
+    """
     astra_pc = compute_pc(map_astra(astra, variante), rechenjahr)
     nbi_pc = compute_pc(map_nbi(nbi, variante), rechenjahr)
     return astra_pc, nbi_pc
@@ -59,18 +66,25 @@ def compute_variant(astra: pd.DataFrame, nbi: pd.DataFrame, variante: Variante,
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--alle-varianten", action="store_true",
-                        help="also compute all variants from src/varianten.py")
+                        help="also compute all variants and combinations from src/varianten.py")
     args = parser.parse_args()
 
     rechenjahr = datetime.now().year   # A01
     astra, nbi = load_astra(), load_nbi()
+    nbi_with_culverts = None
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    for variante in (VARIANTEN if args.alle_varianten else [BASISFALL]):
-        astra_pc, nbi_pc = compute_variant(astra, nbi, variante, rechenjahr)
+    for variante in (VARIANTEN + KOMBINATIONEN if args.alle_varianten else [BASISFALL]):
+        nbi_data = nbi
+        if variante.mit_durchlaessen:
+            if nbi_with_culverts is None:
+                nbi_with_culverts = load_nbi(with_culverts=True)
+            nbi_data = nbi_with_culverts
+        astra_pc, nbi_pc = compute_variant(astra, nbi_data, variante, rechenjahr)
         astra_pc.to_parquet(RESULTS_DIR / f"astra_{variante.name}.parquet", index=False)
         nbi_pc.to_parquet(RESULTS_DIR / f"nbi_{variante.name}.parquet", index=False)
         meta = {
-            "variante": variante.__dict__,
+            "variante": variante.name,
+            "geaenderte_schalter": changed_switches(variante),
             "rechenjahr": rechenjahr,
             "erstellt": datetime.now().isoformat(timespec="seconds"),
             "bruecken_astra": len(astra_pc),

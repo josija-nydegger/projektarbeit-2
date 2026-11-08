@@ -20,6 +20,10 @@ Die Themeneingabe erwähnt zusätzlich einen Vergleich mit deutschen Strassenbr�
   Im Bericht als „unveröffentlicht" zitieren.
 - NBI und ASTRA müssen mit **demselben Faktorsatz** und derselben Pipeline gerechnet werden, sonst ist der Vergleich ungültig.
 - Ergebnisse sind als **relativer Vergleich** zu interpretieren; die absoluten Werte gelten laut Autoren als überhöht.
+- **Keine Vertraulichkeitsauflage:** Absolute Einsturzwahrscheinlichkeiten dürfen im Bericht gezeigt werden, und die Betreiber werden **namentlich genannt** (ASTRA für die Schweiz, FHWA/NBI für die USA), ohne Anonymisierung.
+  Im Vergleich von Proske & Sarokhan (2026) (`reference/Beton und Stahlbetonbau - 2025 - Proske - ...pdf`) sind die Betreiber anonymisiert und nur normierte Mediane angegeben; laut Student, weil ein Betreiber die Veröffentlichung der echten Werte nicht erlaubte (im Paper selbst nicht begründet).
+  Diese Bedingung gilt für diese Arbeit nicht.
+  Normierte Mediane (auf ASTRA bzw. auf den Basisfall) bleiben als Darstellung sinnvoll, weil die Absolutwerte überhöht sind; sie werden aber **zusätzlich** zu den Absolutwerten angegeben, nicht stattdessen.
 
 ## Repository-Struktur
 

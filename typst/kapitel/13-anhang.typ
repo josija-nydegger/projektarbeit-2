@@ -50,4 +50,22 @@ Die Varianten der Sensitivitätsanalyse ändern nur die Zuordnung zu den Gruppen
 
 == Zusätzliche Auswertungen
 
-// TODO
+=== Stabilität der Rangliste in der Sensitivitätsanalyse
+
+// KI-Entwurf (Claude Code), vom Studenten zu überarbeiten. Zahlen: results/sensitivitaet/rangliste_stabilitaet.csv.
+
+Wie bei #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") wird für jede Brücke der höchste Rang über alle Varianten und die Spannweite ihrer Ränge bestimmt (@fig:rangliste-stabilitaet).
+Berücksichtigt sind die Varianten, die je eine Annahme ändern, ohne die Variante mit Durchlässen, weil sie andere Brücken umfasst, und ohne die Kombinationen.
+Brücken mit gleicher Einsturzwahrscheinlichkeit erhalten ihren mittleren Rang.
+
+#figure(
+  image("../bilder/sensitivitaet/rangliste_stabilitaet.png", width: 100%),
+  caption: [Höchster Rang jeder Brücke über alle Varianten und Spannweite ihrer Ränge; Rang 1 ist die höchste Einsturzwahrscheinlichkeit, analog @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Bild 5]],
+) <fig:rangliste-stabilitaet>
+
+Die Brücken mit den höchsten Einsturzwahrscheinlichkeiten behalten ihren Rang am besten.
+Bei den 20 % der Brücken mit den höchsten Werten im Basisfall beträgt die Spannweite der Ränge im Median 2.0 % der Brückenanzahl im #gls("nbi") und 0.9 % bei ASTRA.
+Im mittleren Fünftel sind es 8.8 % bzw. 3.6 %.
+Für ASTRA ändern nur drei Varianten die Rangliste, die Streuung beruht also auf weniger Variationen als beim #gls("nbi").
+Die diagonalen Bänder in der Darstellung des #gls("nbi") entstehen vermutlich durch grosse Gruppen von Brücken mit gleicher Einsturzwahrscheinlichkeit, die gemeinsam den Rang wechseln.
+// TODO: Diskutieren, dass im NBI auch das unterste Fünftel stärker schwankt (Median 9.5 %) als im Paper beschrieben.

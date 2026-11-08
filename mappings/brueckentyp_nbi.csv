@@ -18,7 +18,7 @@ nbi_043b,bezeichnung_nbi,k8_gruppe,k8_gruppe_variante,begruendung,annahme
 16,Movable - Bascule,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska,A26
 17,Movable - Swing,Andere,Zugbrücke,Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska,A26
 18,Tunnel,Unbekannt,Unbekannt,Kein Brückentyp; im Datensatz ohne Durchlässe nicht vorhanden,A27
-19,Culvert (includes frame culverts),,,Durchlässe sind ausgeschlossen,A12
+19,Culvert (includes frame culverts),Unbekannt,Unbekannt,"Im Basisfall ausgeschlossen (A12); nur in der Variante mit Durchlässen: kein KUBA-Brückentyp → Unbekannt (A07, A36)","A12, A36"
 20,Mixed types,Unbekannt,Unbekannt,Laut Coding Guide nur für Anschlussfelder (Item 44) zulässig; im Hauptfeld kein bestimmter Typ,A27
 21,Segmental Box Girder,Balken,Kastenbalken,Kastenträger sind Balken; bei Taricska kein eigener Typ; Variante wie Box Beam,A26
 22,Channel Beam,Balken,Rippenplattenbrücke,U-förmiger Fertigteilträger ist ein Balken; Variante: Channel Beam bei Taricska = Rippenplattenbrücke,A26

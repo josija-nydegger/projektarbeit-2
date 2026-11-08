@@ -35,6 +35,7 @@ BEAM_GROUPS = ["Balken", "Plattenbalken"]
 TEE_BEAM_GROUP = "Plattenbalken"
 CONTINUOUS = "Durchlaufträger"
 SIMPLE = "Einfeldträger"
+UNKNOWN_TYPE_GROUP = "Unbekannt"   # K_8 group of types without KUBA equivalent (A07)
 
 # A25: group with the steel value from the source document (3.67).
 STEEL_GROUP = "Stahl"
@@ -72,6 +73,14 @@ def _steel_variant(groups: pd.Series, variante: Variante) -> pd.Series:
     return groups
 
 
+def _unknown_type_variant(groups: pd.Series, variante: Variante) -> pd.Series:
+    """A38: in the variant, unknown bridge types get the chosen K_8 group instead of 0.4."""
+    if variante.unbekannter_typ_als is None:
+        return groups
+    unknown = groups.isna() | (groups == UNKNOWN_TYPE_GROUP)
+    return groups.mask(unknown, variante.unbekannter_typ_als)
+
+
 def norm_year(norm_text: pd.Series) -> pd.Series:
     """Norm year from the KUBA text, as BridgeRisks.getNormYear().
 
@@ -107,8 +116,9 @@ def map_astra(astra: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFra
     mapped["k6_gruppe"] = _map_codes(
         function, read_mapping("ueberfuehrung_astra.csv", "kuba_funktion", "k6_gruppe"))
 
-    mapped["k8_gruppe"] = _map_codes(
+    k8_groups = _map_codes(
         astra["typ_code"], read_mapping("brueckentyp_astra.csv", "kuba_typ_code", "k8_gruppe"))
+    mapped["k8_gruppe"] = _unknown_type_variant(k8_groups, variante)
     material = _map_codes(
         astra["bauart_code"], read_mapping("baustoff_astra.csv", "kuba_bauart_code", "k9_gruppe"))
     mapped["k9_gruppe"] = _steel_variant(material, variante)
@@ -139,12 +149,20 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
     # A21: the NBI has no norm year, K_1 always uses the year built.
     mapped["normjahr"] = float("nan")
     mapped["baujahr"] = nbi["YEAR_BUILT_027"].astype("float64")
-    # A19: lowest rating of deck, superstructure, substructure and culvert.
-    mapped["zustandsklasse"] = nbi_condition_class(nbi["LOWEST_RATING"])
+    if variante.k1_verschiebung_nbi:
+        # A39 variant: shifting all class limits by -5 years gives the same
+        # classes as a year built 5 years later. The shifted year stands in for
+        # the norm year, so the age (H2) still uses the real year built.
+        mapped["normjahr"] = mapped["baujahr"] - variante.k1_verschiebung_nbi
+    # A19: lowest rating of deck, superstructure, substructure and culvert;
+    # variant: superstructure rating 059 only.
+    rating = nbi["SUPERSTRUCTURE_COND_059"] if variante.zustand_nur_ueberbau else nbi["LOWEST_RATING"]
+    mapped["zustandsklasse"] = nbi_condition_class(rating)
 
     # K_8 in the base case; K_3 always follows the base case groups (A28).
-    k8_base = _map_codes(
-        nbi["STRUCTURE_TYPE_043B"], read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe"))
+    k8_base = _unknown_type_variant(_map_codes(
+        nbi["STRUCTURE_TYPE_043B"], read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe")),
+        variante)
 
     # K_3: continuity from 043A (A28). A continuous beam with only one span is
     # recorded as simple beam (worst value). Only beams get K_3 (A04, A32).
@@ -152,6 +170,15 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
         nbi["STRUCTURE_KIND_043A"], read_mapping("statik_nbi.csv", "nbi_043a", "tragsystem"))
     one_span = nbi["MAIN_UNIT_SPANS_045"] == 1
     system = system.mask((system == CONTINUOUS) & one_span.fillna(False), SIMPLE)
+    if variante.einfeld_bis_spannweite_m is not None:
+        # A37 variant: without information on continuity, the span decides.
+        # Without a span the beam stays a simple beam (worst value).
+        no_information = _map_codes(
+            nbi["STRUCTURE_KIND_043A"],
+            read_mapping("statik_nbi.csv", "nbi_043a", "angabe_durchlauf")) == "nein"
+        span = first_valid_span(nbi["MAX_SPAN_LEN_MT_048"], nbi["STRUCTURE_LEN_MT_049"])
+        long_span = span >= variante.einfeld_bis_spannweite_m
+        system = system.mask(no_information.fillna(False) & long_span, CONTINUOUS)
     beam_groups = BEAM_GROUPS
     if variante.teebeam_ohne_k3:
         beam_groups = [group for group in BEAM_GROUPS if group != TEE_BEAM_GROUP]
@@ -161,9 +188,9 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
         nbi["SERVICE_UND_042B"], read_mapping("ueberfuehrung_nbi.csv", "nbi_042b", "k6_gruppe"))
 
     if variante.k8_taricska:
-        mapped["k8_gruppe"] = _map_codes(
+        mapped["k8_gruppe"] = _unknown_type_variant(_map_codes(
             nbi["STRUCTURE_TYPE_043B"],
-            read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe_variante"))
+            read_mapping("brueckentyp_nbi.csv", "nbi_043b", "k8_gruppe_variante")), variante)
     else:
         mapped["k8_gruppe"] = k8_base
 

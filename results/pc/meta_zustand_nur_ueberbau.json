@@ -1,0 +1,12 @@
+{
+  "variante": "zustand_nur_ueberbau",
+  "geaenderte_schalter": {
+    "zustand_nur_ueberbau": true
+  },
+  "rechenjahr": 2026,
+  "erstellt": "2026-11-09T00:01:15",
+  "bruecken_astra": 4336,
+  "bruecken_nbi": 476122,
+  "median_pc_astra": 9.907794029999997e-05,
+  "median_pc_nbi": 0.00014255513999999998
+}

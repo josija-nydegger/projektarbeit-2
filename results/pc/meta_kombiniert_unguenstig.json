@@ -1,0 +1,16 @@
+{
+  "variante": "kombiniert_unguenstig",
+  "geaenderte_schalter": {
+    "zustand_nur_ueberbau": true,
+    "stahl_quelldokument": true,
+    "k8_taricska": true,
+    "k1_nur_baujahr": true,
+    "k1_verschiebung_nbi": -5
+  },
+  "rechenjahr": 2026,
+  "erstellt": "2026-11-09T00:01:35",
+  "bruecken_astra": 4336,
+  "bruecken_nbi": 476122,
+  "median_pc_astra": 0.00011404755179999998,
+  "median_pc_nbi": 7.461774239999998e-05
+}

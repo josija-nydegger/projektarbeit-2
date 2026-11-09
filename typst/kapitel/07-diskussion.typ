@@ -4,7 +4,10 @@
 
 == Interpretation der Unterschiede
 
-// TODO
+// TODO: Ausgangspunkt @tab:kennwerte-pc und @tab:faktorbeitrag (Kap. 5): NBI je nach Kennwert 1.47- bis 3.1-mal so hoch, Unterschied vor allem in den hohen Klassen.
+// TODO: Vermutung Betreuer (Mail 09.11.): NBI wegen Stahl, statischer Bestimmtheit, Überführung und Zustand deutlich schlechter. Bestätigt für K_3 (1.80), K_9 (1.50), K_8 (1.10); Überführung und K_1 fallen dagegen bei ASTRA ungünstiger aus.
+// TODO: Zustand wirkt kaum: In P_f·K_4 = 0.7·H1 + 0.3·H2 dominiert H2 (rund 5·10^-5) gegenüber H1 (10^-6 bis 3·10^-5); schlechterer Zustand im NBI (H1 1.19-fach) wird durch das etwas tiefere Alter (H2 0.88-fach) mehr als ausgeglichen. Ist diese Gewichtung so gewollt? (Betreuer fragen)
+// TODO: Robustheit: Anteil ab 10^-3 in allen Varianten höher, Median-Verhältnis kehrt sich in der ungünstigen Kombination um (Kap. 6).
 
 == Plausibilisierung mit beobachteten Einstürzen
 
@@ -12,7 +15,7 @@
 
 == Grenzen der Methode und der Daten
 
-// TODO: u. a. K6 bei ASTRA meist Default (A05).
+// TODO: u. a. K6 bei ASTRA meist Default (A05): 79 % ohne Angabe erhalten 8.7; macht ASTRA ungünstiger (K_6-Verhältnis 0.96, @tab:faktorbeitrag).
 // TODO: KUBA-Referenz: K1 = 0.5 bei fehlendem Norm- und Baujahr im KUBA-Code (A35), Abhängigkeit von Paketversionen (Koordinaten, A11).
 
 === Menschliche Fehler mit Schweizer Normgenerationen (K#sub[1])

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Mail an Prof. Proske – Faktorvergleich NBI/ASTRA</title>
+<style>
+  .bar { display:flex; gap:12px; align-items:center; margin:0 0 12px 0; font-family: var(--font-sans, -apple-system, Helvetica, Arial, sans-serif); font-size:14px; }
+  .bar button { font: inherit; padding:6px 14px; border-radius: var(--radius, 6px); border:1px solid var(--border, #ccc); background: var(--primary, #222); color: var(--primary-foreground, #fff); cursor:pointer; }
+  .bar span { color: var(--muted-foreground, #666); }
+  .mail { background:#ffffff; color:#000000; padding:16px; border-radius: var(--radius, 6px); }
+</style>
+</head>
+<body>
+<div class="bar">
+  <button id="copy">Mail kopieren</button>
+  <span id="status">Kopiert den Text mit Tabelle. Alternativ im weissen Feld markieren und kopieren.</span>
+</div>
+
+<div class="mail" id="mail" style="font-family: Helvetica, Arial, sans-serif; font-size:14px; line-height:1.45; color:#000000; background:#ffffff;">
+<p style="margin:0 0 12px 0;">Grüezi Herr Proske</p>
+
+<p style="margin:0 0 12px 0;">Danke für Ihre Auswertung. Ich habe P_c inzwischen für alle Brücken berechnet (ASTRA 4 336, NBI 476 122, Rechenjahr 2026).<br>
+Ihre Vermutung bestätigt sich in der Richtung, aber weniger deutlich als erwartet:</p>
+
+<ul style="margin:0 0 12px 0; padding-left:22px;">
+  <li>Median P_c: ASTRA 9.9·10⁻⁵, NBI 1.46·10⁻⁴, Faktor 1.47 (95 %-VB 1.29–1.90)</li>
+  <li>Anteil P_c ≥ 10⁻³: ASTRA 11.8 %, NBI 23.3 %, Faktor 1.97 (VB 1.82–2.14)</li>
+</ul>
+
+<p style="margin:0 0 12px 0;">Die Mediane der einzelnen Faktoren sind wegen der wenigen festen Stufen in beiden Datensätzen fast immer gleich und daher wenig aussagekräftig.<br>
+Ich habe deshalb die geometrischen Mittel verglichen. Da P_c ein Produkt ist, ergibt das Produkt dieser Verhältnisse genau das Verhältnis von P_c (NBI/ASTRA = 2.09):</p>
+
+<table cellpadding="4" cellspacing="0" border="1" style="border-collapse:collapse; border:1px solid #999999; font-family: Helvetica, Arial, sans-serif; font-size:13px; color:#000000; margin:0 0 12px 0;">
+  <tr style="background:#eeeeee;">
+    <th style="border:1px solid #999999; padding:4px 8px; text-align:left;">Grösse</th>
+    <th style="border:1px solid #999999; padding:4px 8px; text-align:right;">Median ASTRA</th>
+    <th style="border:1px solid #999999; padding:4px 8px; text-align:right;">Median NBI</th>
+    <th style="border:1px solid #999999; padding:4px 8px; text-align:right;">Geo. Mittel NBI / ASTRA</th>
+  </tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">Grundwert 0.7·H1 + 0.3·H2</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">–</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">–</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;"><b>0.88</b></td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">– davon H1 (Zustand)</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1e-6</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1e-6</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1.19</td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">– davon H2 (Alter)</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">6.1e-5</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">5.1e-5</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">0.88</td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">K_1 menschliche Fehler</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">6</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">4</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;"><b>0.84</b></td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">K_3 statische Bestimmtheit</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;"><b>1.80</b></td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">K_6 Überführung</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">8.7</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">8.7</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">0.96</td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">K_7 Spannweite</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">0.819</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">0.819</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1.00</td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">K_8 Brückentyp</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1.10</td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;">K_9 Baustoff</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;"><b>1.50</b></td></tr>
+  <tr><td style="border:1px solid #999999; padding:4px 8px;"><b>P_c</b></td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">9.9e-5</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;">1.46e-4</td><td style="border:1px solid #999999; padding:4px 8px; text-align:right;"><b>2.09</b></td></tr>
+</table>
+
+<p style="margin:0 0 12px 0;">Grundwert H 0.88 · K_1 0.84 · K_3 1.80 · K_6 0.96 · K_7 1.00 · K_8 1.10 · K_9 1.50 = 2.09.</p>
+
+<p style="margin:0 0 12px 0;">Gründe, weshalb der Unterschied kleiner ausfällt:</p>
+
+<ol style="margin:0 0 12px 0; padding-left:22px;">
+  <li>Zustandsklasse: H1 (1·10⁻⁶ bei ZK 1–2) ist viel kleiner als H2 (≈ 5·10⁻⁵). Der Zustand macht deshalb nur ca. 5 % des Grundwerts aus. Der deutlich schlechtere Zustand der US-Brücken (29 % in ZK ≥ 3 gegenüber 8.5 %) wirkt sich auf P_c kaum aus. Ist diese Gewichtung so beabsichtigt?</li>
+  <li>K_1: Für ASTRA verwende ich das Normjahr (Median 1970), für das NBI mangels Normjahr das Baujahr. Damit schneidet das NBI günstiger ab (0.84).</li>
+  <li>Überführung: 79 % der ASTRA-Brücken haben keine Angabe und erhalten den ungünstigsten Wert 8.7 (= Wasser). Der Unterschied verschwindet deshalb praktisch.</li>
+  <li>Statische Bestimmtheit: Das ist mit 1.80 der grösste Treiber. K_3 gilt aber nur für Balken; Rahmen und Brücken mit unbekanntem Tragsystem (56 % bei ASTRA) gehen mit 1 ein.</li>
+  <li>Baustoff: Der höhere Stahlanteil (33 % gegenüber 0.6 %) ergibt 1.50. Er wird dadurch gedämpft, dass 10.6 % der ASTRA-Brücken ohne Baustoffangabe den ungünstigsten Wert 6.67 erhalten.</li>
+</ol>
+
+<p style="margin:0 0 12px 0;">In der Sensitivitätsanalyse liegt das Verhältnis der Mediane je nach Variante zwischen 0.65 und 2.38. Der Anteil ≥ 10⁻³ ist dagegen in allen Varianten beim NBI höher (Faktor 1.46–2.18).</p>
+
+<p style="margin:0 0 12px 0;">Gerne bespreche ich die Tabelle in der nächsten Sitzung.</p>
+
+<p style="margin:0;">Freundliche Grüsse<br>Josija</p>
+</div>
+
+<script>
+  // Copy the mail as rich text (HTML, keeps the table) plus plain text fallback.
+  document.getElementById('copy').addEventListener('click', async () => {
+    const el = document.getElementById('mail');
+    const status = document.getElementById('status');
+    try {
+      const item = new ClipboardItem({
+        'text/html': new Blob([el.outerHTML], {type: 'text/html'}),
+        'text/plain': new Blob([el.innerText], {type: 'text/plain'})
+      });
+      await navigator.clipboard.write([item]);
+      status.textContent = 'Kopiert. In Apple Mail einfügen (Cmd+V).';
+    } catch (e) {
+      // Fallback: select the mail and use the legacy copy command.
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      const sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+      const ok = document.execCommand('copy');
+      status.textContent = ok ? 'Kopiert. In Apple Mail einfügen (Cmd+V).' : 'Text ist markiert – jetzt Strg+C / Cmd+C drücken.';
+    }
+  });
+</script>
+</body>
+</html>

@@ -154,9 +154,10 @@
 
 - [ ] `plot`-Schritt der Pipeline: Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker (aus Phase 5)
 - [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3)
-- [ ] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA: Basisfall erstellt (`results/sensitivitaet/abbildungen/histogramm_basisfall`), Auswertung und Bericht offen
-- [ ] Mediane auf ASTRA normieren
-- [ ] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen: Median, Mittelwert, Standardabweichung, Standardfehler und Vertrauensbereich (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
+- [x] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA: Basisfall in Kap. 5.2 (`@fig:histogramm-basisfall`)
+- [x] Mediane auf ASTRA normieren: Kennwerte mit Verhältnis NBI/ASTRA und Vertrauensbereichen in Kap. 5.2 (`@tab:kennwerte-pc`), Beitrag der Faktoren in Kap. 5.2.1 (`@tab:faktorbeitrag`)
+- [ ] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen (Median, Mittelwert, geometrisches Mittel, Anteil ab 10⁻³ und Vertrauensbereiche für Median und Anteil bereits in Kap. 5.2; offen: Standardabweichung, Standardfehler und Vertrauensbereich des Mittelwerts) (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
+- [x] Faktorvergleich NBI / ASTRA im Basisfall (Frage Betreuer, Mail): `python -m src.faktorvergleich` → `results/faktorvergleich/` (Median, Mittelwert, geometrisches Mittel pro Faktor, Beitrag jedes Faktors zum Verhältnis von P_c, Anteile pro Faktorwert, Alter und Zustand)
 - [ ] Auswertung pro Baustoff
 - [ ] Unterauswahlen: Bundesstaat/Klimazone, Eigentümer (`OWNER_022`), angeglichene Alters- und Typverteilung
 - [ ] Bimodalität prüfen und Ursache untersuchen

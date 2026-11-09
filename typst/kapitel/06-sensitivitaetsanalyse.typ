@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-= Sensitivitätsanalyse
+= Sensitivitätsanalyse <sec:sensitivitaet>
 
 // KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
 // Zahlen: results/sensitivitaet/kennwerte.csv, uebersicht.md, rangliste_stabilitaet.csv und <variante>.md

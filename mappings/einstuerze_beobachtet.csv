@@ -1,0 +1,6 @@
+gruppe,einstuerze_anteil_prozent,einstuerze_anzahl,bruecken_bestand,jahre,quelle,bemerkung
+Alle,,341,,13,"Taricska (2014), S. 15-16","Voll- und Teileinstürze 2000-2012 in den USA, inkl. Bauzustand; nicht alle Staaten melden (Underreporting); Bestand im Text widersprüchlich (ca. 310 000 bzw. 0.09 %)"
+Beton,0.030,,202348,13,"Taricska (2014), S. 38","Anteil eingestürzter Brücken 2000-2012 bezogen auf den Bestand 2012 (NBI 2013)"
+Stahl,0.170,,121245,13,"Taricska (2014), S. 38","wie Beton"
+Mauerwerk,0.204,,977,13,"Taricska (2014), S. 38","Stone; wie Beton"
+Holz,0.200,,14975,13,"Taricska (2014), S. 38","Wood; wie Beton"

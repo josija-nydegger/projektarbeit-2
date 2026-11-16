@@ -11,7 +11,52 @@
 
 == Plausibilisierung mit beobachteten Einstürzen
 
-// TODO: z. B. Taricska (2014) @taricskaCivilEngineeringGraduate
+// KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
+// Zahlen: results/plausibilisierung/vergleich.csv (python -m src.plausibilisierung), Quellenwerte in mappings/einstuerze_beobachtet.csv.
+
+Die berechneten Einsturzwahrscheinlichkeiten lassen sich für die USA grob mit beobachteten Einstürzen vergleichen.
+#cite(<taricskaCivilEngineeringGraduate>, form: "prose") hat für die Jahre 2000 bis 2012 341 Voll- und Teileinstürze amerikanischer Brücken zusammengetragen @taricskaCivilEngineeringGraduate[S. 15–16].
+Das sind 26 Einstürze pro Jahr.
+Bezogen auf die 476 122 Brücken des #gls("nbi") im Basisfall ergibt sich eine beobachtete Einsturzhäufigkeit von 5.5·10#super[−5] pro Jahr.
+Bezogen auf die rund 340 000 Brücken, die Taricska für die vier Baustoffe zählt, sind es 7.7·10#super[−5] pro Jahr.
+
+Der Mittelwert der berechneten Einsturzwahrscheinlichkeit beträgt 1.96·10#super[−3] pro Jahr (@tab:kennwerte-pc).
+Die Summe über alle Brücken ergibt damit 933 erwartete Einstürze pro Jahr, also rund 25- bis 36-mal so viele wie beobachtet.
+Das bestätigt die Einschätzung der Autoren der Methode, dass die berechneten Werte überhöht sind @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
+Der Median liegt mit 1.46·10#super[−4] näher bei der beobachteten Häufigkeit, er ist aber für die Zahl der Einstürze nicht massgebend, weil diese der Summe und damit dem Mittelwert entspricht.
+Für die Schweiz liegen keine vergleichbaren Zählungen vor.
+Das Quelldokument schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59].
+Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] liegt rund 6- bis 60-mal darüber.
+
+#figure(
+  table(
+    columns: (1.6fr, 1fr, 1fr, 1fr, 1fr),
+    align: (left, right, right, right, right),
+    table.header([Baustoff], [beobachtet], [berechnet Mittelwert], [berechnet Median], [Mittelwert / beobachtet]),
+    [Beton], [2.3·10#super[−5]], [3.7·10#super[−4]], [8.5·10#super[−5]], [16],
+    [Stahl], [1.3·10#super[−4]], [4.5·10#super[−3]], [5.3·10#super[−4]], [34],
+    [Holz, Mauerwerk], [1.5·10#super[−4]], [7.4·10#super[−3]], [5.1·10#super[−3]], [48],
+    [alle Brücken], [5.5·10#super[−5]], [2.0·10#super[−3]], [1.5·10#super[−4]], [36],
+  ),
+  caption: [Beobachtete Einsturzhäufigkeit amerikanischer Brücken 2000 bis 2012 nach #cite(<taricskaCivilEngineeringGraduate>, form: "prose") und berechnete Einsturzwahrscheinlichkeit des #gls("nbi") im Basisfall, pro Brücke und Jahr; „alle Brücken" bezogen auf den Bestand des Basisfalls],
+) <tab:plausibilisierung>
+
+Wichtiger als die absolute Höhe ist für diese Arbeit, ob die Methode die Unterschiede zwischen Gruppen richtig wiedergibt.
+@tab:plausibilisierung vergleicht deshalb die Baustoffe, für die Taricska die Einstürze auf den Bestand bezogen hat @taricskaCivilEngineeringGraduate[S. 38].
+Beobachtet stürzen Stahlbrücken 5.7-mal so häufig ein wie Betonbrücken.
+Das entspricht fast genau dem Faktor K#sub[9] für Stahl (5.67) und dem Verhältnis der berechneten Mediane (6.3).
+Das Verhältnis der berechneten Mittelwerte ist mit 12 aber doppelt so hoch.
+Die Methode überschätzt die Stahlbrücken (34-fach) und die Holz- und Mauerwerksbrücken (48-fach) also stärker als die Betonbrücken (16-fach).
+Ein Grund dürfte sein, dass alte Stahl- und Holzbrücken zusätzlich die ungünstigsten Werte bei K#sub[1] und K#sub[3] erhalten (@sec:gipfel), sodass sich die Faktoren gegenseitig verstärken.
+Weil das #gls("nbi") viel mehr Stahlbrücken enthält als ASTRA, ist das Verhältnis der Mittelwerte zwischen den beiden Datensätzen (3.14) wahrscheinlich zu hoch.
+Das Verhältnis der Mediane (1.47) ist davon weniger betroffen.
+// TODO: Mit der Diskussion zu Korrelationen zwischen den Faktoren verknüpfen (Grenzen der Methode, Proske & Sarokhan 2026: Weiterentwicklung mit Korrelationen).
+
+Der Vergleich ist nur eine grobe Plausibilisierung.
+Taricska weist selbst darauf hin, dass nicht alle Staaten Einstürze melden; die beobachtete Häufigkeit ist deshalb eher zu tief @taricskaCivilEngineeringGraduate[S. 15].
+Umgekehrt zählt sie auch Teileinstürze und Einstürze im Bauzustand, die die berechnete Einsturzwahrscheinlichkeit nicht erfasst.
+Die Angaben zum Bestand sind in der Quelle nicht einheitlich (rund 310 000 Brücken im Text, rund 340 000 in der Auswertung nach Baustoff), und der Beobachtungszeitraum 2000 bis 2012 liegt vor dem verwendeten #gls("nbi") 2024.
+Auch mit diesen Unsicherheiten liegt die berechnete Zahl der Einstürze aber deutlich mehr als eine Grössenordnung über der beobachteten.
 
 == Grenzen der Methode und der Daten
 

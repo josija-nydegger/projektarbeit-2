@@ -166,7 +166,7 @@
 
 ## Phase 9 – Plausibilisierung und Kritik
 
-- [ ] Vergleich mit beobachteten US-Einstürzen (Grössenordnung, z. B. Taricska 2014)
+- [x] Vergleich mit beobachteten US-Einstürzen (Taricska 2014): `python -m src.plausibilisierung` → `results/plausibilisierung/vergleich.csv`, Quellenwerte in `mappings/einstuerze_beobachtet.csv`; Kap. 7.2 als KI-Entwurf (`@tab:plausibilisierung`): berechnet rund 25- bis 36-mal mehr Einstürze als beobachtet, Stahl und Holz stärker überschätzt als Beton
 - [ ] Grenzen diskutieren: Korrelationen, überhöhte Absolutwerte, Datenqualität
 
 ## Phase 10 – Bericht und Abgabe

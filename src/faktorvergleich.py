@@ -11,6 +11,11 @@ Writes to results/faktorvergleich/:
                        the ratio NBI / ASTRA of the geometric means
     anteile.csv        share of bridges per factor value, per data set
     kontext.csv        age and condition class, which explain P_f * K_4
+    unsicherheit_pc.csv  spread and uncertainty of P_c per data set: standard
+                       deviation, standard error and 95 % interval of the mean
+                       (normal approximation and bootstrap), standard error and
+                       95 % interval of the median (bootstrap), and a row with the
+                       ratio NBI / ASTRA of the means and its bootstrap interval
 
 Why the geometric mean: most factors take only a few values, so their medians are
 often equal in both data sets and say little. P_c is a product of factors, so the
@@ -25,7 +30,8 @@ import pandas as pd
 
 from src.berechnung import RESULTS_DIR
 from src.regression_astra import PROJECT_ROOT
-from src.sensitivitaet import HIGH_PC
+from src.sensitivitaet import (BOOTSTRAP_SEED, CONFIDENCE, HIGH_PC, _resampled_counts,
+                               median_from_counts)
 from src.varianten import BASISFALL
 
 OUTPUT_DIR = PROJECT_ROOT / "results" / "faktorvergleich"
@@ -83,6 +89,57 @@ def pc_figures(results: dict[str, pd.DataFrame]) -> pd.DataFrame:
     return table
 
 
+def pc_uncertainty(results: dict[str, pd.DataFrame]) -> pd.DataFrame:
+    """Spread of P_c and uncertainty of its mean and median, per data set.
+
+    Requested by the supervisor (mail 07.11.): the mean of ASTRA lies far above the
+    median, so the spread and the standard errors belong in the report.
+    The standard error of the mean follows from the standard deviation (s / sqrt(n)).
+    The median has no such simple formula, so its standard error is the standard
+    deviation of the bootstrap medians. P_c is very skewed, so the bootstrap interval
+    of the mean is given in addition to the normal approximation (mean +- 1.96 SE).
+    The bootstrap is the same as in src/sensitivitaet.py (same seed, NBI first), so the
+    median intervals here give the same ratio interval as in kennwerte.csv.
+    """
+    rng = np.random.default_rng(BOOTSTRAP_SEED)
+    tail = (1 - CONFIDENCE) / 2
+    z = 1.959964  # 97.5 % quantile of the standard normal distribution
+    rows, boot_means = [], {}
+    for label, table in results.items():
+        pc = table["pc"]
+        n = len(pc)
+        values, counts = _resampled_counts(pc, rng)
+        means = counts @ values / n
+        medians = median_from_counts(values, counts)
+        boot_means[label] = means
+        std = pc.std()  # sample standard deviation (n - 1)
+        se_mean = std / np.sqrt(n)
+        rows.append({
+            "datensatz": label,
+            "bruecken": n,
+            "mittel": pc.mean(),
+            "standardabweichung": std,
+            "variationskoeffizient": std / pc.mean(),
+            "standardfehler_mittel": se_mean,
+            "mittel_vb_normal_von": pc.mean() - z * se_mean,
+            "mittel_vb_normal_bis": pc.mean() + z * se_mean,
+            "mittel_vb_bootstrap_von": np.quantile(means, tail),
+            "mittel_vb_bootstrap_bis": np.quantile(means, 1 - tail),
+            "median": pc.median(),
+            "standardfehler_median": medians.std(ddof=1),
+            "median_vb_bootstrap_von": np.quantile(medians, tail),
+            "median_vb_bootstrap_bis": np.quantile(medians, 1 - tail),
+        })
+    ratio = boot_means["NBI"] / boot_means["ASTRA"]
+    rows.append({
+        "datensatz": "NBI / ASTRA",
+        "mittel": rows[0]["mittel"] / rows[1]["mittel"],
+        "mittel_vb_bootstrap_von": np.quantile(ratio, tail),
+        "mittel_vb_bootstrap_bis": np.quantile(ratio, 1 - tail),
+    })
+    return pd.DataFrame(rows)
+
+
 def value_shares(results: dict[str, pd.DataFrame]) -> pd.DataFrame:
     """Share of bridges per value of each factor with few values."""
     parts = []
@@ -118,6 +175,8 @@ def main() -> None:
     factors.to_csv(OUTPUT_DIR / "faktoren.csv", index=False)
     value_shares(results).to_csv(OUTPUT_DIR / "anteile.csv", index=False)
     context(results).to_csv(OUTPUT_DIR / "kontext.csv", index=False)
+    uncertainty = pc_uncertainty(results)
+    uncertainty.to_csv(OUTPUT_DIR / "unsicherheit_pc.csv", index=False)
 
     product = factors.loc[factors["faktor"].isin(PRODUCT_FACTORS), "geo_mittel_nbi_zu_astra"].prod()
     pc_ratio = factors.loc[factors["faktor"] == "pc", "geo_mittel_nbi_zu_astra"].iloc[0]

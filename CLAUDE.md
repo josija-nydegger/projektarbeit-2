@@ -7,6 +7,8 @@ Anweisungen für Claude Code in diesem Repository.
 BSc-Projektarbeit Bauingenieurwesen, Berner Fachhochschule (Betreuer: Prof. Dr. Dirk Proske).
 Thema: Berechnung der **Einsturzwahrscheinlichkeit** amerikanischer Strassenbrücken (National Bridge Inventory, NBI) und Vergleich mit Schweizer Brücken (ASTRA/KUBA).
 Titel (gemäss offiziellen Angaben, Sitzung 28.10.2026): „Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken".
+**Termine:** Abgabe der Projektarbeit Freitag, 11.12.2026; Präsentation Mittwoch, 16.12.2026.
+Arbeitsversion des Berichts rund eine Woche vor der Abgabe an den Betreuer (Angebot Betreuer 28.10.).
 Die Themeneingabe erwähnt zusätzlich einen Vergleich mit deutschen Strassenbrücken; dieser wird aktuell nicht durchgeführt sondern nur Vergleich mit ASTRA/KUBA.
 
 - Untersucht wird **ausschliesslich die Einsturzwahrscheinlichkeit P_c**, nicht das finanzielle Risiko.

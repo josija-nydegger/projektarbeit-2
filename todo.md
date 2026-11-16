@@ -1,6 +1,8 @@
 # To-do: Einsturzwahrscheinlichkeit NBI vs. ASTRA
 
 > Fokus: **nur Einsturzwahrscheinlichkeit P_c**, kein finanzielles Risiko (keine Schadenskosten, keine Verkehrsdaten).
+>
+> **Termine:** Abgabe Freitag, 11.12.2026 · Präsentation Mittwoch, 16.12.2026 · Arbeitsversion an Betreuer rund Freitag, 4.12.2026
 
 ## Phase 0 – Klären und Einrichten
 
@@ -153,14 +155,14 @@
 ## Phase 8 – Vergleich und Auswertung
 
 - [ ] `plot`-Schritt der Pipeline: Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker (aus Phase 5)
-- [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3)
+- [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3); voraussichtlich Ausblick
 - [x] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA: Basisfall in Kap. 5.2 (`@fig:histogramm-basisfall`)
 - [x] Mediane auf ASTRA normieren: Kennwerte mit Verhältnis NBI/ASTRA und Vertrauensbereichen in Kap. 5.2 (`@tab:kennwerte-pc`), Beitrag der Faktoren in Kap. 5.2.1 (`@tab:faktorbeitrag`)
-- [ ] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen (Median, Mittelwert, geometrisches Mittel, Anteil ab 10⁻³ und Vertrauensbereiche für Median und Anteil bereits in Kap. 5.2; offen: Standardabweichung, Standardfehler und Vertrauensbereich des Mittelwerts) (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
+- [x] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen (Median, Mittelwert, geometrisches Mittel, Anteil ab 10⁻³ und Vertrauensbereiche in Kap. 5.2; neu Standardabweichung, Variationskoeffizient, Standardfehler und Vertrauensbereiche von Mittelwert und Median in `@tab:unsicherheit-pc`, `results/faktorvergleich/unsicherheit_pc.csv`) (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
 - [x] Faktorvergleich NBI / ASTRA im Basisfall (Frage Betreuer, Mail): `python -m src.faktorvergleich` → `results/faktorvergleich/` (Median, Mittelwert, geometrisches Mittel pro Faktor, Beitrag jedes Faktors zum Verhältnis von P_c, Anteile pro Faktorwert, Alter und Zustand)
-- [ ] Auswertung pro Baustoff
-- [ ] Unterauswahlen: Bundesstaat/Klimazone, Eigentümer (`OWNER_022`), angeglichene Alters- und Typverteilung
-- [ ] Bimodalität prüfen und Ursache untersuchen
+- [x] Auswertung pro Baustoff: `python -m src.auswertung_gruppen` → `results/auswertung_gruppen/`, Kap. 5.3.1 (`@tab:baustoff`); auch nach Brückentyp gerechnet (`gruppen_brueckentyp.csv`, nicht im Bericht)
+- [ ] Unterauswahlen: höchstens Bundesstaat als Choroplethenkarte (Staatscode genügt, keine Koordinaten nötig); Klimazone, Eigentümer (`OWNER_022`) und angeglichene Verteilungen in den Ausblick (Entscheid 17.11. wegen Abgabetermin)
+- [x] Bimodalität prüfen und Ursache untersuchen: Gipfel durch K_3 (Durchlaufträger) und K_1 (vor/ab 1973), drei Gruppen erklären 65 % (NBI) bzw. 71 % (ASTRA) der Varianz von log10 P_c; Kap. 5.3.2 (`@fig:histogramm-gipfel`, `@tab:gipfel`); Unterschied NBI/ASTRA vor allem bei alten, nicht durchlaufenden Brücken (Median-Verhältnis 2.85)
 
 ## Phase 9 – Plausibilisierung und Kritik
 
@@ -170,7 +172,9 @@
 ## Phase 10 – Bericht und Abgabe
 
 - [ ] Bericht schreiben (siehe `aufbau.md`)
-- [ ] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken (Angebot Betreuer 28.10.)
+- [ ] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken, also um Freitag, 4.12.2026 (Angebot Betreuer 28.10.)
+- [ ] Bericht abgeben: Freitag, 11.12.2026
+- [ ] Präsentation vorbereiten: Mittwoch, 16.12.2026
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2 und 4.2) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
 - [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`), dabei SVG statt PNG und Schrift Lucida Sans
 - [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang

@@ -11,7 +11,7 @@
 Für die 476 122 amerikanischen Brücken ohne Durchlässe beträgt der Median der Einsturzwahrscheinlichkeit 1.46·10#super[−4] pro Jahr, der Mittelwert 1.96·10#super[−3] pro Jahr.
 23.3 % der Brücken haben eine Einsturzwahrscheinlichkeit von 10#super[−3] pro Jahr oder mehr.
 Der Mittelwert liegt weit über dem Median, weil wenige Brücken mit sehr hohen Werten ihn nach oben ziehen; dasselbe gilt für die Schweizer Brücken (@tab:kennwerte-pc).
-// TODO: Weitere Auswertungen des Basisfalls USA (z. B. nach Bundesstaat) in @sec:unterauswahlen oder hier.
+// TODO: Weitere Auswertungen des Basisfalls USA höchstens nach Bundesstaat, siehe @sec:unterauswahlen.
 
 == Vergleich USA–Schweiz
 
@@ -190,4 +190,6 @@ Der Unterschied zwischen den Ländern geht damit vor allem auf alte, statisch be
 
 == Unterauswahlen <sec:unterauswahlen>
 
-// TODO: Bundesstaaten, Eigentümer, Klima.
+// Entscheid 17.11. (Abgabetermin): höchstens eine Auswertung, sonst Abschnitt streichen.
+// TODO optional: Bundesstaat als Choroplethenkarte; Staatscode (STATE_CODE_001) genügt, keine Koordinaten nötig; gute Abbildung für die Präsentation.
+// Eigentümer (OWNER_022), Klima und angeglichene Altersverteilung werden nicht ausgewertet, nur im Ausblick erwähnt (Kap. 8.2).

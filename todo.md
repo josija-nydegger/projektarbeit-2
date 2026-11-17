@@ -116,7 +116,7 @@
 
 - [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
   - [x] `map` (`src/mapping.py`), `factors` (`src/factors.py`), `compute_pc` (`src/compute_pc.py`), `export` (`python -m src.berechnung`, Varianten in `src/varianten.py`)
-  - [ ] `plot`: verschoben nach Phase 8
+  - [ ] `plot`: kein eigener Pipeline-Schritt (Entscheid 17.11., siehe Phase 8)
   - [x] Code durchsehen (Student)
 - [x] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung (`src/nbi_load.py`, `src/nbi_clean.py`), Mapping `map_nbi()` in `src/mapping.py`
 - [x] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben; Klassengrenzen K_1, H1, H2, H3 in `mappings/klassengrenzen.csv`
@@ -154,14 +154,16 @@
 
 ## Phase 8 – Vergleich und Auswertung
 
-- [ ] `plot`-Schritt der Pipeline: Visualisierung aggregiert (Histogramme, Choroplethen pro Staat, Hexbin) statt Einzelmarker (aus Phase 5)
-- [ ] Koordinaten umrechnen (GradMinutenSekunden → Dezimalgrad, Länge negativ), nur für Hexbin-Karten und eine spätere Variante mit K_13 nötig (aus Phase 3); voraussichtlich Ausblick
+- [ ] ~~`plot`-Schritt der Pipeline~~: in den Ausblick verschoben (Entscheid 17.11.); die Abbildungen entstehen schon in den Skripten, ein eigener Pipeline-Schritt bringt dem Bericht nichts
+- [ ] ~~Koordinaten umrechnen (Grad-Minuten-Sekunden → Dezimalgrad, Länge negativ) und Hexbin-Karten~~: in den Ausblick verschoben (Entscheid 17.11.); nur für Karten und eine K_13-Variante nötig, beides braucht es für die Hauptaussage nicht
 - [x] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA: Basisfall in Kap. 5.2 (`@fig:histogramm-basisfall`)
 - [x] Mediane auf ASTRA normieren: Kennwerte mit Verhältnis NBI/ASTRA und Vertrauensbereichen in Kap. 5.2 (`@tab:kennwerte-pc`), Beitrag der Faktoren in Kap. 5.2.1 (`@tab:faktorbeitrag`)
 - [x] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen (Median, Mittelwert, geometrisches Mittel, Anteil ab 10⁻³ und Vertrauensbereiche in Kap. 5.2; neu Standardabweichung, Variationskoeffizient, Standardfehler und Vertrauensbereiche von Mittelwert und Median in `@tab:unsicherheit-pc`, `results/faktorvergleich/unsicherheit_pc.csv`) (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
 - [x] Faktorvergleich NBI / ASTRA im Basisfall (Frage Betreuer, Mail): `python -m src.faktorvergleich` → `results/faktorvergleich/` (Median, Mittelwert, geometrisches Mittel pro Faktor, Beitrag jedes Faktors zum Verhältnis von P_c, Anteile pro Faktorwert, Alter und Zustand)
 - [x] Auswertung pro Baustoff: `python -m src.auswertung_gruppen` → `results/auswertung_gruppen/`, Kap. 5.3.1 (`@tab:baustoff`); auch nach Brückentyp gerechnet (`gruppen_brueckentyp.csv`, nicht im Bericht)
-- [ ] Unterauswahlen: höchstens Bundesstaat als Choroplethenkarte (Staatscode genügt, keine Koordinaten nötig); Klimazone, Eigentümer (`OWNER_022`) und angeglichene Verteilungen in den Ausblick (Entscheid 17.11. wegen Abgabetermin)
+- [ ] Unterauswahlen (Entscheid 17.11. wegen Abgabetermin): höchstens eine Auswertung, sonst streichen
+  - [ ] Optional: Bundesstaat als Choroplethenkarte; Staatscode `STATE_CODE_001` genügt, keine Koordinaten nötig; gute Abbildung für die Präsentation
+  - [ ] Eigentümer (`OWNER_022`), Klimazone und angeglichene Alters- und Typverteilung weglassen und im Ausblick erwähnen (Kap. 8.2)
 - [x] Bimodalität prüfen und Ursache untersuchen: Gipfel durch K_3 (Durchlaufträger) und K_1 (vor/ab 1973), drei Gruppen erklären 65 % (NBI) bzw. 71 % (ASTRA) der Varianz von log10 P_c; Kap. 5.3.2 (`@fig:histogramm-gipfel`, `@tab:gipfel`); Unterschied NBI/ASTRA vor allem bei alten, nicht durchlaufenden Brücken (Median-Verhältnis 2.85)
 
 ## Phase 9 – Plausibilisierung und Kritik

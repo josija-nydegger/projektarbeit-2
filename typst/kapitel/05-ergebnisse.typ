@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-= Ergebnisse
+= Ergebnisse <sec:ergebnisse>
 
 // KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
 // Zahlen: results/faktorvergleich/ (kennwerte_pc.csv, faktoren.csv, anteile.csv, kontext.csv; python -m src.faktorvergleich)

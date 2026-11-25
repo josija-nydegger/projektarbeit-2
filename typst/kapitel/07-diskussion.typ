@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-= Diskussion
+= Diskussion <sec:diskussion>
 
 == Interpretation der Unterschiede
 
@@ -63,7 +63,7 @@ Auch mit diesen Unsicherheiten liegt die berechnete Zahl der Einstürze aber deu
 // TODO: u. a. K6 bei ASTRA meist Default (A05): 79 % ohne Angabe erhalten 8.7; macht ASTRA ungünstiger (K_6-Verhältnis 0.96, @tab:faktorbeitrag).
 // TODO: KUBA-Referenz: K1 = 0.5 bei fehlendem Norm- und Baujahr im KUBA-Code (A35), Abhängigkeit von Paketversionen (Koordinaten, A11).
 
-=== Menschliche Fehler mit Schweizer Normgenerationen (K#sub[1])
+=== Menschliche Fehler mit Schweizer Normgenerationen (K#sub[1]) <sec:k1-diskussion>
 
 // KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
 // Zahlen: results/k1_vereinfachung/kennwerte.json und nbi_k1_designlast.csv (python -m src.auswertung_k1, nach python -m src.berechnung --alle-varianten).

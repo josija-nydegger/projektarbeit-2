@@ -4,7 +4,7 @@
 // der Ausgabe von `python -m src.prepare_nbi` und `python -m src.prepare_astra`
 // sowie aus `results/datensichtung/` (`python -m src.datensichtung`).
 
-= Datengrundlagen
+= Datengrundlagen <sec:datengrundlagen>
 
 == ASTRA/KUBA-Datenbank
 

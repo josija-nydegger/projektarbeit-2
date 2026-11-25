@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-= Anhang
+= Anhang <sec:anhang>
 
 == Übersicht der Faktoren <sec:faktoruebersicht>
 
@@ -35,7 +35,7 @@ Die Varianten der Sensitivitätsanalyse ändern nur die Zuordnung zu den Gruppen
 
 // TODO: Vollständige Tabellen aus mappings/: faktoren.csv, zustand_nbi_astra.csv, baustoff_nbi.csv, statik_nbi.csv, ueberfuehrung_nbi.csv, brueckentyp_nbi.csv (mit Variante K_8).
 
-== Annahmen
+== Annahmen <sec:annahmen>
 
 // TODO: Annahmen aus annahmen.md.
 

@@ -3,7 +3,7 @@
 // Zahlen stammen aus der Ausgabe von `python -m src.prepare_nbi`,
 // aus `notebooks/nbi_rohdaten_sichtung.py` und aus den Tests in `tests/`.
 
-= Methodik
+= Methodik <sec:methodik>
 
 == Berechnungsformel und verwendeter Faktorsatz
 

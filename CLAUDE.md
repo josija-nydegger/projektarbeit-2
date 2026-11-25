@@ -80,10 +80,12 @@ Jede Anpassung oder Ergänzung durch Claude wird in `ki-log.md` festgehalten.
 ## Typst (Bericht)
 
 - **Ein Satz pro Zeile.** Keine Leerzeile zwischen Sätzen; Leerzeile nur bei neuem Absatz.
+- **Umfang und Stil:** Texte etwas ausführlicher und erklärender ausformulieren als knappe Stichwort-Entwürfe (z. B. rund 2 bis 3 Seiten für die Einleitung), sodass Zusammenhänge und Begründungen gut nachvollziehbar sind, dabei aber sachlich, präzise und ohne unnötige Längen bleiben.
 - Keine unnötig verschachtelten oder komplizierten Konstrukte.
 - Quellen werden vom Studenten über Zotero geführt; `typst/bibliography.bib` nicht selbständig ergänzen.
 - Das KI-Hilfsmittelverzeichnis (Tabelle in `selbststaendigkeitserklaerung()` in `bfh.typ`) wird zum Schluss aus `ki-log.md` befüllt.
 - Abbildungen und Tabellen mit `#figure(...)` und Label, im Text referenziert.
+- Interne Verweise auf Kapitel und Abschnitte immer über Labels (z. B. `== Ausblick <sec:ausblick>`, im Text `@sec:ausblick`), nie mit fest eingetippten Nummern, weil sich die Nummerierung verschieben kann; fehlt ein Label, dieses beim Zielabschnitt ergänzen.
 - Zahlen im Text müssen aus `results/` stammen und nachvollziehbar sein.
 - Nach Änderungen kompilieren (`typst compile`) und Fehler beheben.
 

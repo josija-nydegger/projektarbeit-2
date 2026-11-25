@@ -1,12 +1,12 @@
 #import "../vorlage/bfh.typ": gls
 
-= Fazit und Ausblick
+= Fazit und Ausblick <sec:fazit>
 
 == Zusammenfassung der Kernaussagen
 
 // TODO
 
-== Ausblick
+== Ausblick <sec:ausblick>
 
 // TODO: Korrelationen zwischen Faktoren, Risikobetrachtung, weitere Länder (Österreich, Japan).
 // TODO: Nicht durchgeführte Auswertungen erwähnen (Entscheid 17.11.): Unterauswahlen nach Eigentümer (OWNER_022), Klima und mit angeglichener Altersverteilung.

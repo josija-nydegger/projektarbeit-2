@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-= Grundlagen
+= Grundlagen <sec:grundlagen>
 
 == Versagenswahrscheinlichkeit, Einsturzhäufigkeit und Einsturzwahrscheinlichkeit
 

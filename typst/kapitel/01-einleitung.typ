@@ -49,6 +49,7 @@ Gleichzeitig lässt sich prüfen, wie gut sich die KUBA-Methodik auf einen sehr 
 Ziel dieser Arbeit ist es, die jährliche Einsturzwahrscheinlichkeit der amerikanischen Strassenbrücken aus dem #gls("nbi") 2024 zu berechnen und mit jener der Schweizer Nationalstrassenbrücken des #gls("astra") zu vergleichen.
 Beide Bestände werden dafür mit derselben Methodik und demselben Faktorsatz gerechnet.
 Da das bestehende Programm #gls("kuba") für die interaktive Auswertung weniger tausend Bauwerke ausgelegt ist, soll der Rechenkern in Python vektorisiert neu aufgebaut und anhand eines mit #gls("kuba") erzeugten Referenzergebnisses verifiziert werden.
+Zudem soll geprüft werden, wie robust der Vergleich gegenüber den getroffenen Annahmen ist und wie sich die berechneten Werte im Vergleich zu beobachteten Einstürzen einordnen.
 
 Aus dieser Zielsetzung ergeben sich drei leitende Forschungsfragen:
 
@@ -95,7 +96,7 @@ Sie werden im Ausblick (@sec:ausblick) als mögliche Erweiterungen aufgeführt.
 
 Der Bericht gliedert sich in acht inhaltliche Kapitel und einen ergänzenden Anhang:
 
-- *@sec:grundlagen[Kapitel] (Grundlagen)* grenzt die Risikobegriffe ab, erklärt das Korrekturfaktoren- und Alterungskonzept und ordnet bisherige Ländervergleiche ein.
+- *@sec:grundlagen[Kapitel] (Grundlagen)* grenzt die Begriffe Versagens- und Einsturzwahrscheinlichkeit ab, erklärt das Korrekturfaktoren- und Alterungskonzept und ordnet bisherige Ländervergleiche ein.
 - *@sec:datengrundlagen[Kapitel] (Datengrundlagen)* beschreibt die Datenbanken ASTRA/#gls("kuba") und #gls("nbi") und stellt beide Brückenbestände deskriptiv gegenüber.
 - *@sec:methodik[Kapitel] (Methodik)* dokumentiert Formel, Datenaufbereitung, NBI-Mapping, Umgang mit fehlenden Angaben sowie die vektorisierte Python-Umsetzung und ihre Verifikation an #gls("kuba").
 - *@sec:ergebnisse[Kapitel] (Ergebnisse)* präsentiert den Basisfall, den Vergleich USA–Schweiz mit Unsicherheiten, die Zerlegung nach Faktoren sowie Auswertungen nach Baustoff und Verteilungsstruktur.

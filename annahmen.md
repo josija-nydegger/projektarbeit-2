@@ -36,6 +36,7 @@ Status:
 | A17 | Alterungsmodell | Verwendet wird nur das Alterungsmodell aus KUBA (H2-Tabelle), keine weiteren Varianten. | Quelldokument S. 45, Tab. 3.24; Betreuer | bestätigt (2026-10-14) | – |
 | A34 | Umfang | Stützbauwerke werden weder berechnet noch einbezogen; verwendet werden nur die Brücken aus KUBA. KUBA rechnet Stützbauwerke separat (`SupportStructure*`). | Betreuer (Sitzung 28.10.) | bestätigt (2026-10-28) | – |
 | A35 | K_1 menschliche Fehler | KUBA-Referenz: Fehlen Normjahr und Baujahr (17 ASTRA-Brücken, davon 2 ohne Koordinaten), erhält die Brücke im KUBA-Code K_1 = 0.5 (günstigster Wert) statt 9 gemäss A02, weil das fehlende Baujahr als NaN statt `None` übergeben wird und alle Vergleiche mit den Jahresgrenzen falsch ergeben. Die Referenz rechnet bewusst wie KUBA (nur A31 geändert); die neue Pipeline rechnet nach A02 mit 9, der Regressionstest behandelt diese 17 Brücken gesondert. | `BridgeRisks.getHumanErrorFactor()`, `KUBA.__load_bridge()` (Abschnitt K_1); Entscheid Student | entschieden (2026-10-29) | – |
+| A41 | P_f·K_4 Alter (H2) | Zweite Stufe von H2 (2.112e-6) bis Alter 2 Jahre wie im KUBA-Code, nicht bis 3 Jahre wie in Tab. 3.24 des Quelldokuments (dort im Text: ursprünglich 2.5 Jahre, auf 3 gerundet). Damit stimmt die Pipeline mit der KUBA-Referenz überein; betroffen sind nur Brücken mit Alter genau 3 Jahre (H2 = 5.067e-6 statt 2.112e-6). Im Bericht Kap. 2.4 als Fussnote erwähnt. | `BridgeRisks.__getConditionFactorH2()`; Quelldokument S. 44–45, Tab. 3.24; `mappings/klassengrenzen.csv` | KUBA | – |
 
 ## NBI-spezifisch
 

@@ -276,6 +276,8 @@ Durch meine Unterschrift erkläre ich, dass
   }
 
   // ---------------------------------------------------------- Abbildungen & Tabellen
+  // Abgesetzte Gleichungen nummeriert, im Text als „Gleichung (1)“ referenzierbar
+  set math.equation(numbering: "(1)", supplement: [Gleichung])
   set figure(gap: 10pt)
   set figure.caption(position: bottom, separator: [: ])
   show figure.where(kind: table): set figure(supplement: [Tabelle])

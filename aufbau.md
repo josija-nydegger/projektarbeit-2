@@ -10,10 +10,11 @@ Die Kapitel 9 bis 15 nummeriert die Vorlage `typst/vorlage/bfh.typ` automatisch;
    - Zielsetzung und Forschungsfragen
    - Abgrenzung (nur Einsturzwahrscheinlichkeit, Umgang mit Durchlässen, betrachtete Staaten)
 2. **Grundlagen**
-   - Versagenswahrscheinlichkeit, Einsturzhäufigkeit, Einsturzwahrscheinlichkeit
-   - Konzept der Korrekturfaktoren (Proske et al. 2020)
-   - Alterungsmodelle
-   - Bisherige Anwendungen und Vergleiche (SBB, ASTRA, Proske & Sarokhan, China)
+   - Risiko, Versagenswahrscheinlichkeit, Einsturzhäufigkeit, Einsturzwahrscheinlichkeit
+   - Einsturzursachen aus Einsturzdatenbanken (Taricska, IABSE)
+   - Konzept der Korrekturfaktoren (Proske et al. 2020), Übersicht K_1–K_13 ohne Zahlenwerte
+   - Zustands- und Alterungsmodell in KUBA (H1, H2)
+   - Bisherige Anwendungen und Vergleiche (SBB, ASTRA, Proske & Sarokhan)
 3. **Datengrundlagen**
    - ASTRA/KUBA-Datenbank
    - National Bridge Inventory (Aufbau, Erfassungsumfang, Codierung, Record Types)

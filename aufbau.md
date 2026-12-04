@@ -33,6 +33,7 @@ Die Kapitel 9 bis 15 nummeriert die Vorlage `typst/vorlage/bfh.typ` automatisch;
 6. **Sensitivitätsanalyse**
    - Definition der Varianten
    - Ergebnisse und Robustheit der Aussagen
+   - Zusammenfassung
 7. **Diskussion**
    - Interpretation der Unterschiede
    - Plausibilisierung mit beobachteten Einstürzen

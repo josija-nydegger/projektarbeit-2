@@ -105,9 +105,9 @@
 //  Öffentliche Funktionen für main.typ
 // =============================================================================
 
-/// Management Summary (ohne Nummer, nicht im Inhaltsverzeichnis)
-#let management-summary(body) = {
-  titel-ohne-nummer[Management Summary]
+/// Abstract (ohne Nummer, nicht im Inhaltsverzeichnis)
+#let abstract(body) = {
+  titel-ohne-nummer[Abstract]
   body
 }
 

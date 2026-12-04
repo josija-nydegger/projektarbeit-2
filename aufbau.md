@@ -2,7 +2,7 @@
 
 > Untersuchungsgegenstand: **Einsturzwahrscheinlichkeit** amerikanischer Strassenbrücken (NBI) im Vergleich mit Schweizer Brücken (ASTRA). Das finanzielle Risiko (Schadenskosten) ist nicht Teil der Arbeit.
 
-Ohne Nummer vor Kapitel 1: Management Summary, Inhaltsverzeichnis.
+Ohne Nummer vor Kapitel 1: Abstract, Inhaltsverzeichnis.
 Die Kapitel 9 bis 15 nummeriert die Vorlage `typst/vorlage/bfh.typ` automatisch; fehlt ein Verzeichnis, rücken die folgenden Nummern nach.
 
 1. **Einleitung**

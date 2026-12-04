@@ -14,8 +14,8 @@
   glossar: glossar-eintraege,
 )
 
-#management-summary[
-  #include "kapitel/00-management-summary.typ"
+#abstract[
+  #include "kapitel/00-abstract.typ"
 ]
 
 #inhaltsverzeichnis()

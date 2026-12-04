@@ -14,7 +14,8 @@ Common columns (one row per bridge):
     k9_gruppe       group of the material (K_9), missing if unknown (A08)
     spannweite_m    governing span before the 25 m default (A06, A30)
 
-Missing values stay missing here. The KUBA defaults are applied in the factor step.
+Missing values stay missing here. The KUBA defaults are applied in the factor step
+(except in the variant without penalties, A42).
 """
 
 from pathlib import Path
@@ -81,6 +82,18 @@ def _unknown_type_variant(groups: pd.Series, variante: Variante) -> pd.Series:
     return groups.mask(unknown, variante.unbekannter_typ_als)
 
 
+def _most_frequent_variant(values: pd.Series, variante: Variante, merkmal: str) -> pd.Series:
+    """A42: if the variant names this input, missing values get its most frequent known value.
+
+    Without the variant they stay missing and get the worst value in the factor
+    step (A03, A05, A08). The rule is the same for ASTRA and NBI; only the most
+    frequent value is taken from each data set itself.
+    """
+    if merkmal not in variante.fehlend_haeufigste_klasse:
+        return values
+    return values.fillna(values.value_counts().idxmax())
+
+
 def norm_year(norm_text: pd.Series) -> pd.Series:
     """Norm year from the KUBA text, as BridgeRisks.getNormYear().
 
@@ -103,7 +116,8 @@ def map_astra(astra: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFra
     year = astra["baujahr"].astype("float64")
     mapped["baujahr"] = year.mask(year == UNKNOWN_YEAR)
     condition = astra["zustandsklasse"].astype("float64")
-    mapped["zustandsklasse"] = condition.mask(condition.isin(ASTRA_UNKNOWN_CONDITION))
+    mapped["zustandsklasse"] = _most_frequent_variant(
+        condition.mask(condition.isin(ASTRA_UNKNOWN_CONDITION)), variante, "zustand")
 
     # K_3: the static system is part of the KUBA type code (only beams, A04).
     mapped["tragsystem"] = _map_codes(
@@ -113,15 +127,17 @@ def map_astra(astra: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFra
     function = astra["funktion"]
     if variante.k6_kuba_reihenfolge:
         function = astra["funktionen_alle"].str.split("; ").str[0]
-    mapped["k6_gruppe"] = _map_codes(
-        function, read_mapping("ueberfuehrung_astra.csv", "kuba_funktion", "k6_gruppe"))
+    mapped["k6_gruppe"] = _most_frequent_variant(_map_codes(
+        function, read_mapping("ueberfuehrung_astra.csv", "kuba_funktion", "k6_gruppe")),
+        variante, "k6")
 
     k8_groups = _map_codes(
         astra["typ_code"], read_mapping("brueckentyp_astra.csv", "kuba_typ_code", "k8_gruppe"))
     mapped["k8_gruppe"] = _unknown_type_variant(k8_groups, variante)
     material = _map_codes(
         astra["bauart_code"], read_mapping("baustoff_astra.csv", "kuba_bauart_code", "k9_gruppe"))
-    mapped["k9_gruppe"] = _steel_variant(material, variante)
+    mapped["k9_gruppe"] = _most_frequent_variant(
+        _steel_variant(material, variante), variante, "k9")
 
     mapped["spannweite_m"] = first_valid_span(
         astra["groesste_spannweite_m"], astra["spannweite_m"], astra["laenge_m"])
@@ -157,7 +173,8 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
     # A19: lowest rating of deck, superstructure, substructure and culvert;
     # variant: superstructure rating 059 only.
     rating = nbi["SUPERSTRUCTURE_COND_059"] if variante.zustand_nur_ueberbau else nbi["LOWEST_RATING"]
-    mapped["zustandsklasse"] = nbi_condition_class(rating)
+    mapped["zustandsklasse"] = _most_frequent_variant(
+        nbi_condition_class(rating), variante, "zustand")
 
     # K_8 in the base case; K_3 always follows the base case groups (A28).
     k8_base = _unknown_type_variant(_map_codes(
@@ -184,8 +201,9 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
         beam_groups = [group for group in BEAM_GROUPS if group != TEE_BEAM_GROUP]
     mapped["tragsystem"] = system.where(k8_base.isin(beam_groups))
 
-    mapped["k6_gruppe"] = _map_codes(
-        nbi["SERVICE_UND_042B"], read_mapping("ueberfuehrung_nbi.csv", "nbi_042b", "k6_gruppe"))
+    mapped["k6_gruppe"] = _most_frequent_variant(_map_codes(
+        nbi["SERVICE_UND_042B"], read_mapping("ueberfuehrung_nbi.csv", "nbi_042b", "k6_gruppe")),
+        variante, "k6")
 
     if variante.k8_taricska:
         mapped["k8_gruppe"] = _unknown_type_variant(_map_codes(
@@ -196,7 +214,8 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
 
     material = _map_codes(
         nbi["STRUCTURE_KIND_043A"], read_mapping("baustoff_nbi.csv", "nbi_043a", "k9_gruppe"))
-    mapped["k9_gruppe"] = _steel_variant(material, variante)
+    mapped["k9_gruppe"] = _most_frequent_variant(
+        _steel_variant(material, variante), variante, "k9")
 
     # K_7: largest span 048, then total length 049 (A30); 0 counts as missing.
     mapped["spannweite_m"] = first_valid_span(

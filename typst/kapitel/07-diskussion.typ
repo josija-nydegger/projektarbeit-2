@@ -8,6 +8,7 @@
 // TODO: Vermutung Betreuer (Mail 09.11.): NBI wegen Stahl, statischer Bestimmtheit, Überführung und Zustand deutlich schlechter. Bestätigt für K_3 (1.80), K_9 (1.50), K_8 (1.10); Überführung und K_1 fallen dagegen bei ASTRA ungünstiger aus.
 // TODO: Zustand wirkt kaum: In P_f·K_4 = 0.7·H1 + 0.3·H2 dominiert H2 (rund 5·10^-5) gegenüber H1 (10^-6 bis 3·10^-5); schlechterer Zustand im NBI (H1 1.19-fach) wird durch das etwas tiefere Alter (H2 0.88-fach) mehr als ausgeglichen. Ist diese Gewichtung so gewollt? (Betreuer fragen)
 // TODO: Robustheit: Anteil ab 10^-3 in allen Varianten höher, Median-Verhältnis kehrt sich in der ungünstigen Kombination um (Kap. 6).
+// TODO: Ohne Strafwerte für fehlende Angaben steigt das Median-Verhältnis auf 3.50 (A42, @sec:sens-strafwerte): Basisfall vorsichtig, Unterschied in der Datenqualität (ASTRA lückenhaft, NBI fast vollständig) als Grenze des Vergleichs diskutieren.
 
 == Plausibilisierung mit beobachteten Einstürzen
 

@@ -1,6 +1,6 @@
 # Sensitivitätsanalyse: Übersicht
 
-Rechenjahr 2026. Jede Variante ändert genau eine Annahme gegenüber dem Basisfall, die Kombinationen mehrere (A40).
+Rechenjahr 2026. Jede Variante ändert genau eine Annahme gegenüber dem Basisfall, die Kombinationen mehrere (A40). Die Varianten `ohne_strafwerte_nur_*` zerlegen die Variante ohne Strafwerte nach der fehlenden Angabe (A42).
 VB: 95 %-Vertrauensbereich aus dem Bootstrap (nur statistische Unsicherheit der Daten).
 Absolute Werte gelten als überhöht und sind relativ zu interpretieren (CLAUDE.md); deshalb sind die Mediane zusätzlich auf den Basisfall bzw. auf ASTRA normiert.
 Einzelheiten pro Variante in den Dateien `<variante>.md`.
@@ -21,5 +21,9 @@ Einzelheiten pro Variante in den Dateien `<variante>.md`.
 | [unbekannt_als_plattenbalken](unbekannt_als_plattenbalken.md) | A38 | 1.461e-04 | 1.000 | 64 | 9.908e-05 | 1.000 | 0 | 1.47 (1.28–1.90) | 1.97 (1.82–2.14) |
 | [unbekannt_als_platte](unbekannt_als_platte.md) | A38 | 1.461e-04 | 1.000 | 64 | 9.908e-05 | 1.000 | 0 | 1.47 (1.29–1.88) | 1.97 (1.82–2.14) |
 | [mit_durchlaessen](mit_durchlaessen.md) | A12, A36 | 1.745e-04 | 1.194 | – | 9.908e-05 | 1.000 | 0 | 1.76 (1.53–2.26) | 1.58 (1.46–1.73) |
+| [ohne_strafwerte](ohne_strafwerte.md) | A42 | 1.461e-04 | 1.000 | 572 | 4.180e-05 | 0.422 | 3 567 | 3.50 (2.80–3.92) | 5.57 (4.87–6.46) |
+| [ohne_strafwerte_nur_k6](ohne_strafwerte_nur_k6.md) | A42 (Zerlegung) | 1.461e-04 | 1.000 | 0 | 5.935e-05 | 0.599 | 3 439 | 2.46 (2.13–2.72) | 2.67 (2.43–2.95) |
+| [ohne_strafwerte_nur_k9](ohne_strafwerte_nur_k9.md) | A42 (Zerlegung) | 1.461e-04 | 1.000 | 0 | 7.336e-05 | 0.740 | 459 | 1.99 (1.60–2.33) | 3.11 (2.82–3.49) |
+| [ohne_strafwerte_nur_zustand](ohne_strafwerte_nur_zustand.md) | A42 (Zerlegung) | 1.461e-04 | 1.000 | 572 | 8.240e-05 | 0.832 | 201 | 1.77 (1.45–1.95) | 2.06 (1.91–2.25) |
 | [kombiniert_unguenstig](kombiniert_unguenstig.md) | A40 (A19, A21, A25, A26, A39) | 7.462e-05 | 0.511 | 335 720 | 1.140e-04 | 1.151 | 2 114 | 0.65 (0.63–0.74) | 1.46 (1.35–1.58) |
 | [kombiniert_unguenstig_ohne_taricska](kombiniert_unguenstig_ohne_taricska.md) | A40 (A19, A21, A25, A39) | 1.007e-04 | 0.689 | 286 447 | 1.140e-04 | 1.151 | 2 114 | 0.88 (0.86–1.00) | 1.58 (1.47–1.71) |

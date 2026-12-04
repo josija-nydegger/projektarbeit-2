@@ -1,0 +1,16 @@
+{
+  "variante": "ohne_strafwerte",
+  "geaenderte_schalter": {
+    "fehlend_haeufigste_klasse": [
+      "k6",
+      "k9",
+      "zustand"
+    ]
+  },
+  "rechenjahr": 2026,
+  "erstellt": "2026-12-04T21:02:32",
+  "bruecken_astra": 4336,
+  "bruecken_nbi": 476122,
+  "median_pc_astra": 4.1795732159999995e-05,
+  "median_pc_nbi": 0.00014612156319033
+}

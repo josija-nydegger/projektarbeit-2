@@ -33,11 +33,12 @@ import pandas as pd
 
 from src.berechnung import RESULTS_DIR
 from src.regression_astra import PROJECT_ROOT
-from src.varianten import BASISFALL, KOMBINATIONEN, VARIANTEN, Variante, changed_switches
+from src.varianten import (BASISFALL, KOMBINATIONEN, VARIANTEN, ZERLEGUNG_OHNE_STRAFWERTE,
+                           Variante, changed_switches)
 
 OUTPUT_DIR = PROJECT_ROOT / "results" / "sensitivitaet"
 DATA_SETS = {"astra": "ASTRA", "nbi": "NBI"}
-ALL_VARIANTS = VARIANTEN + KOMBINATIONEN
+ALL_VARIANTS = VARIANTEN + ZERLEGUNG_OHNE_STRAFWERTE + KOMBINATIONEN
 
 # High collapse probabilities: the two highest decade classes, where the data sets
 # differ most (as in Proske & Sarokhan 2026, Fig. 2).
@@ -127,6 +128,30 @@ BESCHREIBUNG = {
         "geaendert": "NBI mit den Durchlässen (`043B` = 19, `data/processed/nbi_2024_alle.parquet`). Ihr Brückentyp gilt als unbekannt (K_8 = 0.4, A36); K_3 gilt nicht (kein Balken); alle übrigen Faktoren wie bei den anderen Brücken.",
         "basisfall": "Durchlässe sind ausgeschlossen (A12), weil ASTRA keinen Typ „Durchlass“ kennt.",
         "betroffen": "nur NBI; die Variante hat mehr Brücken, deshalb wird die Anzahl geänderter Brücken nicht angegeben.",
+    },
+    "ohne_strafwerte": {
+        "annahme": "A42",
+        "geaendert": "Keine Strafwerte für fehlende Angaben: Unbekannte Überführung (K_6), unbekannter Baustoff (K_9) und unbekannte Zustandsklasse (H1; ASTRA leer, 9, 91; NBI Note N oder leer) erhalten die häufigste bekannte Klasse desselben Datensatzes. ASTRA: Verkehr (K_6 = 5), Beton (K_9 = 1), Zustandsklasse 2; NBI: Gewässer (K_6 = 8.7, also unverändert), Zustandsklasse 2. Fehlendes Baujahr (H2, K_1), fehlende Spannweite (25 m, A06) und unbekannter Brückentyp (A38) bleiben wie im Basisfall; „Andere Bauart“ bzw. `043A` = 0 gilt als bekannte Angabe und bleibt bei 6.67.",
+        "basisfall": "Fehlende Angaben erhalten wie in KUBA den ungünstigsten Wert: K_6 = 8.7 (A05), K_9 = 6.67 (A08), H1 = 3e-5 (A03, A20).",
+        "betroffen": "vor allem ASTRA (3 439 Brücken ohne „Überquert“, 459 ohne Baustoff, 201 ohne gültige Zustandsklasse); im NBI nur die 572 Brücken ohne Zustandsnote.",
+    },
+    "ohne_strafwerte_nur_k6": {
+        "annahme": "A42 (Zerlegung)",
+        "geaendert": "Wie `ohne_strafwerte`, aber nur für die Überführung: unbekannte Überführung erhält die häufigste bekannte Klasse (ASTRA Verkehr, K_6 = 5; NBI Gewässer, unverändert). Baustoff und Zustand wie im Basisfall.",
+        "basisfall": "Unbekannte Überführung → K_6 = 8.7 (A05).",
+        "betroffen": "nur ASTRA (3 439 Brücken ohne „Überquert“).",
+    },
+    "ohne_strafwerte_nur_k9": {
+        "annahme": "A42 (Zerlegung)",
+        "geaendert": "Wie `ohne_strafwerte`, aber nur für den Baustoff: unbekannter Baustoff erhält die häufigste bekannte Klasse (Beton, K_9 = 1). Überführung und Zustand wie im Basisfall.",
+        "basisfall": "Unbekannter Baustoff → K_9 = 6.67 (A08).",
+        "betroffen": "nur ASTRA (459 Brücken ohne Baustoff); im NBI fehlt der Baustoff nie.",
+    },
+    "ohne_strafwerte_nur_zustand": {
+        "annahme": "A42 (Zerlegung)",
+        "geaendert": "Wie `ohne_strafwerte`, aber nur für den Zustand: unbekannte Zustandsklasse erhält die häufigste bekannte Klasse (Zustandsklasse 2, H1 = 1e-6). Überführung und Baustoff wie im Basisfall.",
+        "basisfall": "Unbekannte Zustandsklasse → H1 = 3e-5 (A03, A20).",
+        "betroffen": "ASTRA (201 Brücken ohne gültige Zustandsklasse) und NBI (572 Brücken ohne Zustandsnote).",
     },
     "kombiniert_unguenstig": {
         "annahme": "A40 (A19, A21, A25, A26, A39)",
@@ -303,7 +328,8 @@ def overview_markdown(figures: pd.DataFrame, rechenjahr: int) -> str:
         "# Sensitivitätsanalyse: Übersicht",
         "",
         f"Rechenjahr {rechenjahr}. Jede Variante ändert genau eine Annahme gegenüber dem Basisfall, "
-        "die Kombinationen mehrere (A40).",
+        "die Kombinationen mehrere (A40). Die Varianten `ohne_strafwerte_nur_*` zerlegen die "
+        "Variante ohne Strafwerte nach der fehlenden Angabe (A42).",
         "VB: 95 %-Vertrauensbereich aus dem Bootstrap (nur statistische Unsicherheit der Daten).",
         "Absolute Werte gelten als überhöht und sind relativ zu interpretieren (CLAUDE.md); "
         "deshalb sind die Mediane zusätzlich auf den Basisfall bzw. auf ASTRA normiert.",

@@ -64,8 +64,9 @@ Brücken mit gleicher Einsturzwahrscheinlichkeit erhalten ihren mittleren Rang.
 ) <fig:rangliste-stabilitaet>
 
 Die Brücken mit den höchsten Einsturzwahrscheinlichkeiten behalten ihren Rang am besten.
-Bei den 20 % der Brücken mit den höchsten Werten im Basisfall beträgt die Spannweite der Ränge im Median 2.0 % der Brückenanzahl im #gls("nbi") und 0.9 % bei ASTRA.
-Im mittleren Fünftel sind es 8.8 % bzw. 3.6 %.
-Für ASTRA ändern nur drei Varianten die Rangliste, die Streuung beruht also auf weniger Variationen als beim #gls("nbi").
+Bei den 20 % der Brücken mit den höchsten Werten im Basisfall beträgt die Spannweite der Ränge im Median 2.0 % der Brückenanzahl im #gls("nbi") und 4.9 % bei ASTRA.
+Im mittleren Fünftel sind es 8.8 % bzw. 14.4 %.
+Für ASTRA ändern nur vier Varianten die Rangliste.
+Die Streuung stammt dort vor allem aus der Variante ohne Strafwerte, die 3 567 der 4 336 Schweizer Brücken betrifft (@sec:sens-strafwerte).
 Die diagonalen Bänder in der Darstellung des #gls("nbi") entstehen vermutlich durch grosse Gruppen von Brücken mit gleicher Einsturzwahrscheinlichkeit, die gemeinsam den Rang wechseln.
 // TODO: Diskutieren, dass im NBI auch das unterste Fünftel stärker schwankt (Median 9.5 %) als im Paper beschrieben.

@@ -86,6 +86,11 @@ LABELS = {
     "unbekannt_als_plattenbalken": "Unbekannt als Plattenbalken (A38)",
     "unbekannt_als_platte": "Unbekannt als Platte (A38)",
     "mit_durchlaessen": "mit Durchlässen (A12, A36)",
+    "ohne_strafwerte": "ohne Strafwerte (A42)",
+    # Decomposition of A42: only in the key figures, not in the figures.
+    "ohne_strafwerte_nur_k6": "ohne Strafwert K$_6$ (A42)",
+    "ohne_strafwerte_nur_k9": "ohne Strafwert K$_9$ (A42)",
+    "ohne_strafwerte_nur_zustand": "ohne Strafwert Zustand (A42)",
     "kombiniert_unguenstig": "Kombination ungünstig (A40)",
     "kombiniert_unguenstig_ohne_taricska": "Kombination ohne Taricska (A40)",
 }
@@ -195,7 +200,7 @@ def plot_normalised_medians(figures: pd.DataFrame) -> None:
     for value, position in zip(ratio[order], y):
         right.text(value, position, f"  {value:.2f}", color=INK, fontsize=7, va="center")
     right.set_xlabel("Median NBI / Median ASTRA", color=INK)
-    right.set_xlim(0.8, 2.8)
+    right.set_xlim(0.8, 4.2)
 
     left.set_yticks(y, [LABELS[name] for name in order])
     left.set_ylim(-0.7, len(order) - 0.1)
@@ -238,9 +243,11 @@ TORNADO_ROWS = {
                                "unbekannt_als_platte"],
 }
 # Variants that only change ASTRA; they belong in the NBI / ASTRA tornado only.
+# A42 also changes 572 NBI bridges (condition), but not the NBI median.
 ASTRA_ONLY_ROWS = {
     "K$_1$ ASTRA nur Baujahr (A21)": ["k1_nur_baujahr"],
     "K$_6$ ASTRA KUBA-Reihenfolge (A31)": ["k6_kuba_reihenfolge"],
+    "ohne Strafwerte für fehlende Angaben (A42)": ["ohne_strafwerte"],
 }
 # Variants without effect on the median (fewer than 120 bridges change); they are
 # named in the text of the report instead of taking a row in the NBI / ASTRA tornado.
@@ -349,7 +356,7 @@ def plot_tornado_ratio(figures: pd.DataFrame) -> None:
     base = ratio[BASISFALL.name]
     draw_tornado(ratio, base, rows, INK,
                  f"Median NBI / Median ASTRA (logarithmisch), Basisfall {base:.2f}",
-                 [0.5, 0.75, 1, 1.5, 2, 3], "verhaeltnis_tornado",
+                 [0.5, 0.75, 1, 1.5, 2, 3, 4], "verhaeltnis_tornado",
                  intervals=intervals,
                  base_interval=tuple(intervals.loc[BASISFALL.name, ["von", "bis"]]),
                  combinations=COMBINATION_ROWS)

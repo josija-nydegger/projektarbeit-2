@@ -102,9 +102,12 @@ def test_variant_names_unique_and_one_switch_each():
         assert len(changed_switches(variante)) == (0 if variante == BASISFALL else 1)
     # every variant except the base case has a description for its Markdown file
     from src.sensitivitaet import BESCHREIBUNG
-    from src.varianten import KOMBINATIONEN
+    from src.varianten import KOMBINATIONEN, ZERLEGUNG_OHNE_STRAFWERTE
     combination_names = [variante.name for variante in KOMBINATIONEN]
-    assert set(BESCHREIBUNG) == (set(names) | set(combination_names)) - {BASISFALL.name}
+    decomposition_names = [variante.name for variante in ZERLEGUNG_OHNE_STRAFWERTE]
+    assert set(BESCHREIBUNG) == (set(names) | set(combination_names)
+                                 | set(decomposition_names)) - {BASISFALL.name}
+    assert not set(decomposition_names) & (set(names) | set(combination_names))
     # A40: combinations change several assumptions and do not reuse a variant name.
     assert not set(combination_names) & set(names)
     for variante in KOMBINATIONEN:
@@ -253,3 +256,43 @@ def test_nbi_with_culverts():
     assert (result.loc[culvert, "k8"] == 0.4).all()
     assert result.loc[culvert, "k3"].isna().all()
     assert result["pc"].notna().all()
+
+
+def test_variant_without_penalties(nbi, nbi_base):
+    # A42: missing crossing, material and condition get the most frequent known
+    # class of the same data set instead of the worst value; nothing else changes.
+    from src.berechnung import load_astra
+    from src.mapping import map_astra
+    variant = Variante("ohne_strafwerte", fehlend_haeufigste_klasse=("k6", "k9", "zustand"))
+    astra = load_astra()
+    base = compute_pc(map_astra(astra, BASISFALL))
+    result = compute_pc(map_astra(astra, variant))
+    assert _changed_factors(result, base) == {"k6", "k9", "pf_k4"}
+    # ASTRA: unknown crossing -> traffic (5), unknown material -> concrete (1),
+    # unknown condition -> class 2 (H1 = 1e-6).
+    assert set(result.loc[base["k6_gruppe"].isna(), "k6"]) == {5.0}
+    assert set(result.loc[base["k9_gruppe"].isna(), "k9"]) == {1.0}
+    assert set(result.loc[base["zustandsklasse"].isna(), "h1"]) == {1e-6}
+    assert result[["k6_gruppe", "k9_gruppe", "zustandsklasse"]].notna().all().all()
+    # NBI: only the condition changes; the most frequent crossing is water, so the
+    # 26 bridges without 042B keep 8.7.
+    nbi_result = compute_pc(map_nbi(nbi, variant))
+    assert _changed_factors(nbi_result, nbi_base) == {"pf_k4"}
+    assert set(nbi_result.loc[nbi_base["zustandsklasse"].isna(), "h1"]) == {1e-6}
+    assert (nbi_result["h1"] != nbi_base["h1"]).sum() == 572
+
+
+def test_decomposition_without_penalties_changes_one_input_each():
+    # A42 decomposition: each part replaces only one missing input.
+    from src.berechnung import load_astra
+    from src.mapping import map_astra
+    from src.varianten import ZERLEGUNG_OHNE_STRAFWERTE
+    astra = load_astra()
+    base = compute_pc(map_astra(astra, BASISFALL))
+    expected = {"ohne_strafwerte_nur_k6": {"k6"}, "ohne_strafwerte_nur_k9": {"k9"},
+                "ohne_strafwerte_nur_zustand": {"pf_k4"}}
+    for variante in ZERLEGUNG_OHNE_STRAFWERTE:
+        assert len(changed_switches(variante)) == 1
+        result = compute_pc(map_astra(astra, variante))
+        assert _changed_factors(result, base) == expected[variante.name]
+

@@ -41,6 +41,11 @@ class Variante:
     unbekannter_typ_als: str | None = None
     # A12, A36: culverts included; their bridge type counts as unknown (0.4).
     mit_durchlaessen: bool = False
+    # A42: no penalty for missing values. For the inputs named here, an unknown
+    # value gets the most frequent known value of the same data set instead of the
+    # worst value: "k6" crossing (A05), "k9" material (A08), "zustand" condition
+    # class for H1 (A03, A20). Empty: worst value as in KUBA.
+    fehlend_haeufigste_klasse: tuple[str, ...] = ()
 
 
 def changed_switches(variante: Variante) -> dict:
@@ -67,6 +72,15 @@ VARIANTEN = [
     Variante("unbekannt_als_plattenbalken", unbekannter_typ_als="Plattenbalken"),
     Variante("unbekannt_als_platte", unbekannter_typ_als="Platte"),
     Variante("mit_durchlaessen", mit_durchlaessen=True),
+    Variante("ohne_strafwerte", fehlend_haeufigste_klasse=("k6", "k9", "zustand")),
+]
+
+# Decomposition of the variant without penalties (A42): one input at a time, to
+# show which missing value matters most. Only key figures, no figures or ranks.
+ZERLEGUNG_OHNE_STRAFWERTE = [
+    Variante("ohne_strafwerte_nur_k6", fehlend_haeufigste_klasse=("k6",)),
+    Variante("ohne_strafwerte_nur_k9", fehlend_haeufigste_klasse=("k9",)),
+    Variante("ohne_strafwerte_nur_zustand", fehlend_haeufigste_klasse=("zustand",)),
 ]
 
 # Combinations of several switches (A40). Unfavourable for the main finding: every

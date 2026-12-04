@@ -433,9 +433,10 @@ Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst.
 Die 140 450 Stahlträgerbrücken (`043A` = 3, 4 und `043B` = 02) werden deshalb als Stahl gerechnet, auch wenn ein Teil davon vermutlich als Verbundträger wirkt (A33).
 In KUBA erhalten Verbundbrücken den Wert 1.
 
-== Annahmen bei fehlenden Daten
+== Annahmen bei fehlenden Daten <sec:fehlende-daten>
 
 Die Werte bei fehlenden Angaben sind für alle Faktoren in @tab:faktoruebersicht im Anhang zusammengestellt.
+Wie stark diese Werte das Ergebnis beeinflussen, wird in @sec:sens-strafwerte mit einer Variante ohne Strafwerte geprüft.
 
 // TODO: KUBA-Defaults (A02–A08), Sonderwerte wie Baujahr 0 oder Umbaujahr 9999.
 // TODO: Fehlen Normjahr und Baujahr, gilt K_1 = 9 (A02); der KUBA-Code ergibt 0.5 (A35, @sec:kuba-referenz).

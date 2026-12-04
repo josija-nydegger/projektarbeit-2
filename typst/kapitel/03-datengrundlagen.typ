@@ -172,6 +172,7 @@ Weil sich der Faktor um das Siebzigfache unterscheidet, ist dieser Unterschied f
 Fehlende Angaben betreffen fast nur den ASTRA-Datensatz.
 Weil KUBA dafür meist den ungünstigsten Wert einsetzt, erhöhen sie die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken.
 Beim Vergleich der Ergebnisse ist das zu berücksichtigen.
+Wie stark dieser Einfluss ist, zeigt die Variante ohne Strafwerte in @sec:sens-strafwerte.
 
 #figure(
   table(

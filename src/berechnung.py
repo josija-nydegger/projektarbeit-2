@@ -22,7 +22,8 @@ from src.prepare_astra import ASTRA_FILE
 from src.prepare_nbi import PROCESSED_DIR
 from src.regression_astra import (
     PROJECT_ROOT, load_reference, unexplained, vergleich_mit_referenz)
-from src.varianten import BASISFALL, KOMBINATIONEN, VARIANTEN, Variante, changed_switches
+from src.varianten import (BASISFALL, KOMBINATIONEN, VARIANTEN, ZERLEGUNG_OHNE_STRAFWERTE,
+                           Variante, changed_switches)
 
 NBI_FILE = PROCESSED_DIR / "nbi_2024.parquet"   # base case without culverts (A12)
 NBI_FILE_WITH_CULVERTS = PROCESSED_DIR / "nbi_2024_alle.parquet"   # variant with culverts
@@ -66,14 +67,16 @@ def compute_variant(astra: pd.DataFrame, nbi: pd.DataFrame, variante: Variante,
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--alle-varianten", action="store_true",
-                        help="also compute all variants and combinations from src/varianten.py")
+                        help="also compute all variants, the decomposition of A42 and the "
+                             "combinations from src/varianten.py")
     args = parser.parse_args()
 
     rechenjahr = datetime.now().year   # A01
     astra, nbi = load_astra(), load_nbi()
     nbi_with_culverts = None
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    for variante in (VARIANTEN + KOMBINATIONEN if args.alle_varianten else [BASISFALL]):
+    all_variants = VARIANTEN + ZERLEGUNG_OHNE_STRAFWERTE + KOMBINATIONEN
+    for variante in (all_variants if args.alle_varianten else [BASISFALL]):
         nbi_data = nbi
         if variante.mit_durchlaessen:
             if nbi_with_culverts is None:

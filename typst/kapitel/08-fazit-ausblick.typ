@@ -74,4 +74,3 @@ Für eine Risikobetrachtung müssten zusätzlich die Folgen eines Einsturzes erf
 Schliesslich liesse sich der Vergleich auf weitere Länder ausdehnen.
 Naheliegend ist der in der Themeneingabe vorgesehene Vergleich mit deutschen Strassenbrücken (A14), denkbar sind auch Österreich oder Japan.
 Die in dieser Arbeit erstellten Zuordnungstabellen und die Pipeline lassen sich dafür als Ausgangspunkt verwenden.
-// TODO: Prüfen, ob Bundesstaaten als Unterauswahl doch noch ausgewertet werden (Kap. 5, @sec:unterauswahlen); sonst so lassen.

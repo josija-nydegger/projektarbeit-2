@@ -176,7 +176,7 @@
 - [ ] Bericht schreiben (siehe `aufbau.md`)
 - [ ] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken, verschoben auf Sonntag, 6.12.2026 abends (Angebot Betreuer 28.10.)
 - [ ] Bericht abgeben: Freitag, 11.12.2026
-- [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2926 statt
+- [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2 und 4.2) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
 - [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`), dabei SVG statt PNG und Schrift Lucida Sans
 - [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang

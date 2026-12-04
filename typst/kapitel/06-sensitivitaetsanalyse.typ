@@ -150,6 +150,7 @@ Der Grund ist die Verteilung mit mehreren Gipfeln (@sec:gipfel): Rund um den Med
 Im #gls("nbi") liegt der Wert beim 50. Perzentil bei 1.46·10#super[−4], beim 51. Perzentil bereits bei rund 2.0·10#super[−4] pro Jahr.
 Wechseln wenige Brücken von unterhalb auf oberhalb des Medians, springt der Median deshalb auf einen deutlich anderen Wert.
 Bei ASTRA ist dieser Effekt noch stärker, weil die 4~336 Brücken nur 807 verschiedene Werte annehmen; das erklärt auch den breiten Vertrauensbereich des Basisfalls.
+// Zahlen: kennwerte.csv, Basisfall, Spalten median_pc, pc_perzentil_51 und verschiedene_pc.
 
 In allen einzelnen Varianten bleibt der Median des #gls("nbi") über jenem von ASTRA; nur bei den Brückentypen nach Taricska schliesst der Vertrauensbereich den Wert 1 ein (0.89 bis 1.30).
 In den Kombinationen kehrt sich das Verhältnis dagegen um.

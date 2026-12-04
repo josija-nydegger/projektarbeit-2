@@ -24,3 +24,13 @@ def test_bootstrap_interval_contains_estimate_and_is_reproducible():
     share_ratio = (nbi >= 1e-3).mean() / (astra >= 1e-3).mean()
     assert first["median_nbi_zu_astra_vb_von"] <= median_ratio <= first["median_nbi_zu_astra_vb_bis"]
     assert first["anteil_nbi_zu_astra_vb_von"] <= share_ratio <= first["anteil_nbi_zu_astra_vb_bis"]
+
+
+def test_key_figures_around_median():
+    # Number of different values and percentiles around the median (chapter 6).
+    from src.sensitivitaet import OUTPUT_DIR
+    figures = pd.read_csv(OUTPUT_DIR / "kennwerte.csv")
+    for _, row in figures.iterrows():
+        assert row["pc_perzentil_49"] <= row["median_pc"] <= row["pc_perzentil_51"]
+        assert 1 <= row["verschiedene_pc"] <= row["bruecken"]
+

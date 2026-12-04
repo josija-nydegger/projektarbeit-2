@@ -9,7 +9,9 @@ Writes to results/sensitivitaet/:
                       different P_c, median and mean P_c, median relative to the
                       base case, share of bridges with P_c >= 1e-3, and the ratios
                       NBI / ASTRA of the median and of that share, each with a
-                      95 % bootstrap confidence interval
+                      95 % bootstrap confidence interval; also the number of
+                      different P_c values and P_c at the 49th and 51st percentile,
+                      which show how far apart the values around the median lie
     histogramm.csv    share of bridges per decade class of P_c (for the plots)
     uebersicht.md     table of all variants
     <variante>.md     one file per variant: what changed compared with the base case
@@ -230,6 +232,11 @@ def key_figures(variante: Variante, base: dict[str, pd.Series]) -> tuple[list[di
             "mittel_pc": pc.mean(),
             "median_zu_basisfall": pc.median() / base[key].median(),
             "anteil_ab_1e-3": (pc >= HIGH_PC).mean(),
+            # How far apart the values around the median lie: with few different
+            # values and large gaps, a small shift of bridges makes the median jump.
+            "verschiedene_pc": pc.nunique(),
+            "pc_perzentil_49": pc.quantile(0.49),
+            "pc_perzentil_51": pc.quantile(0.51),
         })
     ratios = {
         "median_nbi_zu_astra": pcs["nbi"].median() / pcs["astra"].median(),

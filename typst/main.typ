@@ -8,8 +8,8 @@
 
 #show: bfh-arbeit.with(
   titel: [Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken],
-  autor: "Vorname Nachname",
-  fusszeile: [Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken, Version 1.0, 22.09.2026],
+  autor: "Josija Nydegger",
+  fusszeile: [Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken, Entwurf, 06.12.2026],
   erste-seitenzahl: 2,             // Titelseite (PDF) ist Seite 1
   glossar: glossar-eintraege,
 )

@@ -185,10 +185,11 @@ Durch meine Unterschrift erkläre ich, dass
 
   = KI-Hilfsmittelverzeichnis
 
+  // TODO: Vor der Schlussabgabe aus ki-log.md befüllen.
   #table(
     columns: (1fr, 1fr, 1fr),
     table.header([Hilfsmittel], [Verwendungszweck], [Betroffene Stellen der Arbeit]),
-    [], [], [],
+    table.cell(colspan: 3)[Folgt in der Schlussversion.],
   )
 ]
 

@@ -7,8 +7,8 @@ K_6,Wasser,8.7,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()","ASTRA
 K_6,Überquert anderes,5,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()",Im Dokument als „Unbekannt“ bezeichnet; bekannte Angabe ohne passende Kategorie
 K_6,Natur/Leitungen,1,"Quelldokument Tab. 3.25; BridgeRisks.getOverpassFactor()","ASTRA: Überquert Natur, Leitungen; im NBI keine Entsprechung"
 K_6,Fehlend,8.7,"Quelldokument S. 45; BridgeRisks.getOverpassFactor()",Keine Angabe → ungünstigster Wert (A05)
-K_8,Platte,0.5,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()",ASTRA: Plattenbrücke (im Dokument „Plattenbalken“)
-K_8,Plattenbalken,0.5,Quelldokument Tab. 3.27 (Zeile Plattenbalken = Tee Beam bei Taricska Abb. 3-12),Nur NBI Tee Beam (A32); K_3 gilt
+K_8,Platte,0.5,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()",ASTRA: Plattenbrücke; in Tab. 3.27 unter dem Brückentyp „Plattenbalken“ aufgeführt
+K_8,Plattenbalken,0.5,Quelldokument Tab. 3.27 (Zeile Plattenbalken = Tee Beam bei Taricska Abb. 3-12),"Nur NBI Tee Beam (A32); gleiche Zeile und gleicher Wert wie Platte, aber K_3 gilt"
 K_8,Balken,1,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Brücke mit Einfeld-, Durchlauf-, Gerberträger"
 K_8,Bogen,2,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Bogentragwerk, Stabbogen, Viadukt, Gewölbe, Rahmen-/Bogenbrücken"
 K_8,Rahmen,0.5,"Quelldokument Tab. 3.27; BridgeRisks.getBridgeTypeFactor()","ASTRA: Rahmentragwerk, Sprengwerk"

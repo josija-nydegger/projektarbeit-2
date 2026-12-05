@@ -316,9 +316,7 @@ Die Faktorwerte stammen aus dem KUBA-Code und dem Quelldokument @proskeASTRABeri
 Für das Alter (H2), K#sub[1] und K#sub[7] braucht es keine Zuordnungstabelle, weil diese Faktoren direkt aus Jahreszahlen und Längen berechnet werden.
 Ein automatischer Test (`tests/test_mappings.py`) prüft, dass jeder Code, der in den Daten vorkommt, zugeordnet ist und jede Gruppe einen Faktorwert hat.
 Die Tabellen in den folgenden Abschnitten enthalten alle Codes, die im Basisfall vorkommen, mit der Anzahl betroffener NBI-Brücken.
-Die Begründung jeder einzelnen Zuordnung steht in den Dateien in `mappings/`; eine Übersicht aller Faktoren mit Klassen, Werten und Ersatzwerten gibt @tab:faktoruebersicht im Anhang.
-
-// TODO (Student): Falls die vollständigen CSV-Tabellen in den Anhang kommen (Abschnitt „Mapping-Tabellen“), hier mit Label darauf verweisen.
+Die Begründung jeder einzelnen Zuordnung steht in den Dateien in `mappings/` und in den vollständigen Zuordnungstabellen im Anhang (@sec:mapping-tabellen); eine Übersicht aller Faktoren mit Klassen, Werten und Ersatzwerten gibt @tab:faktoruebersicht.
 
 === Zustand und Alter (H1, H2)
 

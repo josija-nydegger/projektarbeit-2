@@ -117,6 +117,21 @@
   outline(title: none, depth: 5)
 }
 
+/// Anhang: lange Tabellen dürfen über mehrere Seiten laufen
+/// (die Kopfzeile wird auf jeder Seite wiederholt).
+/// Verwendung am Anfang des Anhangs: #show: anhang
+#let anhang(body) = {
+  show figure.where(kind: table): set block(breakable: true)
+  body
+}
+
+/// Kurze Tabelle im Anhang trotzdem auf einer Seite halten.
+/// Verwendung: #ohne-umbruch[#figure(...)]
+#let ohne-umbruch(body) = {
+  show figure: set block(breakable: false)
+  body
+}
+
 /// Abbildungs-, Tabellenverzeichnis, Glossar und Literaturverzeichnis –
 /// wie in der Vorlage als nummerierte Kapitel gemeinsam auf einer Seite.
 /// Leere Verzeichnisse werden automatisch weggelassen.

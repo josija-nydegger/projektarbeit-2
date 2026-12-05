@@ -1,9 +1,9 @@
 nbi_043a,bezeichnung_nbi,k9_gruppe,begruendung,annahme
 1,Concrete,Beton,Gleiche Bauart wie ASTRA „Betonkonstruktion“/„Stahlbetonkonstruktion“,
 2,Concrete continuous,Beton,Wie Code 1; Durchlaufwirkung geht nur in K_3 ein,A28
-3,Steel,Stahl,Gleiche Bauart wie ASTRA „Stahlkonstruktion“; Verbundträger sind im NBI nicht getrennt erfasst und fallen hierunter,A25
+3,Steel,Stahl,Gleiche Bauart wie ASTRA „Stahlkonstruktion“; Verbundträger sind im NBI nicht getrennt erfasst und fallen hierunter,"A25, A33"
 4,Steel continuous,Stahl,Wie Code 3; Durchlaufwirkung geht nur in K_3 ein,A25
-5,Prestressed concrete,Beton,Spannbeton ist in KUBA Beton (1125); vorgespannter Beton im NBI inkl. nachträglich vorgespannt,
+5,Prestressed concrete,Beton,Spannbeton ist in KUBA Beton (ASTRA-Bauart „Spannbetonkonstruktion“ mit Code 1125); vorgespannter Beton im NBI inkl. nachträglich vorgespannt,
 6,Prestressed concrete continuous,Beton,Wie Code 5; Durchlaufwirkung geht nur in K_3 ein,
 7,Wood or Timber,Holz/Mauerwerk,Gleiche Bauart wie ASTRA „Holzkonstruktion“,
 8,Masonry,Holz/Mauerwerk,Gleiche Bauart wie ASTRA „Mauerwerk“,

@@ -80,7 +80,9 @@ Die Regel für mehrere Überführungen wurde mit dem Betreuer neu festgelegt und
   caption: [Abweichungen zwischen Programmcode von #gls("kuba") und ASTRA-Bericht und gewählte Regel im Basisfall],
 ) <tab:abweichungen-kuba>
 
-Die Abweichungen bei K#sub[7] und K#sub[6] betreffen fast nur das #gls("nbi"), weil im ASTRA-Datensatz keine Spannweite 0 vorkommt und nur 24 Brücken mehrere Überführungen mit einem Gewässer haben.
+Die Abweichung bei K#sub[7] betrifft nur das #gls("nbi") (430 Brücken), weil im ASTRA-Datensatz keine Spannweite 0 vorkommt.
+Die Abweichung bei K#sub[6] betrifft dagegen nur ASTRA: 35 Brücken haben mehrere „Überquert“-Einträge, und bei 24 davon steht ein anderer Eintrag vor dem Gewässer.
+Im #gls("nbi") ist jede Kombination als ein einziger Code erfasst; dieselbe Regel gilt dort über die Zuordnung (A29).
 Der Wert für Stahl wird in der Sensitivitätsanalyse als Variante geprüft (@sec:sensitivitaet[Kapitel]).
 
 Das Alter jeder Brücke wird wie in #gls("kuba") aus dem aktuellen Kalenderjahr und dem Baujahr berechnet (A01).

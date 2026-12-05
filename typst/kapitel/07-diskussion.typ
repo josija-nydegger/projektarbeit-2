@@ -29,7 +29,7 @@ H2 hängt vom Alter ab und beträgt bei einem Alter von 41 bis 50 Jahren 5.1·10
 Für eine Brücke in diesem Alter macht der Altersanteil 0.3·H2 damit rund 1.5·10#super[−5] aus, der Zustandsanteil 0.7·H1 in den Klassen 1 bis 4 nur 0.7·10#super[−6] bis 7·10#super[−6].
 Erst in Klasse 5 sind beide Anteile ähnlich gross.
 Der schlechtere Zustand der amerikanischen Brücken erhöht H1 im geometrischen Mittel um den Faktor 1.19, das etwas tiefere Alter (Median 48 gegenüber 51 Jahren) senkt H2 um den Faktor 0.88.
-Weil H2 stärker gewichtet ist, überwiegt der Alterseffekt.
+Obwohl H2 mit 0.3 schwächer gewichtet ist als H1 mit 0.7, überwiegt der Alterseffekt, weil der Altersanteil 0.3·H2 meist deutlich grösser ist als der Zustandsanteil 0.7·H1.
 // TODO: Mit dem Betreuer klären, ob diese Gewichtung von Zustand und Alter so gewollt ist.
 
 Die Auswertungen in @sec:ergebnisse[Kapitel] zeigen, dass der Unterschied zwischen den Ländern vor allem aus der Zusammensetzung der Bestände entsteht.
@@ -129,7 +129,7 @@ Auch die Durchlaufwirkung ist im #gls("nbi") nur für Beton, Spannbeton und Stah
 
 Der Zustand beruht in beiden Ländern auf Inspektionen, aber mit unterschiedlichen Skalen.
 Die amerikanischen Noten werden nach einer Umrechnungstabelle des Betreuers in Schweizer Zustandsklassen übertragen (A18).
-Diese Umrechnung ist eine Annahme; wegen der geringen Gewichtung des Zustands (@sec:interpretation) wirkt sie sich aber nur wenig aus.
+Diese Umrechnung ist eine Annahme; wegen des geringen Einflusses des Zustands auf den Grundwert (@sec:interpretation) wirkt sie sich aber nur wenig aus.
 Auch die Variante, die nur die Note des Überbaus verwendet, ändert das Verhältnis der Mediane kaum (1.44 statt 1.47).
 
 Die Durchlässe sind im Basisfall ausgeschlossen, weil ASTRA keinen entsprechenden Typ führt (A12).

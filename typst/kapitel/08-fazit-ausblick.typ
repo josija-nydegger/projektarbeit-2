@@ -27,7 +27,7 @@ Der Unterschied zeigt sich vor allem bei den hohen Werten: 23.3 % der amerikanis
 Massgebend sind die statische Bestimmtheit und der Baustoff, weil der amerikanische Bestand weniger Durchlaufträger und sehr viel mehr Stahlbrücken enthält.
 Innerhalb desselben Baustoffs liegen die beiden Länder nahe beieinander.
 Der Unterschied entsteht damit vor allem aus der Zusammensetzung der Bestände, insbesondere aus den alten, statisch bestimmten Stahl- und Holzbrücken im #gls("nbi") (@sec:interpretation).
-Der deutlich schlechtere Zustand der amerikanischen Brücken wirkt sich dagegen kaum aus, weil das Alter im Zustands- und Alterungsmodell stärker gewichtet ist als der Zustand.
+Der deutlich schlechtere Zustand der amerikanischen Brücken wirkt sich dagegen kaum aus, weil der Altersanteil im Zustands- und Alterungsmodell trotz der kleineren Gewichtung (0.3 gegenüber 0.7) meist deutlich grösser ist als der Zustandsanteil.
 
 *Robustheit und Plausibilität.*
 Dass im #gls("nbi") mehr Brücken eine hohe Einsturzwahrscheinlichkeit ab 10#super[−3] pro Jahr haben, gilt in allen Varianten der Sensitivitätsanalyse, mit einem Verhältnis von mindestens 1.46 (@sec:sens-zusammenfassung).

@@ -182,7 +182,7 @@ Massgebend ist das Alter seit dem Baujahr; Instandsetzungen werden programmtechn
 
 @fig:grundwert zeigt den Grundwert nach @eq:grundwert in Abhängigkeit vom Alter für die verschiedenen Zustandsklassen.
 Er liegt zwischen rund 1.0~·~10#super[−6] für neue Brücken in gutem Zustand und 5.2~·~10#super[−5] für über 90-jährige Brücken der Zustandsklasse 5, also in einem Bereich von etwa dem Faktor 50.
-Obwohl das Alter nur mit 0.3 gewichtet wird, prägt es den Grundwert bei älteren Brücken stärker als der Zustand, weil H#sub[2] einen grösseren Wertebereich hat als H#sub[1].
+Obwohl das Alter nur mit 0.3 gewichtet wird, prägt es den Grundwert bei älteren Brücken stärker als der Zustand, weil H#sub[2] deutlich grössere Werte annimmt als H#sub[1] (bis 1.019~·~10#super[−4] gegenüber höchstens 3.0~·~10#super[−5]).
 So erreicht eine über 90-jährige Brücke in Zustandsklasse 1 mit 3.1~·~10#super[−5] einen höheren Grundwert als eine neue Brücke in Zustandsklasse 5 mit 2.1~·~10#super[−5].
 Mit zunehmendem Alter nähern sich die Kurven der Zustandsklassen 1 bis 3 einander an.
 

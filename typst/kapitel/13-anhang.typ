@@ -228,7 +228,7 @@ K#sub[3] gilt nur für Balken und Plattenbalken, und als durchlaufend codierte B
 
 == Annahmen <sec:annahmen>
 
-@tab:anhang-annahmen enthält alle fachlichen und technischen Annahmen der Berechnung mit ihren Kennungen (A01–A42), Begründungen, Status und Sensitivitätsvarianten gemäss `annahmen.md`.
+@tab:anhang-annahmen enthält alle fachlichen und technischen Annahmen der Berechnung mit ihren Kennungen (A01–A43), Begründungen, Status und Sensitivitätsvarianten gemäss `annahmen.md`.
 Die Annahmen A01–A09, A16 und A17 übernehmen Festlegungen aus #gls("kuba") und gelten für beide Datensätze gleich.
 Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Übertragung auf das #gls("nbi"), für Abweichungen vom KUBA-Code und für die Sensitivitätsanalyse.
 
@@ -281,6 +281,7 @@ Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Üb
       [A40], [Sensitivität], [Ungünstige Kombination: Zustand nur Überbau (A19), K#sub[1]-Grenzen −5 Jahre (A39), K#sub[8] nach Taricska (A26), ASTRA-K#sub[1] nur Baujahr (A21) und Stahl 3.67 (A25) gleichzeitig; zusätzlich ohne die einseitige Variante nach Taricska.], [Kritische Durchsicht der Sensitivitätsanalyse; Entscheid Student], [entschieden (09.11.2026); Sensitivität: Kombination],
       [A41], [P#sub[f]·K#sub[4] Alter (H#sub[2])], [Zweite Stufe von H#sub[2] (2.112·10#super[−6]) bis Alter 2 Jahre wie im KUBA-Code, nicht bis 3 Jahre wie in Tab. 3.24 des Quelldokuments (ursprünglich 2.5 Jahre, auf 3 gerundet). Betroffen sind nur Brücken mit Alter genau 3 Jahre.], [Quelldokument S. 44–45, Tab. 3.24; Code: `BridgeRisks.`#sym.zws`__getCondition`#sym.zws`FactorH2()`; Klassengrenzen: `mappings/klassengrenzen.csv`], [entschieden (26.11.2026)],
       [A42], [Sensitivität], [Variante ohne Strafwerte (`ohne_strafwerte`): Unbekannte Überführung (K#sub[6]), unbekannter Baustoff (K#sub[9]) und unbekannte Zustandsklasse (H#sub[1]) erhalten die häufigste bekannte Klasse desselben Datensatzes (ASTRA: Verkehr, Beton, Klasse 2; #gls("nbi"): Gewässer, Klasse 2). Zusätzlich Zerlegung nach Einzelangabe.], [Frage des Betreuers (E-Mail Dezember 2026); Entscheid Student], [entschieden (04.12.2026), Bestätigung Betreuer ausstehend; Sensitivität: Variante],
+      [A43], [Datensatz NBI], [Bauwerke mit `BRIDGE_LEN_IND_112` = `N` (Mindestlänge 6.1 m nach NBIS nicht erfüllt) oder ohne Angabe bleiben im Datensatz wie alle übrigen Datensätze mit Record Type 1: im Basisfall 71 mit `N` und 28 ohne Angabe (mit Durchlässen 163 und 28).], [Coding Guide S. 73; im #gls("nbi") als Brücken geführt; das Feld wird für P#sub[c] nicht benötigt], [entschieden (06.12.2026)],
     )
   },
   caption: [Annahmen der Berechnung für ASTRA und #gls("nbi") (`annahmen.md`)],

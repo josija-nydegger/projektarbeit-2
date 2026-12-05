@@ -63,7 +63,19 @@ Eine Datenzeile entspricht nicht immer einer Brücke.
 Das Feld `RECORD_TYPE_005A` unterscheidet die Brücke selbst (Record Type 1) von Zeilen, die einen unter der Brücke verlaufenden Verkehrsweg beschreiben (Record Types 2 und A bis Z) @federalhighwayadministrationRecordingCodingGuide1995.
 Ohne Filter würden Brücken mit mehreren unterführten Verkehrswegen mehrfach gezählt.
 
-// TODO: Erfassungsumfang (Mindestlänge 20 ft, BRIDGE_LEN_IND_112) und Codierung weiter beschreiben.
+Das #gls("nbi") dient den US-Bundesstaaten und Bundesbehörden zur Erfüllung der Meldepflichten gemäss den National Bridge Inspection Standards (NBIS, 23 CFR 650.3) @federalhighwayadministrationRecordingCodingGuide1995[S. vi, viii].
+Als Brücke gilt darin jedes Verkehrsbauwerk mit einer lichten Öffnung von mehr als 20 ft (6.1 m) entlang der Strassenachse, einschliesslich mehrzelliger Rahmendurchlässe und eng liegender Rohrgruppen @federalhighwayadministrationRecordingCodingGuide1995[S. viii, 73].
+Das Feld `BRIDGE_LEN_IND_112` gibt an, ob ein Bauwerk diese Mindestlänge erfüllt (`Y` oder `N`) @federalhighwayadministrationRecordingCodingGuide1995[S. 73].
+Im Datensatz 2024 erfüllen fast alle Bauwerke das Kriterium: Von den 623~904 Datensätzen mit Record Type 1 sind 623~713 mit `Y`, 163 mit `N` und 28 ohne Angabe erfasst; im Basisfall ohne Durchlässe (476~122 Brücken) sind es 71 mit `N` und 28 ohne Angabe.
+Diese 99 Bauwerke bleiben wie alle übrigen Datensätze mit Record Type 1 im Basisfall (A43).
+Anders als der ASTRA-Auszug beschränkt sich das #gls("nbi") nicht auf ein einzelnes übergeordnetes Netz, sondern umfasst öffentliche Strassenbrücken aller Verwaltungsebenen.
+Zudem kennt der ASTRA-Auszug keine Mindestlänge: 362 der 4~057 ASTRA-Brücken mit Längenangabe sind höchstens 6.1 m lang und wären damit im #gls("nbi") in der Regel nicht als Brücke erfasst.
+Dieser Vergleich ist nur ungefähr, weil das #gls("nbi") die Öffnung zwischen den Widerlagern misst, die ASTRA-Daten dagegen die Länge des Bauwerks.
+
+Der Coding Guide legt für alle nummerierten Datenfelder (Items) feste Codes, Wertebereiche und metrische Einheiten fest; einzelne Behörden können intern eigene Schemata führen, müssen ihre Daten für die Meldung an die #gls("fhwa") aber in dieses Format übersetzen @federalhighwayadministrationRecordingCodingGuide1995[S. vi–vii].
+Für die Berechnung der Einsturzwahrscheinlichkeit sind vor allem die codierten Angaben zu Baustoff und Durchlaufwirkung (`STRUCTURE_KIND_043A`), Brückentyp (`STRUCTURE_TYPE_043B`), überquertem Hindernis (`SERVICE_UND_042B`), die getrennt bewerteten Bauteil-Zustandsnoten von 0 bis 9 (`DECK_COND_058`, `SUPERSTRUCTURE_COND_059`, `SUBSTRUCTURE_COND_060`, `CULVERT_COND_062`) und die Längenangaben (`MAX_SPAN_LEN_MT_048`, `STRUCTURE_LEN_MT_049`) massgebend.
+Die tiefste der Zustandsnoten liegt in der Datei der #gls("fhwa") zusätzlich als abgeleitetes Feld `LOWEST_RATING` vor; dieses Feld ist kein Item des Coding Guide.
+Die Auswahl der 23 verwendeten Spalten und die Bereinigung der Rohdatei beschreibt @sec:aufbereitung, die Zuordnung der Codes zu den Kategorien von #gls("kuba") @sec:mapping.
 
 == Gegenüberstellung der Bestände <sec:datensichtung>
 

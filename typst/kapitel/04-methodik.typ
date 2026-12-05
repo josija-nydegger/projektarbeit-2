@@ -638,9 +638,9 @@ Gemessen wurde mit dem Skript `src/laufzeit.py` als Median aus fünf Wiederholun
     [ASTRA-Excel-Datei einlesen (einmalig)], [4 336], [1.8 s],
     [ASTRA: Zuordnung, Faktoren und P#sub[c]], [4 336], [0.07 s],
     [NBI: Zuordnung, Faktoren und P#sub[c]], [476 122], [0.9 s],
-    [Basisfall und vier Varianten für beide Datensätze, mit Speichern und Vergleich mit #gls("kuba")], [480 458], [7.6 s],
+    [Basisfall und die vier damals umgesetzten Varianten für beide Datensätze, mit Speichern und Vergleich mit #gls("kuba")], [480 458], [7.6 s],
   ),
-  caption: [Rechenzeit der Berechnung, Median aus fünf Wiederholungen (`results/laufzeit/laufzeit.csv`)],
+  caption: [Rechenzeit der Berechnung, Median aus fünf Wiederholungen; Messung vom 29.10.2026 mit den damals umgesetzten Varianten Stahl 3.67, K#sub[8] nach Taricska, K#sub[6]-Reihenfolge und Tee Beam ohne K#sub[3] (`results/laufzeit/laufzeit.csv`)],
 ) <tab:laufzeit>
 
 Die Berechnung aller Faktoren und der Einsturzwahrscheinlichkeit dauert damit rund 2 µs pro NBI-Brücke.

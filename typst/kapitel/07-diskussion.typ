@@ -9,7 +9,7 @@
 
 == Interpretation der Unterschiede <sec:interpretation>
 
-Im Basisfall ist die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken je nach Kennwert 1.47- bis 3.1-mal so hoch wie jene der Schweizer Brücken (@tab:kennwerte-pc).
+Im Basisfall ist die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken je nach Kennwert 1.47- bis 3.14-mal so hoch wie jene der Schweizer Brücken (@tab:kennwerte-pc).
 Der Unterschied ist nicht über die ganze Verteilung gleich gross.
 In den mittleren Klassen sind die Anteile beider Datensätze ähnlich, deutlich verschieden sind sie erst ab 10#super[−3] pro Jahr: Dort liegen 23.3 % der amerikanischen und 11.8 % der Schweizer Brücken (@fig:histogramm-basisfall).
 Der Median, der von diesen hohen Werten kaum beeinflusst wird, zeigt deshalb den kleinsten Unterschied, der Mittelwert, der von ihnen bestimmt wird, den grössten.

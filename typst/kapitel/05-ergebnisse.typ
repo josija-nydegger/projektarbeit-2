@@ -10,7 +10,7 @@
 
 Dieses Kapitel zeigt die Ergebnisse des Basisfalls, also der Rechnung mit allen Annahmen, wie sie in @sec:methodik[Kapitel] festgelegt sind.
 Zuerst werden die amerikanischen Brücken für sich beschrieben, danach werden die beiden Bestände verglichen und der Unterschied auf die einzelnen Faktoren zurückgeführt.
-Zum Schluss werden die Brücken nach Baustoff, Brückentyp und Alter aufgeteilt, um zu sehen, in welchen Gruppen der Unterschied entsteht.
+Zum Schluss werden die Brücken nach Baustoff, Brückentyp sowie nach den dominierenden Faktoren (Tragsystem und Normgeneration) aufgeteilt, um zu sehen, in welchen Gruppen der Unterschied entsteht.
 Wie robust die Ergebnisse gegenüber den Annahmen sind, wird in @sec:sensitivitaet[Kapitel] untersucht.
 
 Die absoluten Einsturzwahrscheinlichkeiten werden angegeben, sie gelten nach Einschätzung der Autoren der Methode aber als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
@@ -37,7 +37,7 @@ Dasselbe Bild zeigte sich beim Vergleich von #cite(<proskeVergleichEinsturzwahrs
 ) <fig:histogramm-basisfall>
 
 @tab:kennwerte-pc fasst die Kennwerte zusammen.
-Je nach Kennwert ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken 1.47- bis 3.1-mal so hoch wie jene der Schweizer Brücken.
+Je nach Kennwert ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken 1.47- bis 3.14-mal so hoch wie jene der Schweizer Brücken.
 Der Median zeigt den kleinsten Unterschied, weil er von den hohen Werten kaum beeinflusst wird.
 Der Mittelwert zeigt den grössten, weil er gerade von diesen hohen Werten bestimmt wird.
 Das geometrische Mittel liegt dazwischen; es eignet sich für die Zerlegung nach Faktoren in @sec:faktorbeitrag.
@@ -49,7 +49,7 @@ Das geometrische Mittel liegt dazwischen; es eignet sich für die Zerlegung nach
     table.header([Kennwert], [#gls("nbi")], [ASTRA], [NBI / ASTRA (95 %-VB)]),
     [Anzahl Brücken], [476 122], [4 336], [–],
     [Median], [1.46·10#super[−4]], [9.91·10#super[−5]], [1.47 (1.29–1.90)],
-    [Mittelwert], [1.96·10#super[−3]], [6.25·10#super[−4]], [3.1],
+    [Mittelwert], [1.96·10#super[−3]], [6.25·10#super[−4]], [3.14 (2.82–3.47)],
     [Geometrisches Mittel], [1.64·10#super[−4]], [7.83·10#super[−5]], [2.09],
     [Anteil mit P#sub[c] ≥ 10#super[−3]], [23.3 %], [11.8 %], [1.97 (1.82–2.14)],
   ),
@@ -125,9 +125,9 @@ Bei der Überführung (0.96) liegt das am grossen Anteil von ASTRA-Brücken ohne
 Bei K#sub[1] (0.84) liegen 35.1 % der Schweizer Brücken in der Klasse 1967 bis 1972, weil für ASTRA das Jahr der Belastungsnorm verwendet wird; im #gls("nbi") gibt es nur das Baujahr (A21, @sec:mapping).
 Beim Faktor P#sub[f]·K#sub[4] (0.88) sind die amerikanischen Brücken zwar in deutlich schlechterem Zustand, der Zustandsanteil H1 ist im #gls("nbi") 1.19-mal so hoch.
 Der Altersanteil H2 ist aber 0.88-mal so hoch, weil die amerikanischen Brücken im Median etwas jünger sind, und H2 bestimmt den Faktor stärker als H1.
-Warum der Zustand so wenig Gewicht hat, wird in @sec:interpretation diskutiert.
+Warum der Zustand so wenig Einfluss hat, wird in @sec:interpretation diskutiert.
 
-== Auswertung nach Baustoff, Brückentyp und Alter
+== Auswertung nach Baustoff, Brückentyp und Verteilungsstruktur
 
 Die Zerlegung nach Faktoren zeigt, welche Merkmale den Unterschied im Durchschnitt erklären.
 Ob die Brücken eines Landes generell höher liegen oder ob der Unterschied aus der Zusammensetzung der Bestände entsteht, zeigt sie aber nicht.

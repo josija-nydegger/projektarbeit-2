@@ -22,7 +22,7 @@ Die eigentliche Berechnung aller amerikanischen Brücken dauert auf dem verwende
 // Laufzeit: results/laufzeit/laufzeit.csv, NBI-Basisfall map 0.49 s + factors/compute_pc 0.42 s (Messung 29.10.2026, Rechner in laufzeit_meta.json).
 
 *Ländervergleich und Ursachen.*
-Im Basisfall ist die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken im Median 1.47-mal so hoch wie jene der Schweizer Brücken (1.46·10#super[−4] gegenüber 9.91·10#super[−5] pro Jahr), im Mittelwert 3.1-mal.
+Im Basisfall ist die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken im Median 1.47-mal so hoch wie jene der Schweizer Brücken (1.46·10#super[−4] gegenüber 9.91·10#super[−5] pro Jahr), im Mittelwert 3.14-mal.
 Der Unterschied zeigt sich vor allem bei den hohen Werten: 23.3 % der amerikanischen und 11.8 % der Schweizer Brücken haben eine Einsturzwahrscheinlichkeit ab 10#super[−3] pro Jahr.
 Massgebend sind die statische Bestimmtheit und der Baustoff, weil der amerikanische Bestand weniger Durchlaufträger und sehr viel mehr Stahlbrücken enthält.
 Innerhalb desselben Baustoffs liegen die beiden Länder nahe beieinander.

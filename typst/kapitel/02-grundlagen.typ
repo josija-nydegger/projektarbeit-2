@@ -156,7 +156,9 @@ Der Erdbebenfaktor K#sub[13] ist in #gls("kuba") wirksam, wird in dieser Arbeit 
 Wirksam bleiben damit der Grundwert und die sechs Faktoren K#sub[1], K#sub[3], K#sub[6], K#sub[7], K#sub[8] und K#sub[9].
 
 Die Faktorwerte wurden nicht unverändert aus der Literatur übernommen, sondern in Absprache mit dem #gls("astra") angepasst.
-So wurden die Werte für menschliche Fehler (K#sub[1]) um den Faktor 10 reduziert, weil Fehler bei langjährig bestehenden Brücken in der Regel durch Schäden sichtbar würden und nicht zwingend zu Schäden führen @proskeASTRABericht[S. 43].
+So wurden die Werte für menschliche Fehler (K#sub[1]) um den Faktor 10 reduziert @proskeASTRABericht[S. 43].
+Begründet wird dies damit, dass Brücken mit hohen Einsturzwahrscheinlichkeiten meist schon lange bestehen und sich Fehler in dieser Zeit durch Schäden zeigen sollten @proskeASTRABericht[S. 43].
+Zudem führt nicht jeder Fehler zu einem Schaden; ein Fehler kann auch eine Überbemessung zur Folge haben @proskeASTRABericht[S. 43].
 Die aus amerikanischen Daten stammenden Werte für den Brückentyp (K#sub[8]) wurden für die Schweiz gesenkt, indem der Maximalwert von 5 auf 3 reduziert und alle grösseren Werte im Verhältnis 3/5 verkleinert wurden @proskeASTRABericht[S. 46].
 Für den Vergleich mit dem #gls("nbi") ist dies von Bedeutung, weil der Faktorsatz damit bereits auf Schweizer Verhältnisse abgestimmt ist und unverändert auf die amerikanischen Brücken angewendet wird.
 Die Zahlenwerte aller Faktoren und ihre Zuordnung zu den Daten beider Länder folgen in @sec:methodik[Kapitel].

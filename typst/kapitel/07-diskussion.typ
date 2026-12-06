@@ -30,7 +30,7 @@ Für eine Brücke in diesem Alter macht der Altersanteil 0.3·H2 damit rund 1.5�
 Erst in Klasse 5 sind beide Anteile ähnlich gross.
 Der schlechtere Zustand der amerikanischen Brücken erhöht H1 im geometrischen Mittel um den Faktor 1.19, das etwas tiefere Alter (Median 48 gegenüber 51 Jahren) senkt H2 um den Faktor 0.88.
 Obwohl H2 mit 0.3 schwächer gewichtet ist als H1 mit 0.7, überwiegt der Alterseffekt, weil der Altersanteil 0.3·H2 meist deutlich grösser ist als der Zustandsanteil 0.7·H1.
-// TODO: Mit dem Betreuer klären, ob diese Gewichtung von Zustand und Alter so gewollt ist.
+Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt.
 
 Die Auswertungen in @sec:ergebnisse[Kapitel] zeigen, dass der Unterschied zwischen den Ländern vor allem aus der Zusammensetzung der Bestände entsteht.
 Innerhalb desselben Baustoffs liegen die beiden Datensätze nahe beieinander: Bei den Betonbrücken ist der Median des #gls("nbi") 1.26-mal, bei den Stahlbrücken 1.03-mal so hoch wie bei ASTRA (@tab:baustoff).

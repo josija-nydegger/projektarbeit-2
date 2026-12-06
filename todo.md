@@ -2,17 +2,17 @@
 
 > Fokus: **nur Einsturzwahrscheinlichkeit P_c**, kein finanzielles Risiko (keine Schadenskosten, keine Verkehrsdaten).
 >
-> **Termine:** Abgabe Freitag, 11.12.2026 · Abgabe Präsentation Montag, 14.12.2026 · Präsentation Mittwoch, 16.12.2026 · Arbeitsversion an Betreuer am Sonntag, 6.12.2026 abends
+> **Termine:** Abgabe Freitag, 11.12.2026 · Abgabe Präsentation Montag, 14.12.2026 · Präsentation Mittwoch, 16.12.2026 · Arbeitsversion an Betreuer am Sonntag, 6.12.2026 abends · Besprechung mit Betreuer Dienstag, 8.12.2026
 
 ## Offene Punkte aus der Durchsicht des Berichts (06.12.2026)
 
 ### Bis 06.12.2026 (Arbeitsversion an Betreuer)
 
-- [ ] Kap. 1, Abgrenzung: Satz zu K_13 korrigieren („Referenzergebnis … das K_13 berücksichtigt“ → Originalergebnis von KUBA; die Referenz ist ohne K_13)
-- [ ] Kap. 2, K_1: Satz „durch Schäden sichtbar … nicht zwingend zu Schäden führen“ klären (Quelldokument S. 43: Fehler können auch zu Überbemessung führen)
-- [ ] Kap. 1, Ausgangslage: Quelle für „1.5 Millionen Brücken in Europa“ ergänzen oder Satz streichen
+- [x] Kap. 1, Abgrenzung: Satz zu K_13 korrigieren („Referenzergebnis … das K_13 berücksichtigt“ → Originalergebnis von KUBA; die Referenz ist ohne K_13)
+- [x] Kap. 2, K_1: Satz „durch Schäden sichtbar … nicht zwingend zu Schäden führen“ klären (Quelldokument S. 43: Fehler können auch zu Überbemessung führen)
+- [x] Kap. 1, Ausgangslage: Quelle für „1.5 Millionen Brücken in Europa“ ergänzen oder Satz streichen (Proske & Sarokhan 2026, S. 151)
 - [ ] Zotero: englische Titel in Satzschreibung ([1], [5], [6], [7], [8]); optional `ce/papers` klein schützen
-- [ ] Mail an Betreuer mit offenen Fragen: Gewichtung Zustand/Alter, Ersatzregel ohne Strafwerte (A42), ASTRA-Brücken ohne „Überquert“-Eintrag, Rangliste nötig?, A43; Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen
+- [ ] Mail an Betreuer mit offenen Fragen: Rangliste nötig?, A43 (beantwortet bzw. erledigt: Gewichtung Zustand/Alter so gewollt, Ersatzregel A42 bestätigt, „Überquert“ auch dem Betreuer unbekannt); Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen; Entwurf in `mails/2026-12-06-arbeitsversion-betreuer.md`, noch zu senden
 
 ### Bis 11.12.2026 (Abgabe)
 

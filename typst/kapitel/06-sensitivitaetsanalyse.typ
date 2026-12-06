@@ -98,7 +98,7 @@ Fehlende Baujahre und Spannweiten bleiben wie im Basisfall, ebenso unbekannte Br
 Die häufigste Klasse ist ein einfacher Ersatzwert und nicht die wahrscheinlichste Angabe für die einzelne Brücke.
 Die Variante zeigt deshalb vor allem, wie stark die Strafwerte das Ergebnis prägen.
 Um zu sehen, welche fehlende Angabe wie stark wirkt, wird sie zusätzlich in drei Rechnungen zerlegt, die jeweils nur eine der drei Angaben ersetzen; diese Rechnungen zählen nicht als eigene Varianten.
-// TODO: Ersatzregel (häufigste Klasse) vom Betreuer bestätigen lassen (A42).
+Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42).
 
 === Kombinationen
 
@@ -219,7 +219,7 @@ Die Strafwerte erhöhen fast nur die Werte der Schweizer Brücken und verkleiner
 Gleichzeitig zeigt die Variante, wie stark die Ergebnisse von der Vollständigkeit der Daten abhängen.
 Der Vergleich der beiden Bestände ist deshalb zum Teil auch ein Vergleich der Datenqualität.
 Welcher Wert für die 3~439 Schweizer Brücken ohne „Überquert“-Eintrag näher an der Wirklichkeit liegt, lässt sich aus den vorliegenden Daten nicht klären.
-// TODO: Mit dem Betreuer klären, was die ASTRA-Brücken ohne „Überquert“-Eintrag tatsächlich überqueren (in der Mail vom Dezember gefragt).
+Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überqueren.
 
 === Vergleich mit Proske und Sarokhan
 

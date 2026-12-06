@@ -10,7 +10,7 @@
 
 Brücken sind ein zentraler Bestandteil der Verkehrsinfrastruktur und sichern die Leistungsfähigkeit moderner Volkswirtschaften @proskeRiskAssessmentAll2025.
 Weltweit wurde der Bestand an Brücken mit einer Mindestspannweite von 2 m bereits 2018 auf fünf bis sechs Millionen Bauwerke geschätzt @proskeRiskAssessmentAll2025.
-In Europa umfasst der Bestand rund 1.5 Millionen Brücken.
+In Europa umfasst der Bestand rund 1.5 Millionen Brücken @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 151].
 Der überwiegende Teil davon entstand während des Aufbaus des Eisenbahnnetzes und während des Wachstums des Individualverkehrs @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 In stark wachsenden Volkswirtschaften wie China werden weiterhin rund 50 000 Strassenbrücken pro Jahr neu errichtet @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 In den entwickelten Industriestaaten Europas und Nordamerikas hat sich der Schwerpunkt dagegen längst vom Neubau hin zur Erhaltung bestehender Bauwerke verlagert @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
@@ -74,7 +74,8 @@ Für die Altersabhängigkeit wird ausschliesslich das in #gls("kuba") hinterlegt
 Der Robustheitsfaktor K#sub[11] wird in beiden Datensätzen auf 1 gesetzt, da er bereits über die Normgeneration in K#sub[1] abgebildet ist (A09).
 Ebenso wird der Erdbebenfaktor K#sub[13] für beide Länder auf 1 gesetzt (A10).
 Die seismische Gefährdung würde eine räumliche Verschneidung mit unterschiedlichen nationalen Gefährdungskarten erfordern und zählt nicht zu den Kernparametern des Bestandsvergleichs.
-Damit weicht die Rechnung für die ASTRA-Brücken bewusst vom Referenzergebnis aus #gls("kuba") ab, das K#sub[13] berücksichtigt.
+Damit weicht die Rechnung für die ASTRA-Brücken bewusst vom Originalergebnis von #gls("kuba") ab, das K#sub[13] berücksichtigt.
+Das Referenzergebnis für die Verifikation des eigenen Codes wird deshalb ohne K#sub[13] gebildet (@sec:kuba-referenz).
 Das #gls("nbi") enthält kein Normjahr.
 Für den Faktor K#sub[1] werden deshalb die Klassengrenzen der Schweizer Normgenerationen mit dem Baujahr der amerikanischen Brücken verwendet (A21).
 Diese Vereinfachung ist eine wesentliche Einschränkung des Vergleichs; ihr Einfluss wird in der Sensitivitätsanalyse geprüft und in @sec:k1-diskussion diskutiert.

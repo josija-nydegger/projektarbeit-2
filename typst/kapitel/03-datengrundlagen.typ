@@ -88,7 +88,7 @@ Die Auswertung erstellt das Skript `src/datensichtung.py`; es speichert zu jeder
 === Baujahr
 
 #figure(
-  image("../bilder/datensichtung/baujahr.png", width: 100%),
+  image("../bilder/datensichtung/baujahr.svg", width: 100%),
   caption: [Baujahr nach Jahrzehnt, NBI und ASTRA],
 ) <fig:baujahr>
 
@@ -101,7 +101,7 @@ Das ist für $K_1$ wichtig, weil alle Brücken vor 1967 den höchsten Faktor erh
 === Baustoff
 
 #figure(
-  image("../bilder/datensichtung/baustoff.png", width: 100%),
+  image("../bilder/datensichtung/baustoff.svg", width: 100%),
   caption: [Baustoff nach KUBA-Gruppen ($K_9$), NBI und ASTRA],
 ) <fig:baustoff>
 
@@ -115,7 +115,7 @@ Bei 10.6 % der ASTRA-Brücken fehlt der Baustoff; sie erhalten später den ungü
 === Brückentyp
 
 #figure(
-  image("../bilder/datensichtung/brueckentyp.png", width: 100%),
+  image("../bilder/datensichtung/brueckentyp.svg", width: 100%),
   caption: [Brückentyp nach KUBA-Gruppen ($K_8$, Basisfall), NBI und ASTRA],
 ) <fig:brueckentyp>
 
@@ -129,7 +129,7 @@ Plattenbrücken sind im #gls("nbi") mit 17 % rund doppelt so häufig wie bei AST
 === Spannweite
 
 #figure(
-  image("../bilder/datensichtung/spannweite.png", width: 100%),
+  image("../bilder/datensichtung/spannweite.svg", width: 100%),
   caption: [Spannweite für $K_7$ mit den Klassengrenzen 6, 12 und 18 m, NBI und ASTRA],
 ) <fig:spannweite>
 
@@ -139,12 +139,12 @@ Der Einfluss auf die Einsturzwahrscheinlichkeit ist gering, weil $K_7$ nur zwisc
 Bei 430 NBI-Brücken ist die grösste Spannweite 0; für sie wird die Gesamtlänge verwendet (A30).
 Bei 51 ASTRA-Brücken fehlen alle Längenangaben, KUBA nimmt dann 25 m an (A06).
 
-// TODO: Klassenverteilung (bilder/datensichtung/spannweite_klassen.png) nur bei Bedarf zusätzlich zeigen.
+// TODO: Klassenverteilung (bilder/datensichtung/spannweite_klassen.svg) nur bei Bedarf zusätzlich zeigen.
 
 === Zustand
 
 #figure(
-  image("../bilder/datensichtung/zustand.png", width: 100%),
+  image("../bilder/datensichtung/zustand.svg", width: 100%),
   caption: [Zustandsklasse, NBI-Noten nach A18 umgerechnet, NBI und ASTRA],
 ) <fig:zustand>
 
@@ -157,7 +157,7 @@ Bei 4.6 % der ASTRA-Brücken ist die Zustandsklasse unbekannt; sie erhalten den 
 === Überführung
 
 #figure(
-  image("../bilder/datensichtung/ueberfuehrung.png", width: 100%),
+  image("../bilder/datensichtung/ueberfuehrung.svg", width: 100%),
   caption: [Überführung nach KUBA-Gruppen ($K_6$), NBI und ASTRA],
 ) <fig:ueberfuehrung>
 
@@ -169,7 +169,7 @@ Der Faktor wirkt deshalb in beiden Datensätzen ähnlich, bei ASTRA aber überwi
 === Tragsystem
 
 #figure(
-  image("../bilder/datensichtung/tragsystem.png", width: 100%),
+  image("../bilder/datensichtung/tragsystem.svg", width: 100%),
   caption: [Tragsystem für $K_3$, NBI und ASTRA],
 ) <fig:tragsystem>
 

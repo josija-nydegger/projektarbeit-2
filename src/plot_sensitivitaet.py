@@ -22,49 +22,30 @@ Writes PNG and SVG to results/sensitivitaet/abbildungen/:
                                   spread of its ranks (as Fig. 5); NBI as hexbin
     rangliste_stabilitaet.csv     the numbers behind the rank figure, per data set
 
-The PNG files are also copied to typst/bilder/sensitivitaet/ for the report.
+The SVG files are also copied to typst/bilder/sensitivitaet/ for the report.
 
 Only aggregated figures: histograms, dot plot and hexbin. The 4 336 ASTRA bridges
 are shown as single points, the 476 122 NBI bridges only as hexbin (CLAUDE.md).
 """
 
-import shutil
 
-import matplotlib
-
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib import font_manager
-from matplotlib.colors import LinearSegmentedColormap, LogNorm
+from matplotlib.colors import LogNorm
+from matplotlib.ticker import NullLocator
 
 from src.berechnung import RESULTS_DIR
 from src.regression_astra import PROJECT_ROOT
 from src.sensitivitaet import BESCHREIBUNG, OUTPUT_DIR
 from src.varianten import BASISFALL, KOMBINATIONEN, VARIANTEN
+from src.plot_style import (ASTRA, BLUE_RAMP, COLORS, GRID, INK, INK_MUTED, NBI, SHARE_LABEL,
+                            plt, save_figure, style)
 
 FIGURE_DIR = OUTPUT_DIR / "abbildungen"
 # Typst only reads files inside typst/, so the report gets its own copy of the figures.
 REPORT_FIGURES_DIR = PROJECT_ROOT / "typst" / "bilder" / "sensitivitaet"
 
-# Same font as the report (typst/fonts). Lucida Sans has no Unicode minus sign.
-for font_file in (PROJECT_ROOT / "typst" / "fonts").glob("*.TTF"):
-    font_manager.fontManager.addfont(str(font_file))
-plt.rcParams.update({"font.family": "Lucida Sans", "font.size": 9, "axes.unicode_minus": False,
-                     # subscripts (K$_8$) and powers of ten in the same font
-                     "mathtext.fontset": "custom", "mathtext.rm": "Lucida Sans",
-                     "mathtext.it": "Lucida Sans", "mathtext.default": "regular"})
-
-# Same colours as the data review (src/datensichtung.py): categorical slots 1 and 2
-# of the dataviz reference palette, checked for colour-blind separation.
-NBI, ASTRA = "NBI", "ASTRA"
-COLORS = {NBI: "#2a78d6", ASTRA: "#eb6834"}
-INK, INK_MUTED, GRID = "#2b2b29", "#6b6a63", "#e4e3de"
-# Sequential blue ramp (light -> dark) of the same palette for the hexbin counts.
-BLUE_RAMP = LinearSegmentedColormap.from_list(
-    "blau", ["#cde2fb", "#86b6ef", "#3987e5", "#1c5cab", "#0d366b"])
+# Font, colours and saving: src/plot_style.py (same for all report figures).
 
 # Decade classes of P_c shown in every histogram (10^-9 to 10^-1).
 CLASSES = list(range(-9, -1))
@@ -96,20 +77,9 @@ LABELS = {
 }
 
 
-def style(ax: plt.Axes, grid_axis: str = "y") -> None:
-    """Recessive grid and axes, no frame."""
-    ax.grid(axis=grid_axis, color=GRID, linewidth=0.8, zorder=0)
-    for side in ["top", "right", "left"]:
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color(INK_MUTED)
-    ax.tick_params(colors=INK_MUTED, length=0)
-
-
 def save(fig: plt.Figure, name: str) -> None:
-    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURE_DIR / f"{name}.png", dpi=200)
-    fig.savefig(FIGURE_DIR / f"{name}.svg")
-    plt.close(fig)
+    """PNG and SVG in results/, SVG also in typst/bilder/ for the report."""
+    save_figure(fig, FIGURE_DIR / name, REPORT_FIGURES_DIR)
 
 
 def class_shares(histogram: pd.DataFrame, variant: str, data_set: str) -> np.ndarray:
@@ -141,7 +111,7 @@ def plot_base_histogram(histogram: pd.DataFrame, figures: pd.DataFrame) -> None:
     fig, ax = plt.subplots(figsize=(6.3, 3.2))
     draw_histogram(ax, histogram, BASISFALL.name, figures, legend=True)
     ax.set_xlabel("Einsturzwahrscheinlichkeit P$_c$ pro Jahr, Klasse ab (Zehnerpotenz)", color=INK)
-    ax.set_ylabel("Anteil der Brücken [%]", color=INK)
+    ax.set_ylabel(SHARE_LABEL, color=INK)
     fig.tight_layout()
     save(fig, "histogramm_basisfall")
 
@@ -171,7 +141,7 @@ def plot_variant_histograms(histogram: pd.DataFrame, figures: pd.DataFrame) -> N
                frameon=False, labelcolor=INK)
     fig.supxlabel("Einsturzwahrscheinlichkeit P$_c$ pro Jahr, Klasse ab (Zehnerpotenz)",
                   fontsize=8, color=INK)
-    fig.supylabel("Anteil der Brücken [%]", fontsize=8, color=INK)
+    fig.supylabel(SHARE_LABEL, fontsize=8, color=INK)
     fig.tight_layout()
     save(fig, "histogramme_varianten")
 
@@ -306,7 +276,7 @@ def draw_tornado(values: pd.Series, base: float, rows: dict[str, list[str]], col
         ax.axhline(len(combination_items) - 0.2, color=INK_MUTED, linewidth=0.6, zorder=2)
     ax.set_xscale("log")
     ax.set_xticks(ticks, [f"{t:g}" for t in ticks])
-    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.xaxis.set_minor_locator(NullLocator())
     ax.set_xlim(ticks[0], ticks[-1])
     ax.set_yticks([positions[label] for label, _ in all_rows], [label for label, _ in all_rows])
     ax.set_ylim(-0.6, max(positions.values()) + 0.6)
@@ -392,6 +362,11 @@ def plot_difference_histograms(histogram: pd.DataFrame) -> None:
         for side in ["top", "right", "left", "bottom"]:
             ax.spines[side].set_visible(False)
         ax.tick_params(colors=INK_MUTED, length=0, labelsize=7)
+    # Symmetric scale with gridlines every 5 percentage points that covers the largest bar.
+    largest = max(np.abs(differences[name][d]).max() for name in shown for d in (NBI, ASTRA))
+    limit = 5 * np.ceil(largest / 5)
+    axes[0, 0].set_ylim(-limit * 1.05, limit * 1.05)
+    axes[0, 0].set_yticks(np.arange(-limit, limit + 1, 5))
     for ax in list(axes.flat)[len(shown):]:
         ax.set_visible(False)
     for column in range(columns):
@@ -461,11 +436,8 @@ def main() -> None:
                .reset_index())
     summary.to_csv(OUTPUT_DIR / "rangliste_stabilitaet.csv", index=False)
     print(summary.to_string(index=False))
-    REPORT_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    for figure in FIGURE_DIR.glob("*.png"):
-        shutil.copy2(figure, REPORT_FIGURES_DIR / figure.name)
     print(f"Figures in {FIGURE_DIR.relative_to(PROJECT_ROOT)}, "
-          f"copied to {REPORT_FIGURES_DIR.relative_to(PROJECT_ROOT)}")
+          f"SVG copied to {REPORT_FIGURES_DIR.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":

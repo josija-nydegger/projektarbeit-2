@@ -189,7 +189,7 @@ So erreicht eine über 90-jährige Brücke in Zustandsklasse 1 mit 3.1~·~10#sup
 Mit zunehmendem Alter nähern sich die Kurven der Zustandsklassen 1 bis 3 einander an.
 
 #figure(
-  image("../bilder/grundlagen/grundwert_alter_zustand.png", width: 100%),
+  image("../bilder/grundlagen/grundwert_alter_zustand.svg", width: 100%),
   caption: [Grundwert $P_"f" dot K_4 = 0.7 dot H_1 + 0.3 dot H_2$ in Abhängigkeit vom Alter für die Zustandsklassen 1 bis 5, Werte nach @proskeASTRABericht[S. 44–45]],
 ) <fig:grundwert>
 

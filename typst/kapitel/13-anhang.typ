@@ -312,7 +312,7 @@ Berücksichtigt sind die Varianten, die je eine Annahme ändern, ohne die Varian
 Brücken mit gleicher Einsturzwahrscheinlichkeit erhalten ihren mittleren Rang.
 
 #figure(
-  image("../bilder/sensitivitaet/rangliste_stabilitaet.png", width: 100%),
+  image("../bilder/sensitivitaet/rangliste_stabilitaet.svg", width: 100%),
   caption: [Höchster Rang jeder Brücke über alle Varianten und Spannweite ihrer Ränge; Rang 1 ist die höchste Einsturzwahrscheinlichkeit, analog @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Bild 5]],
 ) <fig:rangliste-stabilitaet>
 

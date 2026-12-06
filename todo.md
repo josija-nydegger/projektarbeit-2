@@ -36,7 +36,7 @@
 - [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren
 - [ ] Kleinigkeiten: H3 schon in Kap. 4 erklären; ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten`) verwenden oder entfernen
 - [x] Typografie vereinheitlichen: Formelzeichen im Text als Mathe (z. B. `$P_"c"$`, `$K_1$`, `$H_1$`); Anführungszeichen Schweizer «…»; Tausendertrennzeichen mit `~`
-- [ ] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
+- [x] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
 - [ ] Offene Detail-TODOs schliessen: Kap. 2.5 (Unterschied 4 551 vs. 4 336 ASTRA-Brücken kurz erklären); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen, 705 ASTRA-Brücken mit Baujahr vor Normjahr prüfen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
 - [ ] Formales: Glossar ggf. um weitere verwendete Abkürzungen (`NBIS`, `AASHTO`, `ASCE`, `IABSE`, `SBB`) prüfen, Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
 - [ ] Anhang: „Code und Reproduktion“ und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
@@ -216,7 +216,7 @@
 - [ ] Bericht abgeben: Freitag, 11.12.2026
 - [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2, 4.1, 4.2, 4.4 und 4.5) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
-- [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`), dabei SVG statt PNG und Schrift Lucida Sans
+- [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`); SVG und Lucida Sans erledigt (06.12.), offen: Diagrammformen, Titel in den Abbildungen der Datensichtung weglassen?
 - [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang
 - [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen
 - [ ] Kernergebnisse für mögliche Veröffentlichung aufbereiten

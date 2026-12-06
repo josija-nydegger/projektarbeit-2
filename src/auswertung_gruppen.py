@@ -14,7 +14,7 @@ Writes to results/auswertung_gruppen/:
                                factor (eta squared), per data set
     histogramm_fein.csv        share of bridges per quarter decade of P_c, split into
                                the three peak groups (see PEAK_GROUPS)
-    abbildungen/histogramm_gipfel  figure of histogramm_fein.csv (PNG and SVG); the PNG is
+    abbildungen/histogramm_gipfel  figure of histogramm_fein.csv (PNG and SVG); the SVG is
                                copied to typst/bilder/auswertung/ for the report
 
 Group key figures: number and share of bridges, median, mean and geometric mean of
@@ -30,7 +30,6 @@ variance). The two factors with the largest jumps are K_3 (0.014 or 1, almost tw
 decades) and K_1 (0.5 to 9, about one decade); the peak groups combine them.
 """
 
-import shutil
 import sys
 
 import numpy as np
@@ -38,7 +37,7 @@ import pandas as pd
 
 from src.berechnung import RESULTS_DIR
 from src.faktorvergleich import DATA_SETS, geometric_mean
-from src.plot_sensitivitaet import COLORS, INK_MUTED, plt, style
+from src.plot_style import COLORS, INK, SHARE_LABEL, plt, save_figure, style
 from src.regression_astra import PROJECT_ROOT
 from src.sensitivitaet import HIGH_PC
 from src.varianten import BASISFALL
@@ -167,18 +166,13 @@ def plot_fine_histogram(histogram: pd.DataFrame) -> None:
         ax.set_xticks(range(-8, 0))
         ax.set_xticklabels([f"10$^{{{c}}}$" for c in range(-8, 0)])
         ax.set_xlim(-7.5, -1)
-        ax.set_title(label, color=INK_MUTED, fontsize=9)
-        ax.set_xlabel("Einsturzwahrscheinlichkeit pro Jahr", color=INK_MUTED)
+        ax.set_title(label, loc="left", color=INK, fontsize=9)
+        ax.set_xlabel("Einsturzwahrscheinlichkeit P$_c$ pro Jahr", color=INK)
         style(ax)
         ax.legend(frameon=False, fontsize=7, loc="upper left", bbox_to_anchor=(0, -0.28), ncol=1)
-    axes[0].set_ylabel("Anteil der Brücken in %", color=INK_MUTED)
+    axes[0].set_ylabel(SHARE_LABEL, color=INK)
     fig.tight_layout()
-    FIGURE_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(FIGURE_DIR / "histogramm_gipfel.png", dpi=200, bbox_inches="tight")
-    fig.savefig(FIGURE_DIR / "histogramm_gipfel.svg", bbox_inches="tight")
-    plt.close(fig)
-    REPORT_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    shutil.copy(FIGURE_DIR / "histogramm_gipfel.png", REPORT_FIGURES_DIR / "histogramm_gipfel.png")
+    save_figure(fig, FIGURE_DIR / "histogramm_gipfel", REPORT_FIGURES_DIR, bbox_inches="tight")
 
 
 def main() -> None:

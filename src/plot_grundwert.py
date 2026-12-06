@@ -8,22 +8,15 @@ figure always shows exactly what the pipeline computes. No bridge data is needed
 Run from the project root:
     .venv\\Scripts\\python -m src.plot_grundwert
 
-Writes PNG and SVG to results/grundlagen/ and copies the PNG to typst/bilder/grundlagen/.
+Writes PNG and SVG to results/grundlagen/ and copies the SVG to typst/bilder/grundlagen/.
 """
 
-import shutil
-
-import matplotlib
-
-matplotlib.use("Agg")
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.ticker import FuncFormatter
 
 from src.factors import h1, h2, pf_k4
-from src.plot_sensitivitaet import BLUE_RAMP, INK, style
+from src.plot_style import BLUE_RAMP, INK, plt, save_figure, style
 from src.regression_astra import PROJECT_ROOT
 
 OUTPUT_DIR = PROJECT_ROOT / "results" / "grundlagen"
@@ -61,16 +54,11 @@ def main() -> None:
     ax.set_xlabel("Alter in Jahren", color=INK)
     ax.set_ylabel("Grundwert P$_f$K$_4$ pro Jahr", color=INK)
     style(ax, grid_axis="both")
-    ax.legend(frameon=False, fontsize=8, loc="lower right", title="Zustandsklasse (H1)",
+    ax.legend(frameon=False, fontsize=8, loc="lower right", title="Zustandsklasse (H$_1$)",
               title_fontsize=8)
     fig.tight_layout()
 
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    REPORT_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUTPUT_DIR / "grundwert_alter_zustand.png", dpi=200)
-    fig.savefig(OUTPUT_DIR / "grundwert_alter_zustand.svg")
-    plt.close(fig)
-    shutil.copy(OUTPUT_DIR / "grundwert_alter_zustand.png", REPORT_FIGURES_DIR)
+    save_figure(fig, OUTPUT_DIR / "grundwert_alter_zustand", REPORT_FIGURES_DIR)
 
     # Key values for the text (min and max of the base value).
     best = pf_k4(pd.Series([1e-6]), pd.Series([h2_values.min()]))[0]

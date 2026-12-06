@@ -117,7 +117,7 @@ Dargestellt sind nur die Varianten mit einer Änderung von mindestens 0.5 Prozen
 Die Regel für unbekannte Tragsysteme, die Varianten für unbekannte Brückentypen und die $K_6$-Reihenfolge bei ASTRA ändern die Verteilung weniger und sind nicht dargestellt.
 
 #figure(
-  image("../bilder/sensitivitaet/histogramme_differenz.png", width: 100%),
+  image("../bilder/sensitivitaet/histogramme_differenz.svg", width: 100%),
   caption: [Änderung des Anteils der Brücken pro Klasse der Einsturzwahrscheinlichkeit gegenüber dem Basisfall, NBI und ASTRA, nur Varianten mit sichtbarer Änderung],
 ) <fig:histogramme-differenz>
 
@@ -134,7 +134,7 @@ Die Darstellung als Tornado-Plot lehnt sich an @proskeVergleichEinsturzwahrschei
 Die Achse ist logarithmisch, damit eine Halbierung und eine Verdoppelung gleich lang dargestellt werden.
 
 #figure(
-  image("../bilder/sensitivitaet/verhaeltnis_tornado.png", width: 100%),
+  image("../bilder/sensitivitaet/verhaeltnis_tornado.svg", width: 100%),
   caption: [Median NBI bezogen auf Median ASTRA pro Variante, ausgehend vom Basisfall (1.47), mit 95 %-Vertrauensbereichen (Striche, grau hinterlegt für den Basisfall); Varianten ohne Einfluss auf den Median sind weggelassen; analog @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Tab. 2]],
 ) <fig:verhaeltnis-tornado>
 

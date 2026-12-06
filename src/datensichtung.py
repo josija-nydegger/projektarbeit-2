@@ -13,22 +13,18 @@ Writes to results/datensichtung/:
 - fehlende_werte.csv      missing or unknown values per input, with the KUBA rule applied later
 - verteilung_*.csv        number and share per class and dataset (table view of each figure)
 - brueckentyp_nbi_codes.csv  NBI type codes with their KUBA group
-- *.png                   one bar chart per feature
+- *.png, *.svg            one bar chart per feature
 
-The figures are also copied to typst/bilder/datensichtung/ for the report.
+The SVG figures are also copied to typst/bilder/datensichtung/ for the report.
 """
 
-import shutil
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")  # write files only, no window
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
 from src.nbi_load import PROJECT_ROOT
+from src.plot_style import COLORS, GRID, INK, INK_MUTED, SHARE_LABEL, plt, save_figure
 from src.prepare_astra import ASTRA_FILE
 from src.prepare_nbi import BASE_CASE_FILE
 
@@ -65,12 +61,7 @@ SYSTEM_CLASSES = [CONTINUOUS, SIMPLE, NO_BEAM]
 SPAN_LIMITS = [0, 6, 12, 18, np.inf]
 SPAN_CLASSES = ["< 6 m", "6–12 m", "12–18 m", "≥ 18 m"]
 
-# Chart colours: categorical slots 1 and 2 of the dataviz reference palette,
-# checked for colour-blind separation and contrast on white.
-COLORS = {NBI: "#2a78d6", ASTRA: "#eb6834"}
-INK = "#2b2b29"
-INK_MUTED = "#6b6a63"
-GRID = "#e4e3de"
+# Chart font and colours: src/plot_style.py (same for all report figures).
 
 
 # ----------------------------------------------------------------------------
@@ -288,7 +279,7 @@ def bar_chart(table: pd.DataFrame, title: str, xlabel: str, path: Path, rotate: 
                color=COLORS[dataset], label=f"{dataset} (n = {total:,})".replace(",", " "),
                zorder=3)
     ax.set_xticks(x, classes, rotation=35 if rotate else 0, ha="right" if rotate else "center")
-    ax.set_ylabel("Anteil der Brücken [%]", color=INK)
+    ax.set_ylabel(SHARE_LABEL, color=INK)
     ax.set_xlabel(xlabel, color=INK)
     ax.set_title(title, loc="left", color=INK, fontsize=11)
     ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
@@ -300,8 +291,7 @@ def bar_chart(table: pd.DataFrame, title: str, xlabel: str, path: Path, rotate: 
     ax.set_ylim(0, ax.get_ylim()[1] * 1.25)
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
+    save_figure(fig, path.with_suffix(""), REPORT_FIGURES_DIR)
 
 
 def span_histogram(features: pd.DataFrame, path: Path) -> None:
@@ -321,8 +311,8 @@ def span_histogram(features: pd.DataFrame, path: Path) -> None:
         ax.axvline(limit, color=INK_MUTED, linewidth=0.8, linestyle="--", zorder=2)
         ax.text(limit, top * 0.99, f" {limit} m", color=INK_MUTED, fontsize=8, va="top")
     ax.set_xscale("log")
-    ax.set_xlabel("Spannweite für K₇ [m] (logarithmisch; Werte über 1 000 m im letzten Balken)", color=INK)
-    ax.set_ylabel("Anteil der Brücken [%]", color=INK)
+    ax.set_xlabel("Spannweite für K$_7$ [m] (logarithmisch; Werte über 1 000 m im letzten Balken)", color=INK)
+    ax.set_ylabel(SHARE_LABEL, color=INK)
     ax.set_title("Spannweite", loc="left", color=INK, fontsize=11)
     ax.grid(axis="y", color=GRID, linewidth=0.8, zorder=0)
     for side in ["top", "right", "left"]:
@@ -331,8 +321,7 @@ def span_histogram(features: pd.DataFrame, path: Path) -> None:
     ax.tick_params(colors=INK_MUTED)
     ax.legend(frameon=False, loc="upper right")
     fig.tight_layout()
-    fig.savefig(path)
-    plt.close(fig)
+    save_figure(fig, path.with_suffix(""), REPORT_FIGURES_DIR)
 
 
 # ----------------------------------------------------------------------------
@@ -349,18 +338,18 @@ def main() -> None:
         "baujahr": (distribution(features, "baujahr_klasse", ["vor 1900"] + decades + [NO_DATA]),
                     "Baujahr", "Jahrzehnt des Baujahrs", True),
         "baustoff": (distribution(features, "baustoff", group_order("K_9") + [NO_DATA]),
-                     "Baustoff (KUBA-Gruppen, K₉)", "Baustoff", False),
+                     "Baustoff (KUBA-Gruppen, K$_9$)", "Baustoff", False),
         "brueckentyp": (distribution(features, "brueckentyp",
                                      [g for g in group_order("K_8") if g in set(features["brueckentyp"])] + [NO_DATA]),
-                        "Brückentyp (KUBA-Gruppen, K₈, Basisfall)", "Brückentyp", True),
+                        "Brückentyp (KUBA-Gruppen, K$_8$, Basisfall)", "Brückentyp", True),
         "spannweite_klassen": (distribution(features, "spannweite_klasse", SPAN_CLASSES + [NO_DATA]),
-                               "Spannweite in den Klassen von K₇", "Spannweite", False),
+                               "Spannweite in den Klassen von K$_7$", "Spannweite", False),
         "zustand": (distribution(features, "zustandsklasse", ["1", "2", "3", "4", "5", UNKNOWN_CONDITION]),
                     "Zustandsklasse (NBI umgerechnet, A18)", "Zustandsklasse", False),
         "ueberfuehrung": (distribution(features, "ueberfuehrung", group_order("K_6")),
-                          "Überführung (K₆)", "Was die Brücke überquert", True),
+                          "Überführung (K$_6$)", "Was die Brücke überquert", True),
         "tragsystem": (distribution(features, "tragsystem", SYSTEM_CLASSES),
-                       "Tragsystem (K₃, nur für Balken)", "Tragsystem", False),
+                       "Tragsystem (K$_3$, nur für Balken)", "Tragsystem", False),
     }
     for name, (table, title, xlabel, rotate) in tables.items():
         # Drop classes that are empty in both datasets (e.g. "keine Angabe" for NBI materials).
@@ -373,9 +362,6 @@ def main() -> None:
     missing_values(nbi, astra, features).to_csv(OUTPUT_DIR / "fehlende_werte.csv", index=False)
     nbi_type_codes(nbi).to_csv(OUTPUT_DIR / "brueckentyp_nbi_codes.csv", index=False)
 
-    REPORT_FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-    for figure in OUTPUT_DIR.glob("*.png"):
-        shutil.copy2(figure, REPORT_FIGURES_DIR / figure.name)
 
     print(f"NBI bridges: {len(nbi):,}, ASTRA bridges: {len(astra):,}")
     print(f"Written to {OUTPUT_DIR.relative_to(PROJECT_ROOT)}:")

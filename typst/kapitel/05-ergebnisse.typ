@@ -32,7 +32,7 @@ In den beiden höchsten Klassen ab 10#super[−3] pro Jahr liegen dagegen deutli
 Dasselbe Bild zeigte sich beim Vergleich von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026, wo sich die beiden Betreiber ebenfalls vor allem in den Klassen hoher Einsturzwahrscheinlichkeiten unterschieden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 
 #figure(
-  image("../bilder/sensitivitaet/histogramm_basisfall.png", width: 100%),
+  image("../bilder/sensitivitaet/histogramm_basisfall.svg", width: 100%),
   caption: [Einsturzwahrscheinlichkeit im Basisfall in Klassen von Zehnerpotenzen, NBI und ASTRA, analog @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Bild 2]],
 ) <fig:histogramm-basisfall>
 
@@ -212,7 +212,7 @@ $K_1$ trennt die Brücken vor 1973 (6 oder 9) von den neueren (0.5 bis 4) um etw
 Teilt man die Brücken nach diesen beiden Faktoren in drei Gruppen, liegt jeder Gipfel fast ganz in einer Gruppe.
 
 #figure(
-  image("../bilder/auswertung/histogramm_gipfel.png", width: 100%),
+  image("../bilder/auswertung/histogramm_gipfel.svg", width: 100%),
   caption: [Einsturzwahrscheinlichkeit im Basisfall in Klassen von einer Viertel-Zehnerpotenz, aufgeteilt in Durchlaufträger, übrige Brücken ab 1973 und übrige Brücken vor 1973 (nach $K_1$); Anteile bezogen auf alle Brücken eines Datensatzes],
 ) <fig:histogramm-gipfel>
 

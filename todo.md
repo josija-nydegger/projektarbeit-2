@@ -16,7 +16,7 @@
 
 ### Bis 11.12.2026 (Abgabe)
 
-- [ ] Text in eigenen Worten überarbeiten, Stil von Kap. 1 an die übrigen Kapitel angleichen
+- [ ] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
 - [ ] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben
 - [ ] Wiederholte Zahlen in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
 - [ ] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren

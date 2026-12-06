@@ -15,6 +15,13 @@
 - [ ] Mail an Betreuer mit offenen Fragen: Rangliste nötig?, A43 (beantwortet bzw. erledigt: Gewichtung Zustand/Alter so gewollt, Ersatzregel A42 bestätigt, „Überquert“ auch dem Betreuer unbekannt); Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen; Entwurf in `mails/2026-12-06-arbeitsversion-betreuer.md`, noch zu senden
 - [x] Anhang (`13-anhang.typ`, A42): Status „Bestätigung Betreuer ausstehend“ an Kap. 6 und `annahmen.md` angleichen (dort bereits als bestätigt geführt)
 
+### Besprechung mit Betreuer, Dienstag 08.12.2026
+
+- [ ] Vorgabe zum Abstract klären: zusätzlich ein englisches Abstract nötig? Längenvorgabe? (`00-abstract.typ`)
+- [ ] Empfehlungen an das ASTRA (Kap. 7.4) gemeinsam gewichten: welche sind realistisch?
+- [ ] Falls nicht schon per Mail beantwortet: Rangliste im Anhang behalten oder weglassen?; A43 (NBI-Bauwerke unter der Mindestlänge im Datensatz belassen)
+- [ ] Rückmeldungen zur Arbeitsversion notieren und danach in `meetings/2026-12-08.md` festhalten
+
 ### Bis 11.12.2026 (Abgabe)
 
 - [ ] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
@@ -28,10 +35,10 @@
 - [ ] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren
 - [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren
 - [ ] Kleinigkeiten: H3 schon in Kap. 4 erklären; ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten`) verwenden oder entfernen
-- [ ] Typografie vereinheitlichen: Indizes `H1`/`H2`/`H3` durchgehend tiefstellen (`H#sub[1]` usw., inkl. `@tab:faktoruebersicht`); Anführungszeichen vereinheitlichen (`„…“` statt gemischtem `„..."`); Tausendertrennzeichen mit `~`
+- [ ] Typografie vereinheitlichen: ~~Indizes `H1`/`H2`/`H3` tiefstellen~~ erledigt (alle Formelzeichen im Text als Mathe, z. B. `$P_"c"$`, `$K_1$`, `$H_1$`); Anführungszeichen vereinheitlichen (`„…“` statt gemischtem `„..."`); Tausendertrennzeichen mit `~`
 - [ ] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
 - [ ] Offene Detail-TODOs schliessen: Kap. 2.5 (Unterschied 4 551 vs. 4 336 ASTRA-Brücken kurz erklären); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen, 705 ASTRA-Brücken mit Baujahr vor Normjahr prüfen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
-- [ ] Formales & Meeting 08.12.: Vorgabe zu englischem Abstract / Länge klären (`00-abstract.typ`), ASTRA-Empfehlungen (Kap. 7.4) mit Betreuer gewichten, Glossar ggf. um weitere verwendete Abkürzungen (`NBIS`, `AASHTO`, `ASCE`, `IABSE`, `SBB`) prüfen, Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
+- [ ] Formales: Glossar ggf. um weitere verwendete Abkürzungen (`NBIS`, `AASHTO`, `ASCE`, `IABSE`, `SBB`) prüfen, Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
 - [ ] Anhang: „Code und Reproduktion“ und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
 - [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)
 

@@ -23,13 +23,13 @@ Für die Brücken des #gls("astra") wird das Risiko deshalb als Produkt aus der 
 
 $ R = P_"c" dot S $ <eq:risiko>
 
-Dabei bezeichnet $R$ das jährliche Risiko, P#sub[c] die jährliche Einsturzwahrscheinlichkeit und $S$ die Schadensfolgen, etwa Wiederbeschaffungskosten, Betriebsausfall und Personenschäden.
+Dabei bezeichnet $R$ das jährliche Risiko, $P_"c"$ die jährliche Einsturzwahrscheinlichkeit und $S$ die Schadensfolgen, etwa Wiederbeschaffungskosten, Betriebsausfall und Personenschäden.
 Diese Arbeit behandelt ausschliesslich den ersten Faktor in @eq:risiko.
 Die Schadensseite ist nicht Gegenstand der Untersuchung (@sec:einleitung[Kapitel]).
 
 === Versagenswahrscheinlichkeit
 
-Die Sicherheit von Tragwerken wird in der probabilistischen Bemessung über die Versagenswahrscheinlichkeit P#sub[f] oder ein gleichwertiges Ersatzmass, den Sicherheitsindex $beta$, beschrieben @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 129].
+Die Sicherheit von Tragwerken wird in der probabilistischen Bemessung über die Versagenswahrscheinlichkeit $P_"f"$ oder ein gleichwertiges Ersatzmass, den Sicherheitsindex $beta$, beschrieben @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 129].
 Die Eingangsgrössen wie Einwirkungen und Widerstände werden dabei als Zufallsvariablen $bold(X)$ mit einer gemeinsamen Wahrscheinlichkeitsdichte $f_bold(X)$ aufgefasst.
 Eine Grenzzustandsfunktion $g(bold(X))$ teilt diese Dichte in einen sicheren und einen versagenden Bereich @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 129].
 Im einfachsten Fall ist dies die Differenz aus Widerstand $R_"W"$ und Einwirkung $E$, also $g = R_"W" - E$.
@@ -84,8 +84,8 @@ Die Einsturzhäufigkeit allein ist dagegen nur ein Parameter der Grundgesamtheit
 Nachteilig sind die Vereinfachungen bei den Korrekturfaktoren.
 Insbesondere werden Korrelationen zwischen den Faktoren bisher nicht berücksichtigt, obwohl etwa Brückentyp und Baustoff miteinander zusammenhängen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
 
-In den Quellen wird die Einsturzwahrscheinlichkeit unterschiedlich bezeichnet, etwa als E#sub[f], E#sub[CB] oder F#sub[c].
-In dieser Arbeit wird einheitlich P#sub[c] für die jährliche Einsturzwahrscheinlichkeit verwendet.
+In den Quellen wird die Einsturzwahrscheinlichkeit unterschiedlich bezeichnet, etwa als $E_"f"$, $E_"CB"$ oder $F_"c"$.
+In dieser Arbeit wird einheitlich $P_"c"$ für die jährliche Einsturzwahrscheinlichkeit verwendet.
 
 == Einsturzursachen aus Einsturzdatenbanken <sec:einsturzursachen>
 
@@ -98,11 +98,11 @@ Für die USA bestätigt dies Taricska @taricskaCivilEngineeringGraduate anhand v
 Kolk und Hochwasser waren je für sich häufiger als jede andere Einzelursache und machten zusammen fast 50 % aller Einstürze aus @taricskaCivilEngineeringGraduate[S. 27–28].
 Weitere erfasste Ursachen sind unter anderem Überlast, Anprall, Bauzustand, mangelnder Unterhalt, Brand und Erdbeben @taricskaCivilEngineeringGraduate[S. 27].
 Da ein Hochwasser nur Brücken an oder über Gewässern treffen kann, spielt die Art des überquerten Hindernisses eine wesentliche Rolle für die Einsturzwahrscheinlichkeit @proskeASTRABericht[S. 45].
-Dies ist die Begründung für den Faktor der Überführung (K#sub[6]), der Gewässerquerungen am stärksten gewichtet.
+Dies ist die Begründung für den Faktor der Überführung ($K_6$), der Gewässerquerungen am stärksten gewichtet.
 
 Ebenso zeigen frühere statistische Auswertungen, dass Betonbrücken deutlich seltener einstürzen als Brücken aus Stahl oder Holz @gunerAIMLassistedAnalysis2023[S. 1].
 Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate für Stahl- und Verbundbrücken das 5.67-Fache, für Holzbrücken das 6.67-Fache und für Mauerwerksbrücken das 6.80-Fache der Einsturzhäufigkeit von Betonbrücken @gunerAIMLassistedAnalysis2023[S. 2].
-Die Werte für Stahl und Holz entsprechen den Baustofffaktoren (K#sub[9]) in #gls("kuba").
+Die Werte für Stahl und Holz entsprechen den Baustofffaktoren ($K_9$) in #gls("kuba").
 Andere Datenbanken zeigen zwar dieselbe Tendenz, aber teils deutlich andere Verhältnisse.
 In der Einsturzdatenbank der International Association for Bridge and Structural Engineering (IABSE) mit 834 Einstürzen zwischen 1966 und 2020 liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2].
 Die naheliegende Erklärung, dass das hohe Eigengewicht Betonbrücken bei Hochwasser und Anprall robuster macht, konnte mit einer KI-gestützten Auswertung dieser Datenbank nicht bestätigt werden @gunerAIMLassistedAnalysis2023[S. 1].
@@ -117,12 +117,12 @@ Andere Verfahren wie die Bayessche Aktualisierung benötigen dagegen Daten, die 
 
 Für die Brücken des #gls("astra") wurde das Konzept im ASTRA-Bericht weiterentwickelt und im Programm #gls("kuba") umgesetzt.
 Die Berechnung erfolgt hybrid: Eine generische Versagenswahrscheinlichkeit auf Grundlage der Normen wird mit den Ergebnissen der statistischen Auswertung von Brückeneinstürzen korrigiert @proskeASTRABericht[S. 42].
-Die Einsturzwahrscheinlichkeit einer Brücke ergibt sich als Produkt aus dem Grundwert P#sub[f] · K#sub[4] und zwölf weiteren Korrekturfaktoren @proskeASTRABericht[S. 42]:
+Die Einsturzwahrscheinlichkeit einer Brücke ergibt sich als Produkt aus dem Grundwert $P_"f" dot K_4$ und zwölf weiteren Korrekturfaktoren @proskeASTRABericht[S. 42]:
 
 $ P_"c" = K_1 dot K_2 dot K_3 dot (P_"f" dot K_4) dot K_5 dot K_6 dot K_7 dot K_8 dot K_9 dot K_10 dot K_11 dot K_12 dot K_13 $ <eq:pc-allgemein>
 
 Die Bedeutung der einzelnen Faktoren ist in @tab:faktoren-uebersicht zusammengestellt.
-Der Grundwert P#sub[f] · K#sub[4] verbindet die Versagenswahrscheinlichkeit mit dem Zustand und dem Alter der Brücke und wird in @sec:alterungsmodell erläutert.
+Der Grundwert $P_"f" dot K_4$ verbindet die Versagenswahrscheinlichkeit mit dem Zustand und dem Alter der Brücke und wird in @sec:alterungsmodell erläutert.
 Die übrigen Faktoren erfassen Bauwerksmerkmale, die aus den Einsturzstatistiken einen messbaren Einfluss auf die Einsturzhäufigkeit zeigen.
 
 #figure(
@@ -130,67 +130,67 @@ Die übrigen Faktoren erfassen Bauwerksmerkmale, die aus den Einsturzstatistiken
     columns: (auto, 1fr, 1fr, auto),
     align: left,
     table.header([Faktor], [Bedeutung], [Eingangsgrösse in #gls("kuba")], [Wirksam]),
-    [K#sub[1]], [Menschliche Fehler], [Normgeneration (Jahr der Belastungsnorm, sonst Baujahr)], [ja],
-    [K#sub[2]], [Korrelation der Grenzzustände], [–], [fest 1],
-    [K#sub[3]], [Statische Bestimmtheit], [Tragsystem (Einfeld-, Gerber-, Durchlaufträger)], [ja],
-    [K#sub[4]], [Zustandsklasse (mit P#sub[f] als Grundwert)], [Zustandsklasse und Alter], [ja],
-    [K#sub[5]], [Frühe Vorankündigung], [–], [fest 1],
-    [K#sub[6]], [Überführung], [überquertes Hindernis], [ja],
-    [K#sub[7]], [Statische Berechnung], [Spannweite], [ja],
-    [K#sub[8]], [Brückentyp], [Brückentyp], [ja],
-    [K#sub[9]], [Baustoff], [Bauart], [ja],
-    [K#sub[10]], [Bautechnologie], [–], [fest 1],
-    [K#sub[11]], [Robustheit], [–], [fest 1],
-    [K#sub[12]], [Gebrauchstauglichkeit], [–], [fest 1],
-    [K#sub[13]], [Erdbeben], [Erdbebenzone, Baujahr, Brückentyp, Schiefe, Erdbebenüberprüfung], [ja, hier 1],
+    [$K_1$], [Menschliche Fehler], [Normgeneration (Jahr der Belastungsnorm, sonst Baujahr)], [ja],
+    [$K_2$], [Korrelation der Grenzzustände], [–], [fest 1],
+    [$K_3$], [Statische Bestimmtheit], [Tragsystem (Einfeld-, Gerber-, Durchlaufträger)], [ja],
+    [$K_4$], [Zustandsklasse (mit $P_"f"$ als Grundwert)], [Zustandsklasse und Alter], [ja],
+    [$K_5$], [Frühe Vorankündigung], [–], [fest 1],
+    [$K_6$], [Überführung], [überquertes Hindernis], [ja],
+    [$K_7$], [Statische Berechnung], [Spannweite], [ja],
+    [$K_8$], [Brückentyp], [Brückentyp], [ja],
+    [$K_9$], [Baustoff], [Bauart], [ja],
+    [$K_10$], [Bautechnologie], [–], [fest 1],
+    [$K_11$], [Robustheit], [–], [fest 1],
+    [$K_12$], [Gebrauchstauglichkeit], [–], [fest 1],
+    [$K_13$], [Erdbeben], [Erdbebenzone, Baujahr, Brückentyp, Schiefe, Erdbebenüberprüfung], [ja, hier 1],
   ),
   caption: [Korrekturfaktoren der Einsturzwahrscheinlichkeit nach dem ASTRA-Bericht @proskeASTRABericht[S. 42–48, 88]],
 ) <tab:faktoren-uebersicht>
 
 Die Faktoren sind unterschiedlich gut abgesichert.
 Für den Baustoff liegen mindestens zehn Studien vor, für andere Faktoren dagegen praktisch keine @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
-Faktoren ohne ausreichende Grundlage wie die Bautechnologie (K#sub[10]) oder die Gebrauchstauglichkeit (K#sub[12]) sind deshalb derzeit auf 1 gesetzt @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
-Dasselbe gilt für die Korrelation der Grenzzustände (K#sub[2]) und die frühe Vorankündigung (K#sub[5]) @proskeASTRABericht[S. 43, 45].
-Die Robustheit (K#sub[11]) ist in #gls("kuba") ebenfalls fest 1, weil sie bereits über die Normgeneration im Faktor K#sub[1] enthalten ist (A09) @proskeASTRABericht[S. 48].
-Der Erdbebenfaktor K#sub[13] ist in #gls("kuba") wirksam, wird in dieser Arbeit aber für beide Datensätze auf 1 gesetzt (A10, @sec:einleitung[Kapitel]).
-Wirksam bleiben damit der Grundwert und die sechs Faktoren K#sub[1], K#sub[3], K#sub[6], K#sub[7], K#sub[8] und K#sub[9].
+Faktoren ohne ausreichende Grundlage wie die Bautechnologie ($K_10$) oder die Gebrauchstauglichkeit ($K_12$) sind deshalb derzeit auf 1 gesetzt @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
+Dasselbe gilt für die Korrelation der Grenzzustände ($K_2$) und die frühe Vorankündigung ($K_5$) @proskeASTRABericht[S. 43, 45].
+Die Robustheit ($K_11$) ist in #gls("kuba") ebenfalls fest 1, weil sie bereits über die Normgeneration im Faktor $K_1$ enthalten ist (A09) @proskeASTRABericht[S. 48].
+Der Erdbebenfaktor $K_13$ ist in #gls("kuba") wirksam, wird in dieser Arbeit aber für beide Datensätze auf 1 gesetzt (A10, @sec:einleitung[Kapitel]).
+Wirksam bleiben damit der Grundwert und die sechs Faktoren $K_1$, $K_3$, $K_6$, $K_7$, $K_8$ und $K_9$.
 
 Die Faktorwerte wurden nicht unverändert aus der Literatur übernommen, sondern in Absprache mit dem #gls("astra") angepasst.
-So wurden die Werte für menschliche Fehler (K#sub[1]) um den Faktor 10 reduziert @proskeASTRABericht[S. 43].
+So wurden die Werte für menschliche Fehler ($K_1$) um den Faktor 10 reduziert @proskeASTRABericht[S. 43].
 Begründet wird dies damit, dass Brücken mit hohen Einsturzwahrscheinlichkeiten meist schon lange bestehen und sich Fehler in dieser Zeit durch Schäden zeigen sollten @proskeASTRABericht[S. 43].
 Zudem führt nicht jeder Fehler zu einem Schaden; ein Fehler kann auch eine Überbemessung zur Folge haben @proskeASTRABericht[S. 43].
-Die aus amerikanischen Daten stammenden Werte für den Brückentyp (K#sub[8]) wurden für die Schweiz gesenkt, indem der Maximalwert von 5 auf 3 reduziert und alle grösseren Werte im Verhältnis 3/5 verkleinert wurden @proskeASTRABericht[S. 46].
+Die aus amerikanischen Daten stammenden Werte für den Brückentyp ($K_8$) wurden für die Schweiz gesenkt, indem der Maximalwert von 5 auf 3 reduziert und alle grösseren Werte im Verhältnis 3/5 verkleinert wurden @proskeASTRABericht[S. 46].
 Für den Vergleich mit dem #gls("nbi") ist dies von Bedeutung, weil der Faktorsatz damit bereits auf Schweizer Verhältnisse abgestimmt ist und unverändert auf die amerikanischen Brücken angewendet wird.
 Die Zahlenwerte aller Faktoren und ihre Zuordnung zu den Daten beider Länder folgen in @sec:methodik[Kapitel].
 
 == Zustands- und Alterungsmodell in KUBA <sec:alterungsmodell>
 
-Der Grundwert P#sub[f] · K#sub[4] beschreibt die Versagenswahrscheinlichkeit einer Brücke in Abhängigkeit von ihrem Zustand und ihrem Alter.
+Der Grundwert $P_"f" dot K_4$ beschreibt die Versagenswahrscheinlichkeit einer Brücke in Abhängigkeit von ihrem Zustand und ihrem Alter.
 Er wird in #gls("kuba") als gewichtete Summe zweier Hilfswerte berechnet @proskeASTRABericht[S. 44]:
 
 $ P_"f" dot K_4 = 0.7 dot H_1 + 0.3 dot H_2 $ <eq:grundwert>
 
-Der Hilfswert H#sub[1] übersetzt die Zustandsklasse aus der Bauwerksinspektion in eine Versagenswahrscheinlichkeit.
+Der Hilfswert $H_1$ übersetzt die Zustandsklasse aus der Bauwerksinspektion in eine Versagenswahrscheinlichkeit.
 Für die Zustandsklassen 1 und 2 beträgt er 1.0~·~10#super[−6], für Klasse 3 3.0~·~10#super[−6], für Klasse 4 1.0~·~10#super[−5] und für Klasse 5 3.0~·~10#super[−5] @proskeASTRABericht[S. 44].
 Brücken ohne Zustandsklasse erhalten den ungünstigsten Wert (A03).
 Das Verhältnis von grösstem zu kleinstem Wert liegt bei 30 @proskeASTRABericht[S. 44].
 
-Der Hilfswert H#sub[2] bildet die Alterung ab und beruht auf einer Darstellung nach Fischer @proskeASTRABericht[S. 44].
+Der Hilfswert $H_2$ bildet die Alterung ab und beruht auf einer Darstellung nach Fischer @proskeASTRABericht[S. 44].
 Er steigt in Stufen von 1.128~·~10#super[−6] im ersten Jahr auf 1.019~·~10#super[−4] für Brücken, die älter als 90 Jahre sind, und bleibt danach konstant @proskeASTRABericht[S. 45].
 Das Verhältnis von grösstem zu kleinstem Wert beträgt damit rund 90 @proskeASTRABericht[S. 44].
 Der Verlauf lässt sich zwar auch mit einer quadratischen Gleichung im Alter beschreiben, gerechnet wird in #gls("kuba") aber ausschliesslich mit den Tabellenwerten in ganzen Jahren @proskeASTRABericht[S. 44].
-#footnote[Im ASTRA-Bericht ist die zweite Stufe von H#sub[2] mit „bis 3 Jahre“ angegeben @proskeASTRABericht[S. 45], im Programmcode von #gls("kuba") mit „bis 2 Jahre“. Diese Arbeit folgt dem Programmcode, damit die Ergebnisse mit dem KUBA-Referenzergebnis übereinstimmen (A41, @sec:kuba-referenz). Betroffen sind nur Brücken mit einem Alter von genau drei Jahren.]
+#footnote[Im ASTRA-Bericht ist die zweite Stufe von $H_2$ mit „bis 3 Jahre“ angegeben @proskeASTRABericht[S. 45], im Programmcode von #gls("kuba") mit „bis 2 Jahre“. Diese Arbeit folgt dem Programmcode, damit die Ergebnisse mit dem KUBA-Referenzergebnis übereinstimmen (A41, @sec:kuba-referenz). Betroffen sind nur Brücken mit einem Alter von genau drei Jahren.]
 Massgebend ist das Alter seit dem Baujahr; Instandsetzungen werden programmtechnisch nicht berücksichtigt @proskeASTRABericht[S. 52].
 
 @fig:grundwert zeigt den Grundwert nach @eq:grundwert in Abhängigkeit vom Alter für die verschiedenen Zustandsklassen.
 Er liegt zwischen rund 1.0~·~10#super[−6] für neue Brücken in gutem Zustand und 5.2~·~10#super[−5] für über 90-jährige Brücken der Zustandsklasse 5, also in einem Bereich von etwa dem Faktor 50.
-Obwohl das Alter nur mit 0.3 gewichtet wird, prägt es den Grundwert bei älteren Brücken stärker als der Zustand, weil H#sub[2] deutlich grössere Werte annimmt als H#sub[1] (bis 1.019~·~10#super[−4] gegenüber höchstens 3.0~·~10#super[−5]).
+Obwohl das Alter nur mit 0.3 gewichtet wird, prägt es den Grundwert bei älteren Brücken stärker als der Zustand, weil $H_2$ deutlich grössere Werte annimmt als $H_1$ (bis 1.019~·~10#super[−4] gegenüber höchstens 3.0~·~10#super[−5]).
 So erreicht eine über 90-jährige Brücke in Zustandsklasse 1 mit 3.1~·~10#super[−5] einen höheren Grundwert als eine neue Brücke in Zustandsklasse 5 mit 2.1~·~10#super[−5].
 Mit zunehmendem Alter nähern sich die Kurven der Zustandsklassen 1 bis 3 einander an.
 
 #figure(
   image("../bilder/grundlagen/grundwert_alter_zustand.png", width: 100%),
-  caption: [Grundwert P#sub[f] · K#sub[4] = 0.7 · H#sub[1] + 0.3 · H#sub[2] in Abhängigkeit vom Alter für die Zustandsklassen 1 bis 5, Werte nach @proskeASTRABericht[S. 44–45]],
+  caption: [Grundwert $P_"f" dot K_4 = 0.7 dot H_1 + 0.3 dot H_2$ in Abhängigkeit vom Alter für die Zustandsklassen 1 bis 5, Werte nach @proskeASTRABericht[S. 44–45]],
 ) <fig:grundwert>
 
 In der Literatur werden weitere Alterungsmodelle beschrieben, etwa eine Badewannenkurve, ein Modell nach Taricska auf Grundlage beobachteter Einstürze oder ein Modell ganz ohne Alterung @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].

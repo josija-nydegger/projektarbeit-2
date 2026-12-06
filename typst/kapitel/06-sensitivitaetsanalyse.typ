@@ -26,7 +26,7 @@ Der Vertrauensbereich zeigt nur die statistische Unsicherheit, die aus der begre
 == Definition der Varianten
 
 @tab:varianten fasst die Varianten zusammen.
-Die Varianten mit den K#sub[1]-Grenzen und mit unbekannten Brückentypen bestehen aus zwei bzw. drei Rechnungen, insgesamt sind es 14 Varianten und zwei Kombinationen.
+Die Varianten mit den $K_1$-Grenzen und mit unbekannten Brückentypen bestehen aus zwei bzw. drei Rechnungen, insgesamt sind es 14 Varianten und zwei Kombinationen.
 Die meisten Varianten betreffen nur das #gls("nbi"), weil dort die Angleichung an die KUBA-Kategorien die meisten Annahmen erforderte.
 
 #figure(
@@ -34,18 +34,18 @@ Die meisten Varianten betreffen nur das #gls("nbi"), weil dort die Angleichung a
     columns: (1.3fr, auto, 2.4fr, auto),
     table.header([Variante], [Annahme], [Änderung gegenüber dem Basisfall], [betrifft]),
     [Zustand nur Überbau], [A19], [Zustand nur aus der Überbaunote `059` statt aus der tiefsten Note aller Bauteile], [#gls("nbi")],
-    [Stahl 3.67], [A25], [K#sub[9] für Stahl 3.67 gemäss Quelldokument statt 5.67 gemäss KUBA-Code], [beide],
-    [K#sub[8] nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments statt der KUBA-Gruppen], [#gls("nbi")],
-    [Tee Beam ohne K#sub[3]], [A32], [Tee Beams erhalten kein K#sub[3]], [#gls("nbi")],
-    [K#sub[6] KUBA-Reihenfolge], [A31], [bei mehreren „Überquert“-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
-    [K#sub[1] nur Baujahr], [A21], [K#sub[1] nur aus dem Baujahr, ohne Normjahr], [ASTRA],
-    [K#sub[1]-Grenzen −5 und +5 Jahre], [A39], [alle Klassengrenzen von K#sub[1] fünf Jahre früher bzw. später], [#gls("nbi")],
+    [Stahl 3.67], [A25], [$K_9$ für Stahl 3.67 gemäss Quelldokument statt 5.67 gemäss KUBA-Code], [beide],
+    [$K_8$ nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments statt der KUBA-Gruppen], [#gls("nbi")],
+    [Tee Beam ohne $K_3$], [A32], [Tee Beams erhalten kein $K_3$], [#gls("nbi")],
+    [$K_6$ KUBA-Reihenfolge], [A31], [bei mehreren „Überquert“-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
+    [$K_1$ nur Baujahr], [A21], [$K_1$ nur aus dem Baujahr, ohne Normjahr], [ASTRA],
+    [$K_1$-Grenzen −5 und +5 Jahre], [A39], [alle Klassengrenzen von $K_1$ fünf Jahre früher bzw. später], [#gls("nbi")],
     [Einfeldträger bis 22 m], [A37], [Balken ohne Angabe zur Durchlaufwirkung ab 22 m Spannweite als Durchlaufträger], [#gls("nbi")],
-    [Unbekannt als Balken, Plattenbalken, Platte], [A38], [unbekannte Brückentypen mit K#sub[8] = 1 bzw. 0.5 statt 0.4], [#gls("nbi")],
+    [Unbekannt als Balken, Plattenbalken, Platte], [A38], [unbekannte Brückentypen mit $K_8 = 1$ bzw. 0.5 statt 0.4], [#gls("nbi")],
     [mit Durchlässen], [A12, A36], [die 147~782 Durchlässe eingeschlossen, Brückentyp unbekannt], [#gls("nbi")],
     [ohne Strafwerte], [A42], [fehlende Überführung, fehlender Baustoff und fehlende Zustandsklasse erhalten die häufigste bekannte Klasse statt des ungünstigsten Werts], [beide],
-    [Kombination ungünstig], [A40], [Zustand nur Überbau, K#sub[1]-Grenzen −5 Jahre, K#sub[8] nach Taricska, K#sub[1] nur Baujahr, Stahl 3.67 gleichzeitig], [beide],
-    [Kombination ohne Taricska], [A40], [wie Kombination ungünstig, ohne K#sub[8] nach Taricska], [beide],
+    [Kombination ungünstig], [A40], [Zustand nur Überbau, $K_1$-Grenzen −5 Jahre, $K_8$ nach Taricska, $K_1$ nur Baujahr, Stahl 3.67 gleichzeitig], [beide],
+    [Kombination ohne Taricska], [A40], [wie Kombination ungünstig, ohne $K_8$ nach Taricska], [beide],
   ),
   caption: [Varianten der Sensitivitätsanalyse; jede Variante ändert eine Annahme gegenüber dem Basisfall, die Kombinationen mehrere],
 ) <tab:varianten>
@@ -58,26 +58,26 @@ Beim Baustoff erhält Stahl den Wert 3.67 aus dem Quelldokument statt 5.67 aus d
 Das Quelldokument senkt den Wert, weil alte Stahlfachwerke in der Schweiz selten sind; diese Begründung trifft auf die USA nicht zu, deshalb gilt im Basisfall der KUBA-Wert.
 Die Variante betrifft 156~519 amerikanische und 25 Schweizer Brücken.
 
-Beim K#sub[1] wird die Vereinfachung geprüft, dass das #gls("nbi") kein Normjahr enthält und deshalb die Schweizer Normgenerationen mit dem Baujahr verwendet werden (@sec:k1-diskussion).
+Beim $K_1$ wird die Vereinfachung geprüft, dass das #gls("nbi") kein Normjahr enthält und deshalb die Schweizer Normgenerationen mit dem Baujahr verwendet werden (@sec:k1-diskussion).
 Zwei Varianten verschieben dafür alle Klassengrenzen für das #gls("nbi") um fünf Jahre früher bzw. später.
 Eine Quelle zu amerikanischen Normgenerationen liegt nicht vor, die fünf Jahre sind deshalb eine reine Sensitivität.
 Eine dritte Variante rechnet umgekehrt auch ASTRA nur mit dem Baujahr, wie es beim #gls("nbi") nötig ist.
 Damit wird sichtbar, wie stark die Vereinfachung dort wirkt, wo das Normjahr bekannt ist (2~089 Schweizer Brücken ändern sich).
 
 Mehrere Varianten betreffen Brückentyp und Tragsystem.
-Tee Beams sind im Basisfall Plattenbalken und erhalten wie Balken den Faktor K#sub[3]; in der Variante entfällt K#sub[3] für sie (8~109 durchlaufende Tee Beams).
+Tee Beams sind im Basisfall Plattenbalken und erhalten wie Balken den Faktor $K_3$; in der Variante entfällt $K_3$ für sie (8~109 durchlaufende Tee Beams).
 Die Regel von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 für unbekannte Tragsysteme wird mit der Grenze von 22 m übernommen: Balken ohne Angabe zur Durchlaufwirkung gelten ab dieser Spannweite als Durchlaufträger.
 Im Basisfall gelten sie dagegen immer als Einfeldträger, also mit dem ungünstigsten Wert.
 Die zusätzliche Variante mit 30 m aus dem Paper wird nicht gerechnet.
 Weil der Basisfall keine Grenze kennt, würde eine Grenze von 30 m nur einen Teil der Brücken ändern, die schon mit 22 m wechseln; mit 22 m sind es nur 115 Brücken, und der Median ändert sich nicht.
 // TODO: Prüfen, ob diese Begründung deinem Entscheid entspricht (A37), sonst in eigenen Worten ersetzen.
-Die drei Varianten für unbekannte Brückentypen übernehmen ebenfalls die Annahmen aus dem Paper (Balken, Plattenbalken oder Platte statt K#sub[8] = 0.4); sie betreffen nur 64 amerikanische Brücken.
+Die drei Varianten für unbekannte Brückentypen übernehmen ebenfalls die Annahmen aus dem Paper (Balken, Plattenbalken oder Platte statt $K_8 = 0.4$); sie betreffen nur 64 amerikanische Brücken.
 
-Die Variante K#sub[8] nach Taricska verwendet für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments, die den amerikanischen Typen nach Taricska @taricskaCivilEngineeringGraduate entsprechen.
+Die Variante $K_8$ nach Taricska verwendet für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments, die den amerikanischen Typen nach Taricska @taricskaCivilEngineeringGraduate entsprechen.
 Diese Variante ist einseitig.
 Die KUBA-Typen beschreiben vor allem das Tragsystem (Einfeld-, Durchlauf- oder Gerberträger, Rahmen, Bogen), nicht aber den Querschnitt.
 Typen wie Kastenträger oder Brücken mit Querträgern lassen sich den Schweizer Brücken deshalb nicht zuordnen.
-So erhalten amerikanische Kastenträger K#sub[8] = 0.04, während Schweizer Hohlkastenbrücken, die vermutlich unter den Balkenbrücken erfasst sind, weiterhin K#sub[8] = 1 erhalten.
+So erhalten amerikanische Kastenträger $K_8 = 0.04$, während Schweizer Hohlkastenbrücken, die vermutlich unter den Balkenbrücken erfasst sind, weiterhin $K_8 = 1$ erhalten.
 Damit gilt für die beiden Datensätze nicht mehr derselbe Faktorsatz, und das Verhältnis zwischen #gls("nbi") und ASTRA ist in dieser Variante nach unten verzerrt.
 Sie ist deshalb nicht als Annäherung der beiden Länder zu lesen, sondern zeigt nur, wie stark die feineren Typen die amerikanischen Werte verändern.
 
@@ -91,7 +91,7 @@ Im Basisfall sind die 147~782 Durchlässe ausgeschlossen, weil ASTRA keinen Typ 
 Im Basisfall erhalten Brücken ohne Angabe wie in KUBA meist den ungünstigsten Wert, im Folgenden Strafwert genannt (@sec:fehlende-daten).
 Diese Strafwerte treffen fast nur den ASTRA-Datensatz (@tab:fehlende-angaben): Bei 79 % der Schweizer Brücken fehlt die Überführung, bei 10.6 % der Baustoff und bei 4.6 % eine gültige Zustandsklasse.
 In der Variante ohne Strafwerte erhalten diese Brücken stattdessen die häufigste bekannte Klasse desselben Datensatzes.
-Bei ASTRA sind das die Überführung eines Verkehrswegs (K#sub[6] = 5 statt 8.7), Beton (K#sub[9] = 1 statt 6.67) und die Zustandsklasse 2.
+Bei ASTRA sind das die Überführung eines Verkehrswegs ($K_6 = 5$ statt 8.7), Beton ($K_9 = 1$ statt 6.67) und die Zustandsklasse 2.
 Im #gls("nbi") ändert die Variante nur die 572 Brücken ohne Zustandsnote, weil dort Gewässer die häufigste Überführung sind und die 26 Brücken ohne Angabe damit unverändert bleiben.
 Fehlende Baujahre und Spannweiten bleiben wie im Basisfall, ebenso unbekannte Brückentypen, für die bereits eigene Varianten gerechnet werden.
 
@@ -102,7 +102,7 @@ Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42).
 
 === Kombinationen
 
-Die beiden Kombinationen fassen alle Varianten zusammen, die das Verhältnis der Mediane einzeln senken: Zustand nur Überbau, K#sub[1]-Grenzen fünf Jahre früher, K#sub[8] nach Taricska, K#sub[1] bei ASTRA nur aus dem Baujahr und Stahl mit 3.67.
+Die beiden Kombinationen fassen alle Varianten zusammen, die das Verhältnis der Mediane einzeln senken: Zustand nur Überbau, $K_1$-Grenzen fünf Jahre früher, $K_8$ nach Taricska, $K_1$ bei ASTRA nur aus dem Baujahr und Stahl mit 3.67.
 Sie bilden den ungünstigsten Fall für die Aussage, dass die amerikanischen Brücken höhere Einsturzwahrscheinlichkeiten haben als die Schweizer Brücken.
 Weil die Variante nach Taricska einseitig ist, wird die Kombination zusätzlich ohne sie gerechnet.
 Die Variante ohne Strafwerte erhöht das Verhältnis und ist deshalb in keiner Kombination enthalten.
@@ -114,7 +114,7 @@ Die Variante ohne Strafwerte erhöht das Verhältnis und ist deshalb in keiner K
 Im Basisfall liegen 23.3 % der amerikanischen und 11.8 % der Schweizer Brücken in den beiden höchsten Klassen ab 10#super[−3] pro Jahr (@fig:histogramm-basisfall).
 @fig:histogramme-differenz zeigt, wie sich der Anteil der Brücken pro Klasse in den Varianten gegenüber dem Basisfall ändert.
 Dargestellt sind nur die Varianten mit einer Änderung von mindestens 0.5 Prozentpunkten in einer Klasse.
-Die Regel für unbekannte Tragsysteme, die Varianten für unbekannte Brückentypen und die K#sub[6]-Reihenfolge bei ASTRA ändern die Verteilung weniger und sind nicht dargestellt.
+Die Regel für unbekannte Tragsysteme, die Varianten für unbekannte Brückentypen und die $K_6$-Reihenfolge bei ASTRA ändern die Verteilung weniger und sind nicht dargestellt.
 
 #figure(
   image("../bilder/sensitivitaet/histogramme_differenz.png", width: 100%),
@@ -122,7 +122,7 @@ Die Regel für unbekannte Tragsysteme, die Varianten für unbekannte Brückentyp
 ) <fig:histogramme-differenz>
 
 Die Brückentypen nach Taricska verschieben die amerikanischen Brücken am deutlichsten in tiefere Klassen.
-In den Kombinationen kommt dazu, dass die Schweizer Brücken mit K#sub[1] nur aus dem Baujahr in höhere Klassen rücken.
+In den Kombinationen kommt dazu, dass die Schweizer Brücken mit $K_1$ nur aus dem Baujahr in höhere Klassen rücken.
 Ohne Strafwerte verschieben sich dagegen die Schweizer Brücken deutlich in tiefere Klassen; der Anteil ab 10#super[−3] pro Jahr sinkt bei ASTRA von 11.8 % auf 4.2 %.
 
 === Verhältnis der Mediane
@@ -138,14 +138,14 @@ Die Achse ist logarithmisch, damit eine Halbierung und eine Verdoppelung gleich 
   caption: [Median NBI bezogen auf Median ASTRA pro Variante, ausgehend vom Basisfall (1.47), mit 95 %-Vertrauensbereichen (Striche, grau hinterlegt für den Basisfall); Varianten ohne Einfluss auf den Median sind weggelassen; analog @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Tab. 2]],
 ) <fig:verhaeltnis-tornado>
 
-Einzeln ändert der Verzicht auf die Strafwerte das Verhältnis am stärksten (3.50), gefolgt von den K#sub[1]-Grenzen (1.19 bzw. 2.38), den Brückentypen nach Taricska (1.02) und dem Verzicht auf K#sub[3] bei Tee Beams (2.03).
+Einzeln ändert der Verzicht auf die Strafwerte das Verhältnis am stärksten (3.50), gefolgt von den $K_1$-Grenzen (1.19 bzw. 2.38), den Brückentypen nach Taricska (1.02) und dem Verzicht auf $K_3$ bei Tee Beams (2.03).
 Bei ASTRA ändern zwei Varianten den Median merklich.
-Mit K#sub[1] nur aus dem Baujahr steigt er um den Faktor 1.15, das Verhältnis sinkt dadurch auf 1.28.
+Mit $K_1$ nur aus dem Baujahr steigt er um den Faktor 1.15, das Verhältnis sinkt dadurch auf 1.28.
 Ohne Strafwerte sinkt er auf das 0.42-fache, das Verhältnis steigt dadurch auf 3.50 (@sec:sens-strafwerte).
-Die Regel für unbekannte Tragsysteme (115 Brücken), die Varianten für unbekannte Brückentypen (64 Brücken) und die K#sub[6]-Reihenfolge bei ASTRA (24 Brücken) ändern den Median nicht.
+Die Regel für unbekannte Tragsysteme (115 Brücken), die Varianten für unbekannte Brückentypen (64 Brücken) und die $K_6$-Reihenfolge bei ASTRA (24 Brücken) ändern den Median nicht.
 
 Auffällig ist, dass schon kleine Gruppen von Brücken den Median deutlich verschieben können.
-Ohne K#sub[3] bei den Tee Beams ändern sich nur 1.7 % der amerikanischen Brücken, der Median des #gls("nbi") steigt aber um den Faktor 1.38.
+Ohne $K_3$ bei den Tee Beams ändern sich nur 1.7 % der amerikanischen Brücken, der Median des #gls("nbi") steigt aber um den Faktor 1.38.
 Der Grund ist die Verteilung mit mehreren Gipfeln (@sec:gipfel): Rund um den Median liegen die Einsturzwahrscheinlichkeiten weit auseinander.
 Im #gls("nbi") liegt der Wert beim 50. Perzentil bei 1.46·10#super[−4], beim 51. Perzentil bereits bei rund 2.0·10#super[−4] pro Jahr.
 Wechseln wenige Brücken von unterhalb auf oberhalb des Medians, springt der Median deshalb auf einen deutlich anderen Wert.
@@ -173,11 +173,11 @@ Am stärksten sinkt das Verhältnis mit den Durchlässen (1.58), weil nur wenige
     [Basisfall], [23.3 %], [11.8 %], [1.97 (1.82–2.14)], [1.47 (1.29–1.90)],
     [Zustand nur Überbau], [23.0 %], [11.8 %], [1.95 (1.79–2.12)], [1.44 (1.26–1.85)],
     [Stahl 3.67], [22.3 %], [11.7 %], [1.90 (1.75–2.07)], [1.29 (1.12–1.65)],
-    [K#sub[8] nach Taricska], [21.2 %], [11.8 %], [1.79 (1.66–1.95)], [1.02 (0.89–1.30)],
-    [Tee Beam ohne K#sub[3]], [23.3 %], [11.8 %], [1.98 (1.83–2.15)], [2.03 (1.78–2.61)],
-    [K#sub[1] nur Baujahr], [23.3 %], [12.5 %], [1.85 (1.72–2.01)], [1.28 (1.24–1.46)],
-    [K#sub[1]-Grenzen −5 Jahre], [20.9 %], [11.8 %], [1.77 (1.64–1.93)], [1.19 (1.04–1.53)],
-    [K#sub[1]-Grenzen +5 Jahre], [25.8 %], [11.8 %], [2.18 (2.02–2.38)], [2.38 (2.08–3.04)],
+    [$K_8$ nach Taricska], [21.2 %], [11.8 %], [1.79 (1.66–1.95)], [1.02 (0.89–1.30)],
+    [Tee Beam ohne $K_3$], [23.3 %], [11.8 %], [1.98 (1.83–2.15)], [2.03 (1.78–2.61)],
+    [$K_1$ nur Baujahr], [23.3 %], [12.5 %], [1.85 (1.72–2.01)], [1.28 (1.24–1.46)],
+    [$K_1$-Grenzen −5 Jahre], [20.9 %], [11.8 %], [1.77 (1.64–1.93)], [1.19 (1.04–1.53)],
+    [$K_1$-Grenzen +5 Jahre], [25.8 %], [11.8 %], [2.18 (2.02–2.38)], [2.38 (2.08–3.04)],
     [mit Durchlässen], [18.6 %], [11.8 %], [1.58 (1.46–1.73)], [1.76 (1.53–2.26)],
     [ohne Strafwerte], [23.2 %], [4.2 %], [5.57 (4.87–6.46)], [3.50 (2.80–3.92)],
     [Kombination ungünstig], [18.1 %], [12.5 %], [1.46 (1.35–1.58)], [0.65 (0.63–0.74)],
@@ -206,12 +206,12 @@ Die drei Einzelwirkungen ergeben zusammen nicht genau die Wirkung der gesamten V
     align: (left, right, right, right, right, right),
     table.header([Ersetzte Angabe], [ASTRA geändert], [Median ASTRA / Basisfall], [Anteil ab 10#super[−3] ASTRA], [Median NBI / ASTRA (95 %-VB)], [Anteil NBI / ASTRA (95 %-VB)]),
     [keine (Basisfall)], [–], [1.00], [11.8 %], [1.47 (1.29–1.90)], [1.97 (1.82–2.14)],
-    [nur Überführung (K#sub[6])], [3~439], [0.60], [8.7 %], [2.46 (2.13–2.72)], [2.67 (2.43–2.95)],
-    [nur Baustoff (K#sub[9])], [459], [0.74], [7.5 %], [1.99 (1.60–2.33)], [3.11 (2.82–3.49)],
-    [nur Zustand (H1)], [201], [0.83], [11.3 %], [1.77 (1.45–1.95)], [2.06 (1.91–2.25)],
+    [nur Überführung ($K_6$)], [3~439], [0.60], [8.7 %], [2.46 (2.13–2.72)], [2.67 (2.43–2.95)],
+    [nur Baustoff ($K_9$)], [459], [0.74], [7.5 %], [1.99 (1.60–2.33)], [3.11 (2.82–3.49)],
+    [nur Zustand ($H_1$)], [201], [0.83], [11.3 %], [1.77 (1.45–1.95)], [2.06 (1.91–2.25)],
     [alle drei], [3~567], [0.42], [4.2 %], [3.50 (2.80–3.92)], [5.57 (4.87–6.46)],
   ),
-  caption: [Zerlegung der Variante ohne Strafwerte nach der ersetzten Angabe; „ASTRA geändert“: Anzahl Schweizer Brücken mit anderem P#sub[c]\; im #gls("nbi") ändert sich der Median in keiner der Rechnungen (Anteil ab 10#super[−3] 23.3 % bzw. 23.2 %)],
+  caption: [Zerlegung der Variante ohne Strafwerte nach der ersetzten Angabe; „ASTRA geändert“: Anzahl Schweizer Brücken mit anderem $P_"c"$\; im #gls("nbi") ändert sich der Median in keiner der Rechnungen (Anteil ab 10#super[−3] 23.3 % bzw. 23.2 %)],
 ) <tab:zerlegung-strafwerte>
 
 Der Basisfall ist damit für die Aussage, dass die amerikanischen Brücken höhere Einsturzwahrscheinlichkeiten haben, vorsichtig.
@@ -246,7 +246,7 @@ Die Sensitivitätsanalyse führt zu drei Aussagen:
   Diese Aussage ist robust.
 - Das Verhältnis der Mediane hängt stark von den Annahmen ab.
   Es liegt in den einzelnen Varianten zwischen 1.02 und 3.50 und kehrt sich in den Kombinationen auf 0.65 bzw. 0.88 um.
-  Die grössten Einflüsse haben die Strafwerte für fehlende Angaben, die K#sub[1]-Grenzen für das #gls("nbi") und die Brückentypen nach Taricska.
+  Die grössten Einflüsse haben die Strafwerte für fehlende Angaben, die $K_1$-Grenzen für das #gls("nbi") und die Brückentypen nach Taricska.
 - Die Strafwerte für fehlende Angaben treffen fast nur ASTRA.
   Ohne sie wäre der Unterschied zwischen den Ländern deutlich grösser; der Basisfall ist in dieser Hinsicht vorsichtig.
 

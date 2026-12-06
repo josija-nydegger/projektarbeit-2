@@ -62,7 +62,7 @@ Aus dieser Zielsetzung ergeben sich drei leitende Forschungsfragen:
 
 == Abgrenzung
 
-Untersucht wird ausschliesslich die rechnerische jährliche Einsturzwahrscheinlichkeit P#sub[c] als erste Komponente einer Risikobewertung.
+Untersucht wird ausschliesslich die rechnerische jährliche Einsturzwahrscheinlichkeit $P_"c"$ als erste Komponente einer Risikobewertung.
 Die Folgeseite eines Brückeneinsturzes – insbesondere Schadenskosten, Verkehrsdaten wie der durchschnittliche tägliche Verkehr, Umleitungslängen oder Personenschäden – ist nicht Gegenstand dieser Arbeit.
 Entsprechend werden keine finanziellen Risiken und keine Risikoranglisten berechnet.
 Die absoluten Werte der Einsturzwahrscheinlichkeit gelten nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
@@ -71,13 +71,13 @@ Die Ergebnisse werden deshalb in erster Linie als relativer Vergleich zwischen d
 Methodisch wird der Faktorsatz des Programms #gls("kuba") @proskeASTRABericht für beide Datensätze übernommen, mit den folgenden Einschränkungen und Abweichungen.
 Die dafür getroffenen Annahmen werden im Text mit ihrer Kennung (A01, A02, …) bezeichnet und sind im Annahmenverzeichnis im Anhang (@sec:annahmen) zusammengestellt.
 Für die Altersabhängigkeit wird ausschliesslich das in #gls("kuba") hinterlegte Alterungsmodell verwendet (A17); alternative Alterungsmodelle aus der Literatur werden nicht gegenübergestellt.
-Der Robustheitsfaktor K#sub[11] wird in beiden Datensätzen auf 1 gesetzt, da er bereits über die Normgeneration in K#sub[1] abgebildet ist (A09).
-Ebenso wird der Erdbebenfaktor K#sub[13] für beide Länder auf 1 gesetzt (A10).
+Der Robustheitsfaktor $K_11$ wird in beiden Datensätzen auf 1 gesetzt, da er bereits über die Normgeneration in $K_1$ abgebildet ist (A09).
+Ebenso wird der Erdbebenfaktor $K_13$ für beide Länder auf 1 gesetzt (A10).
 Die seismische Gefährdung würde eine räumliche Verschneidung mit unterschiedlichen nationalen Gefährdungskarten erfordern und zählt nicht zu den Kernparametern des Bestandsvergleichs.
-Damit weicht die Rechnung für die ASTRA-Brücken bewusst vom Originalergebnis von #gls("kuba") ab, das K#sub[13] berücksichtigt.
-Das Referenzergebnis für die Verifikation des eigenen Codes wird deshalb ohne K#sub[13] gebildet (@sec:kuba-referenz).
+Damit weicht die Rechnung für die ASTRA-Brücken bewusst vom Originalergebnis von #gls("kuba") ab, das $K_13$ berücksichtigt.
+Das Referenzergebnis für die Verifikation des eigenen Codes wird deshalb ohne $K_13$ gebildet (@sec:kuba-referenz).
 Das #gls("nbi") enthält kein Normjahr.
-Für den Faktor K#sub[1] werden deshalb die Klassengrenzen der Schweizer Normgenerationen mit dem Baujahr der amerikanischen Brücken verwendet (A21).
+Für den Faktor $K_1$ werden deshalb die Klassengrenzen der Schweizer Normgenerationen mit dem Baujahr der amerikanischen Brücken verwendet (A21).
 Diese Vereinfachung ist eine wesentliche Einschränkung des Vergleichs; ihr Einfluss wird in der Sensitivitätsanalyse geprüft und in @sec:k1-diskussion diskutiert.
 Aus der ASTRA-Datenbank werden nur Brücken berücksichtigt; die dort ebenfalls geführten Stützbauwerke sind nicht Teil der Untersuchung (A34).
 

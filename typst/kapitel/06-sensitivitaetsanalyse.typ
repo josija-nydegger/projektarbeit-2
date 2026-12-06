@@ -69,7 +69,9 @@ Tee Beams sind im Basisfall Plattenbalken und erhalten wie Balken den Faktor $K_
 Die Regel von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 für unbekannte Tragsysteme wird mit der Grenze von 22 m übernommen: Balken ohne Angabe zur Durchlaufwirkung gelten ab dieser Spannweite als Durchlaufträger.
 Im Basisfall gelten sie dagegen immer als Einfeldträger, also mit dem ungünstigsten Wert.
 Die zusätzliche Variante mit 30 m aus dem Paper wird nicht gerechnet.
-Weil der Basisfall keine Grenze kennt, würde eine Grenze von 30 m nur einen Teil der Brücken ändern, die schon mit 22 m wechseln; mit 22 m sind es nur 115 Brücken, und der Median ändert sich nicht.
+Jede Brücke, die mit der Grenze von 30 m als Durchlaufträger gilt, gilt das auch mit 22 m.
+Eine Variante mit 30 m würde deshalb nur einen Teil der Brücken ändern, die schon in der Variante mit 22 m wechseln (A37).
+Schon mit 22 m wechseln nur 115 Brücken, und der Median ändert sich nicht; mit 30 m wäre der Einfluss noch kleiner.
 // TODO: Prüfen, ob diese Begründung deinem Entscheid entspricht (A37), sonst in eigenen Worten ersetzen.
 Die drei Varianten für unbekannte Brückentypen übernehmen ebenfalls die Annahmen aus dem Paper (Balken, Plattenbalken oder Platte statt $K_8 = 0.4$); sie betreffen nur 64 amerikanische Brücken.
 
@@ -98,7 +100,8 @@ Fehlende Baujahre und Spannweiten bleiben wie im Basisfall, ebenso unbekannte Br
 Die häufigste Klasse ist ein einfacher Ersatzwert und nicht die wahrscheinlichste Angabe für die einzelne Brücke.
 Die Variante zeigt deshalb vor allem, wie stark die Strafwerte das Ergebnis prägen.
 Um zu sehen, welche fehlende Angabe wie stark wirkt, wird sie zusätzlich in drei Rechnungen zerlegt, die jeweils nur eine der drei Angaben ersetzen; diese Rechnungen zählen nicht als eigene Varianten.
-Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42).
+Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42; D. Proske, persönliche Mitteilung, Dezember 2026).
+// TODO: Genaues Datum der Mail des Betreuers einsetzen (auch bei den übrigen Mitteilungen «Dezember 2026»).
 
 === Kombinationen
 
@@ -219,7 +222,7 @@ Die Strafwerte erhöhen fast nur die Werte der Schweizer Brücken und verkleiner
 Gleichzeitig zeigt die Variante, wie stark die Ergebnisse von der Vollständigkeit der Daten abhängen.
 Der Vergleich der beiden Bestände ist deshalb zum Teil auch ein Vergleich der Datenqualität.
 Welcher Wert für die 3~439 Schweizer Brücken ohne «Überquert»-Eintrag näher an der Wirklichkeit liegt, lässt sich aus den vorliegenden Daten nicht klären.
-Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überqueren.
+Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überqueren (D. Proske, persönliche Mitteilung, Dezember 2026).
 
 === Vergleich mit Proske und Sarokhan
 

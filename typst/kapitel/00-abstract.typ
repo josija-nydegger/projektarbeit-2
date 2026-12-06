@@ -13,7 +13,7 @@ Die wichtigste Vereinfachung betrifft den Faktor für menschliche Fehler: Weil d
 Der Rechenkern wird in Python vektorisiert neu aufgebaut und liefert für die ASTRA-Daten bis auf einen dokumentierten Programmfehler in #gls("kuba") dieselben Ergebnisse.
 Eine Sensitivitätsanalyse mit 14 Varianten und zwei ungünstigen Kombinationen prüft die Annahmen, und die berechneten Werte werden mit beobachteten Einstürzen in den USA verglichen.
 
-Im Basisfall ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken im Median 1.47-mal so hoch wie jene der Schweizer Brücken (1.46·10#super[−4] gegenüber 9.91·10#super[−5] pro Jahr).
+Im Basisfall ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken im Median 1.47-mal so hoch wie jene der Schweizer Nationalstrassenbrücken (1.46·10#super[−4] gegenüber 9.91·10#super[−5] pro Jahr).
 Der Unterschied liegt vor allem bei den hohen Werten: 23.3 % der amerikanischen und 11.8 % der Schweizer Brücken haben eine Einsturzwahrscheinlichkeit ab 10#super[−3] pro Jahr.
 Er entsteht vor allem aus der Zusammensetzung der Bestände, insbesondere aus den alten, statisch bestimmten Stahl- und Holzbrücken im #gls("nbi").
 Brücken aus demselben Baustoff liegen in beiden Ländern nahe beieinander.

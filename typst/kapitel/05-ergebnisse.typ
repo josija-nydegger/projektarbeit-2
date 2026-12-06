@@ -37,7 +37,7 @@ Dasselbe Bild zeigte sich beim Vergleich von Proske und Sarokhan @proskeVergleic
 ) <fig:histogramm-basisfall>
 
 @tab:kennwerte-pc fasst die Kennwerte zusammen.
-Je nach Kennwert ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken 1.47- bis 3.14-mal so hoch wie jene der Schweizer Brücken.
+Je nach Kennwert ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken 1.47- bis 3.14-mal so hoch wie jene der Schweizer Nationalstrassenbrücken.
 Der Median zeigt den kleinsten Unterschied, weil er von den hohen Werten kaum beeinflusst wird.
 Der Mittelwert zeigt den grössten, weil er gerade von diesen hohen Werten bestimmt wird.
 Das geometrische Mittel liegt dazwischen; es eignet sich für die Zerlegung nach Faktoren in @sec:faktorbeitrag.

@@ -13,12 +13,13 @@
 - [x] Kap. 1, Ausgangslage: Quelle für „1.5 Millionen Brücken in Europa“ ergänzen oder Satz streichen (Proske & Sarokhan 2026, S. 151)
 - [x] Zotero: englische Titel in Satzschreibung ([1], [5], [6], [7], [8]); optional `ce/papers` klein schützen
 - [ ] Mail an Betreuer mit offenen Fragen: Rangliste nötig?, A43 (beantwortet bzw. erledigt: Gewichtung Zustand/Alter so gewollt, Ersatzregel A42 bestätigt, „Überquert“ auch dem Betreuer unbekannt); Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen; Entwurf in `mails/2026-12-06-arbeitsversion-betreuer.md`, noch zu senden
+- [ ] Anhang (`13-anhang.typ`, A42): Status „Bestätigung Betreuer ausstehend“ an Kap. 6 und `annahmen.md` angleichen (dort bereits als bestätigt geführt)
 
 ### Bis 11.12.2026 (Abgabe)
 
 - [ ] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
 - [ ] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben
-- [ ] Wiederholte Zahlen in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
+- [ ] Wiederholte Zahlen und fast wortgleiche Standardsätze (z. B. überhöhte Absolutwerte, 79 % fehlende Überführung) in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
 - [ ] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren
 - [ ] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO)
 - [ ] Einleitende Sätze zu Kap. 3 und 7 ergänzen
@@ -26,7 +27,11 @@
 - [ ] „Schweizer Brücken“ präzisieren, wo nur die Nationalstrassenbrücken gemeint sind
 - [ ] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren
 - [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren
-- [ ] Kleinigkeiten: H3 schon in Kap. 4 erklären; Tausendertrennzeichen mit `~`; ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten`) verwenden oder entfernen
+- [ ] Kleinigkeiten: H3 schon in Kap. 4 erklären; ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten`) verwenden oder entfernen
+- [ ] Typografie vereinheitlichen: Indizes `H1`/`H2`/`H3` durchgehend tiefstellen (`H#sub[1]` usw., inkl. `@tab:faktoruebersicht`); Anführungszeichen vereinheitlichen (`„…“` statt gemischtem `„..."`); Tausendertrennzeichen mit `~`
+- [ ] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
+- [ ] Offene Detail-TODOs schliessen: Kap. 2.5 (Unterschied 4 551 vs. 4 336 ASTRA-Brücken kurz erklären); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen, 705 ASTRA-Brücken mit Baujahr vor Normjahr prüfen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
+- [ ] Formales & Meeting 08.12.: Vorgabe zu englischem Abstract / Länge klären (`00-abstract.typ`), ASTRA-Empfehlungen (Kap. 7.4) mit Betreuer gewichten, Glossar ggf. um weitere verwendete Abkürzungen (`NBIS`, `AASHTO`, `ASCE`, `IABSE`, `SBB`) prüfen, Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
 - [ ] Anhang: „Code und Reproduktion“ und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
 - [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)
 

@@ -4,6 +4,32 @@
 >
 > **Termine:** Abgabe Freitag, 11.12.2026 · Abgabe Präsentation Montag, 14.12.2026 · Präsentation Mittwoch, 16.12.2026 · Arbeitsversion an Betreuer am Sonntag, 6.12.2026 abends
 
+## Offene Punkte aus der Durchsicht des Berichts (06.12.2026)
+
+### Bis 06.12.2026 (Arbeitsversion an Betreuer)
+
+- [ ] Kap. 1, Abgrenzung: Satz zu K_13 korrigieren („Referenzergebnis … das K_13 berücksichtigt“ → Originalergebnis von KUBA; die Referenz ist ohne K_13)
+- [ ] Kap. 2, K_1: Satz „durch Schäden sichtbar … nicht zwingend zu Schäden führen“ klären (Quelldokument S. 43: Fehler können auch zu Überbemessung führen)
+- [ ] Kap. 1, Ausgangslage: Quelle für „1.5 Millionen Brücken in Europa“ ergänzen oder Satz streichen
+- [ ] Zotero: englische Titel in Satzschreibung ([1], [5], [6], [7], [8]); optional `ce/papers` klein schützen
+- [ ] Mail an Betreuer mit offenen Fragen: Gewichtung Zustand/Alter, Ersatzregel ohne Strafwerte (A42), ASTRA-Brücken ohne „Überquert“-Eintrag, Rangliste nötig?, A43; Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen
+
+### Bis 11.12.2026 (Abgabe)
+
+- [ ] Text in eigenen Worten überarbeiten, Stil von Kap. 1 an die übrigen Kapitel angleichen
+- [ ] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben
+- [ ] Wiederholte Zahlen in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
+- [ ] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren
+- [ ] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO)
+- [ ] Einleitende Sätze zu Kap. 3 und 7 ergänzen
+- [ ] Aussagen des Betreuers formal als persönliche Mitteilung zitieren
+- [ ] „Schweizer Brücken“ präzisieren, wo nur die Nationalstrassenbrücken gemeint sind
+- [ ] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren
+- [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren
+- [ ] Kleinigkeiten: H3 schon in Kap. 4 erklären; Tausendertrennzeichen mit `~`; ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten`) verwenden oder entfernen
+- [ ] Anhang: „Code und Reproduktion“ und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
+- [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)
+
 ## Phase 0 – Klären und Einrichten
 
 - [x] Fehlende Module beim Dozenten holen: `BridgeRisks.py`, `Labels.py`, `ProgressBar.py`

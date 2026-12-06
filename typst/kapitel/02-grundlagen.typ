@@ -179,7 +179,7 @@ Der Hilfswert $H_2$ bildet die Alterung ab und beruht auf einer Darstellung nach
 Er steigt in Stufen von 1.128~·~10#super[−6] im ersten Jahr auf 1.019~·~10#super[−4] für Brücken, die älter als 90 Jahre sind, und bleibt danach konstant @proskeASTRABericht[S. 45].
 Das Verhältnis von grösstem zu kleinstem Wert beträgt damit rund 90 @proskeASTRABericht[S. 44].
 Der Verlauf lässt sich zwar auch mit einer quadratischen Gleichung im Alter beschreiben, gerechnet wird in #gls("kuba") aber ausschliesslich mit den Tabellenwerten in ganzen Jahren @proskeASTRABericht[S. 44].
-#footnote[Im ASTRA-Bericht ist die zweite Stufe von $H_2$ mit „bis 3 Jahre“ angegeben @proskeASTRABericht[S. 45], im Programmcode von #gls("kuba") mit „bis 2 Jahre“. Diese Arbeit folgt dem Programmcode, damit die Ergebnisse mit dem KUBA-Referenzergebnis übereinstimmen (A41, @sec:kuba-referenz). Betroffen sind nur Brücken mit einem Alter von genau drei Jahren.]
+#footnote[Im ASTRA-Bericht ist die zweite Stufe von $H_2$ mit «bis 3 Jahre» angegeben @proskeASTRABericht[S. 45], im Programmcode von #gls("kuba") mit «bis 2 Jahre». Diese Arbeit folgt dem Programmcode, damit die Ergebnisse mit dem KUBA-Referenzergebnis übereinstimmen (A41, @sec:kuba-referenz). Betroffen sind nur Brücken mit einem Alter von genau drei Jahren.]
 Massgebend ist das Alter seit dem Baujahr; Instandsetzungen werden programmtechnisch nicht berücksichtigt @proskeASTRABericht[S. 52].
 
 @fig:grundwert zeigt den Grundwert nach @eq:grundwert in Abhängigkeit vom Alter für die verschiedenen Zustandsklassen.
@@ -198,19 +198,19 @@ In dieser Arbeit wird ausschliesslich das in #gls("kuba") hinterlegte Modell ver
 
 == Bisherige Anwendungen und Vergleiche <sec:anwendungen>
 
-Erstmals praktisch umgesetzt wurde das Verfahren für die rund 6 000 Brücken der Schweizerischen Bundesbahnen (SBB) @proskeRiskBasedMaintenance2022[S. 167].
+Erstmals praktisch umgesetzt wurde das Verfahren für die rund 6~000 Brücken der Schweizerischen Bundesbahnen (SBB) @proskeRiskBasedMaintenance2022[S. 167].
 Die SBB hatten ihre Erhaltung bis dahin über die Zustandsklassen der einzelnen Brücken gesteuert und wollten langfristig zu einem risikobasierten Vorgehen wechseln @proskeRiskBasedMaintenance2022[S. 167].
 Die dafür entwickelte Software in Excel und Python ist mit den Datenbanken der SBB verbunden und verwendet 12 Parameter zur Anpassung der Ausgangsversagenswahrscheinlichkeit sowie 15 Schadensparameter @proskeRiskBasedMaintenance2022[S. 167].
 Die risikobasierte Rangliste zeigte, dass bestimmte Brückentypen dominieren, und stimmte gut mit früheren, von Hand durchgeführten Untersuchungen überein @proskeRiskBasedMaintenance2022[S. 167].
 Zugleich zeigte sich, dass einige der ursprünglich vorgesehenen Faktoren mangels Eingangsdaten nicht umsetzbar waren @proskeRiskBasedMaintenance2022[S. 167].
 
 Anschliessend wurde das Verfahren auf die Nationalstrassenbrücken des #gls("astra") übertragen @proskeASTRABericht @proskeRiskAssessmentAll2025.
-Zusammen mit den Eisenbahnbrücken umfasste die Bewertung fast 14 000 Brücken, davon 4 551 in der Datenbank des #gls("astra") @proskeRiskAssessmentAll2025.
+Zusammen mit den Eisenbahnbrücken umfasste die Bewertung fast 14~000 Brücken, davon 4~551 in der Datenbank des #gls("astra") @proskeRiskAssessmentAll2025.
 Die Daten aus #gls("kuba") wurden dafür umfangreich auf inkonsistente, lückenhafte und fehlerhafte Einträge geprüft.
 Dies war mit erheblichem Aufwand verbunden, weil die Datenbank vermutlich nicht für diese Anwendung entwickelt wurde @proskeASTRABericht[S. 42].
 Aus diesem Projekt stammen der in dieser Arbeit verwendete Faktorsatz und das Programm #gls("kuba"), mit dem das Referenzergebnis für die ASTRA-Brücken erzeugt wird (@sec:kuba-referenz).
 
-Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 nutzten die Einsturzwahrscheinlichkeit schliesslich als Leistungsparameter für den Vergleich zweier Infrastrukturbetreiber benachbarter Länder mit zusammen rund 35 000 Brücken.
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 nutzten die Einsturzwahrscheinlichkeit schliesslich als Leistungsparameter für den Vergleich zweier Infrastrukturbetreiber benachbarter Länder mit zusammen rund 35~000 Brücken.
 Die Betreiber wurden dabei anonymisiert, und die Ergebnisse wurden als auf einen Bezugswert normierte Mediane dargestellt.
 In den Klassen hoher Einsturzwahrscheinlichkeiten wies einer der Betreiber rund viermal so hohe Werte auf wie der andere @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 Zudem wurde geprüft, wie stark die Ergebnisse vom gewählten Alterungsmodell und von veränderten Korrekturfaktoren abhängen, einschliesslich der Veränderung der Rangliste einzelner Brücken.

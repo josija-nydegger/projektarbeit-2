@@ -79,7 +79,7 @@ Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] liegt rund
     [Holz, Mauerwerk], [1.5·10#super[−4]], [7.4·10#super[−3]], [5.1·10#super[−3]], [48],
     [alle Brücken], [5.5·10#super[−5]], [2.0·10#super[−3]], [1.5·10#super[−4]], [36],
   ),
-  caption: [Beobachtete Einsturzhäufigkeit amerikanischer Brücken 2000 bis 2012 nach Taricska @taricskaCivilEngineeringGraduate und berechnete Einsturzwahrscheinlichkeit des #gls("nbi") im Basisfall, pro Brücke und Jahr; „alle Brücken" bezogen auf den Bestand des Basisfalls],
+  caption: [Beobachtete Einsturzhäufigkeit amerikanischer Brücken 2000 bis 2012 nach Taricska @taricskaCivilEngineeringGraduate und berechnete Einsturzwahrscheinlichkeit des #gls("nbi") im Basisfall, pro Brücke und Jahr; «alle Brücken» bezogen auf den Bestand des Basisfalls],
 ) <tab:plausibilisierung>
 
 Wichtiger als die absolute Höhe ist für diese Arbeit, ob die Methode die Unterschiede zwischen Gruppen richtig wiedergibt.
@@ -189,7 +189,7 @@ Wie empfindlich das Ergebnis auf die Lage der Klassengrenzen reagiert, zeigen di
 Das Verhältnis der Mediane liegt dann bei 1.19 bzw. 2.38; $K_1$ gehört damit zu den Annahmen mit dem grössten Einfluss (@sec:sens-zusammenfassung).
 Klassengrenzen nach amerikanischen Normgenerationen, zum Beispiel nach den Ausgaben der AASHTO-Bemessungsnormen, wären fachlich besser begründet.
 Sie müssten aber aus einer Quelle zur Geschichte der amerikanischen Normen hergeleitet werden und sind deshalb ein Ansatz für weitere Arbeiten.
-// TODO: Quelle zur AASHTO-Normengeschichte, falls die Variante „K_1 für NBI mit anderen Klassengrenzen" (A21) gerechnet wird.
+// TODO: Quelle zur AASHTO-Normengeschichte, falls die Variante «K_1 für NBI mit anderen Klassengrenzen» (A21) gerechnet wird.
 
 Für den Vergleich ist $K_1$ wichtig, weil der Faktor zwischen 0.5 und 9 liegt, also um den Faktor 18 schwankt.
 Ein Drittel der amerikanischen Brücken (33 %) erhält den höchsten Wert 9, bei ASTRA sind es 21 %.
@@ -212,7 +212,7 @@ Sie empfehlen, dass sich die Betreiber über Aufbau und Definitionen ihrer Daten
 Aus den Erfahrungen dieser Arbeit ergeben sich dafür folgende konkrete Punkte:
 
 + *Überführung bei ASTRA vollständig erfassen.*
-  Bei 79 % der Schweizer Brücken fehlt ein „Überquert“-Eintrag.
+  Bei 79 % der Schweizer Brücken fehlt ein «Überquert»-Eintrag.
   Ohne den Strafwert für diese Angabe allein sinkt der Median von ASTRA um rund 40 % (@sec:sens-strafwerte); keine andere fehlende Angabe wirkt so stark auf den Median.
 + *Baustoff bei ASTRA ergänzen.*
   Die 459 Brücken ohne Baustoff erhalten den ungünstigsten Wert und machen einen grossen Teil der Schweizer Brücken mit hoher Einsturzwahrscheinlichkeit aus.
@@ -227,7 +227,7 @@ Aus den Erfahrungen dieser Arbeit ergeben sich dafür folgende konkrete Punkte:
   Im #gls("nbi") fehlt sie für Holz, Mauerwerk und Eisen, obwohl $K_3$ den grössten Beitrag zum Unterschied zwischen den Ländern liefert.
 + *Unbekannt und nicht zutreffend unterscheiden.*
   Beide Datensätze verwenden Codes für nicht beurteilte Zustände (ASTRA Klassen 9 und 91, #gls("nbi") Note N).
-  Eine klare Unterscheidung zwischen „nicht erfasst“ und „nicht zutreffend“ würde den Einsatz von Strafwerten auf die Fälle beschränken, in denen die Angabe tatsächlich fehlt.
+  Eine klare Unterscheidung zwischen «nicht erfasst» und «nicht zutreffend» würde den Einsatz von Strafwerten auf die Fälle beschränken, in denen die Angabe tatsächlich fehlt.
 + *Zuordnungen offenlegen und in beide Richtungen prüfen.*
   Die Zuordnungstabellen dieser Arbeit liegen als eigene Dateien vor und lassen sich für weitere Länder wiederverwenden.
   Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 empfehlen zusätzlich eine Kontrollrechnung, bei der die Daten in die jeweils andere Beschreibung überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].

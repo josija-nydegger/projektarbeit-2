@@ -37,7 +37,7 @@ Die meisten Varianten betreffen nur das #gls("nbi"), weil dort die Angleichung a
     [Stahl 3.67], [A25], [$K_9$ für Stahl 3.67 gemäss Quelldokument statt 5.67 gemäss KUBA-Code], [beide],
     [$K_8$ nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments statt der KUBA-Gruppen], [#gls("nbi")],
     [Tee Beam ohne $K_3$], [A32], [Tee Beams erhalten kein $K_3$], [#gls("nbi")],
-    [$K_6$ KUBA-Reihenfolge], [A31], [bei mehreren „Überquert“-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
+    [$K_6$ KUBA-Reihenfolge], [A31], [bei mehreren «Überquert»-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
     [$K_1$ nur Baujahr], [A21], [$K_1$ nur aus dem Baujahr, ohne Normjahr], [ASTRA],
     [$K_1$-Grenzen −5 und +5 Jahre], [A39], [alle Klassengrenzen von $K_1$ fünf Jahre früher bzw. später], [#gls("nbi")],
     [Einfeldträger bis 22 m], [A37], [Balken ohne Angabe zur Durchlaufwirkung ab 22 m Spannweite als Durchlaufträger], [#gls("nbi")],
@@ -81,7 +81,7 @@ So erhalten amerikanische Kastenträger $K_8 = 0.04$, während Schweizer Hohlkas
 Damit gilt für die beiden Datensätze nicht mehr derselbe Faktorsatz, und das Verhältnis zwischen #gls("nbi") und ASTRA ist in dieser Variante nach unten verzerrt.
 Sie ist deshalb nicht als Annäherung der beiden Länder zu lesen, sondern zeigt nur, wie stark die feineren Typen die amerikanischen Werte verändern.
 
-Bei ASTRA prüft eine Variante die Reihenfolge der „Überquert“-Einträge.
+Bei ASTRA prüft eine Variante die Reihenfolge der «Überquert»-Einträge.
 Hat eine Brücke mehrere Einträge, ist im Basisfall das Gewässer massgebend, weil Hochwasser die Einstürze dominiert; der KUBA-Code nimmt dagegen den ersten Eintrag (24 Brücken ändern sich).
 Die Variante mit Durchlässen schliesslich prüft die Abgrenzung des amerikanischen Bestands.
 Im Basisfall sind die 147~782 Durchlässe ausgeschlossen, weil ASTRA keinen Typ Durchlass kennt (A12); in der Variante werden sie mit unbekanntem Brückentyp eingeschlossen.
@@ -211,14 +211,14 @@ Die drei Einzelwirkungen ergeben zusammen nicht genau die Wirkung der gesamten V
     [nur Zustand ($H_1$)], [201], [0.83], [11.3 %], [1.77 (1.45–1.95)], [2.06 (1.91–2.25)],
     [alle drei], [3~567], [0.42], [4.2 %], [3.50 (2.80–3.92)], [5.57 (4.87–6.46)],
   ),
-  caption: [Zerlegung der Variante ohne Strafwerte nach der ersetzten Angabe; „ASTRA geändert“: Anzahl Schweizer Brücken mit anderem $P_"c"$\; im #gls("nbi") ändert sich der Median in keiner der Rechnungen (Anteil ab 10#super[−3] 23.3 % bzw. 23.2 %)],
+  caption: [Zerlegung der Variante ohne Strafwerte nach der ersetzten Angabe; «ASTRA geändert»: Anzahl Schweizer Brücken mit anderem $P_"c"$\; im #gls("nbi") ändert sich der Median in keiner der Rechnungen (Anteil ab 10#super[−3] 23.3 % bzw. 23.2 %)],
 ) <tab:zerlegung-strafwerte>
 
 Der Basisfall ist damit für die Aussage, dass die amerikanischen Brücken höhere Einsturzwahrscheinlichkeiten haben, vorsichtig.
 Die Strafwerte erhöhen fast nur die Werte der Schweizer Brücken und verkleinern so den Unterschied zwischen den beiden Ländern.
 Gleichzeitig zeigt die Variante, wie stark die Ergebnisse von der Vollständigkeit der Daten abhängen.
 Der Vergleich der beiden Bestände ist deshalb zum Teil auch ein Vergleich der Datenqualität.
-Welcher Wert für die 3~439 Schweizer Brücken ohne „Überquert“-Eintrag näher an der Wirklichkeit liegt, lässt sich aus den vorliegenden Daten nicht klären.
+Welcher Wert für die 3~439 Schweizer Brücken ohne «Überquert»-Eintrag näher an der Wirklichkeit liegt, lässt sich aus den vorliegenden Daten nicht klären.
 Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überqueren.
 
 === Vergleich mit Proske und Sarokhan

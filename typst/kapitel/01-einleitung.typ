@@ -12,12 +12,12 @@ Brücken sind ein zentraler Bestandteil der Verkehrsinfrastruktur und sichern di
 Weltweit wurde der Bestand an Brücken mit einer Mindestspannweite von 2 m bereits 2018 auf fünf bis sechs Millionen Bauwerke geschätzt @proskeRiskAssessmentAll2025.
 In Europa umfasst der Bestand rund 1.5 Millionen Brücken @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 151].
 Der überwiegende Teil davon entstand während des Aufbaus des Eisenbahnnetzes und während des Wachstums des Individualverkehrs @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
-In stark wachsenden Volkswirtschaften wie China werden weiterhin rund 50 000 Strassenbrücken pro Jahr neu errichtet @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
+In stark wachsenden Volkswirtschaften wie China werden weiterhin rund 50~000 Strassenbrücken pro Jahr neu errichtet @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 In den entwickelten Industriestaaten Europas und Nordamerikas hat sich der Schwerpunkt dagegen längst vom Neubau hin zur Erhaltung bestehender Bauwerke verlagert @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
 Die wirtschaftliche Bedeutung dieser Bauwerke zeigt sich exemplarisch am Schweizer Nationalstrassennetz.
-Das rund 2 250 km lange Netz weist einen geschätzten Wiederbeschaffungswert von 95.3 Milliarden Franken auf, wovon 26.3 Milliarden Franken allein auf die Kunstbauten entfallen @proskeASTRABericht[S. 7].
-Unter den knapp 16 000 Kunstbauten des Nationalstrassennetzes befinden sich rund 4 500 Brücken, Viadukte, Über- und Unterführungen @proskeASTRABericht[S. 7].
+Das rund 2~250 km lange Netz weist einen geschätzten Wiederbeschaffungswert von 95.3 Milliarden Franken auf, wovon 26.3 Milliarden Franken allein auf die Kunstbauten entfallen @proskeASTRABericht[S. 7].
+Unter den knapp 16~000 Kunstbauten des Nationalstrassennetzes befinden sich rund 4~500 Brücken, Viadukte, Über- und Unterführungen @proskeASTRABericht[S. 7].
 Das #gls("astra") investiert jährlich rund 220 Millionen Franken in deren Unterhalt, was 0.84 % des Wiederbeschaffungswerts entspricht @proskeASTRABericht[S. 7].
 Bei begrenzten finanziellen und personellen Mitteln stellt sich für grosse Infrastrukturbetreiber deshalb laufend die Frage, nach welchen Kriterien Erhaltungsmassnahmen priorisiert werden sollen.
 
@@ -27,18 +27,18 @@ Zur Ergänzung wurde deshalb das Konzept einer datenbankgestützten Berechnung d
 Die benötigten Bauwerksmerkmale – etwa Baustoff, Brückentyp, statisches System, Spannweite, Alter und überquertes Hindernis – liegen in der Regel bereits in den Bestandsdatenbanken vor.
 Deshalb lässt sich das Verfahren ohne aufwendige Einzelberechnungen auf ganze Netze mit Tausenden oder Hunderttausenden Bauwerken anwenden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
-In der Schweiz wurde dieser Ansatz bereits für die rund 6 000 Eisenbahnbrücken der SBB sowie für die Nationalstrassenbrücken des #gls("astra") umgesetzt @proskeRiskBasedMaintenance2022 @proskeRiskAssessmentAll2025.
-Darüber hinaus zeigten Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 am Beispiel zweier benachbarter Infrastrukturbetreiber mit insgesamt rund 35 000 Brücken, dass die berechnete Einsturzwahrscheinlichkeit auch als Leistungsparameter für den Vergleich verschiedener Betreiber und Länder dienen kann.
+In der Schweiz wurde dieser Ansatz bereits für die rund 6~000 Eisenbahnbrücken der SBB sowie für die Nationalstrassenbrücken des #gls("astra") umgesetzt @proskeRiskBasedMaintenance2022 @proskeRiskAssessmentAll2025.
+Darüber hinaus zeigten Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 am Beispiel zweier benachbarter Infrastrukturbetreiber mit insgesamt rund 35~000 Brücken, dass die berechnete Einsturzwahrscheinlichkeit auch als Leistungsparameter für den Vergleich verschiedener Betreiber und Länder dienen kann.
 Solche Vergleiche machen Unterschiede in den Bauweisen, der Altersstruktur und den Erhaltungsstrategien sichtbar und können Hinweise auf besonders wirksame Vorgehensweisen liefern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 Gleichzeitig zeigte dieser erste Vergleich, dass unterschiedliche Datenbankstrukturen und Begriffsfestlegungen erhebliche Anpassungen und Annahmen erfordern, deren Einfluss systematisch über Sensitivitätsanalysen geprüft werden muss @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
 Vor diesem Hintergrund liegt es nahe, das Verfahren auf einen deutlich grösseren und strukturell anders geprägten Brückenbestand ausserhalb Europas zu übertragen.
 Die USA bieten sich dafür aus mehreren Gründen an.
-Der Zustand der amerikanischen Brücken gilt als kritisch: Nach Angaben der American Society of Civil Engineers (ASCE) waren 2012 rund 67 000 Brücken und damit etwa jede neunte als strukturell mangelhaft (_structurally deficient_) eingestuft @taricskaCivilEngineeringGraduate[S. 1].
+Der Zustand der amerikanischen Brücken gilt als kritisch: Nach Angaben der American Society of Civil Engineers (ASCE) waren 2012 rund 67~000 Brücken und damit etwa jede neunte als strukturell mangelhaft (_structurally deficient_) eingestuft @taricskaCivilEngineeringGraduate[S. 1].
 Für die Jahre 2000 bis 2012 hat Taricska @taricskaCivilEngineeringGraduate 341 Voll- und Teileinstürze amerikanischer Brücken zusammengetragen, darunter den Einsturz der I-35-Brücke in Minnesota im Jahr 2007 @taricskaCivilEngineeringGraduate[S. 2, 15–16].
 Mit diesen beobachteten Einstürzen lassen sich die berechneten Werte zumindest grob plausibilisieren.
 Zudem ist die Datengrundlage sehr gut: Das #gls("nbi") der #gls("fhwa") erfasst die öffentlichen Strassenbrücken nach einheitlichen Codierungsrichtlinien und ist öffentlich zugänglich @federalhighwayadministrationRecordingCodingGuide1995.
-Der hier verwendete Datensatz von 2024 umfasst 623 904 Brücken einschliesslich der Durchlässe (@tab:nbi-filter).
+Der hier verwendete Datensatz von 2024 umfasst 623~904 Brücken einschliesslich der Durchlässe (@tab:nbi-filter).
 Der amerikanische Bestand ist damit rund zwei Grössenordnungen grösser als der Schweizer Nationalstrassenbestand in der Datenbank #gls("kuba").
 Er unterscheidet sich zudem stark in der Zusammensetzung nach Baustoffen, Brückentypen, Tragsystemen und Erfassungsregeln.
 Ein direkter Vergleich beider Bestände mit demselben Faktorsatz erlaubt es, die Unterschiede zwischen den amerikanischen und den Schweizer Strassenbrücken zu quantifizieren.
@@ -81,14 +81,14 @@ Für den Faktor $K_1$ werden deshalb die Klassengrenzen der Schweizer Normgenera
 Diese Vereinfachung ist eine wesentliche Einschränkung des Vergleichs; ihr Einfluss wird in der Sensitivitätsanalyse geprüft und in @sec:k1-diskussion diskutiert.
 Aus der ASTRA-Datenbank werden nur Brücken berücksichtigt; die dort ebenfalls geführten Stützbauwerke sind nicht Teil der Untersuchung (A34).
 
-Datenseitig stützt sich die Analyse auf den Auszug der Schweizer Nationalstrassenbrücken aus #gls("kuba") (4 336 Brücken, Abfrage 2024) sowie auf den Gesamtdatensatz des #gls("nbi") 2024.
+Datenseitig stützt sich die Analyse auf den Auszug der Schweizer Nationalstrassenbrücken aus #gls("kuba") (4~336 Brücken, Abfrage 2024) sowie auf den Gesamtdatensatz des #gls("nbi") 2024.
 Der Vergleich bezieht sich auf Schweizer Seite somit ausschliesslich auf das Nationalstrassennetz des #gls("astra") und nicht auf Kantons- oder Gemeindestrassen.
 Weitere Länder werden nicht einbezogen; insbesondere wird der in der Themeneingabe vorgesehene Vergleich mit deutschen Strassenbrücken nicht durchgeführt (A14).
 // TODO: Evtl. noch kürzen (Verweis auf Themeneingabe prüfen).
 Auf amerikanischer Seite umfasst das #gls("nbi") dagegen öffentliche Strassenbrücken aller Verwaltungsebenen in allen 50 Bundesstaaten, dem District of Columbia sowie den Territorien Puerto Rico, Guam und den Virgin Islands, die vollständig berücksichtigt werden (A13).
 Die beiden Bestände sind damit nicht gleich abgegrenzt: Auf Schweizer Seite steht das Netz eines einzelnen Betreibers, auf amerikanischer Seite der gesamte öffentliche Strassenbrückenbestand eines Landes.
 Unterschiede im Ergebnis können deshalb auch auf diese unterschiedliche Abgrenzung zurückgehen und sind nicht allein als Länderunterschied zu deuten.
-Durchlässe (`STRUCTURE_TYPE_043B` = 19; 147 782 Datensätze) werden im Basisfall ausgeschlossen, weil der ASTRA-Datensatz keine entsprechende Bauwerkskategorie führt (A12).
+Durchlässe (`STRUCTURE_TYPE_043B` = 19; 147~782 Datensätze) werden im Basisfall ausgeschlossen, weil der ASTRA-Datensatz keine entsprechende Bauwerkskategorie führt (A12).
 Ihr Einfluss wird als Variante in der Sensitivitätsanalyse geprüft (@sec:sensitivitaet).
 Nicht Bestandteil dieser Arbeit sind räumliche Auswertungen auf Basis von Koordinaten, Erdbebenvarianten sowie vertiefende Teilauswertungen nach Eigentümerschaft, Klimazonen oder angeglichener Altersverteilung.
 Sie werden im Ausblick (@sec:ausblick) als mögliche Erweiterungen aufgeführt.

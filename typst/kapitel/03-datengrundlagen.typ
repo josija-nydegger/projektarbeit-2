@@ -22,9 +22,9 @@ Stützbauwerke sind ebenfalls in KUBA erfasst, werden in dieser Arbeit aber nich
     [Datei], [`Bauwerksdaten aus KUBA.xlsx`],
     [Abfrage], [2024],
     [Grösse], [4.5 MB],
-    [Blatt „Alle Brücken mit Zusatzinfos"], [4 336 Brücken mit 26 Spalten],
-    [Blatt „Alle Bauwerke mit Zusatzinfo"], [2 250 Bauwerke mit 91 Spalten, darunter die Funktion („Überquert …")],
-    [Brückentypen], [17 Typen, kein Typ „Durchlass"],
+    [Blatt «Alle Brücken mit Zusatzinfos»], [4~336 Brücken mit 26 Spalten],
+    [Blatt «Alle Bauwerke mit Zusatzinfo»], [2~250 Bauwerke mit 91 Spalten, darunter die Funktion («Überquert …»)],
+    [Brückentypen], [17 Typen, kein Typ «Durchlass»],
     [Brücken ohne Koordinaten], [8],
   ),
   caption: [Verwendete Teile der ASTRA-Datei],
@@ -34,7 +34,7 @@ Die Datei enthält weitere Blätter, etwa zu Erdbebenüberprüfungen und Erhaltu
 Sie werden in dieser Arbeit nicht verwendet, weil $K_13 = 1$ gesetzt wird (A10) und nur das Baujahr in das Alter eingeht (A16).
 
 Für die Faktoren sind nicht alle Angaben vollständig.
-Am häufigsten fehlt die Angabe, was die Brücke überquert: Nur 897 Brücken (21 %) haben im zweiten Blatt einen Eintrag „Überquert …" (A05).
+Am häufigsten fehlt die Angabe, was die Brücke überquert: Nur 897 Brücken (21 %) haben im zweiten Blatt einen Eintrag «Überquert …» (A05).
 Bei 459 Brücken (10.6 %) fehlt der Baustoff, bei 442 (10.2 %) die Belastungsnorm und bei 201 (4.6 %) eine gültige Zustandsklasse.
 Wie diese Lücken behandelt werden, beschreibt @sec:datensichtung.
 
@@ -53,7 +53,7 @@ Die #gls("fhwa") stellt die Daten als Textdatei bereit, die Bedeutung der Felder
     [Trennzeichen], [Komma; Textfelder in einfachen Anführungszeichen],
     [Zeichenkodierung], [UTF-8; 41 Zeilen mit Sonderzeichen in Ortsbeschreibungen],
     [Spalten], [123],
-    [Datenzeilen], [739 897],
+    [Datenzeilen], [739~897],
     [State Codes], [54 (50 Bundesstaaten, District of Columbia, 3 Territorien)],
   ),
   caption: [Eigenschaften der NBI-Rohdatei],
@@ -79,7 +79,7 @@ Die Auswahl der 23 verwendeten Spalten und die Bereinigung der Rohdatei beschrei
 
 == Gegenüberstellung der Bestände <sec:datensichtung>
 
-Verglichen werden die 476 122 Brücken des #gls("nbi") ohne Durchlässe (A12) mit den 4 336 Brücken des #gls("astra").
+Verglichen werden die 476~122 Brücken des #gls("nbi") ohne Durchlässe (A12) mit den 4~336 Brücken des #gls("astra").
 Weil der amerikanische Bestand rund hundertmal grösser ist, zeigen alle Abbildungen den Anteil in Prozent der Brücken des jeweiligen Datensatzes.
 Baustoff, Brückentyp, Überführung und Tragsystem sind bereits den Gruppen von KUBA zugeordnet, damit beide Datensätze dieselben Kategorien haben (Basisfall, @sec:mapping).
 Die NBI-Zustandsnoten sind in ASTRA-Zustandsklassen umgerechnet (A18).
@@ -109,7 +109,7 @@ Bei ASTRA sind 86 % der Brücken aus Beton, im #gls("nbi") 64 % (@fig:baustoff).
 Der grösste Unterschied betrifft Stahl: Ein Drittel der amerikanischen Brücken ist aus Stahl, bei ASTRA sind es 0.6 %.
 Die Frage, welcher Faktor für Stahl gilt (@sec:mapping-k9), betrifft deshalb fast nur den amerikanischen Bestand.
 Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst.
-140 450 amerikanische Stahlbrücken sind Trägerbrücken, von denen ein Teil vermutlich als Verbundträger wirkt; sie werden trotzdem als Stahl gerechnet (A33).
+140~450 amerikanische Stahlbrücken sind Trägerbrücken, von denen ein Teil vermutlich als Verbundträger wirkt; sie werden trotzdem als Stahl gerechnet (A33).
 Bei 10.6 % der ASTRA-Brücken fehlt der Baustoff; sie erhalten später den ungünstigsten Wert (A08).
 
 === Brückentyp
@@ -150,7 +150,7 @@ Bei 51 ASTRA-Brücken fehlen alle Längenangaben, KUBA nimmt dann 25 m an (A06).
 
 Nach der Umrechnung ist der Zustand der amerikanischen Brücken deutlich schlechter (@fig:zustand).
 In den Klassen 3 bis 5 liegen 29 % der NBI-Brücken, aber nur 8 % der ASTRA-Brücken.
-Allein die NBI-Note 5 („fair") führt 21 % der amerikanischen Brücken in Klasse 3.
+Allein die NBI-Note 5 («fair») führt 21 % der amerikanischen Brücken in Klasse 3.
 Der Betreuer beurteilt diesen Unterschied als plausibel; die Umrechnung der Noten wird deshalb ohne Variante übernommen (A18).
 Bei 4.6 % der ASTRA-Brücken ist die Zustandsklasse unbekannt; sie erhalten den ungünstigsten Wert (A03).
 
@@ -191,7 +191,7 @@ Wie stark dieser Einfluss ist, zeigt die Variante ohne Strafwerte in @sec:sens-s
     columns: (1fr, auto, auto, 1fr),
     align: (left, right, right, left),
     table.header([Angabe], [NBI], [ASTRA], [Behandlung]),
-    [Überführung ($K_6$)], [26], [3 439], [8.7 (A05)],
+    [Überführung ($K_6$)], [26], [3~439], [8.7 (A05)],
     [Baustoff ($K_9$)], [–], [459], [6.67 (A08)],
     [Belastungsnorm ($K_1$)], [kein Feld], [442], [Baujahr (A02)],
     [Zustandsklasse ($H_1$)], [572], [201], [ungünstigster Wert (A03, A20)],

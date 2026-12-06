@@ -47,13 +47,13 @@ Das geometrische Mittel liegt dazwischen; es eignet sich für die Zerlegung nach
     columns: (1.6fr, auto, auto, 1.4fr),
     align: (left, right, right, right),
     table.header([Kennwert], [#gls("nbi")], [ASTRA], [NBI / ASTRA (95 %-VB)]),
-    [Anzahl Brücken], [476 122], [4 336], [–],
+    [Anzahl Brücken], [476~122], [4~336], [–],
     [Median], [1.46·10#super[−4]], [9.91·10#super[−5]], [1.47 (1.29–1.90)],
     [Mittelwert], [1.96·10#super[−3]], [6.25·10#super[−4]], [3.14 (2.82–3.47)],
     [Geometrisches Mittel], [1.64·10#super[−4]], [7.83·10#super[−5]], [2.09],
     [Anteil mit $P_"c"$ ≥ 10#super[−3]], [23.3 %], [11.8 %], [1.97 (1.82–2.14)],
   ),
-  caption: [Kennwerte der Einsturzwahrscheinlichkeit pro Jahr im Basisfall; Vertrauensbereiche (VB) aus einem Bootstrap mit 2 000 Wiederholungen],
+  caption: [Kennwerte der Einsturzwahrscheinlichkeit pro Jahr im Basisfall; Vertrauensbereiche (VB) aus einem Bootstrap mit 2~000 Wiederholungen],
 ) <tab:kennwerte-pc>
 
 Die Vertrauensbereiche zeigen nur die statistische Unsicherheit der Daten, nicht die Unsicherheit der Methode oder der Annahmen; diese wird in @sec:sensitivitaet[Kapitel] untersucht.
@@ -84,7 +84,7 @@ Der Mittelwert des #gls("nbi") ist 3.14-mal so hoch wie jener von ASTRA (95 %-VB
     [Standardfehler des Medians (Bootstrap)], [1.4·10#super[−6]], [9.3·10#super[−6]],
     [95 %-VB Median (Bootstrap)], [1.44–1.49·10#super[−4]], [7.75–11.3·10#super[−5]],
   ),
-  caption: [Streuung der Einsturzwahrscheinlichkeit pro Jahr und Unsicherheit von Mittelwert und Median im Basisfall; Bootstrap mit 2 000 Wiederholungen],
+  caption: [Streuung der Einsturzwahrscheinlichkeit pro Jahr und Unsicherheit von Mittelwert und Median im Basisfall; Bootstrap mit 2~000 Wiederholungen],
 ) <tab:unsicherheit-pc>
 
 === Beitrag der einzelnen Faktoren <sec:faktorbeitrag>
@@ -157,7 +157,7 @@ Dafür werden die Brücken in Gruppen aufgeteilt und die beiden Länder innerhal
 Innerhalb desselben Baustoffs liegen die beiden Datensätze nahe beieinander.
 Bei den Betonbrücken, die in beiden Ländern die Mehrheit bilden, ist der Median des #gls("nbi") 1.26-mal so hoch wie jener von ASTRA, bei den Stahlbrücken 1.03-mal.
 Der Unterschied im ganzen Bestand (1.47) entsteht deshalb vor allem durch die Zusammensetzung: Ein Drittel der amerikanischen Brücken ist aus Stahl, bei ASTRA sind es 0.6 %.
-Bei Holz und Mauerwerk sowie bei „Sonstiges" sind die Schweizer Gruppen mit 27 bzw. 19 Brücken zu klein für einen Vergleich.
+Bei Holz und Mauerwerk sowie bei «Sonstiges» sind die Schweizer Gruppen mit 27 bzw. 19 Brücken zu klein für einen Vergleich.
 
 Bei ASTRA fehlt für 10.6 % der Brücken der Baustoff.
 Sie erhalten den ungünstigsten Wert und liegen mit einem Median von 5.3·10#super[−4] etwa so hoch wie Stahlbrücken; 46.2 % von ihnen haben eine Einsturzwahrscheinlichkeit ab 10#super[−3].
@@ -192,8 +192,8 @@ Durchlaufträger erhalten $K_3 = 0.014$, ihre Einsturzwahrscheinlichkeit liegt d
 Bei Platten und Rahmen liegen dagegen die Schweizer Brücken höher (0.77 bzw. 0.36).
 Rahmen machen bei ASTRA 39.0 % des Bestands aus, im #gls("nbi") nur 1.3 %.
 // TODO: Ursache für die höheren Werte der Schweizer Platten und Rahmen bei Bedarf prüfen (z. B. Überführung ohne Angabe, K_1 über das Normjahr); nicht ausgewertet.
-Bögen und die Gruppe „Andere“ liegen im #gls("nbi") deutlich höher.
-Die Gruppe „Andere“ enthält allerdings in den beiden Datensätzen unterschiedliche Bauwerke (A23, A26, A27).
+Bögen und die Gruppe «Andere» liegen im #gls("nbi") deutlich höher.
+Die Gruppe «Andere» enthält allerdings in den beiden Datensätzen unterschiedliche Bauwerke (A23, A26, A27).
 Im #gls("nbi") sind es überwiegend Fachwerke, dazu nicht näher bezeichnete Typen und bewegliche Brücken.
 Bei ASTRA sind es überwiegend Brückenanlagen, dazu Brücken auf Wanne, spezielle Brücken sowie Schrägseil- und Spannbandbrücken.
 // Quelle: Auszählung der Typ-Codes in data/processed mit mappings/brueckentyp_nbi.csv und brueckentyp_astra.csv.

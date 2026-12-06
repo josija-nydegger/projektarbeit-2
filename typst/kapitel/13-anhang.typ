@@ -10,7 +10,7 @@
 
 @tab:faktoruebersicht fasst für jeden Faktor zusammen, aus welchen Angaben er bei ASTRA und im #gls("nbi") bestimmt wird, welche Klassen und Werte gelten und welcher Wert bei fehlender Angabe verwendet wird.
 Die Werte gelten für den Basisfall und für beide Datensätze gleich.
-In allen Tabellen des Anhangs bezeichnet „Quelldokument“ den ASTRA-Bericht @proskeASTRABericht und „Coding Guide“ den Recording and Coding Guide der #gls("fhwa") @federalhighwayadministrationRecordingCodingGuide1995.
+In allen Tabellen des Anhangs bezeichnet «Quelldokument» den ASTRA-Bericht @proskeASTRABericht und «Coding Guide» den Recording and Coding Guide der #gls("fhwa") @federalhighwayadministrationRecordingCodingGuide1995.
 
 #figure(
   table(
@@ -21,7 +21,7 @@ In allen Tabellen des Anhangs bezeichnet „Quelldokument“ den ASTRA-Bericht @
     [$P_"f" dot K_4$], [–], [–], [$0.7 dot H_1 + 0.3 dot H_2$], [–], [–],
     [$K_1$ (menschliche Fehler)], [Jahr der Belastungs-?norm, sonst Baujahr], [`YEAR_BUILT_027` (kein Normjahr)], [vor 1967: 9; 1967–1972: 6; 1973–1978: 4; 1979–1984: 2; 1985–2002: 1; ab 2003: 0.5], [9], [A02, A21, A35],
     [$K_3$ (statische Bestimmtheit)], [Typ-Code (Einfeld-, Durchlauf-, Gerberträger)], [`043A` (continuous) und `045`, nur Balken und Plattenbalken], [Einfeld- und Gerberträger: 1; Durchlaufträger: 0.014; andere Typen: nicht definiert (1)], [1], [A04, A28, A32],
-    [$K_6$ (Überführung)], [Funktion „Überquert …“], [`042B`], [Verkehr: 5; Wasser: 8.7; Überquert anderes: 5; Natur, Leitungen: 1], [8.7], [A05, A29, A31],
+    [$K_6$ (Überführung)], [Funktion «Überquert …»], [`042B`], [Verkehr: 5; Wasser: 8.7; Überquert anderes: 5; Natur, Leitungen: 1], [8.7], [A05, A29, A31],
     [$K_7$ (statische Berechnung)], [grösste Spannweite, Spannweite, Länge], [`048`, `049`], [$0.7 + 5 dot H_3$; $H_3$: unter 6 m: 0.0023; 6–12 m: 0.0047; 12–18 m: 0.0291; ab 18 m: 0.0238], [25 m ($K_7 = 0.819$)], [A06, A30],
     [$K_8$ (Brückentyp)], [Typ-Code], [`043B`], [Platte: 0.5; Plattenbalken: 0.5; Balken: 1; Bogen: 2; Rahmen: 0.5; Andere: 3; Hängebrücke: 3], [0.4], [A07, A23, A26, A27, A32],
     [$K_9$ (Baustoff)], [Bauart-Code], [`043A`], [Beton: 1; Stahl: 5.67; Holz/Mauerwerk: 6.67; Verbund: 1; Sonstiges: 6.67], [6.67], [A08, A22, A25, A33],
@@ -38,14 +38,14 @@ Die Varianten der Sensitivitätsanalyse ändern nur die Zuordnung zu den Gruppen
 
 Die folgenden Tabellen geben den vollständigen Inhalt der gemeinsamen Faktortabelle sowie der NBI-Zuordnungstabellen aus dem Ordner `mappings/` wieder (`faktoren.csv`, `zustand_nbi_astra.csv`, `baustoff_nbi.csv`, `statik_nbi.csv`, `ueberfuehrung_nbi.csv` und `brueckentyp_nbi.csv`).
 Die entsprechenden Zuordnungstabellen für die ASTRA-Codes (`baustoff_astra.csv`, `brueckentyp_astra.csv`, `ueberfuehrung_astra.csv`, `statik_astra.csv`) sowie die Klassengrenzen (`klassengrenzen.csv`) sind ebenfalls im Ordner `mappings/` abgelegt.
-Die Zeilen für fehlende Angaben (Zustandsnote „N“, leere Überführung) stehen nicht in den Dateien, sondern folgen aus den Ersatzwerten nach @sec:fehlende-daten; sie sind in den Tabellen zur Vollständigkeit ergänzt.
+Die Zeilen für fehlende Angaben (Zustandsnote «N», leere Überführung) stehen nicht in den Dateien, sondern folgen aus den Ersatzwerten nach @sec:fehlende-daten; sie sind in den Tabellen zur Vollständigkeit ergänzt.
 
 @tab:anhang-faktoren enthält alle Gruppen mit ihrem Faktorwert, der Quelle und einer Bemerkung, einschliesslich der Gruppen, die nur in Sensitivitätsvarianten verwendet werden.
 Zwei Gruppen von $K_8$ beruhen auf derselben Zeile des Quelldokuments.
-In Tab. 3.27 ist die ASTRA-Plattenbrücke unter dem Brückentyp „Plattenbalken“ mit 0.5 aufgeführt @proskeASTRABericht[S. 47].
-In dieser Arbeit heisst diese Gruppe wie im KUBA-Code „Platte“.
-Die amerikanischen Tee Beams sind Plattenbalken im eigentlichen Sinn und bilden deshalb eine eigene Gruppe „Plattenbalken“ mit demselben Wert 0.5, für die aber wie bei Balken $K_3$ gilt (A32).
-Die NBI-Plattenbrücken (Slab) gehören im Basisfall zur Gruppe „Platte“ und in der Variante nach Tab. 3.27 zur Gruppe „Vollplattenbrücke“, die ebenfalls den Wert 0.5 hat (A26).
+In Tab. 3.27 ist die ASTRA-Plattenbrücke unter dem Brückentyp «Plattenbalken» mit 0.5 aufgeführt @proskeASTRABericht[S. 47].
+In dieser Arbeit heisst diese Gruppe wie im KUBA-Code «Platte».
+Die amerikanischen Tee Beams sind Plattenbalken im eigentlichen Sinn und bilden deshalb eine eigene Gruppe «Plattenbalken» mit demselben Wert 0.5, für die aber wie bei Balken $K_3$ gilt (A32).
+Die NBI-Plattenbrücken (Slab) gehören im Basisfall zur Gruppe «Platte» und in der Variante nach Tab. 3.27 zur Gruppe «Vollplattenbrücke», die ebenfalls den Wert 0.5 hat (A26).
 
 #figure(
   {
@@ -59,10 +59,10 @@ Die NBI-Plattenbrücken (Slab) gehören im Basisfall zur Gruppe „Platte“ und
       [$K_3$], [Durchlaufträger], [0.014], [Quelldokument Tab. 3.22; `BridgeRisks.`#sym.zws`getStaticalDeterminacy`#sym.zws`Factor()`], [Gilt nur für Balken und Plattenbalken (A04, A28, A32)],
       [$K_6$], [Verkehr], [5], [Quelldokument Tab. 3.25; `BridgeRisks.getOverpassFactor()`], [ASTRA: Überquert Bahnanlage, Strasse / Weg, Verkehrsweg, anderes Infrastrukturobjekt, übrige Infrastruktur],
       [$K_6$], [Wasser], [8.7], [Quelldokument Tab. 3.25; `BridgeRisks.getOverpassFactor()`], [ASTRA: Überquert Fluss, Gewässer, Kanal],
-      [$K_6$], [Überquert anderes], [5], [Quelldokument Tab. 3.25; `BridgeRisks.getOverpassFactor()`], [Im Dokument als „Unbekannt“ bezeichnet; bekannte Angabe ohne passende Kategorie],
+      [$K_6$], [Überquert anderes], [5], [Quelldokument Tab. 3.25; `BridgeRisks.getOverpassFactor()`], [Im Dokument als «Unbekannt» bezeichnet; bekannte Angabe ohne passende Kategorie],
       [$K_6$], [Natur/Leitungen], [1], [Quelldokument Tab. 3.25; `BridgeRisks.getOverpassFactor()`], [ASTRA: Überquert Natur, Leitungen; im #gls("nbi") keine Entsprechung],
       [$K_6$], [Fehlend], [8.7], [Quelldokument S. 45; `BridgeRisks.getOverpassFactor()`], [Keine Angabe → ungünstigster Wert (A05)],
-      [$K_8$], [Platte], [0.5], [Quelldokument Tab. 3.27; `BridgeRisks.getBridgeTypeFactor()`], [ASTRA: Plattenbrücke; in Tab. 3.27 unter dem Brückentyp „Plattenbalken“ aufgeführt],
+      [$K_8$], [Platte], [0.5], [Quelldokument Tab. 3.27; `BridgeRisks.getBridgeTypeFactor()`], [ASTRA: Plattenbrücke; in Tab. 3.27 unter dem Brückentyp «Plattenbalken» aufgeführt],
       [$K_8$], [Plattenbalken], [0.5], [Quelldokument Tab. 3.27 (Zeile Plattenbalken = Tee Beam bei Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12])], [Nur #gls("nbi") Tee Beam (A32); gleiche Zeile und gleicher Wert wie Platte, aber $K_3$ gilt],
       [$K_8$], [Balken], [1], [Quelldokument Tab. 3.27; `BridgeRisks.getBridgeTypeFactor()`], [ASTRA: Brücke mit Einfeld-, Durchlauf-, Gerberträger],
       [$K_8$], [Bogen], [2], [Quelldokument Tab. 3.27; `BridgeRisks.getBridgeTypeFactor()`], [ASTRA: Bogentragwerk, Stabbogen, Viadukt, Gewölbe, Rahmen-/Bogenbrücken],
@@ -112,7 +112,7 @@ Die NBI-Plattenbrücken (Slab) gehören im Basisfall zur Gruppe „Platte“ und
       [N], [unbekannt, $H_1$ = 3·10#super[−5]],
     )
   },
-  caption: [Umrechnung der NBI-Zustandsnoten in ASTRA-Zustandsklassen (`mappings/zustand_nbi_astra.csv`); Noten 9 bis 1 nach Unterlagen des Betreuers (A18), Note 0 in dieser Arbeit ergänzt (A20), Note „N“ als unbekannt mit dem ungünstigsten Wert (A03, A20, nicht in der Datei)],
+  caption: [Umrechnung der NBI-Zustandsnoten in ASTRA-Zustandsklassen (`mappings/zustand_nbi_astra.csv`); Noten 9 bis 1 nach Unterlagen des Betreuers (A18), Note 0 in dieser Arbeit ergänzt (A20), Note «N» als unbekannt mit dem ungünstigsten Wert (A03, A20, nicht in der Datei)],
 ) <tab:anhang-zustand>
 ]
 
@@ -125,16 +125,16 @@ Die NBI-Plattenbrücken (Slab) gehören im Basisfall zur Gruppe „Platte“ und
       columns: (auto, 1.3fr, 1.0fr, 2.3fr, auto),
       align: (center, left, left, left, left),
       table.header([`043A`], [Bezeichnung NBI], [$K_9$-Gruppe], [Begründung], [Annahme]),
-      [1], [Concrete], [Beton], [Gleiche Bauart wie ASTRA „Betonkonstruktion“/„Stahlbetonkonstruktion“], [],
+      [1], [Concrete], [Beton], [Gleiche Bauart wie ASTRA «Betonkonstruktion»/«Stahlbetonkonstruktion»], [],
       [2], [Concrete continuous], [Beton], [Wie Code 1; Durchlaufwirkung geht nur in $K_3$ ein], [A28],
-      [3], [Steel], [Stahl], [Gleiche Bauart wie ASTRA „Stahlkonstruktion“; Verbundträger sind im #gls("nbi") nicht getrennt erfasst und fallen hierunter], [A25, A33],
+      [3], [Steel], [Stahl], [Gleiche Bauart wie ASTRA «Stahlkonstruktion»; Verbundträger sind im #gls("nbi") nicht getrennt erfasst und fallen hierunter], [A25, A33],
       [4], [Steel continuous], [Stahl], [Wie Code 3; Durchlaufwirkung geht nur in $K_3$ ein], [A25],
-      [5], [Prestressed concrete], [Beton], [Spannbeton ist in #gls("kuba") Beton (ASTRA-Bauart „Spannbetonkonstruktion“ mit Code 1125); vorgespannter Beton im #gls("nbi") inkl. nachträglich vorgespannt], [],
+      [5], [Prestressed concrete], [Beton], [Spannbeton ist in #gls("kuba") Beton (ASTRA-Bauart «Spannbetonkonstruktion» mit Code 1125); vorgespannter Beton im #gls("nbi") inkl. nachträglich vorgespannt], [],
       [6], [Prestressed concrete continuous], [Beton], [Wie Code 5; Durchlaufwirkung geht nur in $K_3$ ein], [],
-      [7], [Wood or Timber], [Holz/Mauerwerk], [Gleiche Bauart wie ASTRA „Holzkonstruktion“], [],
-      [8], [Masonry], [Holz/Mauerwerk], [Gleiche Bauart wie ASTRA „Mauerwerk“], [],
+      [7], [Wood or Timber], [Holz/Mauerwerk], [Gleiche Bauart wie ASTRA «Holzkonstruktion»], [],
+      [8], [Masonry], [Holz/Mauerwerk], [Gleiche Bauart wie ASTRA «Mauerwerk»], [],
       [9], [Aluminum, Wrought Iron, or Cast Iron], [Stahl], [Metallbauweise; gemäss Betreuer wie Stahl], [A22],
-      [0], [Other], [Sonstiges], [Entspricht ASTRA „Andere Bauart“], [A08],
+      [0], [Other], [Sonstiges], [Entspricht ASTRA «Andere Bauart»], [A08],
     )
   },
   caption: [Zuordnung der NBI-Baustoffe (`STRUCTURE_KIND_043A`) zu $K_9$ (`mappings/baustoff_nbi.csv`)],
@@ -151,11 +151,11 @@ $K_3$ gilt nur für Balken und Plattenbalken, und als durchlaufend codierte Brü
       align: (center, left, left, center, left, left),
       table.header([`043A`], [Bezeichnung NBI], [Tragsystem], [Durchlauf-\ wirkung\ erfasst], [Begründung], [Annahme]),
       [1], [Concrete], [Einfeldträger], [ja], [Nicht als durchlaufend codiert; Gerberträger sind im #gls("nbi") nicht getrennt erfasst und haben denselben Faktor], [A28],
-      [2], [Concrete continuous], [Durchlaufträger], [ja], [„continuous“ kennzeichnet Durchlaufträger], [A28],
+      [2], [Concrete continuous], [Durchlaufträger], [ja], [«continuous» kennzeichnet Durchlaufträger], [A28],
       [3], [Steel], [Einfeldträger], [ja], [Nicht als durchlaufend codiert], [A28],
-      [4], [Steel continuous], [Durchlaufträger], [ja], [„continuous“ kennzeichnet Durchlaufträger], [A28],
+      [4], [Steel continuous], [Durchlaufträger], [ja], [«continuous» kennzeichnet Durchlaufträger], [A28],
       [5], [Prestressed concrete], [Einfeldträger], [ja], [Nicht als durchlaufend codiert], [A28],
-      [6], [Prestressed concrete continuous], [Durchlaufträger], [ja], [„continuous“ kennzeichnet Durchlaufträger], [A28],
+      [6], [Prestressed concrete continuous], [Durchlaufträger], [ja], [«continuous» kennzeichnet Durchlaufträger], [A28],
       [7], [Wood or Timber], [Einfeldträger], [nein], [Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1)], [A28, A37],
       [8], [Masonry], [Einfeldträger], [nein], [Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1)], [A28, A37],
       [9], [Aluminum, Wrought Iron, or Cast Iron], [Einfeldträger], [nein], [Keine Angabe zur Durchlaufwirkung → ungünstigster Wert (1)], [A28, A37],
@@ -174,23 +174,23 @@ $K_3$ gilt nur für Balken und Plattenbalken, und als durchlaufend codierte Brü
       columns: (auto, 1.4fr, 1.0fr, 2.3fr, auto),
       align: (center, left, left, left, left),
       table.header([`042B`], [Bezeichnung NBI], [$K_6$-Gruppe], [Begründung], [Annahme]),
-      [1], [Highway, with or without pedestrian], [Verkehr], [Entspricht ASTRA „Überquert Strasse / Weg“], [A29],
-      [2], [Railroad], [Verkehr], [Entspricht ASTRA „Überquert Bahnanlage“], [A29],
-      [3], [Pedestrian-bicycle], [Verkehr], [Entspricht ASTRA „Überquert Strasse / Weg“], [A29],
+      [1], [Highway, with or without pedestrian], [Verkehr], [Entspricht ASTRA «Überquert Strasse / Weg»], [A29],
+      [2], [Railroad], [Verkehr], [Entspricht ASTRA «Überquert Bahnanlage»], [A29],
+      [3], [Pedestrian-bicycle], [Verkehr], [Entspricht ASTRA «Überquert Strasse / Weg»], [A29],
       [4], [Highway-railroad], [Verkehr], [Kombination zweier Verkehrswege], [A29],
-      [5], [Waterway], [Wasser], [Entspricht ASTRA „Überquert Gewässer“], [A29],
+      [5], [Waterway], [Wasser], [Entspricht ASTRA «Überquert Gewässer»], [A29],
       [6], [Highway-waterway], [Wasser], [Kombination mit Gewässer → Hochwassergefährdung massgebend (Quelldokument S. 45)], [A29],
       [7], [Railroad-waterway], [Wasser], [Kombination mit Gewässer → Hochwassergefährdung massgebend (Quelldokument S. 45)], [A29],
       [8], [Highway-waterway-railroad], [Wasser], [Kombination mit Gewässer → Hochwassergefährdung massgebend (Quelldokument S. 45)], [A29],
       [9], [Relief for waterway], [Wasser], [Entlastungsbrücke im Abflussbereich; bei Hochwasser exponiert], [A29],
-      [0], [Other], [Überquert anderes], [Bekannte Angabe ohne passende Kategorie; wie ASTRA „Überquert anderes“ (Tab. 3.25)], [A29],
+      [0], [Other], [Überquert anderes], [Bekannte Angabe ohne passende Kategorie; wie ASTRA «Überquert anderes» (Tab. 3.25)], [A29],
       [leer], [–], [Fehlend], [Keine Angabe → ungünstigster Wert 8.7 wie Gewässer; nicht in der Datei, Ersatzwert nach @sec:fehlende-daten], [A05],
     )
   },
   caption: [Zuordnung der NBI-Überführung (`SERVICE_UND_042B`) zu $K_6$ (`mappings/ueberfuehrung_nbi.csv`)],
 ) <tab:anhang-ueberfuehrung-nbi>
 
-@tab:anhang-brueckentyp-nbi zeigt die Zuordnung der NBI-Brückentypen zu den KUBA-Gruppen im Basisfall und zu den Typen nach Tab. 3.27 in der Variante (A26); diese Typen entsprechen jenen von Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12], deshalb verweist die Spalte „Begründung“ auf diese Arbeit.
+@tab:anhang-brueckentyp-nbi zeigt die Zuordnung der NBI-Brückentypen zu den KUBA-Gruppen im Basisfall und zu den Typen nach Tab. 3.27 in der Variante (A26); diese Typen entsprechen jenen von Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12], deshalb verweist die Spalte «Begründung» auf diese Arbeit.
 
 #figure(
   {
@@ -199,21 +199,21 @@ $K_3$ gilt nur für Balken und Plattenbalken, und als durchlaufend codierte Brü
       columns: (auto, 1.3fr, 0.9fr, 1.25fr, 1.95fr, auto),
       align: (center, left, left, left, left, left),
       table.header([`043B`], [Bezeichnung NBI], [Basisfall ($K_8$)], [Variante ($K_8$)], [Begründung], [Annahme]),
-      [00], [Other], [Andere], [Andere], [Bekannter Typ ohne passende Kategorie; wie ASTRA „Spezielle Brücke“; Variante: Other bei Taricska], [A27],
+      [00], [Other], [Andere], [Andere], [Bekannter Typ ohne passende Kategorie; wie ASTRA «Spezielle Brücke»; Variante: Other bei Taricska], [A27],
       [01], [Slab], [Platte], [Vollplattenbrücke], [Plattenbrücke; Variante: Slab bei Taricska (gleicher Wert)], [A23],
       [02], [Stringer/Multi-beam or Girder], [Balken], [Balken], [Balkenbrücke; Variante: Stringer/Multi-beam bei Taricska = Balkenbrücke], [A23],
       [03], [Girder and Floorbeam System], [Balken], [Brücke mit Querträgern], [Hauptträger mit Querträgern; im KUBA-Code nur als Balken abbildbar; Variante nach Taricska], [A26],
       [04], [Tee Beam], [Plattenbalken], [Plattenbalken], [T-Träger = Plattenbalken (Tab. 3.27, Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12]); Faktor 0.5 gemäss Betreuer; $K_3$ gilt wie bei Balken], [A32],
       [05], [Box Beam or Girders - Multiple], [Balken], [Kastenbalken], [Kastenträger sind Balken; Variante: Box Beam/Girder bei Taricska], [A26],
       [06], [Box Beam or Girders - Single or Spread], [Balken], [Kastenbalken], [Kastenträger sind Balken; Variante: Box Beam/Girder bei Taricska], [A26],
-      [07], [Frame (except frame culverts)], [Rahmen], [Rahmen], [Entspricht ASTRA „Brücke mit Rahmentragwerk“], [A23],
+      [07], [Frame (except frame culverts)], [Rahmen], [Rahmen], [Entspricht ASTRA «Brücke mit Rahmentragwerk»], [A23],
       [08], [Orthotropic], [Balken], [Orthotrope Platte], [Dokument S. 46–47: orthotrope Platte nicht beim Brückentyp, sondern über den Baustoff Stahl erfasst; deshalb neutral als Balken; Variante nach Taricska], [A27],
       [09], [Truss - Deck], [Andere], [Fachwerk mit oben liegender Fahrbahn], [Fachwerk kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante nach Taricska], [A26],
       [10], [Truss - Thru], [Andere], [Fachwerk mit unten liegender Fahrbahn], [Fachwerk kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante nach Taricska], [A26],
-      [11], [Arch - Deck], [Bogen], [Bogen], [Entspricht ASTRA „Brücke mit Bogentragwerk“; Variante: Arch bei Taricska], [A23],
-      [12], [Arch - Thru], [Bogen], [Bogen], [Entspricht ASTRA „Brücke mit versteiftem Stabbogen“; Variante: Arch bei Taricska], [A23],
-      [13], [Suspension], [Hängebrücke], [Hängebrücke], [Entspricht ASTRA „Hängebrücke“], [A23],
-      [14], [Stayed Girder], [Andere], [Andere], [Entspricht ASTRA „Schrägseilbrücke“ (Andere); bei Taricska kein eigener Typ], [A23],
+      [11], [Arch - Deck], [Bogen], [Bogen], [Entspricht ASTRA «Brücke mit Bogentragwerk»; Variante: Arch bei Taricska], [A23],
+      [12], [Arch - Thru], [Bogen], [Bogen], [Entspricht ASTRA «Brücke mit versteiftem Stabbogen»; Variante: Arch bei Taricska], [A23],
+      [13], [Suspension], [Hängebrücke], [Hängebrücke], [Entspricht ASTRA «Hängebrücke»], [A23],
+      [14], [Stayed Girder], [Andere], [Andere], [Entspricht ASTRA «Schrägseilbrücke» (Andere); bei Taricska kein eigener Typ], [A23],
       [15], [Movable - Lift], [Andere], [Zugbrücke], [Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska], [A26],
       [16], [Movable - Bascule], [Andere], [Zugbrücke], [Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska], [A26],
       [17], [Movable - Swing], [Andere], [Zugbrücke], [Bewegliche Brücke kommt in ASTRA nicht vor; im KUBA-Code nur als Andere abbildbar; Variante: Draw Bridge bei Taricska], [A26],
@@ -247,35 +247,35 @@ Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Üb
       [A05], [$K_6$ Überführung], [Unbekannte Überführung → 8.7 (Gewässer, ungünstigster Wert). Bei ASTRA betrifft das 79 % der Brücken; so belassen.], [Quelldokument S. 45, Tab. 3.25; Code: `BridgeRisks.getOverpassFactor()`], [bestätigt (14.10.2026)],
       [A06], [$K_7$ Spannweite], [Fallback: grösste Spannweite → Spannweite → Länge → 25 m.], [Vorgehen in #gls("kuba"); Code: `KUBA.py`, Abschnitt $K_7$], [bestätigt (14.10.2026)],
       [A07], [$K_8$ Brückentyp], [Unbekannter Brückentyp → 0.4.], [Quelldokument S. 46; Code: `BridgeRisks.getBridgeTypeFactor()`], [bestätigt (14.10.2026)],
-      [A08], [$K_9$ Baustoff], [Unbekannter Baustoff oder „Andere Bauart“ → 6.67 (ungünstigster Wert).], [Vorgehen in #gls("kuba"); Code: `BridgeRisks.getMaterialFactor()`], [bestätigt (14.10.2026), für 459 ASTRA-Brücken ohne Baustoff erneut bestätigt (28.10.2026)],
+      [A08], [$K_9$ Baustoff], [Unbekannter Baustoff oder «Andere Bauart» → 6.67 (ungünstigster Wert).], [Vorgehen in #gls("kuba"); Code: `BridgeRisks.getMaterialFactor()`], [bestätigt (14.10.2026), für 459 ASTRA-Brücken ohne Baustoff erneut bestätigt (28.10.2026)],
       [A09], [$K_11$ Robustheit], [$K_11 = 1$ für ASTRA und #gls("nbi"). Grund: Robustheit ist über die Normgeneration bereits in $K_1$ enthalten (vollständige Korrelation angenommen).], [Quelldokument S. 48, Tab. 3.29; Betreuer; Code-Kommentar in `BridgeRisks.getRobustnessFactor()`], [bestätigt (14.10.2026)],
       [A10], [$K_13$ Erdbeben], [$K_13 = 1$ für ASTRA und #gls("nbi"); Erdbeben gehört nicht zu den ersten Kernparametern. Die KUBA-Referenz rechnet für ASTRA mit $K_13$ ≠ 1, was beim Regressionstest zu berücksichtigen ist.], [Entscheid Student, vom Betreuer bestätigt], [bestätigt (14.10.2026); Sensitivität: spätere Variante mit $K_13$],
-      [A11], [Datensatz ASTRA], [Alle 4 336 ASTRA-Brücken bleiben im Basisfall und im Regressionstest, auch die 8 ohne Koordinaten (Koordinaten werden nur für $K_13$ benötigt; KUBA überspringt solche Brücken nur wegen fehlendem Kartenmarker, rechnet mit der aktuellen Version der Geometriebibliothek aber alle 4 336). Für eine spätere Variante mit $K_13$ ist neu zu entscheiden.], [Entscheid Student; Code: `KUBA.__load_bridge()`; Referenzrechnung: `kuba/run_kuba_referenz.py`, `results/kuba_referenz/`#sym.zws`astra_kuba_referenz_`#sym.zws`meta.json`], [entschieden (29.10.2026); Sensitivität: Variante $K_13$],
-      [A12], [Durchlässe], [Durchlässe (`STRUCTURE_TYPE_043B == 19`, 147 782 Datensätze) werden ganz ausgeschlossen. Die Abgrenzung erfolgt im #gls("nbi") über die Kategorie, nicht über die Länge.], [ASTRA kennt keinen Typ „Durchlass“; Betreuer (16 ASTRA-Objekte heissen „Durchlass“, sind aber als Rahmen, Platte oder Gewölbe erfasst und bleiben drin)], [bestätigt (14.10.2026); Sensitivität: ja],
+      [A11], [Datensatz ASTRA], [Alle 4~336 ASTRA-Brücken bleiben im Basisfall und im Regressionstest, auch die 8 ohne Koordinaten (Koordinaten werden nur für $K_13$ benötigt; KUBA überspringt solche Brücken nur wegen fehlendem Kartenmarker, rechnet mit der aktuellen Version der Geometriebibliothek aber alle 4~336). Für eine spätere Variante mit $K_13$ ist neu zu entscheiden.], [Entscheid Student; Code: `KUBA.__load_bridge()`; Referenzrechnung: `kuba/run_kuba_referenz.py`, `results/kuba_referenz/`#sym.zws`astra_kuba_referenz_`#sym.zws`meta.json`], [entschieden (29.10.2026); Sensitivität: Variante $K_13$],
+      [A12], [Durchlässe], [Durchlässe (`STRUCTURE_TYPE_043B == 19`, 147~782 Datensätze) werden ganz ausgeschlossen. Die Abgrenzung erfolgt im #gls("nbi") über die Kategorie, nicht über die Länge.], [ASTRA kennt keinen Typ «Durchlass»; Betreuer (16 ASTRA-Objekte heissen «Durchlass», sind aber als Rahmen, Platte oder Gewölbe erfasst und bleiben drin)], [bestätigt (14.10.2026); Sensitivität: ja],
       [A13], [Datensatz NBI], [#gls("nbi") 2024 mit allen 54 State Codes: 50 Bundesstaaten, District of Columbia, Puerto Rico (72), Guam (66) und Virgin Islands (78). Die Territorien werden normal berücksichtigt.], [Betreuer; Rohdatei `data/raw/`#sym.zws`2024AllRecords`#sym.zws`DelimitedAllStates.txt`], [bestätigt (14.10.2026)],
       [A14], [Umfang], [Vergleich vorerst nur mit ASTRA (Schweiz), nicht mit deutschen Brücken.], [Entscheid Student], [entschieden (09.10.2026)],
-      [A15], [Datensatz NBI], [Die eine Zeile mit 124 statt 123 Feldern (Zeile 542 169, Brücke `000000000021795`, Pennsylvania) wird repariert, indem die Felder 99 und 100 zu `OTHR_STATE_STRUC_NO_099` zusammengefügt werden. Die Brücke bleibt im Datensatz.], [Ursache: Komma ohne Anführungszeichen im Feldinhalt `1sDPG,2sDIB`; alle Felder davor korrekt, alle danach um eine Stelle verschoben], [entschieden (15.10.2026)],
-      [A16], [Alter], [Massgebend ist nur das Baujahr; Umbau- oder Instandsetzungsjahre werden nicht berücksichtigt. #gls("kuba") liest das Datum der letzten Erhaltungsmassnahme nur für Anzeige und Grafiken ein, nicht für $P_"c"$.], [Quelldokument S. 52 („Instandsetzung nicht programmtechnisch umgesetzt“); Betreuer; Code: `KUBA.py`, `BridgePlots.py`], [bestätigt (14.10.2026)],
+      [A15], [Datensatz NBI], [Die eine Zeile mit 124 statt 123 Feldern (Zeile 542~169, Brücke `000000000021795`, Pennsylvania) wird repariert, indem die Felder 99 und 100 zu `OTHR_STATE_STRUC_NO_099` zusammengefügt werden. Die Brücke bleibt im Datensatz.], [Ursache: Komma ohne Anführungszeichen im Feldinhalt `1sDPG,2sDIB`; alle Felder davor korrekt, alle danach um eine Stelle verschoben], [entschieden (15.10.2026)],
+      [A16], [Alter], [Massgebend ist nur das Baujahr; Umbau- oder Instandsetzungsjahre werden nicht berücksichtigt. #gls("kuba") liest das Datum der letzten Erhaltungsmassnahme nur für Anzeige und Grafiken ein, nicht für $P_"c"$.], [Quelldokument S. 52 («Instandsetzung nicht programmtechnisch umgesetzt»); Betreuer; Code: `KUBA.py`, `BridgePlots.py`], [bestätigt (14.10.2026)],
       [A17], [Alterungsmodell], [Verwendet wird nur das Alterungsmodell aus #gls("kuba") ($H_2$-Tabelle), keine weiteren Varianten.], [Quelldokument S. 45, Tab. 3.24; Betreuer], [bestätigt (14.10.2026)],
-      [A18], [Zustand ($H_1$)], [NBI-Noten werden gemäss Betreuer auf ASTRA-Zustandsklassen umgerechnet: 9, 8 → 1; 7, 6 → 2; 5 → 3; 4, 3 → 4; 2, 1 → 5. Tabelle: `mappings/zustand_nbi_astra.csv`.], [Unterlagen des Betreuers (Excel „Umrechnung Zustandsklassen Schweiz-USA“, Herleitung über Sicherheitsindizes)], [bestätigt (14.10.2026); Plausibilität vom Betreuer bestätigt (28.10.2026); Sensitivität: ja],
+      [A18], [Zustand ($H_1$)], [NBI-Noten werden gemäss Betreuer auf ASTRA-Zustandsklassen umgerechnet: 9, 8 → 1; 7, 6 → 2; 5 → 3; 4, 3 → 4; 2, 1 → 5. Tabelle: `mappings/zustand_nbi_astra.csv`.], [Unterlagen des Betreuers (Excel «Umrechnung Zustandsklassen Schweiz-USA», Herleitung über Sicherheitsindizes)], [bestätigt (14.10.2026); Plausibilität vom Betreuer bestätigt (28.10.2026); Sensitivität: ja],
       [A19], [Zustand ($H_1$)], [Massgebend ist `LOWEST_RATING`, die tiefste Note aus Fahrbahn (`058`), Überbau (`059`), Unterbau (`060`) und Durchlass (`062`).], [Entspricht der dominierenden Einzelkomponente; fehlt im Basisfall nur bei 572 Brücken (686 einschliesslich Durchlässe)], [entschieden (15.10.2026); Sensitivität: ja (nur Überbau `059`)],
-      [A20], [Zustand ($H_1$)], [NBI-Note 0 („failed“, im Basisfall 774 Brücken, 799 einschliesslich Durchlässe) fehlt in der Tabelle des Betreuers und wird Klasse 5 zugeordnet; Note „N“ oder leer gilt als unbekannt → ungünstigster Wert (A03).], [Note 0 ist schlechter als 1; Vorgehen bei fehlenden Werten wie #gls("kuba")], [entschieden (15.10.2026)],
-      [A21], [$K_1$ menschliche Fehler], [Für #gls("nbi") gelten dieselben Klassengrenzen wie für ASTRA (Schweizer Normgenerationen 1967, 1973, 1979, 1985, 2003). Da das #gls("nbi") kein Normjahr enthält, wird immer das Baujahr verwendet. Variante `k1_nur_baujahr`: auch ASTRA nur mit Baujahr.], [Betreuer; bei ASTRA ist bei 3 152 Brücken ein Normjahr auslesbar, im #gls("nbi") fehlt ein entsprechendes Feld; `DESIGN_LOAD_031` ersetzt das Normjahr nicht], [bestätigt (14.10.2026); Sensitivität: ja (ASTRA nur Baujahr; andere Grenzen für #gls("nbi"))],
-      [A22], [$K_9$ Baustoff], [#gls("nbi") `043A` = 9 (Aluminium, Schmiede- oder Gusseisen; 276 Brücken ohne Durchlässe, 2 359 mit Durchlässen) wird wie Stahl behandelt (5.67, siehe A25).], [Betreuer], [bestätigt (14.10.2026)],
+      [A20], [Zustand ($H_1$)], [NBI-Note 0 («failed», im Basisfall 774 Brücken, 799 einschliesslich Durchlässe) fehlt in der Tabelle des Betreuers und wird Klasse 5 zugeordnet; Note «N» oder leer gilt als unbekannt → ungünstigster Wert (A03).], [Note 0 ist schlechter als 1; Vorgehen bei fehlenden Werten wie #gls("kuba")], [entschieden (15.10.2026)],
+      [A21], [$K_1$ menschliche Fehler], [Für #gls("nbi") gelten dieselben Klassengrenzen wie für ASTRA (Schweizer Normgenerationen 1967, 1973, 1979, 1985, 2003). Da das #gls("nbi") kein Normjahr enthält, wird immer das Baujahr verwendet. Variante `k1_nur_baujahr`: auch ASTRA nur mit Baujahr.], [Betreuer; bei ASTRA ist bei 3~152 Brücken ein Normjahr auslesbar, im #gls("nbi") fehlt ein entsprechendes Feld; `DESIGN_LOAD_031` ersetzt das Normjahr nicht], [bestätigt (14.10.2026); Sensitivität: ja (ASTRA nur Baujahr; andere Grenzen für #gls("nbi"))],
+      [A22], [$K_9$ Baustoff], [#gls("nbi") `043A` = 9 (Aluminium, Schmiede- oder Gusseisen; 276 Brücken ohne Durchlässe, 2~359 mit Durchlässen) wird wie Stahl behandelt (5.67, siehe A25).], [Betreuer], [bestätigt (14.10.2026)],
       [A23], [$K_8$ Brückentyp], [NBI-Typen (`043B`) werden wo möglich nach der Bezeichnung den KUBA-Gruppen zugeordnet (z. B. Slab → Platte, Beam → Balken). Zuordnung je Code: `mappings/brueckentyp_nbi.csv`; nicht eindeutige Typen siehe A26 und A27.], [Betreuer], [bestätigt (14.10.2026), Zuordnung entschieden (27.10.2026); Sensitivität: ja],
       [A24], [Datensatz NBI], [Staat plus Brückennummer ist nicht eindeutig: Zwei Paare unterschiedlicher Brücken teilen sich die Nummer (MA `N100108PDDOTNBI`, VA `000000000001826`). Beide Brücken jedes Paars bleiben im Datensatz; Identifikation über die Zeile.], [Unterschiedliche Lage, Baujahr und Länge, also keine Doppelerfassung; Test: `tests/test_nbi_clean.py`], [bestätigt (25.10.2026)],
-      [A25], [$K_9$ Baustoff], [Stahl erhält 5.67 wie im KUBA-Code. Das Quelldokument nennt 3.67 (gesenkt, weil alte Stahlfachwerke in der Schweiz selten sind); diese Begründung trifft auf die USA nicht zu. Betrifft 156 243 NBI-Brücken (`043A` = 3/4) und 276 mit `043A` = 9.], [Quelldokument S. 48, Tab. 3.28; Betreuer (Sitzung 28.10.2026); Code: `BridgeRisks.getMaterialFactor()`], [bestätigt (28.10.2026); Sensitivität: ja (3.67)],
+      [A25], [$K_9$ Baustoff], [Stahl erhält 5.67 wie im KUBA-Code. Das Quelldokument nennt 3.67 (gesenkt, weil alte Stahlfachwerke in der Schweiz selten sind); diese Begründung trifft auf die USA nicht zu. Betrifft 156~243 NBI-Brücken (`043A` = 3/4) und 276 mit `043A` = 9.], [Quelldokument S. 48, Tab. 3.28; Betreuer (Sitzung 28.10.2026); Code: `BridgeRisks.getMaterialFactor()`], [bestätigt (28.10.2026); Sensitivität: ja (3.67)],
       [A26], [$K_8$ Brückentyp], [Basisfall: nur die KUBA-Gruppen für gleichen Faktorsatz. Variante: alle 14 Typen aus Tab. 3.27 des Quelldokuments (entsprechen in derselben Reihenfolge Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12]); Codes `14` und `20` wie Basisfall, `21` als Kastenbalken.], [Quelldokument S. 46–47, Tab. 3.27; Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12]; Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026); Sensitivität: ja],
-      [A27], [$K_8$ Brückentyp], [Grenzfälle `043B` im Basisfall: `00` Other (2 908) → Andere (3); `20` Mixed types (38), `18` Tunnel und leer (26) → Unbekannt (0.4, A07); `22` Channel Beam (16 273) → Balken; `08` Orthotropic (36) → Balken (im Quelldokument über Stahl erfasst).], [Coding Guide S. 25; Quelldokument S. 46–47; Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
-      [A28], [$K_3$ statische Bestimmtheit], [$K_3$ gilt wie in #gls("kuba") nur für Balken und Plattenbalken (A32) nach der Basisfall-Zuordnung. Durchlaufträger sind `043A` = 2, 4, 6; alle anderen (inkl. `043A` = 7, 8, 9, 0 und durchlaufend mit `045` = 1) gelten als Einfeldträger (1); durchlaufende Platten erhalten 1. Damit erhalten 89 917 NBI-Brücken $K_3 = 0.014$.], [Quelldokument S. 43, Tab. 3.22; Coding Guide S. 24; Betreuer (Sitzung 28.10.2026); Code: `BridgeRisks.`#sym.zws`getStaticalDeterminacy`#sym.zws`Factor()`], [bestätigt (28.10.2026); Sensitivität: ja],
-      [A29], [$K_6$ Überführung], [`042B`: 1–4 → Verkehr (5); 5–8 (Gewässer und Kombinationen) und 9 Relief for waterway (4 082) → Wasser (8.7); 0 Other (3 867) → Überquert anderes (5); leer (26) → 8.7 (A05).], [Quelldokument S. 45, Tab. 3.25 (Hochwasser dominiert); Coding Guide S. 24], [bestätigt (28.10.2026)],
+      [A27], [$K_8$ Brückentyp], [Grenzfälle `043B` im Basisfall: `00` Other (2~908) → Andere (3); `20` Mixed types (38), `18` Tunnel und leer (26) → Unbekannt (0.4, A07); `22` Channel Beam (16~273) → Balken; `08` Orthotropic (36) → Balken (im Quelldokument über Stahl erfasst).], [Coding Guide S. 25; Quelldokument S. 46–47; Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
+      [A28], [$K_3$ statische Bestimmtheit], [$K_3$ gilt wie in #gls("kuba") nur für Balken und Plattenbalken (A32) nach der Basisfall-Zuordnung. Durchlaufträger sind `043A` = 2, 4, 6; alle anderen (inkl. `043A` = 7, 8, 9, 0 und durchlaufend mit `045` = 1) gelten als Einfeldträger (1); durchlaufende Platten erhalten 1. Damit erhalten 89~917 NBI-Brücken $K_3 = 0.014$.], [Quelldokument S. 43, Tab. 3.22; Coding Guide S. 24; Betreuer (Sitzung 28.10.2026); Code: `BridgeRisks.`#sym.zws`getStaticalDeterminacy`#sym.zws`Factor()`], [bestätigt (28.10.2026); Sensitivität: ja],
+      [A29], [$K_6$ Überführung], [`042B`: 1–4 → Verkehr (5); 5–8 (Gewässer und Kombinationen) und 9 Relief for waterway (4~082) → Wasser (8.7); 0 Other (3~867) → Überquert anderes (5); leer (26) → 8.7 (A05).], [Quelldokument S. 45, Tab. 3.25 (Hochwasser dominiert); Coding Guide S. 24], [bestätigt (28.10.2026)],
       [A30], [$K_7$ Spannweite], [Für #gls("nbi"): grösste Spannweite `048`, bei 0 die Gesamtlänge `049`, sonst 25 m. Eine Spannweite von 0 (430 Brücken) gilt wie im Quelldokument als fehlend (im ASTRA-Datensatz kommen keine Nullwerte vor).], [Quelldokument S. 46; Code: `KUBA.py`, Abschnitt $K_7$], [bestätigt (28.10.2026)],
-      [A31], [$K_6$ Überführung], [Hat eine ASTRA-Brücke im Blatt „Alle Bauwerke mit Zusatzinfo“ mehrere „Überquert“-Einträge (35 Brücken), ist das Gewässer massgebend: Ist einer der Einträge Fluss, Gewässer oder Kanal, gilt 8.7, sonst der erste Eintrag (24 Brücken weichen von KUBA ab: 22 Strasse/Bahn mit 5, 2 „Überquert Natur“ mit 1). Gleiche Regel wie A29.], [Betreuer (Sitzung 28.10.2026); Quelldokument S. 45 (Hochwasser dominiert); Code: `KUBA.py` `__load_bridge()`; Tests: `tests/test_astra.py`, `tests/test_factors.py`], [bestätigt (28.10.2026); Sensitivität: ja (Reihenfolge wie KUBA)],
-      [A32], [$K_8$ Brückentyp], [Tee Beam (`043B` = 04, 35 027 Brücken) bildet die eigene Gruppe Plattenbalken mit $K_8 = 0.5$ (Tab. 3.27). Da ein T-Träger wie ein Balken trägt, gilt $K_3$ (A28): 8 109 durchlaufende Tee Beams erhalten 0.014. Variante: ohne $K_3$.], [Betreuer (Faktor 0.5, Sitzung 28.10.2026; eigene Gruppe mit $K_3$ per Mail bestätigt, 29.10.2026); Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12]], [bestätigt (29.10.2026); Sensitivität: ja (ohne $K_3$)],
-      [A33], [$K_9$ Baustoff], [NBI-Stahlbrücken mit Trägern (`043A` = 3/4, `043B` = 02, 140 450 Brücken) werden als Stahl (5.67) gerechnet, auch wenn ein Teil vermutlich als Verbundträger wirkt; das #gls("nbi") hat keine Kategorie für Verbund.], [Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
+      [A31], [$K_6$ Überführung], [Hat eine ASTRA-Brücke im Blatt «Alle Bauwerke mit Zusatzinfo» mehrere «Überquert»-Einträge (35 Brücken), ist das Gewässer massgebend: Ist einer der Einträge Fluss, Gewässer oder Kanal, gilt 8.7, sonst der erste Eintrag (24 Brücken weichen von KUBA ab: 22 Strasse/Bahn mit 5, 2 «Überquert Natur» mit 1). Gleiche Regel wie A29.], [Betreuer (Sitzung 28.10.2026); Quelldokument S. 45 (Hochwasser dominiert); Code: `KUBA.py` `__load_bridge()`; Tests: `tests/test_astra.py`, `tests/test_factors.py`], [bestätigt (28.10.2026); Sensitivität: ja (Reihenfolge wie KUBA)],
+      [A32], [$K_8$ Brückentyp], [Tee Beam (`043B` = 04, 35~027 Brücken) bildet die eigene Gruppe Plattenbalken mit $K_8 = 0.5$ (Tab. 3.27). Da ein T-Träger wie ein Balken trägt, gilt $K_3$ (A28): 8~109 durchlaufende Tee Beams erhalten 0.014. Variante: ohne $K_3$.], [Betreuer (Faktor 0.5, Sitzung 28.10.2026; eigene Gruppe mit $K_3$ per Mail bestätigt, 29.10.2026); Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12]], [bestätigt (29.10.2026); Sensitivität: ja (ohne $K_3$)],
+      [A33], [$K_9$ Baustoff], [NBI-Stahlbrücken mit Trägern (`043A` = 3/4, `043B` = 02, 140~450 Brücken) werden als Stahl (5.67) gerechnet, auch wenn ein Teil vermutlich als Verbundträger wirkt; das #gls("nbi") hat keine Kategorie für Verbund.], [Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
       [A34], [Umfang], [Stützbauwerke werden weder berechnet noch einbezogen; verwendet werden nur die Brücken aus #gls("kuba"). #gls("kuba") rechnet Stützbauwerke separat (`SupportStructure*`).], [Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
       [A35], [$K_1$ menschliche Fehler], [KUBA-Referenz: Fehlen Normjahr und Baujahr (17 ASTRA-Brücken, davon 2 ohne Koordinaten), erhält die Brücke im KUBA-Code $K_1 = 0.5$ statt 9 gemäss A02 (NaN statt `None`). Die Referenz rechnet wie KUBA, die neue Pipeline nach A02 mit 9.], [Entscheid Student; Code: `BridgeRisks.getHumanErrorFactor()`, `KUBA.__load_bridge()` (Abschnitt $K_1$)], [entschieden (29.10.2026)],
-      [A36], [Durchlässe], [Nur in der Variante mit Durchlässen (`mit_durchlaessen`, A12): Die 147 782 Durchlässe (`043B` = 19) erhalten den Brückentyp Unbekannt ($K_8 = 0.4$, A07); $K_3$ gilt nicht (kein Balken), alle übrigen Faktoren wie bei den anderen Brücken.], [Entscheid Student; Zuordnung: `mappings/brueckentyp_nbi.csv`], [entschieden (08.11.2026); Sensitivität: Variante],
+      [A36], [Durchlässe], [Nur in der Variante mit Durchlässen (`mit_durchlaessen`, A12): Die 147~782 Durchlässe (`043B` = 19) erhalten den Brückentyp Unbekannt ($K_8 = 0.4$, A07); $K_3$ gilt nicht (kein Balken), alle übrigen Faktoren wie bei den anderen Brücken.], [Entscheid Student; Zuordnung: `mappings/brueckentyp_nbi.csv`], [entschieden (08.11.2026); Sensitivität: Variante],
       [A37], [$K_3$ statische Bestimmtheit], [Variante `einfeld_bis_22m`: NBI-Balken ohne Angabe zur Durchlaufwirkung (`043A` = 7, 8, 9, 0) gelten bei einer Spannweite unter 22 m als Einfeldträger, ab 22 m als Durchlaufträger (115 Brücken ändern). Variante 30 m nicht gerechnet.], [Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Abschn. 3.2, 4.2]; Entscheid Student], [entschieden (08.11.2026); Sensitivität: Variante],
       [A38], [$K_8$ Brückentyp], [Varianten `unbekannt_als_balken`, `_plattenbalken`, `_platte`: unbekannte Brückentypen (64 NBI-Brücken, ASTRA keine) erhalten statt 0.4 die Gruppe Balken (1), Plattenbalken (0.5) bzw. Platte (0.5). Bei Balken und Plattenbalken gilt $K_3$ nach `043A` (A28).], [Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Abschn. 4.2, Var. 2–4]; Entscheid Student], [entschieden (08.11.2026); Sensitivität: Variante],
       [A39], [$K_1$ menschliche Fehler], [Varianten `k1_grenzen_minus5` und `k1_grenzen_plus5`: Für das #gls("nbi") werden alle Klassengrenzen von $K_1$ um 5 Jahre früher bzw. später gelegt. Reine Sensitivität für A21; das Alter ($H_2$) bleibt beim echten Baujahr.], [Entscheid Student], [entschieden (08.11.2026); Sensitivität: Variante],
@@ -320,6 +320,6 @@ Die Brücken mit den höchsten Einsturzwahrscheinlichkeiten behalten ihren Rang 
 Bei den 20 % der Brücken mit den höchsten Werten im Basisfall beträgt die Spannweite der Ränge im Median 2.0 % der Brückenanzahl im #gls("nbi") und 4.9 % bei ASTRA.
 Im mittleren Fünftel sind es 8.8 % bzw. 14.4 %.
 Für ASTRA ändern nur vier Varianten die Rangliste.
-Die Streuung stammt dort vor allem aus der Variante ohne Strafwerte, die 3 567 der 4 336 Schweizer Brücken betrifft (@sec:sens-strafwerte).
+Die Streuung stammt dort vor allem aus der Variante ohne Strafwerte, die 3~567 der 4~336 Schweizer Brücken betrifft (@sec:sens-strafwerte).
 Die diagonalen Bänder in der Darstellung des #gls("nbi") entstehen vermutlich durch grosse Gruppen von Brücken mit gleicher Einsturzwahrscheinlichkeit, die gemeinsam den Rang wechseln.
 // TODO: Diskutieren, dass im NBI auch das unterste Fünftel stärker schwankt (Median 9.5 %) als im Paper beschrieben.

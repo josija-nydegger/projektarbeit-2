@@ -81,7 +81,7 @@ Die Regel für mehrere Überführungen wurde mit dem Betreuer neu festgelegt und
 ) <tab:abweichungen-kuba>
 
 Die Abweichung bei $K_7$ betrifft nur das #gls("nbi") (430 Brücken), weil im ASTRA-Datensatz keine Spannweite 0 vorkommt.
-Die Abweichung bei $K_6$ betrifft dagegen nur ASTRA: 35 Brücken haben mehrere „Überquert“-Einträge, und bei 24 davon steht ein anderer Eintrag vor dem Gewässer.
+Die Abweichung bei $K_6$ betrifft dagegen nur ASTRA: 35 Brücken haben mehrere «Überquert»-Einträge, und bei 24 davon steht ein anderer Eintrag vor dem Gewässer.
 Im #gls("nbi") ist jede Kombination als ein einziger Code erfasst; dieselbe Regel gilt dort über die Zuordnung (A29).
 Der Wert für Stahl wird in der Sensitivitätsanalyse als Variante geprüft (@sec:sensitivitaet[Kapitel]).
 
@@ -115,7 +115,7 @@ Gestartet wird sie mit dem Befehl `python -m src.prepare_nbi` im Projektordner.
 Die Schritte sind bewusst getrennt.
 Das Einlesen verändert keinen Wert, sodass jede spätere Regel auf die unveränderten Rohdaten zurückgeführt werden kann.
 Die Bereinigung wandelt Werte nur in ihren Datentyp um, interpretiert sie aber nicht.
-Eine Zustandsnote „N“ (nicht bewertet) bleibt zum Beispiel erhalten und erhält erst bei der Berechnung der Faktoren nach den Regeln von #gls("kuba") den ungünstigsten Wert (@sec:fehlende-daten).
+Eine Zustandsnote «N» (nicht bewertet) bleibt zum Beispiel erhalten und erhält erst bei der Berechnung der Faktoren nach den Regeln von #gls("kuba") den ungünstigsten Wert (@sec:fehlende-daten).
 So liegen alle fachlichen Regeln an einer Stelle.
 
 === Einlesen
@@ -139,15 +139,15 @@ Dadurch können neue Fehler in einer späteren Version der Rohdatei nicht unbeme
   table(
     columns: (1fr, auto),
     table.header([Schritt], [Anzahl]),
-    [Datenzeilen in der Rohdatei], [739 897],
-    [Brücken (Record Type 1), inklusive reparierter Zeile], [623 904],
-    [davon Durchlässe (`STRUCTURE_TYPE_043B` = 19)], [147 782],
-    [Brücken im Basisfall (ohne Durchlässe)], [476 122],
+    [Datenzeilen in der Rohdatei], [739~897],
+    [Brücken (Record Type 1), inklusive reparierter Zeile], [623~904],
+    [davon Durchlässe (`STRUCTURE_TYPE_043B` = 19)], [147~782],
+    [Brücken im Basisfall (ohne Durchlässe)], [476~122],
   ),
   caption: [Datenbestand nach den Filterschritten],
 ) <tab:nbi-filter>
 
-Durchlässe werden im Basisfall ganz ausgeschlossen, weil der ASTRA-Datensatz keinen Bauwerkstyp „Durchlass" kennt (A12).
+Durchlässe werden im Basisfall ganz ausgeschlossen, weil der ASTRA-Datensatz keinen Bauwerkstyp «Durchlass» kennt (A12).
 Das #gls("nbi") kennzeichnet Durchlässe über den Bauwerkstyp und nicht über die Länge @federalhighwayadministrationRecordingCodingGuide1995.
 Ein Längenfilter wäre auch nicht geeignet, denn Durchlässe sind im Median 9.1 m lang und übrige Brücken 30.2 m, die Bereiche überschneiden sich jedoch stark.
 Für die Sensitivitätsvariante mit Durchlässen wird der Datenbestand mit Durchlässen zusätzlich gespeichert.
@@ -186,7 +186,7 @@ Dazu gehören alle Angaben für die Korrekturfaktoren, die Felder für Kontrolle
 ) <tab:nbi-spalten>
 
 Codes werden als Kategorien gespeichert, sodass führende Nullen erhalten bleiben und die Werte wenig Speicher benötigen.
-Leerzeichen am Feldrand werden entfernt, und eine Zustandsnote, die als kleines „n" erfasst ist, wird in „N" umgewandelt.
+Leerzeichen am Feldrand werden entfernt, und eine Zustandsnote, die als kleines «n» erfasst ist, wird in «N» umgewandelt.
 Leere Felder gelten nach der Bereinigung als fehlend.
 Bei der Umwandlung in Zahlen geht kein Wert verloren: Jedes nicht leere Feld der Zahlenspalten ist eine gültige Zahl.
 
@@ -208,8 +208,8 @@ Das Ergebnis wird im Format Parquet gespeichert, das Datentypen erhält und schn
     columns: (1fr, auto, auto, auto),
     table.header([Datei], [Brücken], [Grösse], [Ladezeit]),
     [Rohdatei `2024AllRecordsDelimitedAllStates.txt`], [–], [289 MB], [24 s],
-    [`nbi_2024_alle.parquet` (mit Durchlässen)], [623 904], [16.9 MB], [< 0.2 s],
-    [`nbi_2024.parquet` (Basisfall)], [476 122], [13.0 MB], [< 0.2 s],
+    [`nbi_2024_alle.parquet` (mit Durchlässen)], [623~904], [16.9 MB], [< 0.2 s],
+    [`nbi_2024.parquet` (Basisfall)], [476~122], [13.0 MB], [< 0.2 s],
   ),
   caption: [Gespeicherte Dateien in `data/processed/` im Vergleich zur Rohdatei],
 ) <tab:nbi-parquet>
@@ -228,13 +228,13 @@ Alle 19 Tests der Datenaufbereitung sind bestanden; sie sind Teil der gesamten T
     columns: (auto, 1fr),
     table.header([Testdatei], [Geprüft wird]),
     [`test_nbi_load.py`], [
-      Alle 739 897 Zeilen und 123 Spalten werden gelesen.\
+      Alle 739~897 Zeilen und 123 Spalten werden gelesen.\
       Alle Werte sind Text, kein Feld fehlt, führende Nullen bleiben erhalten.\
       Genau eine Zeile wird repariert und hat danach 123 Felder.\
       Die reparierte Zeile stimmt Feld für Feld mit der Rohzeile überein (A15).
     ],
     [`test_nbi_clean.py`], [
-      Es bleiben nur die 623 904 Brücken mit Record Type 1.\
+      Es bleiben nur die 623~904 Brücken mit Record Type 1.\
       Alle Spalten, auf die sich Annahmen und Sitzungsnotizen beziehen, sind vorhanden.\
       Jede Spalte hat den vorgesehenen Datentyp.\
       Ein Wert fehlt nach der Umwandlung nur dort, wo das Rohfeld leer war.\
@@ -242,7 +242,7 @@ Alle 19 Tests der Datenaufbereitung sind bestanden; sie sind Teil der gesamten T
       Zustandsnoten enthalten nur 0–9 und N.\
       Die reparierte Brücke ist enthalten.\
       Die zwei Paare mit gleicher Brückennummer sind bekannt (A24).\
-      Nach dem Ausschluss der Durchlässe bleiben 476 122 Brücken (A12).
+      Nach dem Ausschluss der Durchlässe bleiben 476~122 Brücken (A12).
     ],
     [`test_nbi_parquet.py`], [
       Speichern und Laden verändert weder Werte noch Datentypen.\
@@ -259,31 +259,31 @@ Die Kontrollwerte der Tests, etwa die Zahl der Zeilen und Durchlässe, wurden vo
 
 Die ASTRA-Daten werden nach demselben Muster aufbereitet: einlesen (`src/astra_load.py`), bereinigen (`src/astra_clean.py`) und als Parquet speichern (`src/prepare_astra.py`).
 Gestartet wird sie mit dem Befehl `python -m src.prepare_astra`.
-Gelesen werden die beiden Tabellenblätter der Excel-Datei, die auch KUBA verwendet: „Alle Brücken mit Zusatzinfos" mit einer Zeile pro Brücke und „Alle Bauwerke mit Zusatzinfo" mit der Funktion der Bauwerke.
+Gelesen werden die beiden Tabellenblätter der Excel-Datei, die auch KUBA verwendet: «Alle Brücken mit Zusatzinfos» mit einer Zeile pro Brücke und «Alle Bauwerke mit Zusatzinfo» mit der Funktion der Bauwerke.
 Alle Werte werden zuerst als Text eingelesen.
 
 Die Spaltennamen der Excel-Datei enthalten geschützte Leerzeichen.
-Deshalb erhalten die 15 benötigten Spalten bei der Bereinigung einfache Namen, etwa `baujahr` statt „Baujahr" oder `groesste_spannweite_m` statt „Grösste Spannweite [m]".
+Deshalb erhalten die 15 benötigten Spalten bei der Bereinigung einfache Namen, etwa `baujahr` statt «Baujahr» oder `groesste_spannweite_m` statt «Grösste Spannweite [m]».
 Geschützte Leerzeichen in den Werten werden durch normale Leerzeichen ersetzt.
 Wie beim #gls("nbi") werden die Werte nur in ihren Datentyp umgewandelt; eine Zustandsklasse 9 oder ein Baujahr −1 bleibt erhalten und wird erst bei der Berechnung der Faktoren als unbekannt behandelt (A03).
-Alle 4 336 Brücken bleiben im Datensatz, auch die 8 ohne Koordinaten (A11).
+Alle 4~336 Brücken bleiben im Datensatz, auch die 8 ohne Koordinaten (A11).
 Die Koordinaten werden nur für die Erdbebenzone ($K_13$) benötigt, die in dieser Arbeit nicht berücksichtigt wird (A10).
 KUBA überspringt solche Brücken, weil sich ohne Koordinaten kein Punkt auf der Karte setzen lässt; für die Einsturzwahrscheinlichkeit spielt das keine Rolle.
 Auch im #gls("nbi") wird keine Brücke allein wegen fehlender Koordinaten ausgeschlossen.
 
 Die Angabe, was eine Brücke überquert ($K_6$), steht nicht im Brückenblatt, sondern im zweiten Tabellenblatt.
-Sie wird über die Bauwerksnummer zugeordnet; berücksichtigt werden nur Einträge, die mit „Überquert" beginnen.
+Sie wird über die Bauwerksnummer zugeordnet; berücksichtigt werden nur Einträge, die mit «Überquert» beginnen.
 Für 897 Brücken (21 %) ist ein solcher Eintrag vorhanden.
-35 Brücken haben mehrere solche Einträge, zum Beispiel „Überquert Strasse / Weg" und „Überquert Gewässer".
+35 Brücken haben mehrere solche Einträge, zum Beispiel «Überquert Strasse / Weg» und «Überquert Gewässer».
 KUBA verwendet in diesem Fall den ersten Eintrag in der Reihenfolge des Tabellenblatts.
 In dieser Arbeit ist dagegen das Gewässer massgebend, sobald einer der Einträge ein Gewässer ist, weil Hochwasser die Einstürze dominiert @proskeASTRABericht (A31).
-Das betrifft 24 Brücken, bei denen ein anderer Eintrag vor dem Gewässer steht: bei 22 Strasse oder Bahn, bei 2 „Überquert Natur".
+Das betrifft 24 Brücken, bei denen ein anderer Eintrag vor dem Gewässer steht: bei 22 Strasse oder Bahn, bei 2 «Überquert Natur».
 Dieselbe Regel gilt für Kombinationen im #gls("nbi") (A29).
 Für den Vergleich mit KUBA wird deshalb auch die Referenzrechnung mit dieser Regel durchgeführt (@sec:kuba-referenz).
 Zusätzlich werden alle Einträge gespeichert, damit die Reihenfolge von KUBA als Variante möglich bleibt.
 
 Die Prüfung erfolgt wie beim #gls("nbi") mit automatischen Tests (`tests/test_astra.py`).
-Sie stellen sicher, dass alle 4 336 Brücken erhalten bleiben, beim Umwandeln kein Wert verloren geht, die Zahlen mit einem direkten Einlesen der Excel-Datei übereinstimmen und die Funktion nur bei den 24 Brücken mit Gewässer vom KUBA-Vorgehen abweicht.
+Sie stellen sicher, dass alle 4~336 Brücken erhalten bleiben, beim Umwandeln kein Wert verloren geht, die Zahlen mit einem direkten Einlesen der Excel-Datei übereinstimmen und die Funktion nur bei den 24 Brücken mit Gewässer vom KUBA-Vorgehen abweicht.
 Die gespeicherte Datei ist 0.39 MB gross, die Excel-Datei 4.5 MB.
 
 == Mapping NBI → KUBA-Kategorien <sec:mapping>
@@ -325,19 +325,19 @@ Die Begründung jeder einzelnen Zuordnung steht in den Dateien in `mappings/` un
 Das #gls("nbi") bewertet Fahrbahn, Überbau, Unterbau und Durchlass einzeln mit Noten von 0 bis 9 @federalhighwayadministrationRecordingCodingGuide1995.
 Massgebend ist die tiefste dieser Noten (`LOWEST_RATING`), also das Bauteil im schlechtesten Zustand (A19).
 Die Noten werden nach einer Tabelle des Betreuers in die fünf ASTRA-Zustandsklassen umgerechnet (A18, @tab:mapping-zustand).
-Die Note 0 („failed") fehlt in dieser Tabelle und wird der Klasse 5 zugeordnet (A20).
-Brücken ohne Note („N") erhalten wie in KUBA den ungünstigsten Wert (A03).
+Die Note 0 («failed») fehlt in dieser Tabelle und wird der Klasse 5 zugeordnet (A20).
+Brücken ohne Note («N») erhalten wie in KUBA den ungünstigsten Wert (A03).
 
 #figure(
   table(
     columns: (auto, auto, auto),
     align: (left, center, right),
     table.header([NBI-Note], [ASTRA-Zustandsklasse], [NBI-Brücken]),
-    [9, 8], [1], [41 365],
-    [7, 6], [2], [295 039],
-    [5], [3], [100 472],
-    [4, 3], [4], [36 338],
-    [2, 1, 0], [5], [2 336],
+    [9, 8], [1], [41~365],
+    [7, 6], [2], [295~039],
+    [5], [3], [100~472],
+    [4, 3], [4], [36~338],
+    [2, 1, 0], [5], [2~336],
     [N], [unbekannt], [572],
   ),
   caption: [Umrechnung der NBI-Zustandsnoten in ASTRA-Zustandsklassen],
@@ -362,12 +362,12 @@ Deshalb wird für alle amerikanischen Brücken das Baujahr mit den Klassengrenze
     columns: (auto, auto, auto),
     align: (left, right, right),
     table.header([Baujahr], [$K_1$], [NBI-Brücken]),
-    [vor 1967 oder unbekannt], [9], [158 861 (33.4 %)],
-    [1967–1972], [6], [43 720 (9.2 %)],
-    [1973–1978], [4], [35 710 (7.5 %)],
-    [1979–1984], [2], [31 960 (6.7 %)],
-    [1985–2002], [1], [110 847 (23.3 %)],
-    [ab 2003], [0.5], [95 024 (20.0 %)],
+    [vor 1967 oder unbekannt], [9], [158~861 (33.4 %)],
+    [1967–1972], [6], [43~720 (9.2 %)],
+    [1973–1978], [4], [35~710 (7.5 %)],
+    [1979–1984], [2], [31~960 (6.7 %)],
+    [1985–2002], [1], [110~847 (23.3 %)],
+    [ab 2003], [0.5], [95~024 (20.0 %)],
   ),
   caption: [$K_1$ nach Baujahr für die NBI-Brücken],
 ) <tab:mapping-k1>
@@ -387,21 +387,21 @@ Gerberträger sind im #gls("nbi") nicht erkennbar, sie haben aber denselben Fakt
 Für das #gls("nbi") gelten folgende Regeln (A28, A32):
 
 - $K_3$ gilt nur für die Gruppen Balken und Plattenbalken (Tee Beam, @sec:mapping-k8), weil ein T-Träger statisch wie ein Balken trägt.
-- Durchlaufende Platten (34 028 Brücken) erhalten wie die ASTRA-Plattenbrücken 1.
+- Durchlaufende Platten (34~028 Brücken) erhalten wie die ASTRA-Plattenbrücken 1.
 - Holz, Mauerwerk, Eisen und andere Baustoffe (`043A` = 7, 8, 9, 0) enthalten keine Angabe zur Durchlaufwirkung und gelten als Einfeldträger, also mit dem ungünstigsten Wert.
-- 3 163 Brücken sind als durchlaufend codiert, haben laut `MAIN_UNIT_SPANS_045` aber nur ein Feld; 2 600 davon sind Balken oder Plattenbalken.
+- 3~163 Brücken sind als durchlaufend codiert, haben laut `MAIN_UNIT_SPANS_045` aber nur ein Feld; 2~600 davon sind Balken oder Plattenbalken.
   Sie gelten ebenfalls als Einfeldträger.
 
-Damit erhalten 89 917 NBI-Brücken (18.9 %) den Wert 0.014, darunter 8 109 Plattenbalken.
-Bei ASTRA sind es 1 415 Brücken (32.6 %).
+Damit erhalten 89~917 NBI-Brücken (18.9 %) den Wert 0.014, darunter 8~109 Plattenbalken.
+Bei ASTRA sind es 1~415 Brücken (32.6 %).
 Weil sich der Faktor um das Siebzigfache unterscheidet, wird die Behandlung der Plattenbalken in der Sensitivitätsanalyse geprüft (Variante ohne $K_3$).
 
 === Überführung ($K_6$)
 
 $K_6$ berücksichtigt, was eine Brücke überquert, weil Hochwasser die Einstürze dominiert @proskeASTRABericht.
 Im #gls("nbi") ist das im Feld `SERVICE_UND_042B` erfasst (@tab:mapping-k6).
-Kombinationen mit einem Gewässer und Entlastungsbrücken für Hochwasser („Relief for waterway") werden wie Gewässer behandelt (A29).
-„Other" entspricht dem ASTRA-Eintrag „Überquert anderes" und erhält 5.
+Kombinationen mit einem Gewässer und Entlastungsbrücken für Hochwasser («Relief for waterway») werden wie Gewässer behandelt (A29).
+«Other» entspricht dem ASTRA-Eintrag «Überquert anderes» und erhält 5.
 Fehlt die Angabe, gilt wie in KUBA der ungünstigste Wert 8.7 (A05).
 Für ASTRA-Brücken mit mehreren Einträgen gilt dieselbe Regel: Ist ein Gewässer darunter, ist dieses massgebend (A31, @sec:aufbereitung-astra).
 
@@ -410,16 +410,16 @@ Für ASTRA-Brücken mit mehreren Einträgen gilt dieselbe Regel: Ist ein Gewäss
     columns: (auto, 1fr, auto, auto, auto),
     align: (center, left, left, right, right),
     table.header([`042B`], [Bezeichnung], [Gruppe], [$K_6$], [NBI-Brücken]),
-    [1], [Highway, with or without pedestrian], [Verkehr], [5], [81 628],
-    [2], [Railroad], [Verkehr], [5], [15 182],
+    [1], [Highway, with or without pedestrian], [Verkehr], [5], [81~628],
+    [2], [Railroad], [Verkehr], [5], [15~182],
     [3], [Pedestrian-bicycle], [Verkehr], [5], [954],
-    [4], [Highway-railroad], [Verkehr], [5], [5 887],
-    [5], [Waterway], [Wasser], [8.7], [355 879],
-    [6], [Highway-waterway], [Wasser], [8.7], [5 139],
-    [7], [Railroad-waterway], [Wasser], [8.7], [1 761],
-    [8], [Highway-waterway-railroad], [Wasser], [8.7], [1 717],
-    [9], [Relief for waterway], [Wasser], [8.7], [4 082],
-    [0], [Other], [Überquert anderes], [5], [3 867],
+    [4], [Highway-railroad], [Verkehr], [5], [5~887],
+    [5], [Waterway], [Wasser], [8.7], [355~879],
+    [6], [Highway-waterway], [Wasser], [8.7], [5~139],
+    [7], [Railroad-waterway], [Wasser], [8.7], [1~761],
+    [8], [Highway-waterway-railroad], [Wasser], [8.7], [1~717],
+    [9], [Relief for waterway], [Wasser], [8.7], [4~082],
+    [0], [Other], [Überquert anderes], [5], [3~867],
     [leer], [–], [Fehlend], [8.7], [26],
   ),
   caption: [Zuordnung der NBI-Überführung (`042B`) zu $K_6$],
@@ -445,7 +445,7 @@ Diese Typen sind die übersetzten Brückentypen aus der Auswertung amerikanische
 Sie entsprechen in derselben Reihenfolge den Typen in deren Abb. 3-12 und damit direkt den NBI-Codes.
 Diese Werte werden als Variante in der Sensitivitätsanalyse gerechnet (A26).
 
-Der Tee Beam (T-Träger) entspricht der Zeile „Plattenbalken" in Tab. 3.27.
+Der Tee Beam (T-Träger) entspricht der Zeile «Plattenbalken» in Tab. 3.27.
 Er bildet eine eigene Gruppe mit dem Wert 0.5, wie für die ASTRA-Plattenbrücken (A32).
 
 #figure(
@@ -453,20 +453,20 @@ Er bildet eine eigene Gruppe mit dem Wert 0.5, wie für die ASTRA-Plattenbrücke
     columns: (auto, 1fr, auto, auto, auto),
     align: (center, left, left, left, right),
     table.header([`043B`], [Bezeichnung], [Basisfall], [Variante], [NBI-Brücken]),
-    [01], [Slab], [Platte 0.5], [Vollplatte 0.5], [82 445],
-    [04], [Tee Beam], [Plattenbalken 0.5], [Plattenbalken 0.5], [35 027],
-    [02], [Stringer/Multi-beam or Girder], [Balken 1], [Balken 1], [242 268],
-    [03], [Girder and Floorbeam System], [Balken 1], [Querträger 0.04], [4 866],
-    [05, 06, 21], [Box Beam or Girders, Segmental Box], [Balken 1], [Kastenbalken 0.04], [70 645],
-    [22], [Channel Beam], [Balken 1], [Rippenplatte 1.2], [16 273],
+    [01], [Slab], [Platte 0.5], [Vollplatte 0.5], [82~445],
+    [04], [Tee Beam], [Plattenbalken 0.5], [Plattenbalken 0.5], [35~027],
+    [02], [Stringer/Multi-beam or Girder], [Balken 1], [Balken 1], [242~268],
+    [03], [Girder and Floorbeam System], [Balken 1], [Querträger 0.04], [4~866],
+    [05, 06, 21], [Box Beam or Girders, Segmental Box], [Balken 1], [Kastenbalken 0.04], [70~645],
+    [22], [Channel Beam], [Balken 1], [Rippenplatte 1.2], [16~273],
     [08], [Orthotropic], [Balken 1], [orthotrope Platte 3.21], [36],
-    [11, 12], [Arch], [Bogen 2], [Bogen 2], [6 855],
-    [07], [Frame], [Rahmen 0.5], [Rahmen 0.5], [6 240],
+    [11, 12], [Arch], [Bogen 2], [Bogen 2], [6~855],
+    [07], [Frame], [Rahmen 0.5], [Rahmen 0.5], [6~240],
     [09], [Truss - Deck], [Andere 3], [Fachwerk oben 2.2], [378],
-    [10], [Truss - Thru], [Andere 3], [Fachwerk unten 3.6], [7 159],
+    [10], [Truss - Thru], [Andere 3], [Fachwerk unten 3.6], [7~159],
     [15–17], [Movable], [Andere 3], [Zugbrücke 1], [793],
     [14], [Stayed Girder], [Andere 3], [Andere 3], [69],
-    [00], [Other], [Andere 3], [Andere 3], [2 908],
+    [00], [Other], [Andere 3], [Andere 3], [2~908],
     [13], [Suspension], [Hängebrücke 3], [Hängebrücke 3], [96],
     [20, leer], [Mixed types, keine Angabe], [Unbekannt 0.4], [Unbekannt 0.4], [64],
   ),
@@ -474,10 +474,10 @@ Er bildet eine eigene Gruppe mit dem Wert 0.5, wie für die ASTRA-Plattenbrücke
 ) <tab:mapping-k8>
 
 Einige Zuordnungen sind nicht eindeutig und wurden mit dem Betreuer festgelegt (A27):
-„Other" ist ein bekannter Typ ohne passende Kategorie und erhält wie die ASTRA-Gruppe „Spezielle Brücke" den Wert 3.
-„Mixed types" ist laut Coding Guide nur für Anschlussfelder vorgesehen und gilt im Hauptfeld als unbekannt.
+«Other» ist ein bekannter Typ ohne passende Kategorie und erhält wie die ASTRA-Gruppe «Spezielle Brücke» den Wert 3.
+«Mixed types» ist laut Coding Guide nur für Anschlussfelder vorgesehen und gilt im Hauptfeld als unbekannt.
 Orthotrope Platten werden im Basisfall als Balken gerechnet, weil das Quelldokument sie über den Baustoff Stahl berücksichtigt @proskeASTRABericht.
-Die grössten Unterschiede zwischen Basisfall und Variante betreffen die 70 645 Kastenträger, deren Faktor in der Variante 25-mal kleiner ist.
+Die grössten Unterschiede zwischen Basisfall und Variante betreffen die 70~645 Kastenträger, deren Faktor in der Variante 25-mal kleiner ist.
 
 === Baustoff ($K_9$) <sec:mapping-k9>
 
@@ -489,11 +489,11 @@ Der Baustoff ist im #gls("nbi") in der ersten Stelle des Bauwerkstyps (`STRUCTUR
     columns: (auto, 1fr, auto, auto, auto),
     align: (center, left, left, right, right),
     table.header([`043A`], [Bezeichnung], [Gruppe], [$K_9$], [NBI-Brücken]),
-    [1, 2], [Concrete (continuous)], [Beton], [1], [130 430],
-    [5, 6], [Prestressed concrete (continuous)], [Beton], [1], [172 753],
-    [3, 4], [Steel (continuous)], [Stahl], [5.67], [156 243],
+    [1, 2], [Concrete (continuous)], [Beton], [1], [130~430],
+    [5, 6], [Prestressed concrete (continuous)], [Beton], [1], [172~753],
+    [3, 4], [Steel (continuous)], [Stahl], [5.67], [156~243],
     [9], [Aluminum, Wrought Iron, or Cast Iron], [Stahl], [5.67], [276],
-    [7], [Wood or Timber], [Holz/Mauerwerk], [6.67], [15 274],
+    [7], [Wood or Timber], [Holz/Mauerwerk], [6.67], [15~274],
     [8], [Masonry], [Holz/Mauerwerk], [6.67], [971],
     [0], [Other], [Sonstiges], [6.67], [175],
   ),
@@ -509,7 +509,7 @@ Da ein Drittel der NBI-Brücken aus Stahl ist, aber nur 0.6 % der ASTRA-Brücken
 
 Aluminium, Schmiede- und Gusseisen werden wie Stahl behandelt (A22).
 Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst.
-Die 140 450 Stahlträgerbrücken (`043A` = 3, 4 und `043B` = 02) werden deshalb als Stahl gerechnet, auch wenn ein Teil davon vermutlich als Verbundträger wirkt (A33).
+Die 140~450 Stahlträgerbrücken (`043A` = 3, 4 und `043B` = 02) werden deshalb als Stahl gerechnet, auch wenn ein Teil davon vermutlich als Verbundträger wirkt (A33).
 In KUBA erhalten Verbundbrücken den Wert 1.
 
 == Annahmen bei fehlenden Daten <sec:fehlende-daten>
@@ -533,26 +533,26 @@ Dabei sind drei Fälle zu unterscheiden:
   Eine Brücke mit fehlender Angabe wird damit nicht günstiger eingestuft, als sie möglicherweise ist.
 - *Nicht definiert:* $K_3$ ist nur für Balken vorgesehen.
   Bei allen anderen Brückentypen fehlt keine Angabe, sondern der Faktor ist für sie nicht festgelegt; er geht dann mit 1 in das Produkt ein (A04).
-  Das betrifft 2 446 ASTRA-Brücken (56 %) und 107 007 NBI-Brücken (22 %).
+  Das betrifft 2~446 ASTRA-Brücken (56 %) und 107~007 NBI-Brücken (22 %).
 
 #figure(
   table(
     columns: (auto, 1fr, auto, auto, auto),
     align: (left, left, left, left, left),
     table.header([Faktor], [Gilt als fehlend], [Ersatzwert], [Einordnung], [Annahme]),
-    [$H_1$], [keine Zustandsklasse; ASTRA-Klasse 9 oder 91; NBI-Note „N“], [3·10#super[−5] (wie Klasse 5)], [ungünstigster], [A03, A20],
+    [$H_1$], [keine Zustandsklasse; ASTRA-Klasse 9 oder 91; NBI-Note «N»], [3·10#super[−5] (wie Klasse 5)], [ungünstigster], [A03, A20],
     [$H_2$], [kein Baujahr; ASTRA-Baujahr −1; Baujahr in der Zukunft], [1.019·10#super[−4] (wie über 90 Jahre)], [ungünstigster], [A03],
     [$K_1$], [weder Normjahr noch Baujahr], [9 (wie vor 1967)], [ungünstigster], [A02, A35],
-    [$K_6$], [ASTRA: kein Eintrag „Überquert …“; NBI: `042B` leer], [8.7 (wie Gewässer)], [ungünstigster], [A05],
+    [$K_6$], [ASTRA: kein Eintrag «Überquert …»; NBI: `042B` leer], [8.7 (wie Gewässer)], [ungünstigster], [A05],
     [$K_7$], [weder Spannweite noch Länge; Wert 0], [25 m ($K_7 = 0.819$)], [mittel], [A06, A30],
     [$K_8$], [Brückentyp unbekannt oder nicht zuordenbar], [0.4], [günstigster], [A07],
-    [$K_9$], [Bauart unbekannt oder „Andere Bauart“], [6.67], [ungünstigster], [A08],
+    [$K_9$], [Bauart unbekannt oder «Andere Bauart»], [6.67], [ungünstigster], [A08],
   ),
   caption: [Ersatzwerte bei fehlenden Angaben nach #gls("kuba"), für ASTRA und #gls("nbi") gleich],
 ) <tab:fehlende-regeln>
 
 Als fehlend gilt nicht nur ein leeres Feld.
-Einige Einträge bedeuten „nicht bekannt“ und werden deshalb gleich behandelt: die ASTRA-Zustandsklassen 9 und 91 (18 Brücken), das ASTRA-Baujahr −1 (4 Brücken) und die NBI-Zustandsnote „N“ (572 Brücken).
+Einige Einträge bedeuten «nicht bekannt» und werden deshalb gleich behandelt: die ASTRA-Zustandsklassen 9 und 91 (18 Brücken), das ASTRA-Baujahr −1 (4 Brücken) und die NBI-Zustandsnote «N» (572 Brücken).
 Eine grösste Spannweite von 0 m gilt wie im ASTRA-Bericht als fehlend (A30) @proskeASTRABericht[S. 46]; das betrifft 430 NBI-Brücken, bei denen dann die Gesamtlänge verwendet wird.
 Ein Baujahr in der Zukunft würde ebenfalls als unbekannt gelten, kommt aber in keinem der beiden Datensätze vor.
 Auch bei der Zuordnung der NBI-Codes wird bei fehlender Information der ungünstigere Wert gewählt, etwa für Balken ohne Angabe zur Durchlaufwirkung, die als Einfeldträger gelten (A28, @sec:mapping-k3).
@@ -580,7 +580,7 @@ Wie stark sie das Ergebnis beeinflussen, zeigt die Variante ohne Strafwerte, in 
 // results/regression/astra_abweichungen.csv, results/pc/meta_basisfall.json; Tests: python -m pytest tests (2026-12-04).
 
 #gls("kuba") ist als Jupyter-Notebook für die Anzeige der Ergebnisse geschrieben und rechnet die Brücken einzeln nacheinander (@sec:kuba-referenz).
-Für die 476 122 amerikanischen Brücken des Basisfalls, mit Durchlässen über 600 000, und rund 20 Rechenvarianten wurde die Berechnung deshalb in Python neu aufgebaut.
+Für die 476~122 amerikanischen Brücken des Basisfalls, mit Durchlässen über 600~000, und rund 20 Rechenvarianten wurde die Berechnung deshalb in Python neu aufgebaut.
 Der fachliche Inhalt, also Faktorwerte, Klassengrenzen und Ersatzwerte, stammt aus #gls("kuba"); neu sind der Aufbau und die Art der Berechnung.
 Der Code liegt im Ordner `src/` und wird aus dem Projektordner gestartet.
 
@@ -634,11 +634,11 @@ Gemessen wurde mit dem Skript `src/laufzeit.py` als Median aus fünf Wiederholun
     columns: (1fr, auto, auto),
     align: (left, right, right),
     table.header([Schritt], [Brücken], [Rechenzeit]),
-    [NBI-Rohdaten einlesen (einmalig)], [739 897], [24 s],
-    [ASTRA-Excel-Datei einlesen (einmalig)], [4 336], [1.8 s],
-    [ASTRA: Zuordnung, Faktoren und $P_"c"$], [4 336], [0.07 s],
-    [NBI: Zuordnung, Faktoren und $P_"c"$], [476 122], [0.9 s],
-    [Basisfall und die vier damals umgesetzten Varianten für beide Datensätze, mit Speichern und Vergleich mit #gls("kuba")], [480 458], [7.6 s],
+    [NBI-Rohdaten einlesen (einmalig)], [739~897], [24 s],
+    [ASTRA-Excel-Datei einlesen (einmalig)], [4~336], [1.8 s],
+    [ASTRA: Zuordnung, Faktoren und $P_"c"$], [4~336], [0.07 s],
+    [NBI: Zuordnung, Faktoren und $P_"c"$], [476~122], [0.9 s],
+    [Basisfall und die vier damals umgesetzten Varianten für beide Datensätze, mit Speichern und Vergleich mit #gls("kuba")], [480~458], [7.6 s],
   ),
   caption: [Rechenzeit der Berechnung, Median aus fünf Wiederholungen; Messung vom 29.10.2026 mit den damals umgesetzten Varianten Stahl 3.67, $K_8$ nach Taricska, $K_6$-Reihenfolge und Tee Beam ohne $K_3$ (`results/laufzeit/laufzeit.csv`)],
 ) <tab:laufzeit>
@@ -655,7 +655,7 @@ Eine Änderung eines Werts ist damit an einer einzigen Stelle möglich und gilt 
 
 Die Varianten der Sensitivitätsanalyse sind in `src/varianten.py` als Schalter festgelegt (@tab:varianten).
 Jeder Schalter wirkt nur im Schritt der Zuordnung: Er ändert, welcher Gruppe oder Klasse eine Brücke angehört, aber nie die Faktorfunktionen selbst.
-Für die Variante mit Stahl 3.67 (A25) zeigen die Stahlbrücken zum Beispiel auf eine eigene Gruppe „Stahl (Quelldokument)“, deren Wert in `faktoren.csv` steht.
+Für die Variante mit Stahl 3.67 (A25) zeigen die Stahlbrücken zum Beispiel auf eine eigene Gruppe «Stahl (Quelldokument)», deren Wert in `faktoren.csv` steht.
 Einzig die Variante mit Durchlässen lädt einen anderen Datenbestand (A36).
 Automatische Tests prüfen, dass die Varianten nur die Faktoren verändern, die sie betreffen sollen.
 
@@ -685,7 +685,7 @@ Der Platzhalter der Brückentabelle zeichnet dabei alle Werte auf, die KUBA für
 Die Berechnung selbst läuft unverändert im Code von KUBA.
 Stützbauwerke werden nicht gerechnet (A34), Schadenskosten und Verkehrsdaten werden nicht gespeichert.
 
-Am Code von KUBA wird nur die Regel für mehrere „Überquert"-Einträge geändert (A31).
+Am Code von KUBA wird nur die Regel für mehrere «Überquert»-Einträge geändert (A31).
 Die Änderung ist als Patch-Datei dokumentiert und wird beim Anlegen der Kopie automatisch angewendet.
 Sie betrifft 24 Brücken, die dadurch $K_6 = 8.7$ erhalten, 22 davon statt 5 und 2 statt 1.
 
@@ -698,9 +698,9 @@ Bei der Ausführung zeigten sich zwei technische Unterschiede zur ursprüngliche
 
 - KUBA speichert die Erdbebenzone jeder Brücke in einer Zwischendatei, deren Schlüssel die Koordinaten als Text sind.
   Mit einer neueren Version der Koordinatenumrechnung unterscheiden sich die letzten Nachkommastellen, sodass die Schlüssel nicht mehr passen.
-  KUBA bestimmt die Zonen deshalb mit seinem eigenen Code neu; für alle 4 212 Koordinaten der ursprünglichen Zwischendatei ergibt sich dieselbe Zone.
+  KUBA bestimmt die Zonen deshalb mit seinem eigenen Code neu; für alle 4~212 Koordinaten der ursprünglichen Zwischendatei ergibt sich dieselbe Zone.
 - KUBA soll Brücken ohne Koordinaten überspringen.
-  In der aktuellen Version der Geometriebibliothek gilt ein Punkt ohne Koordinaten aber nicht mehr als leer, deshalb rechnet KUBA hier alle 4 336 Brücken.
+  In der aktuellen Version der Geometriebibliothek gilt ein Punkt ohne Koordinaten aber nicht mehr als leer, deshalb rechnet KUBA hier alle 4~336 Brücken.
   In der ursprünglichen Umgebung wurden die 8 Brücken ohne Koordinaten übersprungen.
   Da sie in dieser Arbeit ohnehin berücksichtigt werden (A11), ist das Referenzergebnis für alle Brücken vorhanden.
 
@@ -713,7 +713,7 @@ Die neue Berechnung verwendet für diese Brücken den Wert 9; im Vergleich mit d
 
 Die Referenz selbst wurde auf drei Punkte geprüft:
 
-- Alle 4 336 Brücken sind berechnet.
+- Alle 4~336 Brücken sind berechnet.
 - Die massgebende Funktion für $K_6$ stimmt für alle Brücken mit der eigenen Aufbereitung der ASTRA-Daten überein.
 - Das Produkt der Faktoren ohne $K_13$, multipliziert mit $K_13$, ergibt exakt die Einsturzwahrscheinlichkeit von KUBA.
 
@@ -726,7 +726,7 @@ Zwei Werte gelten als gleich, wenn sie bis auf Rundungsfehler übereinstimmen (r
 Weil das Alter vom Rechenjahr abhängt, prüft der Vergleich zuerst, dass die Referenz im selben Kalenderjahr berechnet wurde (A01).
 
 Das Ergebnis ist eindeutig:
-Alle 4 336 Brücken sind in beiden Ergebnissen enthalten, auch die 8 ohne Koordinaten.
+Alle 4~336 Brücken sind in beiden Ergebnissen enthalten, auch die 8 ohne Koordinaten.
 Für alle Brücken stimmen alle verglichenen Werte überein, mit Ausnahme der 17 Brücken ohne Norm- und Baujahr (A35).
 Bei diesen unterscheidet sich nur $K_1$ (9 statt 0.5), und die Einsturzwahrscheinlichkeit ist genau 18-mal so hoch wie in #gls("kuba").
 Eine weitere Abweichung gibt es nicht.

@@ -34,7 +34,7 @@
 
 #verzeichnisse(
   literatur: read("bibliography.bib", encoding: none),
-  zitierstil: "apa",               // z. B. "ieee", "harvard-cite-them-right"
+  zitierstil: "ieee",              // Vorgabe Projektarbeit 2 (Moodle: „Richtig zitieren nach IEEE“)
 )
 
 #include "kapitel/13-anhang.typ"

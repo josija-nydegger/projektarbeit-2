@@ -55,7 +55,7 @@ Der Basisfall ist in dieser Hinsicht vorsichtig, zeigt aber auch, wie stark der 
 // Zahlen: results/plausibilisierung/vergleich.csv (python -m src.plausibilisierung), Quellenwerte in mappings/einstuerze_beobachtet.csv.
 
 Die berechneten Einsturzwahrscheinlichkeiten lassen sich für die USA grob mit beobachteten Einstürzen vergleichen.
-#cite(<taricskaCivilEngineeringGraduate>, form: "prose") hat für die Jahre 2000 bis 2012 341 Voll- und Teileinstürze amerikanischer Brücken zusammengetragen @taricskaCivilEngineeringGraduate[S. 15–16].
+Taricska @taricskaCivilEngineeringGraduate hat für die Jahre 2000 bis 2012 341 Voll- und Teileinstürze amerikanischer Brücken zusammengetragen @taricskaCivilEngineeringGraduate[S. 15–16].
 Das sind 26 Einstürze pro Jahr.
 Bezogen auf die 476~122 Brücken des #gls("nbi") im Basisfall ergibt sich eine beobachtete Einsturzhäufigkeit von 5.5·10#super[−5] pro Jahr.
 Bezogen auf die rund 340~000 Brücken, die Taricska für die vier Baustoffe zählt, sind es 7.7·10#super[−5] pro Jahr.
@@ -79,7 +79,7 @@ Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] liegt rund
     [Holz, Mauerwerk], [1.5·10#super[−4]], [7.4·10#super[−3]], [5.1·10#super[−3]], [48],
     [alle Brücken], [5.5·10#super[−5]], [2.0·10#super[−3]], [1.5·10#super[−4]], [36],
   ),
-  caption: [Beobachtete Einsturzhäufigkeit amerikanischer Brücken 2000 bis 2012 nach #cite(<taricskaCivilEngineeringGraduate>, form: "prose") und berechnete Einsturzwahrscheinlichkeit des #gls("nbi") im Basisfall, pro Brücke und Jahr; „alle Brücken" bezogen auf den Bestand des Basisfalls],
+  caption: [Beobachtete Einsturzhäufigkeit amerikanischer Brücken 2000 bis 2012 nach Taricska @taricskaCivilEngineeringGraduate und berechnete Einsturzwahrscheinlichkeit des #gls("nbi") im Basisfall, pro Brücke und Jahr; „alle Brücken" bezogen auf den Bestand des Basisfalls],
 ) <tab:plausibilisierung>
 
 Wichtiger als die absolute Höhe ist für diese Arbeit, ob die Methode die Unterschiede zwischen Gruppen richtig wiedergibt.
@@ -146,7 +146,7 @@ Tatsächlich hängen sie zusammen: Alte Brücken sind häufiger aus Stahl oder H
 Bei diesen Brücken treffen mehrere ungünstige Faktoren zusammen und verstärken sich im Produkt.
 Darauf deutet auch die Plausibilisierung hin, in der die Methode die Stahl- und Holzbrücken deutlich stärker überschätzt als die Betonbrücken.
 Weil diese Brücken im #gls("nbi") viel häufiger sind, dürfte der Unterschied zwischen den Ländern vor allem beim Mittelwert und bei den hohen Klassen zu gross ausfallen.
-#cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") nennen die fehlenden Korrelationen selbst als Schwäche des Verfahrens und schlagen vor, sie in einer Weiterentwicklung zu berücksichtigen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155, 157].
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 nennen die fehlenden Korrelationen selbst als Schwäche des Verfahrens und schlagen vor, sie in einer Weiterentwicklung zu berücksichtigen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155, 157].
 Nur zwischen K#sub[11] und K#sub[1] ist eine Abhängigkeit berücksichtigt: Die Robustheit gilt als vollständig in K#sub[1] enthalten (A09).
 
 Wie in @sec:interpretation gezeigt, bestimmt im Faktor P#sub[f]·K#sub[4] das Alter das Ergebnis stärker als der Zustand.
@@ -207,7 +207,7 @@ Für das #gls("nbi") gibt es kein Referenzergebnis; geprüft wurden dort die Zuo
 == Empfehlungen zur Datenharmonisierung <sec:empfehlungen>
 
 Der Vergleich hat gezeigt, dass die Ergebnisse stark von der Beschreibung und Vollständigkeit der Daten abhängen.
-#cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") halten fest, dass Brückendatenbanken meist nicht für solche Auswertungen aufgebaut wurden und dass ihre Korrektur viel Aufwand verursacht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 halten fest, dass Brückendatenbanken meist nicht für solche Auswertungen aufgebaut wurden und dass ihre Korrektur viel Aufwand verursacht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Sie empfehlen, dass sich die Betreiber über Aufbau und Definitionen ihrer Datenbanken abstimmen.
 Aus den Erfahrungen dieser Arbeit ergeben sich dafür folgende konkrete Punkte:
 
@@ -230,5 +230,5 @@ Aus den Erfahrungen dieser Arbeit ergeben sich dafür folgende konkrete Punkte:
   Eine klare Unterscheidung zwischen „nicht erfasst“ und „nicht zutreffend“ würde den Einsatz von Strafwerten auf die Fälle beschränken, in denen die Angabe tatsächlich fehlt.
 + *Zuordnungen offenlegen und in beide Richtungen prüfen.*
   Die Zuordnungstabellen dieser Arbeit liegen als eigene Dateien vor und lassen sich für weitere Länder wiederverwenden.
-  #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") empfehlen zusätzlich eine Kontrollrechnung, bei der die Daten in die jeweils andere Beschreibung überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].
+  Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 empfehlen zusätzlich eine Kontrollrechnung, bei der die Daten in die jeweils andere Beschreibung überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].
 // TODO: Empfehlungen in eigenen Worten prüfen und gewichten; allenfalls mit dem Betreuer abstimmen, welche für ASTRA realistisch sind.

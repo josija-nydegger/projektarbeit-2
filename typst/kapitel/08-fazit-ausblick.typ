@@ -50,7 +50,7 @@ Aus den Grenzen dieser Arbeit (@sec:grenzen) ergeben sich mehrere Ansätze für 
 *Weiterentwicklung der Methode.*
 Die Korrekturfaktoren werden heute multipliziert, als wären sie voneinander unabhängig.
 Gerade bei alten, statisch bestimmten Stahl- und Holzbrücken treffen aber mehrere ungünstige Faktoren zusammen.
-Eine Berücksichtigung der Korrelationen zwischen den Faktoren, wie sie #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") vorschlagen, würde realistischere Absolutwerte liefern und den Unterschied zwischen den Ländern vermutlich verkleinern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
+Eine Berücksichtigung der Korrelationen zwischen den Faktoren, wie sie Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 vorschlagen, würde realistischere Absolutwerte liefern und den Unterschied zwischen den Ländern vermutlich verkleinern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zu prüfen wäre zudem die Gewichtung von Zustand und Alter im Grundwert P#sub[f]·K#sub[4], weil der Zustand in der heutigen Form kaum Einfluss hat.
 
 *Normgenerationen für die USA.*
@@ -65,7 +65,7 @@ Als Prüfung der Zuordnung bietet sich zudem eine Kontrollrechnung in die umgeke
 
 *Vertiefte Auswertungen.*
 Aus Zeitgründen nicht durchgeführt wurden Auswertungen nach Teilbeständen, zum Beispiel nach Bundesstaat oder Eigentümer der amerikanischen Brücken, nach Klimazonen oder mit einer an die Schweiz angeglichenen Altersverteilung.
-#cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") schlagen solche Unterauswahlen ebenfalls vor, um Unterschiede in Klima, Alter und Brückentypen auszugleichen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 schlagen solche Unterauswahlen ebenfalls vor, um Unterschiede in Klima, Alter und Brückentypen auszugleichen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 Mit den Koordinaten des #gls("nbi") wären auch räumliche Auswertungen möglich, etwa Karten der Einsturzwahrscheinlichkeit nach Region oder eine Variante mit dem Erdbebenfaktor K#sub[13], der in dieser Arbeit für beide Länder auf 1 gesetzt ist (A10).
 
 *Risiko und weitere Länder.*

@@ -28,14 +28,14 @@ Die benötigten Bauwerksmerkmale – etwa Baustoff, Brückentyp, statisches Syst
 Deshalb lässt sich das Verfahren ohne aufwendige Einzelberechnungen auf ganze Netze mit Tausenden oder Hunderttausenden Bauwerken anwenden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
 In der Schweiz wurde dieser Ansatz bereits für die rund 6 000 Eisenbahnbrücken der SBB sowie für die Nationalstrassenbrücken des #gls("astra") umgesetzt @proskeRiskBasedMaintenance2022 @proskeRiskAssessmentAll2025.
-Darüber hinaus zeigten #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") am Beispiel zweier benachbarter Infrastrukturbetreiber mit insgesamt rund 35 000 Brücken, dass die berechnete Einsturzwahrscheinlichkeit auch als Leistungsparameter für den Vergleich verschiedener Betreiber und Länder dienen kann.
+Darüber hinaus zeigten Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 am Beispiel zweier benachbarter Infrastrukturbetreiber mit insgesamt rund 35 000 Brücken, dass die berechnete Einsturzwahrscheinlichkeit auch als Leistungsparameter für den Vergleich verschiedener Betreiber und Länder dienen kann.
 Solche Vergleiche machen Unterschiede in den Bauweisen, der Altersstruktur und den Erhaltungsstrategien sichtbar und können Hinweise auf besonders wirksame Vorgehensweisen liefern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 Gleichzeitig zeigte dieser erste Vergleich, dass unterschiedliche Datenbankstrukturen und Begriffsfestlegungen erhebliche Anpassungen und Annahmen erfordern, deren Einfluss systematisch über Sensitivitätsanalysen geprüft werden muss @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
 Vor diesem Hintergrund liegt es nahe, das Verfahren auf einen deutlich grösseren und strukturell anders geprägten Brückenbestand ausserhalb Europas zu übertragen.
 Die USA bieten sich dafür aus mehreren Gründen an.
 Der Zustand der amerikanischen Brücken gilt als kritisch: Nach Angaben der American Society of Civil Engineers (ASCE) waren 2012 rund 67 000 Brücken und damit etwa jede neunte als strukturell mangelhaft (_structurally deficient_) eingestuft @taricskaCivilEngineeringGraduate[S. 1].
-Für die Jahre 2000 bis 2012 hat #cite(<taricskaCivilEngineeringGraduate>, form: "prose") 341 Voll- und Teileinstürze amerikanischer Brücken zusammengetragen, darunter den Einsturz der I-35-Brücke in Minnesota im Jahr 2007 @taricskaCivilEngineeringGraduate[S. 2, 15–16].
+Für die Jahre 2000 bis 2012 hat Taricska @taricskaCivilEngineeringGraduate 341 Voll- und Teileinstürze amerikanischer Brücken zusammengetragen, darunter den Einsturz der I-35-Brücke in Minnesota im Jahr 2007 @taricskaCivilEngineeringGraduate[S. 2, 15–16].
 Mit diesen beobachteten Einstürzen lassen sich die berechneten Werte zumindest grob plausibilisieren.
 Zudem ist die Datengrundlage sehr gut: Das #gls("nbi") der #gls("fhwa") erfasst die öffentlichen Strassenbrücken nach einheitlichen Codierungsrichtlinien und ist öffentlich zugänglich @federalhighwayadministrationRecordingCodingGuide1995.
 Der hier verwendete Datensatz von 2024 umfasst 623 904 Brücken einschliesslich der Durchlässe (@tab:nbi-filter).
@@ -101,7 +101,7 @@ Der Bericht gliedert sich in acht inhaltliche Kapitel und einen ergänzenden Anh
 - *@sec:methodik[Kapitel] (Methodik)* dokumentiert Formel, Datenaufbereitung, NBI-Mapping, Umgang mit fehlenden Angaben sowie die vektorisierte Python-Umsetzung und ihre Verifikation an #gls("kuba").
 - *@sec:ergebnisse[Kapitel] (Ergebnisse)* präsentiert den Basisfall, den Vergleich USA–Schweiz mit Unsicherheiten, die Zerlegung nach Faktoren sowie Auswertungen nach Baustoff und Verteilungsstruktur.
 - *@sec:sensitivitaet[Kapitel] (Sensitivitätsanalyse)* prüft die Robustheit des Vergleichs anhand von Einzelvarianten und ungünstigen Annahmekombinationen.
-- *@sec:diskussion[Kapitel] (Diskussion)* interpretiert die Unterschiede, plausibilisiert die US-Werte anhand beobachteter Einstürze nach #cite(<taricskaCivilEngineeringGraduate>, form: "prose") und diskutiert Grenzen sowie Harmonisierungsempfehlungen.
+- *@sec:diskussion[Kapitel] (Diskussion)* interpretiert die Unterschiede, plausibilisiert die US-Werte anhand beobachteter Einstürze nach Taricska @taricskaCivilEngineeringGraduate und diskutiert Grenzen sowie Harmonisierungsempfehlungen.
 - *@sec:fazit[Kapitel] (Fazit und Ausblick)* beantwortet die Forschungsfragen und zeigt Ansätze für weiterführende Arbeiten auf.
 
 Im *Anhang* (@sec:anhang[Kapitel]) folgen die vollständige Faktorenübersicht, die Zuordnungstabellen, das Annahmenverzeichnis, Hinweise zur Code-Reproduktion sowie ergänzende Auswertungen.

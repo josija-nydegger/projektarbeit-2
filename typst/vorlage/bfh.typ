@@ -80,16 +80,46 @@
 
 // ---------------------------------------------------------------- Literatur
 
+// Sortierschlüssel für Autor-Jahr-Stile (z. B. APA): Nachnamen aller Autoren,
+// dann Jahr. Gelesen werden nur die Felder author und date der .bib-Datei
+// (eine Zeile pro Feld, wie Better BibTeX exportiert).
+#let sortierung-autor-jahr(quelle) = {
+  let inhalt = if type(quelle) == bytes { str(quelle) } else { "" }
+  let ergebnis = (:)
+  for teil in inhalt.split(regex("(?m)^@")) {
+    let kopf = teil.match(regex("^[A-Za-z]+\{([^,\s]+),"))
+    if kopf == none { continue }
+    let autor = teil.match(regex("(?m)^\s*author = \{(.*)\},?\s*$"))
+    let jahr = teil.match(regex("(?m)^\s*date = \{(\d{4})"))
+    let namen = if autor == none { "" } else {
+      autor.captures.at(0).split(" and ").map(n =>
+        lower(n.replace("{", "").replace("}", "").split(",").at(0).trim())
+      ).join(" ")
+    }
+    let j = if jahr == none { "9999" } else { jahr.captures.at(0) }
+    ergebnis.insert(kopf.captures.at(0), namen + "  " + j)
+  }
+  ergebnis
+}
+
 // Form wie in der Vorlage: Kurzbeleg fett, Vollbeleg kursiv, Seite der
-// ersten Zitierung. Reihenfolge: erste Zitierung im Text.
+// ersten Zitierung. Reihenfolge: bei IEEE (nummeriert) die erste Zitierung im
+// Text, bei Autor-Jahr-Stilen wie APA alphabetisch nach Autoren und Jahr;
+// gleiche Autoren und gleiches Jahr bleiben in der Reihenfolge der Zitierung
+// (passend zu den Buchstaben a, b, die Typst vergibt).
 #let literaturverzeichnis(quelle, stil) = {
   block(width: 100%, context {
     let zitate = query(cite)
     let schluessel = ()
     for z in zitate { if z.key not in schluessel { schluessel.push(z.key) } }
+    if stil != "ieee" {
+      let sortierung = sortierung-autor-jahr(quelle)
+      schluessel = schluessel.sorted(key: k => sortierung.at(str(k), default: "~"))
+    }
     for k in schluessel {
       let loc = zitate.find(z => z.key == k).location()
-      block(above: 0pt, below: durchschuss, strong(cite(k)))
+      // IEEE: the full entry already starts with its number [n], so no short label.
+      if stil != "ieee" { block(above: 0pt, below: durchschuss, strong(cite(k))) }
       verz-zeile(text(style: "italic", cite(k, form: "full")), seite-von(loc))
     }
   })

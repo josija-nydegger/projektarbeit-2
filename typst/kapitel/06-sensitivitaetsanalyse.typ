@@ -10,7 +10,7 @@ Für den Vergleich mussten die beiden Datensätze in eine gemeinsame Beschreibun
 Dabei waren an mehreren Stellen Annahmen nötig, weil das #gls("nbi") andere Merkmale erfasst als KUBA oder weil Angaben fehlen.
 Die Sensitivitätsanalyse prüft, wie stark die Ergebnisse von diesen Annahmen abhängen und welche Aussagen des Vergleichs auch unter anderen Annahmen gelten.
 
-Das Vorgehen lehnt sich an #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") an.
+Das Vorgehen lehnt sich an Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 an.
 Jede Variante ändert genau eine Annahme gegenüber dem Basisfall, alle anderen bleiben gleich.
 Beide Datensätze werden in jeder Variante mit derselben Pipeline und demselben Faktorsatz gerechnet, damit der Vergleich gültig bleibt.
 Weil die absoluten Einsturzwahrscheinlichkeiten nach Einschätzung der Autoren der Methode überhöht sind, werden die Varianten vor allem über zwei relative Kennwerte verglichen:
@@ -18,7 +18,7 @@ Weil die absoluten Einsturzwahrscheinlichkeiten nach Einschätzung der Autoren d
 - das Verhältnis des Medians des #gls("nbi") zum Median von ASTRA und
 - das Verhältnis der Anteile der Brücken mit einer Einsturzwahrscheinlichkeit ab 10#super[−3] pro Jahr, also in den beiden höchsten Klassen des Histogramms.
 
-Der zweite Kennwert entspricht dem Bereich, in dem #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") die deutlichsten Unterschiede zwischen den beiden Betreibern fanden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
+Der zweite Kennwert entspricht dem Bereich, in dem Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 die deutlichsten Unterschiede zwischen den beiden Betreibern fanden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 Zu beiden Verhältnissen wird ein 95 %-Vertrauensbereich angegeben.
 Er stammt aus einem Bootstrap mit 2~000 Wiederholungen, bei dem beide Datensätze mit Zurücklegen neu gezogen werden.
 Der Vertrauensbereich zeigt nur die statistische Unsicherheit, die aus der begrenzten Zahl der Brücken folgt, nicht die Unsicherheit der Methode oder der Annahmen.
@@ -66,14 +66,14 @@ Damit wird sichtbar, wie stark die Vereinfachung dort wirkt, wo das Normjahr bek
 
 Mehrere Varianten betreffen Brückentyp und Tragsystem.
 Tee Beams sind im Basisfall Plattenbalken und erhalten wie Balken den Faktor K#sub[3]; in der Variante entfällt K#sub[3] für sie (8~109 durchlaufende Tee Beams).
-Die Regel von #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") für unbekannte Tragsysteme wird mit der Grenze von 22 m übernommen: Balken ohne Angabe zur Durchlaufwirkung gelten ab dieser Spannweite als Durchlaufträger.
+Die Regel von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 für unbekannte Tragsysteme wird mit der Grenze von 22 m übernommen: Balken ohne Angabe zur Durchlaufwirkung gelten ab dieser Spannweite als Durchlaufträger.
 Im Basisfall gelten sie dagegen immer als Einfeldträger, also mit dem ungünstigsten Wert.
 Die zusätzliche Variante mit 30 m aus dem Paper wird nicht gerechnet.
 Weil der Basisfall keine Grenze kennt, würde eine Grenze von 30 m nur einen Teil der Brücken ändern, die schon mit 22 m wechseln; mit 22 m sind es nur 115 Brücken, und der Median ändert sich nicht.
 // TODO: Prüfen, ob diese Begründung deinem Entscheid entspricht (A37), sonst in eigenen Worten ersetzen.
 Die drei Varianten für unbekannte Brückentypen übernehmen ebenfalls die Annahmen aus dem Paper (Balken, Plattenbalken oder Platte statt K#sub[8] = 0.4); sie betreffen nur 64 amerikanische Brücken.
 
-Die Variante K#sub[8] nach Taricska verwendet für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments, die den amerikanischen Typen nach #cite(<taricskaCivilEngineeringGraduate>, form: "prose") entsprechen.
+Die Variante K#sub[8] nach Taricska verwendet für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments, die den amerikanischen Typen nach Taricska @taricskaCivilEngineeringGraduate entsprechen.
 Diese Variante ist einseitig.
 Die KUBA-Typen beschreiben vor allem das Tragsystem (Einfeld-, Durchlauf- oder Gerberträger, Rahmen, Bogen), nicht aber den Querschnitt.
 Typen wie Kastenträger oder Brücken mit Querträgern lassen sich den Schweizer Brücken deshalb nicht zuordnen.
@@ -223,7 +223,7 @@ Welcher Wert für die 3~439 Schweizer Brücken ohne „Überquert“-Eintrag nä
 
 === Vergleich mit Proske und Sarokhan
 
-#cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") geben für ihren Vergleich zweier Betreiber im Basisfall ein Verhältnis der Mediane von 2.66 an.
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 geben für ihren Vergleich zweier Betreiber im Basisfall ein Verhältnis der Mediane von 2.66 an.
 In ihren Varianten liegt es zwischen 3.11 und 5.17, mit Ausnahme der Variante, in der alle unbekannten Brückentypen als Plattenbrücken gelten (0.12); diese halten die Autoren selbst nicht für realistisch @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 In den beiden höchsten Klassen liegen die Werte des einen Betreibers rund viermal so hoch wie beim anderen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154], und bis auf dieselbe Ausnahme bleiben die Werte dort in allen Varianten höher @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 
@@ -235,7 +235,7 @@ Ein direkter Vergleich der Zahlen ist nur eingeschränkt möglich, weil im Paper
 === Stabilität der Rangliste
 
 Die Stabilität der Rangliste über alle Varianten ist im Anhang ausgewertet (@fig:rangliste-stabilitaet).
-Wie bei #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") sind die Ränge der Brücken mit den höchsten Einsturzwahrscheinlichkeiten am stabilsten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155].
+Wie bei Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 sind die Ränge der Brücken mit den höchsten Einsturzwahrscheinlichkeiten am stabilsten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155].
 // TODO: Entscheiden, ob die Rangliste für den Ländervergleich überhaupt nötig ist (im Paper für die Erhaltungsplanung eines Betreibers gedacht).
 
 == Zusammenfassung <sec:sens-zusammenfassung>

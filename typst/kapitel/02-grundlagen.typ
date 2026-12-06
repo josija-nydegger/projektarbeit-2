@@ -68,7 +68,7 @@ Auch Modellunsicherheitsfaktoren, wie sie der probabilistische Modelcode vorsieh
     [Unsicherheiten], [vereinfachtes und unvollständiges Rechenmodell], [unvollständige Datenbasis, unter Umständen noch keine massgebende Einwirkung (beschränkte Beobachtungsdauer)],
     [Mögliche Korrekturen], [experimentelle Untersuchungen, Beobachtungen], [Erweiterung der Grundgesamtheit (z. B. Daten anderer Länder), längerer Beobachtungszeitraum],
   ),
-  caption: [Eigenschaften von Versagenswahrscheinlichkeit und Einsturzhäufigkeit nach #cite(<proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020>, form: "prose")],
+  caption: [Eigenschaften von Versagenswahrscheinlichkeit und Einsturzhäufigkeit nach Proske et al. @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020],
 ) <tab:pf-einsturzhaeufigkeit>
 
 === Einsturzwahrscheinlichkeit
@@ -94,14 +94,14 @@ Aus diesen werden die dominierenden Parameter, etwa die Lage der Brücke oder de
 Weil in der Schweiz trotz hoher Brückendichte nur wenige Brücken eingestürzt sind, stützen sich die Faktoren in #gls("kuba") überwiegend auf amerikanische Daten @proskeASTRABericht[S. 42].
 
 Weltweit sind Hochwasser und die damit verbundenen fluvialen Prozesse wie Kolk und Murgänge die Hauptursache von Brückeneinstürzen @gunerAIMLassistedAnalysis2023[S. 1].
-Für die USA bestätigt dies #cite(<taricskaCivilEngineeringGraduate>, form: "prose") anhand von 341 Voll- und Teileinstürzen zwischen 2000 und 2012.
+Für die USA bestätigt dies Taricska @taricskaCivilEngineeringGraduate anhand von 341 Voll- und Teileinstürzen zwischen 2000 und 2012.
 Kolk und Hochwasser waren je für sich häufiger als jede andere Einzelursache und machten zusammen fast 50 % aller Einstürze aus @taricskaCivilEngineeringGraduate[S. 27–28].
 Weitere erfasste Ursachen sind unter anderem Überlast, Anprall, Bauzustand, mangelnder Unterhalt, Brand und Erdbeben @taricskaCivilEngineeringGraduate[S. 27].
 Da ein Hochwasser nur Brücken an oder über Gewässern treffen kann, spielt die Art des überquerten Hindernisses eine wesentliche Rolle für die Einsturzwahrscheinlichkeit @proskeASTRABericht[S. 45].
 Dies ist die Begründung für den Faktor der Überführung (K#sub[6]), der Gewässerquerungen am stärksten gewichtet.
 
 Ebenso zeigen frühere statistische Auswertungen, dass Betonbrücken deutlich seltener einstürzen als Brücken aus Stahl oder Holz @gunerAIMLassistedAnalysis2023[S. 1].
-Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach #cite(<taricskaCivilEngineeringGraduate>, form: "prose") für Stahl- und Verbundbrücken das 5.67-Fache, für Holzbrücken das 6.67-Fache und für Mauerwerksbrücken das 6.80-Fache der Einsturzhäufigkeit von Betonbrücken @gunerAIMLassistedAnalysis2023[S. 2].
+Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate für Stahl- und Verbundbrücken das 5.67-Fache, für Holzbrücken das 6.67-Fache und für Mauerwerksbrücken das 6.80-Fache der Einsturzhäufigkeit von Betonbrücken @gunerAIMLassistedAnalysis2023[S. 2].
 Die Werte für Stahl und Holz entsprechen den Baustofffaktoren (K#sub[9]) in #gls("kuba").
 Andere Datenbanken zeigen zwar dieselbe Tendenz, aber teils deutlich andere Verhältnisse.
 In der Einsturzdatenbank der International Association for Bridge and Structural Engineering (IABSE) mit 834 Einstürzen zwischen 1966 und 2020 liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2].
@@ -110,7 +110,7 @@ Die Faktoren sind deshalb als statistisch begründete, aber mit Unsicherheiten b
 
 == Konzept der Korrekturfaktoren <sec:korrekturfaktoren>
 
-Das Konzept der Korrekturfaktoren wurde von #cite(<proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020>, form: "prose") eingeführt.
+Das Konzept der Korrekturfaktoren wurde von Proske et al. @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020 eingeführt.
 Ziel ist eine vereinfachte Ermittlung einer realistischeren Versagenswahrscheinlichkeit für einzelne Brücken durch eine faktorielle Korrektur der Ausgangsversagenswahrscheinlichkeit @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
 Verwendet werden dafür Parameter, die in den Datenbanken der Infrastrukturbetreiber meist bereits erfasst sind.
 Andere Verfahren wie die Bayessche Aktualisierung benötigen dagegen Daten, die bei den Betreibern meist nicht für alle Brücken vorliegen @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
@@ -208,7 +208,7 @@ Die Daten aus #gls("kuba") wurden dafür umfangreich auf inkonsistente, lückenh
 Dies war mit erheblichem Aufwand verbunden, weil die Datenbank vermutlich nicht für diese Anwendung entwickelt wurde @proskeASTRABericht[S. 42].
 Aus diesem Projekt stammen der in dieser Arbeit verwendete Faktorsatz und das Programm #gls("kuba"), mit dem das Referenzergebnis für die ASTRA-Brücken erzeugt wird (@sec:kuba-referenz).
 
-#cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") nutzten die Einsturzwahrscheinlichkeit schliesslich als Leistungsparameter für den Vergleich zweier Infrastrukturbetreiber benachbarter Länder mit zusammen rund 35 000 Brücken.
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 nutzten die Einsturzwahrscheinlichkeit schliesslich als Leistungsparameter für den Vergleich zweier Infrastrukturbetreiber benachbarter Länder mit zusammen rund 35 000 Brücken.
 Die Betreiber wurden dabei anonymisiert, und die Ergebnisse wurden als auf einen Bezugswert normierte Mediane dargestellt.
 In den Klassen hoher Einsturzwahrscheinlichkeiten wies einer der Betreiber rund viermal so hohe Werte auf wie der andere @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 Zudem wurde geprüft, wie stark die Ergebnisse vom gewählten Alterungsmodell und von veränderten Korrekturfaktoren abhängen, einschliesslich der Veränderung der Rangliste einzelner Brücken.

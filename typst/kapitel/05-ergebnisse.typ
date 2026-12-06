@@ -29,7 +29,7 @@ Für die Beschreibung des typischen Bestands ist deshalb der Median aussagekräf
 @fig:histogramm-basisfall zeigt die Verteilung der Einsturzwahrscheinlichkeit beider Datensätze im Basisfall, in Klassen von je einer Zehnerpotenz.
 In den mittleren Klassen sind die Anteile ähnlich.
 In den beiden höchsten Klassen ab 10#super[−3] pro Jahr liegen dagegen deutlich mehr amerikanische als Schweizer Brücken.
-Dasselbe Bild zeigte sich beim Vergleich von #cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose"), wo sich die beiden Betreiber ebenfalls vor allem in den Klassen hoher Einsturzwahrscheinlichkeiten unterschieden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
+Dasselbe Bild zeigte sich beim Vergleich von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026, wo sich die beiden Betreiber ebenfalls vor allem in den Klassen hoher Einsturzwahrscheinlichkeiten unterschieden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 
 #figure(
   image("../bilder/sensitivitaet/histogramm_basisfall.png", width: 100%),
@@ -203,7 +203,7 @@ Ein Vergleich innerhalb dieser Gruppe ist deshalb nur bedingt aussagekräftig.
 
 Die Verteilung der Einsturzwahrscheinlichkeit hat in beiden Datensätzen mehrere Gipfel (@fig:histogramm-basisfall).
 In feineren Klassen von einer Viertel-Zehnerpotenz werden sie deutlich (@fig:histogramm-gipfel).
-#cite(<proskeVergleichEinsturzwahrscheinlichkeitBruecken2026>, form: "prose") beschreiben ebenfalls eine Verteilung mit zwei Gipfeln für beide Betreiber und deuten sie als Hinweis auf zwei Gruppen von Brücken, die sich grundsätzlich unterscheiden, etwa nach Norm, Brückentyp oder Baustoff @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 beschreiben ebenfalls eine Verteilung mit zwei Gipfeln für beide Betreiber und deuten sie als Hinweis auf zwei Gruppen von Brücken, die sich grundsätzlich unterscheiden, etwa nach Norm, Brückentyp oder Baustoff @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 Dass die Gipfel eine Folge der Klasseneinteilung sind, haben sie geprüft und ausgeschlossen.
 Hier zeigt sich, welche Faktoren die Gruppen bilden.
 Ursache sind die beiden Faktoren mit den grössten Sprüngen.

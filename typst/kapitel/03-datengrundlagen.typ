@@ -92,51 +92,61 @@ Die Auswertung erstellt das Skript `src/datensichtung.py`, das zu jeder Abbildun
 
 === Baujahr
 
+Über das Alter bestimmt das Baujahr den Altersanteil $H_2$ des Grundwerts und im #gls("nbi") mangels Normjahr auch $K_1$, bei dem alle Brücken vor 1967 den höchsten Faktor erhalten (A21).
+@fig:baujahr zeigt die Verteilung des Baujahrs nach Jahrzehnten.
+
 #figure(
   image("../bilder/datensichtung/baujahr.svg", width: 100%),
   caption: [Baujahr nach Jahrzehnt, NBI und ASTRA],
 ) <fig:baujahr>
 
-Der Median des Baujahrs liegt mit 1978 im #gls("nbi") und 1975 bei ASTRA nahe beieinander, doch unterscheiden sich die Verteilungen deutlich (@fig:baujahr).
+Der Median des Baujahrs liegt mit 1978 im #gls("nbi") und 1975 bei ASTRA nahe beieinander, doch unterscheiden sich die Verteilungen deutlich.
 Die ASTRA-Brücken entstanden zu 78 % zwischen 1960 und 1989, was dem Bau des Nationalstrassennetzes entspricht.
 Im #gls("nbi") verteilt sich der Bestand wesentlich breiter, mit 22 % der Brücken vor 1960 und 37 % ab 1990.
-Über das Alter bestimmt das Baujahr den Altersanteil $H_2$ des Grundwerts und im #gls("nbi") mangels Normjahr auch $K_1$, bei dem alle Brücken vor 1967 den höchsten Faktor erhalten (A21).
 
 === Baustoff
+
+Der Baustoff geht über den Faktor $K_9$ ein, bei dem Stahl deutlich ungünstiger bewertet wird als Beton.
+@fig:baustoff zeigt die Anteile der Baustoffgruppen in beiden Datensätzen.
 
 #figure(
   image("../bilder/datensichtung/baustoff.svg", width: 100%),
   caption: [Baustoff nach Gruppen des Referenzprogramms ($K_9$), NBI und ASTRA],
 ) <fig:baustoff>
 
-Bei ASTRA bestehen 86 % der Brücken aus Beton und nur 0.6 % aus Stahl, im #gls("nbi") dagegen 64 % aus Beton und ein Drittel aus Stahl (@fig:baustoff).
-Weil Stahl beim Faktor $K_9$ deutlich ungünstiger bewertet wird als Beton, wirkt sich dieser Unterschied stark auf den Vergleich aus.
+Bei ASTRA bestehen 86 % der Brücken aus Beton und nur 0.6 % aus Stahl, im #gls("nbi") dagegen 64 % aus Beton und ein Drittel aus Stahl.
+Dieser Unterschied wirkt sich stark auf den Vergleich aus.
 Die Frage, welcher Faktor für Stahl gilt (@sec:mapping-k9), betrifft deshalb fast nur den amerikanischen Bestand.
 Weil das #gls("nbi") keine Kategorie für Verbundbrücken kennt, werden die 140~450 amerikanischen Stahlbrücken mit Trägern als Stahl gerechnet, obwohl ein Teil davon vermutlich als Verbundträger wirkt (A33).
 Auf Schweizer Seite fehlt bei 10.6 % der ASTRA-Brücken der Baustoff, weshalb diese Brücken den ungünstigsten Wert erhalten (A08).
 
 === Brückentyp
 
+Der Brückentyp beeinflusst zwei Faktoren: Balkenbrücken werden bei $K_8$ ungünstiger bewertet als Rahmen und Platten, und nur für Balken sowie Plattenbalken gilt zusätzlich $K_3$.
+@fig:brueckentyp zeigt die Verteilung der Brückentypen im Basisfall.
+
 #figure(
   image("../bilder/datensichtung/brueckentyp.svg", width: 100%),
   caption: [Brückentyp nach Gruppen des Referenzprogramms ($K_8$, Basisfall), NBI und ASTRA],
 ) <fig:brueckentyp>
 
-Im #gls("nbi") sind 70 % der Brücken Balkenbrücken gegenüber 44 % bei ASTRA (@fig:brueckentyp).
+Im #gls("nbi") sind 70 % der Brücken Balkenbrücken gegenüber 44 % bei ASTRA.
 Hinzu kommen im #gls("nbi") 7 % Plattenbalken (Tee Beams), die bei ASTRA nicht als eigener Typ erfasst sind (A32).
 Plattenbrücken sind im #gls("nbi") mit 17 % rund doppelt so häufig wie bei ASTRA, Rahmenbrücken mit 1.3 % gegenüber 39 % bei ASTRA dagegen selten.
 Nach Auskunft des Betreuers ist der geringe Rahmenanteil ein echter Unterschied im Bestand, da in den USA deutlich weniger Rahmenbrücken gebaut werden (D. Proske, persönliche Mitteilung, 28.10.2026).
 Zusätzlich sind Rahmendurchlässe im #gls("nbi") als Durchlass codiert und damit ausgeschlossen (A12).
-Diese Verteilung beeinflusst zwei Faktoren: Balkenbrücken werden bei $K_8$ ungünstiger bewertet als Rahmen und Platten, und nur für Balken sowie Plattenbalken gilt zusätzlich $K_3$.
 
 === Spannweite
+
+Die Spannweite geht über den Faktor $K_7$ mit den Klassengrenzen 6, 12 und 18 m ein.
+@fig:spannweite zeigt ihre Verteilung in beiden Datensätzen.
 
 #figure(
   image("../bilder/datensichtung/spannweite.svg", width: 100%),
   caption: [Spannweite für $K_7$ mit den Klassengrenzen 6, 12 und 18 m, NBI und ASTRA],
 ) <fig:spannweite>
 
-Die ASTRA-Brücken weisen im Mittel grössere Spannweiten auf, mit einem Median von 20.5 m gegenüber 15.2 m im #gls("nbi") (@fig:spannweite).
+Die ASTRA-Brücken weisen im Mittel grössere Spannweiten auf, mit einem Median von 20.5 m gegenüber 15.2 m im #gls("nbi").
 Entsprechend liegen 55 % der ASTRA-Brücken in der obersten Spannweitenklasse von $K_7$ ab 18 m, gegenüber 41 % der amerikanischen Brücken.
 Auf die Einsturzwahrscheinlichkeit wirkt sich dieser Unterschied allerdings kaum aus, weil $K_7$ insgesamt nur zwischen 0.71 und 0.85 liegt.
 Bei 430 NBI-Brücken ist die grösste Spannweite mit 0 erfasst; für sie wird die Gesamtlänge verwendet (A30).
@@ -146,38 +156,45 @@ Bei 51 ASTRA-Brücken fehlen alle Längenangaben, weshalb das Referenzprogramm e
 
 === Zustand
 
+Die Zustandsklasse geht über $H_1$ in den Grundwert ein; die NBI-Noten werden dafür nach A18 in ASTRA-Zustandsklassen umgerechnet.
+@fig:zustand zeigt die Verteilung der Zustandsklassen.
+
 #figure(
   image("../bilder/datensichtung/zustand.svg", width: 100%),
   caption: [Zustandsklasse, NBI-Noten nach A18 umgerechnet, NBI und ASTRA],
 ) <fig:zustand>
 
-Nach der Umrechnung der NBI-Noten ist der Zustand der amerikanischen Brücken deutlich schlechter (@fig:zustand): 29 % liegen in den Klassen 3 bis 5, gegenüber nur 8 % bei ASTRA.
+Nach der Umrechnung der NBI-Noten ist der Zustand der amerikanischen Brücken deutlich schlechter: 29 % liegen in den Klassen 3 bis 5, gegenüber nur 8 % bei ASTRA.
 Allein die NBI-Note 5 («fair») führt 21 % der amerikanischen Brücken in Klasse 3.
 Da der Betreuer diesen Unterschied als plausibel beurteilt, wird die Umrechnung ohne Variante übernommen (A18; D. Proske, persönliche Mitteilung, 28.10.2026).
-Die Zustandsklasse geht über $H_1$ in den Grundwert ein.
-Bei 4.6 % der ASTRA-Brücken ist sie unbekannt; diese Brücken erhalten den ungünstigsten Wert (A03).
+Bei 4.6 % der ASTRA-Brücken ist die Zustandsklasse unbekannt; diese Brücken erhalten den ungünstigsten Wert (A03).
 
 === Überführung
+
+Der Faktor $K_6$ berücksichtigt, was eine Brücke überquert, und gewichtet Gewässerquerungen am stärksten (@sec:einsturzursachen).
+@fig:ueberfuehrung zeigt die Anteile der Überführungsgruppen in beiden Datensätzen.
 
 #figure(
   image("../bilder/datensichtung/ueberfuehrung.svg", width: 100%),
   caption: [Überführung nach Gruppen des Referenzprogramms ($K_6$), NBI und ASTRA],
 ) <fig:ueberfuehrung>
 
-Im #gls("nbi") überqueren 77 % der Brücken ein Gewässer und 22 % einen Verkehrsweg (@fig:ueberfuehrung).
+Im #gls("nbi") überqueren 77 % der Brücken ein Gewässer und 22 % einen Verkehrsweg.
 Bei ASTRA fehlt die Angabe zur Überführung dagegen für 79 % der Brücken, die daher wie Gewässerquerungen den ungünstigsten Wert 8.7 erhalten (A05).
 Zusammen mit den 6 % bekannten Gewässerquerungen rechnen damit 85 % der ASTRA-Brücken mit 8.7, gegenüber 77 % im #gls("nbi").
 Der Faktor $K_6$ wirkt deshalb in beiden Datensätzen ähnlich, beruht bei ASTRA aber überwiegend auf einem Ersatzwert statt auf einer erfassten Angabe.
 
 === Tragsystem
 
+Der Faktor $K_3$ unterscheidet nur bei Balken und Plattenbalken zwischen Durchlaufträgern (0.014) und Einfeld- oder Gerberträgern (1), und alle anderen Brücken erhalten ebenfalls 1 (A04, A32).
+@fig:tragsystem zeigt, wie sich die Brücken auf diese Gruppen verteilen.
+
 #figure(
   image("../bilder/datensichtung/tragsystem.svg", width: 100%),
   caption: [Tragsystem für $K_3$, NBI und ASTRA],
 ) <fig:tragsystem>
 
-Der Faktor $K_3$ unterscheidet nur bei Balken und Plattenbalken zwischen Durchlaufträgern (0.014) und Einfeld- oder Gerberträgern (1), und alle anderen Brücken erhalten ebenfalls 1 (A04, A32).
-Bei ASTRA sind 33 % der Brücken Durchlaufträger und nur 11 % Einfeldträger, im #gls("nbi") dagegen 19 % Durchlaufträger und 59 % Einfeldträger (@fig:tragsystem).
+Bei ASTRA sind 33 % der Brücken Durchlaufträger und nur 11 % Einfeldträger, im #gls("nbi") dagegen 19 % Durchlaufträger und 59 % Einfeldträger.
 Weil sich die beiden Faktorwerte um das Siebzigfache unterscheiden, ist dieser Unterschied für den Bestandsvergleich besonders bedeutsam.
 
 === Fehlende Angaben

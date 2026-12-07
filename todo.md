@@ -48,8 +48,8 @@
 
 ### Kap. 3 Datengrundlagen (`03-datengrundlagen.typ`, S. 16)
 
-- [ ] Abschnitte (z. B. 3.3.1 Baujahr, 3.3.2 Baustoff) nicht direkt mit Abbildung beginnen, zuerst kurzer Text
-- [ ] Alle Abbildungen und Tabellen im Text referenzieren («wie @fig:… zeigt»); im ganzen Bericht prüfen
+- [x] Abschnitte (z. B. 3.3.1 Baujahr, 3.3.2 Baustoff) nicht direkt mit Abbildung beginnen, zuerst kurzer Text
+- [x] Alle Abbildungen und Tabellen im Text referenzieren («wie @fig:… zeigt»); im ganzen Bericht prüfen
 
 ### Kap. 4 Methodik (`04-methodik.typ`, S. 22)
 

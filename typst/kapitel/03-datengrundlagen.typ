@@ -84,12 +84,11 @@ Die Auswahl der 23 verwendeten Spalten und die Bereinigung der Rohdatei beschrei
 
 == Gegenüberstellung der Bestände <sec:datensichtung>
 
-Verglichen werden die 476~122 Brücken des #gls("nbi") ohne Durchlässe (A12) mit den 4~336 Brücken des #gls("astra").
-Mit «Schweizer Brücken» oder «ASTRA-Brücken» sind in dieser Arbeit immer diese Nationalstrassenbrücken gemeint, nicht der gesamte Schweizer Brückenbestand.
-Weil der amerikanische Bestand rund hundertmal grösser ist, zeigen alle Abbildungen den Anteil in Prozent der Brücken des jeweiligen Datensatzes.
-Baustoff, Brückentyp, Überführung und Tragsystem sind bereits den Gruppen von KUBA zugeordnet, damit beide Datensätze dieselben Kategorien haben (Basisfall, @sec:mapping).
-Die NBI-Zustandsnoten sind in ASTRA-Zustandsklassen umgerechnet (A18).
-Die Auswertung erstellt das Skript `src/datensichtung.py`; es speichert zu jeder Abbildung auch eine Tabelle mit den Anzahlen.
+Im Folgenden werden die 476~122 Brücken des #gls("nbi") ohne Durchlässe (A12) den 4~336 Brücken des #gls("astra") gegenübergestellt.
+Mit «Schweizer Brücken» oder «ASTRA-Brücken» sind in dieser Arbeit stets diese Nationalstrassenbrücken gemeint, nicht der gesamte Schweizer Brückenbestand.
+Weil der amerikanische Bestand rund hundertmal grösser ist, zeigen alle Abbildungen den prozentualen Anteil der Brücken im jeweiligen Datensatz.
+Baustoff, Brückentyp, Überführung und Tragsystem sind bereits den KUBA-Gruppen im Basisfall zugeordnet (@sec:mapping), und die NBI-Zustandsnoten sind in ASTRA-Zustandsklassen umgerechnet (A18).
+Die Auswertung erstellt das Skript `src/datensichtung.py`, das zu jeder Abbildung auch eine Tabelle mit den Anzahlen speichert.
 
 === Baujahr
 
@@ -98,11 +97,10 @@ Die Auswertung erstellt das Skript `src/datensichtung.py`; es speichert zu jeder
   caption: [Baujahr nach Jahrzehnt, NBI und ASTRA],
 ) <fig:baujahr>
 
-Der Median des Baujahrs ist in beiden Datensätzen ähnlich: 1978 im #gls("nbi") und 1975 bei ASTRA (@fig:baujahr).
-Die Verteilung ist jedoch sehr verschieden.
-Die ASTRA-Brücken wurden zu 78 % zwischen 1960 und 1989 gebaut, was dem Bau des Nationalstrassennetzes entspricht.
-Im #gls("nbi") sind dagegen 22 % der Brücken vor 1960 und 37 % ab 1990 gebaut.
-Das ist für $K_1$ wichtig, weil alle Brücken vor 1967 den höchsten Faktor erhalten (A21).
+Der Median des Baujahrs liegt mit 1978 im #gls("nbi") und 1975 bei ASTRA nahe beieinander, doch unterscheiden sich die Verteilungen deutlich (@fig:baujahr).
+Die ASTRA-Brücken entstanden zu 78 % zwischen 1960 und 1989, was dem Bau des Nationalstrassennetzes entspricht.
+Im #gls("nbi") verteilt sich der Bestand wesentlich breiter, mit 22 % der Brücken vor 1960 und 37 % ab 1990.
+Über das Alter bestimmt das Baujahr den Altersanteil $H_2$ des Grundwerts und im #gls("nbi") mangels Normjahr auch $K_1$, bei dem alle Brücken vor 1967 den höchsten Faktor erhalten (A21).
 
 === Baustoff
 
@@ -111,12 +109,11 @@ Das ist für $K_1$ wichtig, weil alle Brücken vor 1967 den höchsten Faktor erh
   caption: [Baustoff nach KUBA-Gruppen ($K_9$), NBI und ASTRA],
 ) <fig:baustoff>
 
-Bei ASTRA sind 86 % der Brücken aus Beton, im #gls("nbi") 64 % (@fig:baustoff).
-Der grösste Unterschied betrifft Stahl: Ein Drittel der amerikanischen Brücken ist aus Stahl, bei ASTRA sind es 0.6 %.
+Bei ASTRA bestehen 86 % der Brücken aus Beton und nur 0.6 % aus Stahl, im #gls("nbi") dagegen 64 % aus Beton und ein Drittel aus Stahl (@fig:baustoff).
+Weil Stahl beim Faktor $K_9$ deutlich ungünstiger bewertet wird als Beton, wirkt sich dieser Unterschied stark auf den Vergleich aus.
 Die Frage, welcher Faktor für Stahl gilt (@sec:mapping-k9), betrifft deshalb fast nur den amerikanischen Bestand.
-Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst.
-140~450 amerikanische Stahlbrücken sind Trägerbrücken, von denen ein Teil vermutlich als Verbundträger wirkt; sie werden trotzdem als Stahl gerechnet (A33).
-Bei 10.6 % der ASTRA-Brücken fehlt der Baustoff; sie erhalten später den ungünstigsten Wert (A08).
+Weil das #gls("nbi") keine Kategorie für Verbundbrücken kennt, werden die 140~450 amerikanischen Stahlbrücken mit Trägern als Stahl gerechnet, obwohl ein Teil davon vermutlich als Verbundträger wirkt (A33).
+Auf Schweizer Seite fehlt bei 10.6 % der ASTRA-Brücken der Baustoff, weshalb diese Brücken den ungünstigsten Wert erhalten (A08).
 
 === Brückentyp
 
@@ -125,12 +122,12 @@ Bei 10.6 % der ASTRA-Brücken fehlt der Baustoff; sie erhalten später den ungü
   caption: [Brückentyp nach KUBA-Gruppen ($K_8$, Basisfall), NBI und ASTRA],
 ) <fig:brueckentyp>
 
-Im #gls("nbi") sind 70 % der Brücken Balkenbrücken, bei ASTRA 44 % (@fig:brueckentyp).
-Dazu kommen im #gls("nbi") 7 % Plattenbalken (Tee Beams), die bei ASTRA nicht als eigener Typ erfasst sind (A32).
-Rahmen sind bei ASTRA mit 39 % fast so häufig wie Balken, im #gls("nbi") machen sie nur 1.3 % aus.
-Nach Auskunft des Betreuers ist das ein echter Unterschied im Bestand: In den USA werden deutlich weniger Rahmenbrücken gebaut (D. Proske, persönliche Mitteilung, 28.10.2026).
+Im #gls("nbi") sind 70 % der Brücken Balkenbrücken gegenüber 44 % bei ASTRA (@fig:brueckentyp).
+Hinzu kommen im #gls("nbi") 7 % Plattenbalken (Tee Beams), die bei ASTRA nicht als eigener Typ erfasst sind (A32).
+Plattenbrücken sind im #gls("nbi") mit 17 % rund doppelt so häufig wie bei ASTRA, Rahmenbrücken mit 1.3 % gegenüber 39 % bei ASTRA dagegen selten.
+Nach Auskunft des Betreuers ist der geringe Rahmenanteil ein echter Unterschied im Bestand, da in den USA deutlich weniger Rahmenbrücken gebaut werden (D. Proske, persönliche Mitteilung, 28.10.2026).
 Zusätzlich sind Rahmendurchlässe im #gls("nbi") als Durchlass codiert und damit ausgeschlossen (A12).
-Plattenbrücken sind im #gls("nbi") mit 17 % rund doppelt so häufig wie bei ASTRA.
+Diese Verteilung beeinflusst zwei Faktoren: Balkenbrücken werden bei $K_8$ ungünstiger bewertet als Rahmen und Platten, und nur für Balken sowie Plattenbalken gilt zusätzlich $K_3$.
 
 === Spannweite
 
@@ -139,11 +136,11 @@ Plattenbrücken sind im #gls("nbi") mit 17 % rund doppelt so häufig wie bei AST
   caption: [Spannweite für $K_7$ mit den Klassengrenzen 6, 12 und 18 m, NBI und ASTRA],
 ) <fig:spannweite>
 
-Die ASTRA-Brücken haben im Mittel grössere Spannweiten: Der Median liegt bei 20.5 m gegenüber 15.2 m im #gls("nbi") (@fig:spannweite).
-In der höchsten Klasse von $K_7$ (ab 18 m) liegen 55 % der ASTRA-Brücken und 41 % der amerikanischen.
-Der Einfluss auf die Einsturzwahrscheinlichkeit ist gering, weil $K_7$ nur zwischen 0.71 und 0.85 liegt.
-Bei 430 NBI-Brücken ist die grösste Spannweite 0; für sie wird die Gesamtlänge verwendet (A30).
-Bei 51 ASTRA-Brücken fehlen alle Längenangaben, KUBA nimmt dann 25 m an (A06).
+Die ASTRA-Brücken weisen im Mittel grössere Spannweiten auf, mit einem Median von 20.5 m gegenüber 15.2 m im #gls("nbi") (@fig:spannweite).
+Entsprechend liegen 55 % der ASTRA-Brücken in der obersten Spannweitenklasse von $K_7$ ab 18 m, gegenüber 41 % der amerikanischen Brücken.
+Auf die Einsturzwahrscheinlichkeit wirkt sich dieser Unterschied allerdings kaum aus, weil $K_7$ insgesamt nur zwischen 0.71 und 0.85 liegt.
+Bei 430 NBI-Brücken ist die grösste Spannweite mit 0 erfasst; für sie wird die Gesamtlänge verwendet (A30).
+Bei 51 ASTRA-Brücken fehlen alle Längenangaben, weshalb KUBA ersatzweise 25 m ansetzt (A06).
 
 // TODO: Klassenverteilung (bilder/datensichtung/spannweite_klassen.svg) nur bei Bedarf zusätzlich zeigen.
 
@@ -154,11 +151,11 @@ Bei 51 ASTRA-Brücken fehlen alle Längenangaben, KUBA nimmt dann 25 m an (A06).
   caption: [Zustandsklasse, NBI-Noten nach A18 umgerechnet, NBI und ASTRA],
 ) <fig:zustand>
 
-Nach der Umrechnung ist der Zustand der amerikanischen Brücken deutlich schlechter (@fig:zustand).
-In den Klassen 3 bis 5 liegen 29 % der NBI-Brücken, aber nur 8 % der ASTRA-Brücken.
+Nach der Umrechnung der NBI-Noten ist der Zustand der amerikanischen Brücken deutlich schlechter (@fig:zustand): 29 % liegen in den Klassen 3 bis 5, gegenüber nur 8 % bei ASTRA.
 Allein die NBI-Note 5 («fair») führt 21 % der amerikanischen Brücken in Klasse 3.
-Der Betreuer beurteilt diesen Unterschied als plausibel; die Umrechnung der Noten wird deshalb ohne Variante übernommen (A18; D. Proske, persönliche Mitteilung, 28.10.2026).
-Bei 4.6 % der ASTRA-Brücken ist die Zustandsklasse unbekannt; sie erhalten den ungünstigsten Wert (A03).
+Da der Betreuer diesen Unterschied als plausibel beurteilt, wird die Umrechnung ohne Variante übernommen (A18; D. Proske, persönliche Mitteilung, 28.10.2026).
+Die Zustandsklasse geht über $H_1$ in den Grundwert ein.
+Bei 4.6 % der ASTRA-Brücken ist sie unbekannt; diese Brücken erhalten den ungünstigsten Wert (A03).
 
 === Überführung
 
@@ -167,10 +164,10 @@ Bei 4.6 % der ASTRA-Brücken ist die Zustandsklasse unbekannt; sie erhalten den 
   caption: [Überführung nach KUBA-Gruppen ($K_6$), NBI und ASTRA],
 ) <fig:ueberfuehrung>
 
-Im #gls("nbi") überqueren 77 % der Brücken ein Gewässer, 22 % einen Verkehrsweg (@fig:ueberfuehrung).
-Bei ASTRA fehlt die Angabe für 79 % der Brücken; sie erhalten wie Gewässerquerungen den ungünstigsten Wert 8.7 (A05).
-Zusammen mit den 6 % bekannten Gewässerquerungen rechnen damit 85 % der ASTRA-Brücken mit 8.7, im #gls("nbi") 77 %.
-Der Faktor wirkt deshalb in beiden Datensätzen ähnlich, bei ASTRA aber überwiegend als Ersatzwert und nicht aus einer erfassten Angabe.
+Im #gls("nbi") überqueren 77 % der Brücken ein Gewässer und 22 % einen Verkehrsweg (@fig:ueberfuehrung).
+Bei ASTRA fehlt die Angabe zur Überführung dagegen für 79 % der Brücken, die daher wie Gewässerquerungen den ungünstigsten Wert 8.7 erhalten (A05).
+Zusammen mit den 6 % bekannten Gewässerquerungen rechnen damit 85 % der ASTRA-Brücken mit 8.7, gegenüber 77 % im #gls("nbi").
+Der Faktor $K_6$ wirkt deshalb in beiden Datensätzen ähnlich, beruht bei ASTRA aber überwiegend auf einem Ersatzwert statt auf einer erfassten Angabe.
 
 === Tragsystem
 
@@ -179,18 +176,16 @@ Der Faktor wirkt deshalb in beiden Datensätzen ähnlich, bei ASTRA aber überwi
   caption: [Tragsystem für $K_3$, NBI und ASTRA],
 ) <fig:tragsystem>
 
-$K_3$ unterscheidet nur bei Balken zwischen Durchlaufträgern (0.014) und Einfeld- oder Gerberträgern (1), alle anderen Brücken erhalten 1 (A04).
-Bei ASTRA sind 33 % der Brücken Durchlaufträger, im #gls("nbi") 19 % (@fig:tragsystem).
-Im #gls("nbi") sind dagegen 59 % Einfeldträger, bei ASTRA nur 11 %.
-Weil sich der Faktor um das Siebzigfache unterscheidet, ist dieser Unterschied für den Vergleich wichtig.
+Der Faktor $K_3$ unterscheidet nur bei Balken und Plattenbalken zwischen Durchlaufträgern (0.014) und Einfeld- oder Gerberträgern (1), und alle anderen Brücken erhalten ebenfalls 1 (A04, A32).
+Bei ASTRA sind 33 % der Brücken Durchlaufträger und nur 11 % Einfeldträger, im #gls("nbi") dagegen 19 % Durchlaufträger und 59 % Einfeldträger (@fig:tragsystem).
+Weil sich die beiden Faktorwerte um das Siebzigfache unterscheiden, ist dieser Unterschied für den Bestandsvergleich besonders bedeutsam.
 
 === Fehlende Angaben
 
-@tab:fehlende-angaben zeigt, wie viele Brücken für einen Faktor keine verwertbare Angabe haben.
-Fehlende Angaben betreffen fast nur den ASTRA-Datensatz.
-Weil KUBA dafür meist den ungünstigsten Wert einsetzt, erhöhen sie die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken.
-Beim Vergleich der Ergebnisse ist das zu berücksichtigen.
-Wie stark dieser Einfluss ist, zeigt die Variante ohne Strafwerte in @sec:sens-strafwerte.
+@tab:fehlende-angaben fasst zusammen, bei wie vielen Brücken eine für die Faktoren benötigte Angabe fehlt oder nicht verwertbar ist.
+Solche Datenlücken betreffen fast ausschliesslich den ASTRA-Datensatz, vor allem bei der Überführung ($K_6$) und beim Baustoff ($K_9$).
+Da KUBA für fehlende Angaben meist den ungünstigsten Wert einsetzt, erhöhen diese Lücken die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken und müssen beim Vergleich der Ergebnisse berücksichtigt werden.
+Wie stark diese Ersatzwerte das Ergebnis beeinflussen, zeigt die Variante ohne Strafwerte in @sec:sens-strafwerte.
 
 #figure(
   table(

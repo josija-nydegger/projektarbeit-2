@@ -8,10 +8,9 @@
 
 = Grundlagen <sec:grundlagen>
 
-Dieses Kapitel stellt die Begriffe und das Rechenkonzept vor, auf denen die Arbeit aufbaut.
-Zuerst werden Risiko, Versagenswahrscheinlichkeit, Einsturzhäufigkeit und Einsturzwahrscheinlichkeit voneinander abgegrenzt.
-Danach folgen die wichtigsten Einsturzursachen aus Einsturzdatenbanken, das Konzept der Korrekturfaktoren und das in #gls("kuba") verwendete Zustands- und Alterungsmodell.
-Den Abschluss bilden die bisherigen Anwendungen des Verfahrens.
+Dieses Kapitel führt die Begriffe und das Rechenkonzept ein, auf denen die Arbeit aufbaut.
+Zunächst werden Risiko, Versagenswahrscheinlichkeit, Einsturzhäufigkeit und Einsturzwahrscheinlichkeit abgegrenzt, gefolgt von den wichtigsten Einsturzursachen aus Einsturzdatenbanken.
+Anschliessend werden das Konzept der Korrekturfaktoren, das Zustands- und Alterungsmodell in #gls("kuba") sowie bisherige Anwendungen des Verfahrens vorgestellt.
 Die konkreten Zahlenwerte der Faktoren und ihre Zuordnung zu den Daten folgen erst in der Methodik (@sec:methodik[Kapitel]).
 
 == Risiko, Versagenswahrscheinlichkeit und Einsturzhäufigkeit <sec:begriffe>
@@ -24,8 +23,7 @@ Für die Brücken des #gls("astra") wird das Risiko deshalb als Produkt aus der 
 $ R = P_"c" dot S $ <eq:risiko>
 
 Dabei bezeichnet $R$ das jährliche Risiko, $P_"c"$ die jährliche Einsturzwahrscheinlichkeit und $S$ die Schadensfolgen, etwa Wiederbeschaffungskosten, Betriebsausfall und Personenschäden.
-Diese Arbeit behandelt ausschliesslich den ersten Faktor in @eq:risiko.
-Die Schadensseite ist nicht Gegenstand der Untersuchung (@sec:einleitung[Kapitel]).
+Diese Arbeit betrachtet ausschliesslich den ersten Faktor in @eq:risiko, nicht aber die Schadensseite (@sec:einleitung[Kapitel]).
 
 === Versagenswahrscheinlichkeit
 
@@ -48,10 +46,9 @@ Für einen ganzen Brückenbestand ist dies nicht oder nur mit aussergewöhnlich 
 
 === Einsturzhäufigkeit
 
-Die Einsturzhäufigkeit ist dagegen ein empirischer Wert.
-Sie wird aus beobachteten Einstürzen für eine Grundgesamtheit von Bauwerken bestimmt, etwa für alle Brücken eines Landes @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
-In der Literatur wird ein Zusammenhang zwischen berechneten Versagenswahrscheinlichkeiten und beobachteten Einsturzhäufigkeiten häufig verneint @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
-Ein häufiges Argument ist, dass die beobachteten Einsturzhäufigkeiten grösser sein müssen, weil die Berechnung menschliche Fehler und andere Einflüsse nicht abbildet @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
+Die Einsturzhäufigkeit ist dagegen ein empirischer Wert, der aus beobachteten Einstürzen einer Grundgesamtheit von Bauwerken bestimmt wird, etwa aller Brücken eines Landes @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
+In der Literatur wird ein Zusammenhang zwischen berechneten Versagenswahrscheinlichkeiten und beobachteten Einsturzhäufigkeiten oft verneint @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
+Ein verbreitetes Argument ist, dass beobachtete Einsturzhäufigkeiten grösser sein müssen, weil die Berechnung menschliche Fehler und andere Einflüsse nicht abbildet @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
 Zudem schwanken die jährlichen Einsturzhäufigkeiten stark, weil grossflächige aussergewöhnliche Einwirkungen wie Überschwemmungen in einem einzigen Jahr Hunderte von Brücken zerstören können @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
 Langfristig ist die Einsturzhäufigkeit von Brücken in den letzten 200 Jahren um ein bis zwei Zehnerpotenzen gesunken @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 151].
 Auch Modellunsicherheitsfaktoren, wie sie der probabilistische Modelcode vorsieht, können die Lücke zwischen Rechnung und Beobachtung nicht schliessen @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 130].
@@ -74,23 +71,22 @@ Auch Modellunsicherheitsfaktoren, wie sie der probabilistische Modelcode vorsieh
 === Einsturzwahrscheinlichkeit
 
 Die Einsturzwahrscheinlichkeit führt die beiden Grössen zusammen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
-Ausgangspunkt ist eine rechnerische Versagenswahrscheinlichkeit, wie sie die Normen vorgeben.
-Diese wird mit Korrekturfaktoren an die beobachtete Einsturzhäufigkeit angepasst, wobei Faktoren grösser als 1 die Wahrscheinlichkeit erhöhen und Faktoren kleiner als 1 sie verringern @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 130].
+Ausgangspunkt ist eine normgemässe, rechnerische Versagenswahrscheinlichkeit, die mit Korrekturfaktoren an die beobachtete Einsturzhäufigkeit angepasst wird.
+Faktoren grösser als 1 erhöhen dabei die Wahrscheinlichkeit, Faktoren kleiner als 1 verringern sie @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 130].
 Grundlage ist die Annahme, dass die statistische Auswertung der Einstürze aller Brücken Rückschlüsse auf einzelne Brücken erlaubt @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 130].
 
-Daraus ergibt sich der wesentliche Vorteil des Verfahrens.
-Die Einsturzwahrscheinlichkeit lässt sich wie die Versagenswahrscheinlichkeit für jede einzelne Brücke angeben, ist aber wie die Einsturzhäufigkeit mit vertretbarem Aufwand für Bestände von Tausenden oder Zehntausenden Brücken berechenbar @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
+Der wesentliche Vorteil des Verfahrens liegt darin, dass sich die Einsturzwahrscheinlichkeit wie die Versagenswahrscheinlichkeit für jede einzelne Brücke angeben lässt.
+Zugleich lässt sie sich wie die Einsturzhäufigkeit mit vertretbarem Aufwand für Bestände von Tausenden oder Zehntausenden Brücken berechnen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
 Die Einsturzhäufigkeit allein ist dagegen nur ein Parameter der Grundgesamtheit und erlaubt keine Aussage über einzelne Brücken @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
-Nachteilig sind die Vereinfachungen bei den Korrekturfaktoren.
-Insbesondere werden Korrelationen zwischen den Faktoren bisher nicht berücksichtigt, obwohl etwa Brückentyp und Baustoff miteinander zusammenhängen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
+Nachteilig sind die Vereinfachungen bei den Korrekturfaktoren, insbesondere dass Korrelationen zwischen Faktoren wie Brückentyp und Baustoff bisher nicht berücksichtigt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
 
 In den Quellen wird die Einsturzwahrscheinlichkeit unterschiedlich bezeichnet, etwa als $E_"f"$, $E_"CB"$ oder $F_"c"$.
 In dieser Arbeit wird einheitlich $P_"c"$ für die jährliche Einsturzwahrscheinlichkeit verwendet.
 
 == Einsturzursachen aus Einsturzdatenbanken <sec:einsturzursachen>
 
-Die Korrekturfaktoren werden aus Einsturzdatenbanken abgeleitet.
-Aus diesen werden die dominierenden Parameter, etwa die Lage der Brücke oder der Baustoff, mit statistischen Auswertungen, Verfahren der künstlichen Intelligenz oder Angaben aus der Literatur bestimmt und als Faktoren quantifiziert @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
+Zur Ableitung der Korrekturfaktoren werden aus Einsturzdatenbanken die dominierenden Parameter bestimmt, etwa Lage oder Baustoff der Brücke.
+Diese Einflüsse werden über statistische Auswertungen, Verfahren der künstlichen Intelligenz oder Literaturangaben als Faktoren quantifiziert @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
 Weil in der Schweiz trotz hoher Brückendichte nur wenige Brücken eingestürzt sind, stützen sich die Faktoren in #gls("kuba") überwiegend auf amerikanische Daten @proskeASTRABericht[S. 42].
 
 Weltweit sind Hochwasser und die damit verbundenen fluvialen Prozesse wie Kolk und Murgänge die Hauptursache von Brückeneinstürzen @gunerAIMLassistedAnalysis2023[S. 1].
@@ -101,17 +97,18 @@ Da ein Hochwasser nur Brücken an oder über Gewässern treffen kann, spielt die
 Dies ist die Begründung für den Faktor der Überführung ($K_6$), der Gewässerquerungen am stärksten gewichtet.
 
 Ebenso zeigen frühere statistische Auswertungen, dass Betonbrücken deutlich seltener einstürzen als Brücken aus Stahl oder Holz @gunerAIMLassistedAnalysis2023[S. 1].
-Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate für Stahl- und Verbundbrücken das 5.67-Fache, für Holzbrücken das 6.67-Fache und für Mauerwerksbrücken das 6.80-Fache der Einsturzhäufigkeit von Betonbrücken @gunerAIMLassistedAnalysis2023[S. 2].
+Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate das 5.67-Fache der Einsturzhäufigkeit von Betonbrücken für Stahl- und Verbundbrücken, das 6.67-Fache für Holzbrücken und das 6.80-Fache für Mauerwerksbrücken @gunerAIMLassistedAnalysis2023[S. 2].
 Die Werte für Stahl und Holz entsprechen den Baustofffaktoren ($K_9$) in #gls("kuba").
 Andere Datenbanken zeigen zwar dieselbe Tendenz, aber teils deutlich andere Verhältnisse.
-In der Einsturzdatenbank der International Association for Bridge and Structural Engineering (IABSE) mit 834 Einstürzen zwischen 1966 und 2020 liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2].
+Die Datenbank der International Association for Bridge and Structural Engineering (IABSE) umfasst 834 Einstürze zwischen 1966 und 2020.
+Dort liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2].
 Die naheliegende Erklärung, dass das hohe Eigengewicht Betonbrücken bei Hochwasser und Anprall robuster macht, konnte mit einer KI-gestützten Auswertung dieser Datenbank nicht bestätigt werden @gunerAIMLassistedAnalysis2023[S. 1].
 Die Faktoren sind deshalb als statistisch begründete, aber mit Unsicherheiten behaftete Grössen zu verstehen.
 
 == Konzept der Korrekturfaktoren <sec:korrekturfaktoren>
 
 Das Konzept der Korrekturfaktoren wurde von Proske et al. @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020 eingeführt.
-Ziel ist eine vereinfachte Ermittlung einer realistischeren Versagenswahrscheinlichkeit für einzelne Brücken durch eine faktorielle Korrektur der Ausgangsversagenswahrscheinlichkeit @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
+Es korrigiert die Ausgangsversagenswahrscheinlichkeit einer einzelnen Brücke mit Faktoren, um vereinfacht eine realistischere Versagenswahrscheinlichkeit zu ermitteln @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
 Verwendet werden dafür Parameter, die in den Datenbanken der Infrastrukturbetreiber meist bereits erfasst sind.
 Andere Verfahren wie die Bayessche Aktualisierung benötigen dagegen Daten, die bei den Betreibern meist nicht für alle Brücken vorliegen @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 128].
 
@@ -147,8 +144,7 @@ Die übrigen Faktoren erfassen Bauwerksmerkmale, die aus den Einsturzstatistiken
   caption: [Korrekturfaktoren der Einsturzwahrscheinlichkeit nach dem ASTRA-Bericht @proskeASTRABericht[S. 42–48, 88]],
 ) <tab:faktoren-uebersicht>
 
-Die Faktoren sind unterschiedlich gut abgesichert.
-Für den Baustoff liegen mindestens zehn Studien vor, für andere Faktoren dagegen praktisch keine @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
+Die Faktoren sind unterschiedlich gut abgesichert: Für den Baustoff liegen mindestens zehn Studien vor, für andere Faktoren dagegen praktisch keine @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
 Faktoren ohne ausreichende Grundlage wie die Bautechnologie ($K_10$) oder die Gebrauchstauglichkeit ($K_12$) sind deshalb derzeit auf 1 gesetzt @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
 Dasselbe gilt für die Korrelation der Grenzzustände ($K_2$) und die frühe Vorankündigung ($K_5$) @proskeASTRABericht[S. 43, 45].
 Die Robustheit ($K_11$) ist in #gls("kuba") ebenfalls fest 1, weil sie bereits über die Normgeneration im Faktor $K_1$ enthalten ist (A09) @proskeASTRABericht[S. 48].
@@ -159,7 +155,7 @@ Die Faktorwerte wurden nicht unverändert aus der Literatur übernommen, sondern
 So wurden die Werte für menschliche Fehler ($K_1$) um den Faktor 10 reduziert @proskeASTRABericht[S. 43].
 Begründet wird dies damit, dass Brücken mit hohen Einsturzwahrscheinlichkeiten meist schon lange bestehen und sich Fehler in dieser Zeit durch Schäden zeigen sollten @proskeASTRABericht[S. 43].
 Zudem führt nicht jeder Fehler zu einem Schaden; ein Fehler kann auch eine Überbemessung zur Folge haben @proskeASTRABericht[S. 43].
-Die aus amerikanischen Daten stammenden Werte für den Brückentyp ($K_8$) wurden für die Schweiz gesenkt, indem der Maximalwert von 5 auf 3 reduziert und alle grösseren Werte im Verhältnis 3/5 verkleinert wurden @proskeASTRABericht[S. 46].
+Die Werte für den Brückentyp ($K_8$) stammen aus amerikanischen Daten und wurden für die Schweiz gesenkt: Der Maximalwert sank von 5 auf 3, und alle grösseren Werte wurden im Verhältnis 3/5 verkleinert @proskeASTRABericht[S. 46].
 Für den Vergleich mit dem #gls("nbi") ist dies von Bedeutung, weil der Faktorsatz damit bereits auf Schweizer Verhältnisse abgestimmt ist und unverändert auf die amerikanischen Brücken angewendet wird.
 Die Zahlenwerte aller Faktoren und ihre Zuordnung zu den Daten beider Länder folgen in @sec:methodik[Kapitel].
 
@@ -180,11 +176,11 @@ Er steigt in Stufen von 1.128~·~10#super[−6] im ersten Jahr auf 1.019~·~10#s
 Das Verhältnis von grösstem zu kleinstem Wert beträgt damit rund 90 @proskeASTRABericht[S. 44].
 Der Verlauf lässt sich zwar auch mit einer quadratischen Gleichung im Alter beschreiben, gerechnet wird in #gls("kuba") aber ausschliesslich mit den Tabellenwerten in ganzen Jahren @proskeASTRABericht[S. 44].
 #footnote[Im ASTRA-Bericht ist die zweite Stufe von $H_2$ mit «bis 3 Jahre» angegeben @proskeASTRABericht[S. 45], im Programmcode von #gls("kuba") mit «bis 2 Jahre». Diese Arbeit folgt dem Programmcode, damit die Ergebnisse mit dem KUBA-Referenzergebnis übereinstimmen (A41, @sec:kuba-referenz). Betroffen sind nur Brücken mit einem Alter von genau drei Jahren.]
-Massgebend ist das Alter seit dem Baujahr; Instandsetzungen werden programmtechnisch nicht berücksichtigt @proskeASTRABericht[S. 52].
+Massgebend ist das Alter seit dem Baujahr, und Instandsetzungen werden programmtechnisch nicht berücksichtigt @proskeASTRABericht[S. 52].
 
 @fig:grundwert zeigt den Grundwert nach @eq:grundwert in Abhängigkeit vom Alter für die verschiedenen Zustandsklassen.
 Er liegt zwischen rund 1.0~·~10#super[−6] für neue Brücken in gutem Zustand und 5.2~·~10#super[−5] für über 90-jährige Brücken der Zustandsklasse 5, also in einem Bereich von etwa dem Faktor 50.
-Obwohl das Alter nur mit 0.3 gewichtet wird, prägt es den Grundwert bei älteren Brücken stärker als der Zustand, weil $H_2$ deutlich grössere Werte annimmt als $H_1$ (bis 1.019~·~10#super[−4] gegenüber höchstens 3.0~·~10#super[−5]).
+Trotz der geringeren Gewichtung von 0.3 prägt das Alter den Grundwert älterer Brücken stärker als der Zustand, weil $H_2$ bis 1.019~·~10#super[−4] reicht, $H_1$ aber höchstens 3.0~·~10#super[−5] erreicht.
 So erreicht eine über 90-jährige Brücke in Zustandsklasse 1 mit 3.1~·~10#super[−5] einen höheren Grundwert als eine neue Brücke in Zustandsklasse 5 mit 2.1~·~10#super[−5].
 Mit zunehmendem Alter nähern sich die Kurven der Zustandsklassen 1 bis 3 einander an.
 
@@ -218,5 +214,5 @@ Diese Arbeit übernimmt das Vorgehen mit Histogrammen, normierten Medianen und S
 
 Alle bisherigen Anwendungen betreffen damit Bestände von einigen Tausend bis einigen Zehntausend Brücken in der Schweiz und ihrem Umfeld.
 Ein Vergleich mit einem aussereuropäischen Bestand in der Grössenordnung des #gls("nbi") liegt in den ausgewerteten Quellen nicht vor.
-Hinzu kommt, dass ein Teil der Faktoren auf amerikanischen Einsturzdaten beruht, für die Schweiz angepasst wurde und in dieser Arbeit auf die amerikanischen Brücken zurück übertragen wird.
+Hinzu kommt, dass ein Teil der Faktoren auf amerikanischen Einsturzdaten beruht, für die Schweiz angepasst wurde und in dieser Arbeit wieder auf die amerikanischen Brücken übertragen wird.
 An dieser Stelle setzen die Forschungsfragen in @sec:einleitung[Kapitel] an.

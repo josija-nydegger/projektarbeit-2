@@ -13,7 +13,7 @@ Die nachfolgende Sensitivitätsanalyse prüft, wie stark die Ergebnisse von dies
 Methodisch lehnt sich das Vorgehen an Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 an.
 Jede Einzelvariante ändert genau eine Annahme gegenüber dem Basisfall und belässt alle übrigen Festlegungen unverändert.
 Um die Vergleichbarkeit zu wahren, werden beide Datensätze jeweils mit derselben Pipeline und demselben Faktorsatz gerechnet.
-Da die absoluten Einsturzwahrscheinlichkeiten als überhöht gelten (@sec:formel), erfolgt der Vergleich der Varianten vor allem über zwei relative Kennwerte:
+Da die absoluten Einsturzwahrscheinlichkeiten nach Einschätzung der Autoren der Methode überhöht sind (@sec:formel), erfolgt der Vergleich der Varianten vor allem über zwei relative Kennwerte:
 
 - das Verhältnis des Medians des #gls("nbi") zum Median von ASTRA und
 - das Verhältnis der Anteile der Brücken mit einer Einsturzwahrscheinlichkeit ab 10#super[−3] pro Jahr, also in den beiden höchsten Klassen des Histogramms.
@@ -25,7 +25,7 @@ Wie im Basisfall erfasst dieser Vertrauensbereich ausschliesslich die statistisc
 == Definition der Varianten
 
 Die untersuchten Varianten und die jeweils geänderten Annahmen sind in @tab:varianten zusammengestellt.
-Da die Prüfung der $K_1$-Grenzen zwei und jene der unbekannten Brückentypen drei einzelne Rechnungen umfasst, ergeben sich insgesamt 14 Einzelvarianten sowie zwei Kombinationen.
+Die $K_1$-Grenzen werden mit zwei und die unbekannten Brückentypen mit drei Rechnungen geprüft; insgesamt sind es 14 Einzelvarianten und zwei Kombinationen.
 Der überwiegende Teil betrifft ausschliesslich das #gls("nbi"), weil die Angleichung an die KUBA-Kategorien dort die meisten Annahmen erforderte.
 
 #figure(
@@ -66,7 +66,7 @@ Weitere Varianten betreffen den Brückentyp und das Tragsystem.
 Tee Beams werden im Basisfall den Plattenbalken zugeordnet und erhalten wie Balken den Faktor $K_3$, der in der zugehörigen Variante für 8~109 durchlaufende Tee Beams entfällt.
 Für unbekannte Tragsysteme wird die 22-m-Regel von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 übernommen: Balken ohne Angabe zur Durchlaufwirkung gelten ab dieser Spannweite als Durchlaufträger.
 Im Basisfall werden sie dagegen immer als Einfeldträger mit dem ungünstigsten Wert behandelt.
-Auf die zusätzliche 30-m-Variante aus dem Paper wird verzichtet, weil jede ab 30 m als Durchlaufträger eingestufte Brücke bereits unter die 22-m-Grenze fällt.
+Auf die zusätzliche 30-m-Variante aus dem Paper wird verzichtet, weil jede Brücke, die mit der Grenze von 30 m als Durchlaufträger gilt, dies auch mit der Grenze von 22 m tut.
 Sie würde daher nur eine Teilmenge jener Brücken verändern, die schon bei 22 m wechseln (A37).
 Da selbst bei 22 m lediglich 115 Brücken die Kategorie wechseln und der Median unverändert bleibt, wäre der Einfluss bei 30 m noch kleiner.
 // TODO: Prüfen, ob diese Begründung deinem Entscheid entspricht (A37), sonst in eigenen Worten ersetzen.
@@ -91,9 +91,9 @@ Diese Strafwerte treffen fast ausschliesslich den ASTRA-Datensatz (@tab:fehlende
 In der Variante ohne Strafwerte wird diesen Brücken stattdessen die häufigste bekannte Klasse desselben Datensatzes zugewiesen.
 Für ASTRA entspricht dies der Überführung eines Verkehrswegs ($K_6 = 5$ statt 8.7), dem Baustoff Beton ($K_9 = 1$ statt 6.67) sowie der Zustandsklasse 2.
 Auf amerikanischer Seite betrifft dies nur die 572 Brücken ohne Zustandsnote, weil Gewässer im #gls("nbi") die häufigste Überführung sind und die 26 Brücken ohne Angabe unverändert bleiben.
-Fehlende Baujahre, fehlende Spannweiten sowie unbekannte Brückentypen, für die bereits eigene Varianten bestehen, bleiben wie im Basisfall behandelt.
+Fehlende Baujahre und Spannweiten werden wie im Basisfall behandelt, ebenso unbekannte Brückentypen, für die bereits eigene Varianten bestehen.
 
-Die häufigste Klasse dient dabei als einfacher Ersatzwert und bildet nicht zwingend die wahrscheinlichste Angabe für die einzelne Brücke.
+Die häufigste Klasse dient dabei als einfacher Ersatzwert und ist nicht zwingend die wahrscheinlichste Angabe für die einzelne Brücke.
 Die Variante macht daher vor allem sichtbar, wie stark die Strafwerte das Ergebnis beeinflussen.
 Um den Beitrag der einzelnen fehlenden Angaben zu trennen, wird sie zusätzlich in drei Teilrechnungen zerlegt, die jeweils nur eine Angabe ersetzen.
 Diese drei Rechnungen zählen nicht als eigene Varianten.
@@ -163,7 +163,8 @@ Robuster verhält sich der Anteil der Brücken mit einer Einsturzwahrscheinlichk
 Im Basisfall liegt dieser Anteil im #gls("nbi") 1.97-mal so hoch wie bei ASTRA.
 In allen Einzelvarianten sowie in beiden Kombinationen bleibt das Verhältnis über 1 (mindestens 1.46); auch die zugehörigen Vertrauensbereiche liegen durchwegs über 1.
 Dieser Kennwert reagiert weniger empfindlich auf einzelne Brücken im Bereich des Medians und erfasst jenen Verteilungsbereich, in dem sich beide Bestände am deutlichsten unterscheiden.
-Die stärksten Rückgänge ergeben sich in den Kombinationen (1.46 bzw. 1.58) sowie beim Einschluss der Durchlässe (1.58), da nur wenige dieser zusätzlichen Bauwerke Werte ab 10#super[−3] erreichen.
+Die stärksten Rückgänge ergeben sich in den Kombinationen (1.46 bzw. 1.58) und beim Einschluss der Durchlässe (1.58).
+Bei den Durchlässen liegt das daran, dass nur wenige dieser zusätzlichen Bauwerke Werte ab 10#super[−3] erreichen.
 
 #figure(
   table(
@@ -198,7 +199,7 @@ Den grössten Einfluss auf den Median hat die fehlende Überführung, die bei de
 Allein ohne diesen Strafwert sinkt der ASTRA-Median auf das 0.60-fache.
 Für den Anteil ab 10#super[−3] pro Jahr fällt dagegen der fehlende Baustoff stärker ins Gewicht, obwohl davon nur 459 Brücken betroffen sind.
 Durch den Strafwert 6.67 liegen viele dieser Brücken im obersten Bereich; ohne ihn sinkt der Schweizer Anteil ab 10#super[−3] von 11.8 % auf 7.5 %.
-Am wenigsten verändert der fehlende Zustand, der auch nur 201 Brücken betrifft.
+Am wenigsten wirkt der fehlende Zustand, der auch nur 201 Brücken betrifft.
 Die drei Einzelwirkungen lassen sich nicht einfach zum Gesamteffekt zusammensetzen, weil der Median von der gesamten Verteilung abhängt.
 
 #figure(
@@ -223,7 +224,7 @@ Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überquer
 
 === Vergleich mit Proske und Sarokhan
 
-Für ihren Vergleich zweier Betreiber berichten Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 im Basisfall ein Verhältnis der Mediane von 2.66.
+Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 berichten für ihren Vergleich zweier Betreiber im Basisfall ein Verhältnis der Mediane von 2.66.
 In den Varianten liegt dieses Verhältnis zwischen 3.11 und 5.17, ausser wenn alle unbekannten Brückentypen als Plattenbrücken gelten (0.12), was die Autoren nicht für realistisch halten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 In den beiden höchsten Klassen liegen die Werte des einen Betreibers rund viermal so hoch wie beim anderen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 Bis auf dieselbe Ausnahme bleiben die Werte dort über alle Varianten hinweg höher @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
@@ -245,7 +246,7 @@ Wie bei Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken20
 Die Sensitivitätsanalyse lässt sich in drei Aussagen zusammenfassen:
 
 - Der Anteil der Brücken mit einer Einsturzwahrscheinlichkeit ab 10#super[−3] pro Jahr ist im #gls("nbi") in allen Varianten und Kombinationen höher als bei ASTRA (Basisfall 1.97-mal, mindestens 1.46-mal).
-  Gegenüber den hier geprüften Annahmen ist diese Aussage robust, nicht jedoch gegenüber methodischen Grenzen wie fehlenden Korrelationen zwischen den Faktoren (@sec:grenzen-methode).
+  Gegenüber den hier geprüften Annahmen ist diese Aussage robust; der Einfluss der fehlenden Korrelationen zwischen den Faktoren ist damit nicht geprüft (@sec:grenzen-methode).
 - Das Verhältnis der Mediane hängt stark von den Annahmen ab.
   Es reicht in den Einzelvarianten von 1.02 bis 3.50 und kehrt sich in den Kombinationen auf 0.65 bzw. 0.88 um.
   Am stärksten wirken sich die Strafwerte für fehlende Angaben, die $K_1$-Grenzen für das #gls("nbi") und die Brückentypen nach Taricska aus.

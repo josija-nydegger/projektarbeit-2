@@ -288,12 +288,201 @@ Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Üb
   caption: [Annahmen der Berechnung für ASTRA und #gls("nbi") (`annahmen.md`)],
 ) <tab:anhang-annahmen>
 
-== Code und Reproduktion
+== Code und Reproduktion <sec:code-reproduktion>
 
-Folgt in der Schlussversion.
+// Aus Kap. 4 verschoben (2026-12-06), Text weitgehend unverändert.
+// Zahlen: Ausgabe von python -m src.prepare_nbi und prepare_astra, notebooks/nbi_rohdaten_sichtung.py;
+// results/laufzeit/laufzeit.csv und laufzeit_meta.json (gemessen 2026-10-29); Tests: python -m pytest tests (2026-12-04);
+// Referenz: results/kuba_referenz/astra_kuba_referenz_meta.json und Prüfung der Referenz (ki-log.md, 2026-10-29).
 
-// TODO: Beschreibung des Codes und Anleitung zur Reproduktion.
-// TODO: KUBA-Referenz: python kuba/setup_kuba_referenz.py, Umgebung aus kuba/requirements-kuba.txt, kuba_referenz/.venv/Scripts/python kuba/run_kuba_referenz.py (im selben Kalenderjahr wie die Vergleichsrechnung, A01); Patch kuba/a31_gewaesser_massgebend.patch wiedergeben.
+Dieser Abschnitt beschreibt die Skripte, die gespeicherten Dateien, die Rechenzeit, die Referenzrechnung mit #gls("kuba") und die automatischen Tests.
+Der fachliche Ablauf ist in @sec:methodik[Kapitel] beschrieben.
+Der Code liegt im Ordner `src/`; alle Skripte werden als Python-Module aus dem Projektordner gestartet.
+
+=== Datenaufbereitung
+
+Die Aufbereitung des #gls("nbi") ist in drei Python-Skripte aufgeteilt, die nacheinander ausgeführt werden (@tab:nbi-skripte).
+Gestartet wird sie mit dem Befehl `python -m src.prepare_nbi` im Projektordner.
+
+#figure(
+  table(
+    columns: (auto, auto, 1fr),
+    table.header([Skript], [Schritt], [Aufgabe]),
+    [`src/nbi_load.py`], [Einlesen], [Rohdatei vollständig als Text einlesen und die fehlerhafte Zeile reparieren],
+    [`src/nbi_clean.py`], [Bereinigen], [Brücken filtern, benötigte Spalten auswählen, Datentypen setzen, Durchlässe ausschliessen],
+    [`src/prepare_nbi.py`], [Speichern], [Beide Schritte ausführen und das Ergebnis als Parquet-Dateien speichern],
+  ),
+  caption: [Skripte der NBI-Datenaufbereitung],
+) <tab:nbi-skripte>
+
+Die ASTRA-Daten werden nach demselben Muster aufbereitet: einlesen (`src/astra_load.py`), bereinigen (`src/astra_clean.py`) und als Parquet speichern (`src/prepare_astra.py`).
+Gestartet wird sie mit dem Befehl `python -m src.prepare_astra`.
+
+Das Ergebnis wird im Format Parquet gespeichert, das Datentypen erhält und schnell geladen werden kann.
+@tab:nbi-parquet vergleicht die beiden NBI-Dateien mit der Rohdatei.
+
+#figure(
+  table(
+    columns: (1fr, auto, auto, auto),
+    table.header([Datei], [Brücken], [Grösse], [Ladezeit]),
+    [Rohdatei `2024AllRecordsDelimitedAllStates.txt`], [–], [289 MB], [24 s],
+    [`nbi_2024_alle.parquet` (mit Durchlässen)], [623~904], [16.9 MB], [< 0.2 s],
+    [`nbi_2024.parquet` (Basisfall)], [476~122], [13.0 MB], [< 0.2 s],
+  ),
+  caption: [Gespeicherte Dateien in `data/processed/` im Vergleich zur Rohdatei],
+) <tab:nbi-parquet>
+
+Die Ladezeit sinkt damit um mehr als das Hundertfache.
+Spätere Schritte laden zudem nur die Spalten, die sie benötigen.
+
+Die gespeicherte ASTRA-Datei ist 0.39 MB gross, die Excel-Datei 4.5 MB.
+
+=== Berechnung
+
+@tab:pipeline zeigt die Schritte der Berechnung und die zugehörigen Dateien.
+Gestartet wird die Berechnung mit `python -m src.berechnung`, für alle Varianten mit dem Zusatz `--alle-varianten`.
+
+#figure(
+  table(
+    columns: (auto, auto, 1fr),
+    table.header([Schritt], [Datei], [Aufgabe]),
+    [Aufbereitung], [`src/prepare_nbi.py`, `src/prepare_astra.py`], [Rohdaten einlesen, bereinigen und als Parquet speichern (@sec:aufbereitung)],
+    [Zuordnung (map)], [`src/mapping.py`], [Codes beider Datensätze in eine gemeinsame Tabelle mit KUBA-Gruppen, Jahren, Zustandsklasse und Spannweite überführen],
+    [Faktoren (factors)], [`src/factors.py`], [eine Funktion pro Faktor mit Klassengrenzen, Gruppenwerten und Ersatzwerten],
+    [Berechnung (compute_pc)], [`src/compute_pc.py`], [Alter, alle Faktoren und $P_"c"$ für jede Brücke berechnen],
+    [Speichern (export)], [`src/berechnung.py`], [Ergebnisse pro Datensatz und Variante als Parquet speichern, zusammen mit dem Rechenjahr],
+  ),
+  caption: [Schritte der Berechnung und zugehörige Dateien],
+) <tab:pipeline>
+
+=== Rechenzeit
+
+@tab:laufzeit zeigt die gemessene Rechenzeit.
+Gemessen wurde mit dem Skript `src/laufzeit.py` als Median aus fünf Wiederholungen auf einem Windows-Rechner mit acht logischen Prozessorkernen.
+
+#figure(
+  table(
+    columns: (1fr, auto, auto),
+    align: (left, right, right),
+    table.header([Schritt], [Brücken], [Rechenzeit]),
+    [NBI-Rohdaten einlesen (einmalig)], [739~897], [24 s],
+    [ASTRA-Excel-Datei einlesen (einmalig)], [4~336], [1.8 s],
+    [ASTRA: Zuordnung, Faktoren und $P_"c"$], [4~336], [0.07 s],
+    [NBI: Zuordnung, Faktoren und $P_"c"$], [476~122], [0.9 s],
+    [Basisfall und die vier damals umgesetzten Varianten für beide Datensätze, mit Speichern und Vergleich mit #gls("kuba")], [480~458], [7.6 s],
+  ),
+  caption: [Rechenzeit der Berechnung, Median aus fünf Wiederholungen; Messung vom 29.10.2026 mit den damals umgesetzten Varianten Stahl 3.67, $K_8$ nach Taricska, $K_6$-Reihenfolge und Tee Beam ohne $K_3$ (`results/laufzeit/laufzeit.csv`)],
+) <tab:laufzeit>
+
+Die Berechnung aller Faktoren und der Einsturzwahrscheinlichkeit dauert damit rund 2 µs pro NBI-Brücke.
+Am längsten dauert das einmalige Einlesen der Textdatei des #gls("nbi").
+Die Rechenzeit von #gls("kuba") wurde nicht gemessen, weil das Referenzergebnis dabei hätte neu erzeugt werden müssen; ein direkter Vergleich ist deshalb nicht möglich.
+
+=== Referenzrechnung mit KUBA <sec:kuba-umgebung>
+
+Die Referenzrechnung (@sec:kuba-referenz) besteht aus den Dateien in @tab:kuba-referenz-dateien.
+Zuerst legt `python kuba/setup_kuba_referenz.py` die Kopie von KUBA an und wendet den Patch an.
+Danach wird `kuba/run_kuba_referenz.py` mit dem Python der separaten Umgebung ausgeführt, im selben Kalenderjahr wie die Vergleichsrechnung (A01).
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    table.header([Datei], [Aufgabe]),
+    [`kuba/setup_kuba_referenz.py`], [Kopie des KUBA-Codes und der Daten im Ordner `kuba_referenz/` anlegen; das Original bleibt unverändert],
+    [`kuba/a31_gewaesser_massgebend.patch`], [einzige Änderung am KUBA-Code: Gewässer massgebend bei $K_6$ (A31)],
+    [`kuba/run_kuba_referenz.py`], [KUBA ohne Karten und Grafiken ausführen und alle Faktoren pro Brücke speichern],
+    [`kuba/requirements-kuba.txt`], [Python-Pakete der separaten Umgebung für KUBA],
+  ),
+  caption: [Dateien der Referenzrechnung mit KUBA],
+) <tab:kuba-referenz-dateien>
+
+KUBA läuft in einer eigenen Python-Umgebung, getrennt von der Umgebung dieser Arbeit.
+Die Pakete für Karten, interaktive Tabellen und Grafiken werden nicht installiert; das Steuerskript ersetzt diese Teile durch leere Platzhalter.
+Der Platzhalter der Brückentabelle zeichnet dabei alle Werte auf, die KUBA für jede Brücke berechnet.
+
+Die einzige Änderung am Code von KUBA ist der Patch für die Regel A31:
+
+```diff
+diff --git a/KUBA.py b/KUBA.py
+index f9d9ccf..40ae705 100644
+--- a/KUBA.py
++++ b/KUBA.py
+@@ -693,7 +693,17 @@ class KUBA:
+         if building.empty:
+             functionText = None
+         else:
+-            functionText = building[Labels.FUNCTION_LABEL].iat[0]
++            # Patch A31 (Projektarbeit, Sitzung 28.10.2026): if a bridge has
++            # several "Überquert" entries, a water crossing is decisive,
++            # because floods dominate bridge collapses. Otherwise the first
++            # entry is used as before.
++            functions = building[Labels.FUNCTION_LABEL]
++            water = functions[functions.str.replace(u'\xa0', u' ').isin(
++                ['Überquert Fluss', 'Überquert Gewässer', 'Überquert Kanal'])]
++            if water.empty:
++                functionText = functions.iat[0]
++            else:
++                functionText = water.iat[0]
+         overpassFactor = BridgeRisks.getOverpassFactor(functionText)
+         if functionText is None:
+             functionText = _('unknown')
+```
+
+Bei der Ausführung zeigten sich zwei technische Unterschiede zur ursprünglichen Umgebung von KUBA:
+
+- KUBA speichert die Erdbebenzone jeder Brücke in einer Zwischendatei, deren Schlüssel die Koordinaten als Text sind.
+  Mit einer neueren Version der Koordinatenumrechnung unterscheiden sich die letzten Nachkommastellen, sodass die Schlüssel nicht mehr passen.
+  KUBA bestimmt die Zonen deshalb mit seinem eigenen Code neu; für alle 4~212 Koordinaten der ursprünglichen Zwischendatei ergibt sich dieselbe Zone.
+- KUBA soll Brücken ohne Koordinaten überspringen.
+  In der aktuellen Version der Geometriebibliothek gilt ein Punkt ohne Koordinaten aber nicht mehr als leer, deshalb rechnet KUBA hier alle 4~336 Brücken.
+  In der ursprünglichen Umgebung wurden die 8 Brücken ohne Koordinaten übersprungen.
+  Da sie in dieser Arbeit ohnehin berücksichtigt werden (A11), ist das Referenzergebnis für alle Brücken vorhanden.
+
+=== Automatische Tests <sec:tests>
+
+Die Berechnung wird mit automatischen Tests im Ordner `tests/` geprüft, die mit dem Befehl `python -m pytest tests` ausgeführt werden.
+Die 106 Tests in 13 Dateien prüfen die Aufbereitung, die Zuordnungstabellen, die Faktorfunktionen mit Beispielwerten an den Klassengrenzen, die Varianten, den Vergleich mit #gls("kuba") und die Auswertungen.
+Beim letzten Lauf am 4.12.2026 waren alle Tests bestanden.
+
+@tab:nbi-tests listet die Tests der NBI-Datenaufbereitung und was sie sicherstellen; alle 19 Tests sind bestanden.
+
+#figure(
+  table(
+    columns: (auto, 1fr),
+    table.header([Testdatei], [Geprüft wird]),
+    [`test_nbi_load.py`], [
+      Alle 739~897 Zeilen und 123 Spalten werden gelesen.\
+      Alle Werte sind Text, kein Feld fehlt, führende Nullen bleiben erhalten.\
+      Genau eine Zeile wird repariert und hat danach 123 Felder.\
+      Die reparierte Zeile stimmt Feld für Feld mit der Rohzeile überein (A15).
+    ],
+    [`test_nbi_clean.py`], [
+      Es bleiben nur die 623~904 Brücken mit Record Type 1.\
+      Alle Spalten, auf die sich Annahmen und Sitzungsnotizen beziehen, sind vorhanden.\
+      Jede Spalte hat den vorgesehenen Datentyp.\
+      Ein Wert fehlt nach der Umwandlung nur dort, wo das Rohfeld leer war.\
+      Alle 54 State Codes einschliesslich der Territorien sind enthalten (A13).\
+      Zustandsnoten enthalten nur 0–9 und N.\
+      Die reparierte Brücke ist enthalten.\
+      Die zwei Paare mit gleicher Brückennummer sind bekannt (A24).\
+      Nach dem Ausschluss der Durchlässe bleiben 476~122 Brücken (A12).
+    ],
+    [`test_nbi_parquet.py`], [
+      Speichern und Laden verändert weder Werte noch Datentypen.\
+      Die Dateien in `data/processed/` entsprechen dem aktuellen Stand der Skripte.\
+      Einzelne Spalten lassen sich gezielt laden.
+    ],
+  ),
+  caption: [Automatische Tests der NBI-Datenaufbereitung],
+) <tab:nbi-tests>
+
+Die Kontrollwerte der Tests, etwa die Zahl der Zeilen und Durchlässe, wurden vorab unabhängig mit einem eigenen Auszählskript ermittelt (`notebooks/nbi_rohdaten_sichtung.py`).
+
+Die Aufbereitung der ASTRA-Daten wird mit `tests/test_astra.py` geprüft.
+Die Tests stellen sicher, dass alle 4~336 Brücken erhalten bleiben, beim Umwandeln kein Wert verloren geht, die Zahlen mit einem direkten Einlesen der Excel-Datei übereinstimmen und die Funktion nur bei den 24 Brücken mit Gewässer vom KUBA-Vorgehen abweicht.
+
+Der Vergleich mit dem Referenzergebnis von KUBA (@sec:regressionstest) ist ebenfalls Teil der Tests.
+Dass der Vergleich eine Abweichung auch tatsächlich erkennt, wurde mit einem absichtlich verfälschten Wert geprüft.
 
 == KI-Log
 

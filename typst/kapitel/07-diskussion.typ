@@ -7,9 +7,15 @@
 // results/plausibilisierung/vergleich.csv, results/k1_vereinfachung/kennwerte.json, results/regression/astra_abweichungen.csv;
 // Klassenwerte H1 und H2 aus mappings/klassengrenzen.csv. Rechenjahr 2026.
 
+Dieses Kapitel ordnet die Ergebnisse aus @sec:ergebnisse[Kapitel] und @sec:sensitivitaet[Kapitel] ein.
+Zuerst wird erklärt, woraus der Unterschied zwischen den beiden Beständen entsteht (@sec:interpretation).
+Danach werden die berechneten Werte mit beobachteten Einstürzen in den USA verglichen (@sec:plausibilisierung).
+Anschliessend folgen die Grenzen der Daten und der Methode, insbesondere die Vereinfachung bei $K_1$ (@sec:grenzen).
+Zum Schluss werden Empfehlungen für eine bessere Abstimmung der Brückendatenbanken abgeleitet (@sec:empfehlungen).
+
 == Interpretation der Unterschiede <sec:interpretation>
 
-Im Basisfall ist die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken je nach Kennwert 1.47- bis 3.14-mal so hoch wie jene der Schweizer Brücken (@tab:kennwerte-pc).
+Im Basisfall ist die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken je nach Kennwert 1.47- bis 3.14-mal so hoch wie jene der Schweizer Nationalstrassenbrücken (@tab:kennwerte-pc).
 Der Unterschied ist nicht über die ganze Verteilung gleich gross.
 In den mittleren Klassen sind die Anteile beider Datensätze ähnlich, deutlich verschieden sind sie erst ab 10#super[−3] pro Jahr: Dort liegen 23.3 % der amerikanischen und 11.8 % der Schweizer Brücken (@fig:histogramm-basisfall).
 Der Median, der von diesen hohen Werten kaum beeinflusst wird, zeigt deshalb den kleinsten Unterschied, der Mittelwert, der von ihnen bestimmt wird, den grössten.
@@ -30,7 +36,7 @@ Für eine Brücke in diesem Alter macht der Altersanteil $0.3 dot H_2$ damit run
 Erst in Klasse 5 sind beide Anteile ähnlich gross.
 Der schlechtere Zustand der amerikanischen Brücken erhöht $H_1$ im geometrischen Mittel um den Faktor 1.19, das etwas tiefere Alter (Median 48 gegenüber 51 Jahren) senkt $H_2$ um den Faktor 0.88.
 Obwohl $H_2$ mit 0.3 schwächer gewichtet ist als $H_1$ mit 0.7, überwiegt der Alterseffekt, weil der Altersanteil $0.3 dot H_2$ meist deutlich grösser ist als der Zustandsanteil $0.7 dot H_1$.
-Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt.
+Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt (D. Proske, persönliche Mitteilung, Dezember 2026).
 
 Die Auswertungen in @sec:ergebnisse[Kapitel] zeigen, dass der Unterschied zwischen den Ländern vor allem aus der Zusammensetzung der Bestände entsteht.
 Innerhalb desselben Baustoffs liegen die beiden Datensätze nahe beieinander: Bei den Betonbrücken ist der Median des #gls("nbi") 1.26-mal, bei den Stahlbrücken 1.03-mal so hoch wie bei ASTRA (@tab:baustoff).
@@ -128,7 +134,7 @@ Die feineren Typen nach Taricska lassen sich deshalb nur für das #gls("nbi") ve
 Auch die Durchlaufwirkung ist im #gls("nbi") nur für Beton, Spannbeton und Stahl erfasst; Holz-, Mauerwerks- und Eisenbrücken gelten deshalb als Einfeldträger (A28).
 
 Der Zustand beruht in beiden Ländern auf Inspektionen, aber mit unterschiedlichen Skalen.
-Die amerikanischen Noten werden nach einer Umrechnungstabelle des Betreuers in Schweizer Zustandsklassen übertragen (A18).
+Die amerikanischen Noten werden nach einer Umrechnungstabelle des Betreuers in Schweizer Zustandsklassen übertragen (A18; D. Proske, persönliche Mitteilung, 14.10.2026).
 Diese Umrechnung ist eine Annahme; wegen des geringen Einflusses des Zustands auf den Grundwert (@sec:interpretation) wirkt sie sich aber nur wenig aus.
 Auch die Variante, die nur die Note des Überbaus verwendet, ändert das Verhältnis der Mediane kaum (1.44 statt 1.47).
 

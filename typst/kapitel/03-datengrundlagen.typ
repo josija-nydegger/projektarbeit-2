@@ -6,9 +6,14 @@
 
 = Datengrundlagen <sec:datengrundlagen>
 
+Dieses Kapitel beschreibt die beiden Datenbanken, aus denen die Brücken stammen.
+Zuerst wird der Auszug der Schweizer Nationalstrassenbrücken aus #gls("kuba") vorgestellt, danach das amerikanische #gls("nbi") mit seinem Umfang und seiner Codierung.
+Am Schluss werden beide Bestände anhand der Merkmale gegenübergestellt, die in die Korrekturfaktoren und den Grundwert eingehen, und es wird gezeigt, wo Angaben fehlen (@sec:datensichtung).
+Wie die Daten für die Berechnung aufbereitet und zugeordnet werden, folgt in @sec:methodik[Kapitel].
+
 == ASTRA/KUBA-Datenbank
 
-Die Schweizer Brücken stammen aus der Fachanwendung #gls("kuba") des #gls("astra").
+Die Schweizer Nationalstrassenbrücken stammen aus der Fachanwendung #gls("kuba") des #gls("astra").
 Der Betreuer stellte einen Auszug als Excel-Datei zur Verfügung, mit dem auch das Programm KUBA rechnet @proskeASTRABericht.
 Die Daten wurden 2024 abgefragt; wann die einzelnen Angaben erfasst wurden, ist nicht bekannt.
 Der Auszug umfasst die Brücken der Nationalstrassen, also nur einen Teil der Schweizer Strassenbrücken.
@@ -80,6 +85,7 @@ Die Auswahl der 23 verwendeten Spalten und die Bereinigung der Rohdatei beschrei
 == Gegenüberstellung der Bestände <sec:datensichtung>
 
 Verglichen werden die 476~122 Brücken des #gls("nbi") ohne Durchlässe (A12) mit den 4~336 Brücken des #gls("astra").
+Mit «Schweizer Brücken» oder «ASTRA-Brücken» sind in dieser Arbeit immer diese Nationalstrassenbrücken gemeint, nicht der gesamte Schweizer Brückenbestand.
 Weil der amerikanische Bestand rund hundertmal grösser ist, zeigen alle Abbildungen den Anteil in Prozent der Brücken des jeweiligen Datensatzes.
 Baustoff, Brückentyp, Überführung und Tragsystem sind bereits den Gruppen von KUBA zugeordnet, damit beide Datensätze dieselben Kategorien haben (Basisfall, @sec:mapping).
 Die NBI-Zustandsnoten sind in ASTRA-Zustandsklassen umgerechnet (A18).
@@ -122,7 +128,7 @@ Bei 10.6 % der ASTRA-Brücken fehlt der Baustoff; sie erhalten später den ungü
 Im #gls("nbi") sind 70 % der Brücken Balkenbrücken, bei ASTRA 44 % (@fig:brueckentyp).
 Dazu kommen im #gls("nbi") 7 % Plattenbalken (Tee Beams), die bei ASTRA nicht als eigener Typ erfasst sind (A32).
 Rahmen sind bei ASTRA mit 39 % fast so häufig wie Balken, im #gls("nbi") machen sie nur 1.3 % aus.
-Nach Auskunft des Betreuers ist das ein echter Unterschied im Bestand: In den USA werden deutlich weniger Rahmenbrücken gebaut.
+Nach Auskunft des Betreuers ist das ein echter Unterschied im Bestand: In den USA werden deutlich weniger Rahmenbrücken gebaut (D. Proske, persönliche Mitteilung, 28.10.2026).
 Zusätzlich sind Rahmendurchlässe im #gls("nbi") als Durchlass codiert und damit ausgeschlossen (A12).
 Plattenbrücken sind im #gls("nbi") mit 17 % rund doppelt so häufig wie bei ASTRA.
 
@@ -151,7 +157,7 @@ Bei 51 ASTRA-Brücken fehlen alle Längenangaben, KUBA nimmt dann 25 m an (A06).
 Nach der Umrechnung ist der Zustand der amerikanischen Brücken deutlich schlechter (@fig:zustand).
 In den Klassen 3 bis 5 liegen 29 % der NBI-Brücken, aber nur 8 % der ASTRA-Brücken.
 Allein die NBI-Note 5 («fair») führt 21 % der amerikanischen Brücken in Klasse 3.
-Der Betreuer beurteilt diesen Unterschied als plausibel; die Umrechnung der Noten wird deshalb ohne Variante übernommen (A18).
+Der Betreuer beurteilt diesen Unterschied als plausibel; die Umrechnung der Noten wird deshalb ohne Variante übernommen (A18; D. Proske, persönliche Mitteilung, 28.10.2026).
 Bei 4.6 % der ASTRA-Brücken ist die Zustandsklasse unbekannt; sie erhalten den ungünstigsten Wert (A03).
 
 === Überführung

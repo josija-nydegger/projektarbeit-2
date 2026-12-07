@@ -30,7 +30,7 @@
 - [ ] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren
 - [ ] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO)
 - [x] Einleitende Sätze zu Kap. 3 und 7 ergänzen (Branch `strukturelle-ueberarbeitung`)
-- [ ] Aussagen des Betreuers formal als persönliche Mitteilung zitieren (Branch `strukturelle-ueberarbeitung` erledigt; noch offen: genaues Datum der Mails statt «Dezember 2026» in Kap. 6 und 7)
+- [x] Aussagen des Betreuers formal als persönliche Mitteilung zitieren (Branch `strukturelle-ueberarbeitung` erledigt; Datum der Mail 05.12.2026 am 07.12. in Kap. 6 und 7 eingesetzt)
 - [x] „Schweizer Brücken“ präzisieren, wo nur die Nationalstrassenbrücken gemeint sind (Branch `strukturelle-ueberarbeitung`: Definition in Kap. 3.3, Kernaussagen in Abstract, Kap. 5, 7, 8)
 - [ ] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren (Branch `strukturelle-ueberarbeitung` umformuliert; noch offen: TODO im Text, ob die Begründung deinem Entscheid entspricht)
 - [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren

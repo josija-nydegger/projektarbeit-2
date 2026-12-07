@@ -17,14 +17,14 @@
 ### Abstract (`00-abstract.typ`, S. 1)
 
 - [x] «im Programm KUBA umgesetzt» → «unter Verwendung der Datenbank KUBA»
-- [ ] «das NBI 2024» → «die amerikanische Brückendatenbank NBI»
-- [ ] Satz «…zugeordnet; wo das nicht eindeutig möglich ist…» teilen: neuer Satz «In Fällen, in denen das nicht …»
+- [x] «das NBI 2024» → «die amerikanische Brückendatenbank NBI»
+- [x] Satz «…zugeordnet; wo das nicht eindeutig möglich ist…» teilen: neuer Satz «In Fällen, in denen das nicht …»
 - [x] «Rechenkern dieselben Ergebnisse wie KUBA» umformulieren (KUBA ist Datenbank, nicht Berechnungssoftware)
-- [ ] «Werte ab 10⁻³ pro Jahr» → «Einsturzwahrscheinlichkeiten ab 10⁻³ pro Jahr»
-- [ ] «aus der Bestandszusammensetzung» → «aus der Zusammensetzung des Brückenbestandes»
-- [ ] Übergangssatz vor «Dass im NBI ein höherer Anteil …»: «Neben der Untersuchung eines Referenzfalles wurden auch verschiedene Varianten im Rahmen einer Sensitivitätsanalyse berechnet.»
-- [ ] «ist damit nicht geprüft» → «wurde damit allerdings nicht geprüft»
-- [ ] Letzte Sätze («… nur relativ interpretiert werden. Die Arbeit zeigt, dass sich das Verfahren … übertragen lässt …») für Betreuer unverständlich → neu formulieren
+- [x] «Werte ab 10⁻³ pro Jahr» → «Einsturzwahrscheinlichkeiten ab 10⁻³ pro Jahr»
+- [x] «aus der Bestandszusammensetzung» → «aus der Zusammensetzung des Brückenbestandes»
+- [x] Übergangssatz vor «Dass im NBI ein höherer Anteil …»: «Neben der Untersuchung eines Referenzfalles wurden auch verschiedene Varianten im Rahmen einer Sensitivitätsanalyse berechnet.»
+- [x] «ist damit nicht geprüft» → «wurde damit allerdings nicht geprüft»
+- [x] Letzte Sätze («… nur relativ interpretiert werden. Die Arbeit zeigt, dass sich das Verfahren … übertragen lässt …») für Betreuer unverständlich → neu formulieren
 
 ### Kap. 1 Einleitung (`01-einleitung.typ`, S. 5–7)
 

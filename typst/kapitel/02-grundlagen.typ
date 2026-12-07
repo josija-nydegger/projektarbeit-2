@@ -17,12 +17,16 @@ Die konkreten Zahlenwerte der Faktoren und ihre Zuordnung zu den Daten folgen er
 
 === Risikobegriff
 
-Risiko wird üblicherweise als Kombination aus der Eintrittsmöglichkeit eines Ereignisses und dem Umfang seiner negativen Konsequenzen verstanden @proskeASTRABericht[S. 16].
-Für die Brücken des #gls("astra") wird das Risiko deshalb als Produkt aus der Einsturzwahrscheinlichkeit und den Schadensfolgen eines Einsturzes berechnet @proskeASTRABericht[S. 42]:
+Für den Begriff Risiko finden sich in der Literatur über 30 verschiedene Definitionen, die sich vor allem darin unterscheiden, wie der Schaden berücksichtigt wird @proskeKatalogRisikenRisiken2004[S. 31].
+Gemeinsam ist den meisten, dass Risiko als Kombination aus der Häufigkeit oder Wahrscheinlichkeit eines Ereignisses und dem Umfang seiner negativen Konsequenzen verstanden wird @proskeKatalogRisikenRisiken2004[S. 31] @proskeASTRABericht[S. 16].
+Kaplan und Garrick fassen dies in drei Fragen: Was kann geschehen, wie wahrscheinlich ist es, und welche Folgen hat es, wenn es eintritt @kaplanQuantitativeDefinitionRisk1981[Abschn. 3.1]?
+Für die Brücken des #gls("astra") wird das Risiko als Produkt aus der Einsturzwahrscheinlichkeit und den Schadensfolgen eines Einsturzes berechnet @proskeASTRABericht[S. 42]:
 
 $ R = P_"c" dot S $ <eq:risiko>
 
 Dabei bezeichnet $R$ das jährliche Risiko, $P_"c"$ die jährliche Einsturzwahrscheinlichkeit und $S$ die Schadensfolgen, etwa Wiederbeschaffungskosten, Betriebsausfall und Personenschäden.
+Das Produkt entspricht dem Erwartungswert des Schadens @kaplanQuantitativeDefinitionRisk1981[Abschn. 3.3].
+Kaplan und Garrick weisen darauf hin, dass ein solcher Einzelwert ein seltenes Ereignis mit grossem Schaden nicht von einem häufigen Ereignis mit kleinem Schaden unterscheidet, wenn beide dasselbe Produkt ergeben @kaplanQuantitativeDefinitionRisk1981[Abschn. 3.3].
 Diese Arbeit betrachtet ausschliesslich den ersten Faktor in @eq:risiko, nicht aber die Schadensseite (@sec:einleitung[Kapitel]).
 
 === Versagenswahrscheinlichkeit
@@ -40,7 +44,8 @@ Versagenswahrscheinlichkeit und Sicherheitsindex hängen über die Standardnorma
 $ P_"f" = Phi(-beta) $ <eq:beta>
 
 Aufgrund der gesetzlichen Anforderungen sind im Bauwesen sehr kleine Versagenswahrscheinlichkeiten üblich, zum Beispiel 10#super[−6] pro Jahr und Nachweis im Grenzzustand der Tragfähigkeit @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 129].
-Die Versagenswahrscheinlichkeit ist damit ein rechnerischer Wert, der sich auf einen einzelnen Nachweis bzw. ein einzelnes Bauwerk bezieht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
+Die Versagenswahrscheinlichkeit ist damit ein rechnerischer Wert, der auf einzelne Nachweise ausgerichtet ist @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 152].
+Sie bezieht sich in der Regel auf ein einzelnes Bauelement; die Versagenswahrscheinlichkeit eines ganzen Bauwerks lässt sich zwar ebenfalls berechnen, ist aber sehr aufwendig, weil die einzelnen Nachweise und Bauteile miteinander verknüpft werden müssen (D. Proske, persönliche Mitteilung, 07.12.2026).
 Für eine Berechnung nach @eq:pf werden hochspezifische Angaben zu jedem Bauteil, zu den Schnittgrössen und zu den Nachweisgleichungen benötigt.
 Für einen ganzen Brückenbestand ist dies nicht oder nur mit aussergewöhnlich grossem Aufwand umsetzbar @proskeASTRABericht[S. 18].
 

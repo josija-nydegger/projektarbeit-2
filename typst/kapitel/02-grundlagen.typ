@@ -102,6 +102,8 @@ Kolk und Hochwasser waren je für sich häufiger als jede andere Einzelursache u
 Weitere erfasste Ursachen sind unter anderem Überlast, Anprall, Bauzustand, mangelnder Unterhalt, Brand und Erdbeben @taricskaCivilEngineeringGraduate[S. 27].
 Da ein Hochwasser nur Brücken an oder über Gewässern treffen kann, spielt die Art des überquerten Hindernisses eine wesentliche Rolle für die Einsturzwahrscheinlichkeit @proskeASTRABericht[S. 45].
 Dies ist die Begründung für den Faktor der Überführung ($K_6$), der Gewässerquerungen am stärksten gewichtet.
+Schwierig einzuordnen sind dabei Überflutungsflächen, also Brücken, die ein Gewässer nur im Hochwasserfall überqueren (D. Proske, persönliche Mitteilung, 07.12.2026).
+Im #gls("nbi") sind solche Entlastungsbrücken als «Relief for waterway» erfasst und werden in dieser Arbeit wie Gewässerquerungen behandelt (A29, @sec:mapping).
 
 Ebenso zeigen frühere statistische Auswertungen, dass Betonbrücken deutlich seltener einstürzen als Brücken aus Stahl oder Holz @gunerAIMLassistedAnalysis2023[S. 1].
 Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate das 5.67-Fache der Einsturzhäufigkeit von Betonbrücken für Stahl- und Verbundbrücken, das 6.67-Fache für Holzbrücken und das 6.80-Fache für Mauerwerksbrücken @gunerAIMLassistedAnalysis2023[S. 2].

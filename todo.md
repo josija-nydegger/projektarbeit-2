@@ -44,7 +44,7 @@
   - Gefundene Quellen (07.12., Metadaten geprüft, Volltext noch nicht): Kaplan & Garrick (1981) Risk Analysis 1(1), 11–27, DOI 10.1111/j.1539-6924.1981.tb01350.x; Faber & Stewart (2003) Reliability Engineering & System Safety 80, 173–184, DOI 10.1016/S0951-8320(03)00027-9; JCSS (2008) Risk Assessment in Engineering, Hrsg. M. H. Faber, ISBN 978-3-909386-78-9; Proske (2008) Catalogue of Risks, Springer, DOI 10.1007/978-3-540-79555-1 → verwendet: Kaplan & Garrick (1981) und Proske (2004, Katalog der Risiken, statt der englischen Ausgabe 2008)
 - [x] Z. 43: «einzelnes Bauwerk» → «einzelnes Bauelement»; Formulierung vorsichtig: Versagenswahrscheinlichkeit für ganze Bauwerke ist möglich, aber sehr aufwendig (Verknüpfung der Nachweise und Bauteile)
 - [x] Nach «… Korrelationen … bisher nicht berücksichtigt werden [2, S. 153]» Begründung ergänzen: Korrelation konvergiert statistisch sehr langsam, braucht grosse Stichproben, die kaum vorliegen → nur grobe Schätzungen, weitere Forschung nötig (Aussage des Betreuers, als persönliche Mitteilung zitieren?)
-- [ ] $K_6$ (Gewässerquerung): Problem der Überflutungsflächen ergänzen (Überführungen über Gewässer nur im Hochwasserfall)
+- [x] $K_6$ (Gewässerquerung): Problem der Überflutungsflächen ergänzen (Überführungen über Gewässer nur im Hochwasserfall)
 
 ### Kap. 3 Datengrundlagen (`03-datengrundlagen.typ`, S. 16)
 

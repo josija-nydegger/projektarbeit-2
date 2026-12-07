@@ -8,39 +8,39 @@
 // gipfel_zusammensetzung.csv, bimodalitaet.csv, histogramm_fein.csv; python -m src.auswertung_gruppen)
 // und results/sensitivitaet/kennwerte.csv (Vertrauensbereiche, Variante basisfall), Rechenjahr 2026.
 
-Dieses Kapitel zeigt die Ergebnisse des Basisfalls, also der Rechnung mit allen Annahmen, wie sie in @sec:methodik[Kapitel] festgelegt sind.
-Zuerst werden die amerikanischen Brücken für sich beschrieben, danach werden die beiden Bestände verglichen und der Unterschied auf die einzelnen Faktoren zurückgeführt.
-Zum Schluss werden die Brücken nach Baustoff, Brückentyp sowie nach den dominierenden Faktoren (Tragsystem und Normgeneration) aufgeteilt, um zu sehen, in welchen Gruppen der Unterschied entsteht.
-Wie robust die Ergebnisse gegenüber den Annahmen sind, wird in @sec:sensitivitaet[Kapitel] untersucht.
+Dieses Kapitel stellt die Ergebnisse des Basisfalls vor, der auf den in @sec:methodik[Kapitel] festgelegten Annahmen beruht.
+Zunächst werden die Kennwerte der amerikanischen Brücken für sich betrachtet, bevor beide Bestände gegenübergestellt und die Unterschiede auf die einzelnen Korrekturfaktoren zurückgeführt werden.
+Anschliessend zeigt eine Aufteilung nach Baustoff, Brückentyp sowie nach den dominierenden Faktoren (Tragsystem und Normgeneration), in welchen Teilgruppen die Abweichungen entstehen.
+Wie stark sich die Ergebnisse mit anderen Annahmen ändern, wird in @sec:sensitivitaet[Kapitel] untersucht.
 
-Die absoluten Einsturzwahrscheinlichkeiten werden angegeben, sie gelten nach Einschätzung der Autoren der Methode aber als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
-Für die Aussagen dieser Arbeit sind deshalb vor allem die Verhältnisse zwischen den beiden Beständen massgebend.
+Die absoluten Einsturzwahrscheinlichkeiten werden im Folgenden durchgehend ausgewiesen, gelten jedoch wie in @sec:formel erläutert nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
+Für den Vergleich beider Bestände stehen daher die relativen Verhältnisse im Vordergrund.
 
 == Basisfall USA
 
-Für die 476~122 amerikanischen Brücken ohne Durchlässe beträgt der Median der Einsturzwahrscheinlichkeit 1.46·10#super[−4] pro Jahr, der Mittelwert 1.96·10#super[−3] pro Jahr.
-23.3 % der Brücken haben eine Einsturzwahrscheinlichkeit von 10#super[−3] pro Jahr oder mehr.
-Der Mittelwert liegt mehr als zehnmal so hoch wie der Median, weil wenige Brücken mit sehr hohen Werten ihn nach oben ziehen.
-Dasselbe gilt für die Schweizer Brücken (@tab:kennwerte-pc).
-Für die Beschreibung des typischen Bestands ist deshalb der Median aussagekräftiger, für die erwartete Zahl der Einstürze dagegen der Mittelwert (@sec:plausibilisierung).
+Für die 476~122 amerikanischen Brücken ohne Durchlässe ergibt sich im Basisfall ein Median der Einsturzwahrscheinlichkeit von 1.46·10#super[−4] pro Jahr und ein Mittelwert von 1.96·10#super[−3] pro Jahr.
+Ein Anteil von 23.3 % der Brücken erreicht oder überschreitet eine Einsturzwahrscheinlichkeit von 10#super[−3] pro Jahr.
+Weil wenige Brücken mit sehr hohen Werten den Durchschnitt nach oben ziehen, liegt der Mittelwert mehr als zehnmal so hoch wie der Median.
+Auch bei den Schweizer Brücken liegt der Mittelwert deutlich über dem Median (@tab:kennwerte-pc).
+Zur Beschreibung des typischen Bestands ist daher der Median aussagekräftiger, für die erwartete Zahl der Einstürze dagegen der Mittelwert (@sec:plausibilisierung).
 
 == Vergleich USA–Schweiz
 
-@fig:histogramm-basisfall zeigt die Verteilung der Einsturzwahrscheinlichkeit beider Datensätze im Basisfall, in Klassen von je einer Zehnerpotenz.
-In den mittleren Klassen sind die Anteile ähnlich.
+Die Verteilung der Einsturzwahrscheinlichkeit beider Datensätze ist in @fig:histogramm-basisfall in Klassen von je einer Zehnerpotenz gegenübergestellt.
+Die mittleren Klassen weisen in beiden Datensätzen ähnliche Anteile auf.
 In den beiden höchsten Klassen ab 10#super[−3] pro Jahr liegen dagegen deutlich mehr amerikanische als Schweizer Brücken.
-Dasselbe Bild zeigte sich beim Vergleich von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026, wo sich die beiden Betreiber ebenfalls vor allem in den Klassen hoher Einsturzwahrscheinlichkeiten unterschieden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
+Ein vergleichbares Bild zeigte sich bereits bei Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026, wo die Unterschiede zwischen den beiden Betreibern ebenfalls vor allem im Bereich hoher Einsturzwahrscheinlichkeiten auftraten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
 
 #figure(
   image("../bilder/sensitivitaet/histogramm_basisfall.svg", width: 100%),
   caption: [Einsturzwahrscheinlichkeit im Basisfall in Klassen von Zehnerpotenzen, NBI und ASTRA, analog @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[Bild 2]],
 ) <fig:histogramm-basisfall>
 
-@tab:kennwerte-pc fasst die Kennwerte zusammen.
+Die zugehörigen Kennwerte beider Bestände sind in @tab:kennwerte-pc zusammengefasst.
 Je nach Kennwert ist die Einsturzwahrscheinlichkeit der amerikanischen Brücken 1.47- bis 3.14-mal so hoch wie jene der Schweizer Nationalstrassenbrücken.
-Der Median zeigt den kleinsten Unterschied, weil er von den hohen Werten kaum beeinflusst wird.
-Der Mittelwert zeigt den grössten, weil er gerade von diesen hohen Werten bestimmt wird.
-Das geometrische Mittel liegt dazwischen; es eignet sich für die Zerlegung nach Faktoren in @sec:faktorbeitrag.
+Am kleinsten fällt der Unterschied beim Median aus, weil einzelne sehr hohe Werte ihn kaum beeinflussen.
+Der Mittelwert wird dagegen stark von diesen hohen Werten geprägt und weist daher das grösste Verhältnis auf.
+Das geometrische Mittel liegt dazwischen und dient als Grundlage für die Zerlegung nach Faktoren in @sec:faktorbeitrag.
 
 #figure(
   table(
@@ -56,18 +56,19 @@ Das geometrische Mittel liegt dazwischen; es eignet sich für die Zerlegung nach
   caption: [Kennwerte der Einsturzwahrscheinlichkeit pro Jahr im Basisfall; Vertrauensbereiche (VB) aus einem Bootstrap mit 2~000 Wiederholungen],
 ) <tab:kennwerte-pc>
 
-Die Vertrauensbereiche zeigen nur die statistische Unsicherheit der Daten, nicht die Unsicherheit der Methode oder der Annahmen; diese wird in @sec:sensitivitaet[Kapitel] untersucht.
+Die angegebenen Vertrauensbereiche erfassen ausschliesslich die statistische Unsicherheit der Daten, nicht jedoch die Unsicherheit der Methode oder der getroffenen Annahmen, die in @sec:sensitivitaet[Kapitel] untersucht wird.
 
 // Zahlen: results/faktorvergleich/unsicherheit_pc.csv (python -m src.faktorvergleich).
-@tab:unsicherheit-pc zeigt die Streuung der Einsturzwahrscheinlichkeit und die Unsicherheit von Mittelwert und Median.
-Die Standardabweichung ist in beiden Datensätzen grösser als der Mittelwert; der Variationskoeffizient beträgt 2.65 beim #gls("nbi") und 3.45 bei ASTRA.
-Die Verteilung ist also stark schief, und wenige Brücken mit hohen Werten bestimmen den Mittelwert.
-Der Standardfehler des Mittelwerts folgt aus der Standardabweichung und der Anzahl Brücken.
-Für den Median gibt es keine solche einfache Formel; sein Standardfehler ist deshalb die Standardabweichung der Mediane aus dem Bootstrap.
-Wegen der grossen Zahl amerikanischer Brücken sind Mittelwert und Median des #gls("nbi") sehr genau bestimmt.
-Die Unsicherheit des Vergleichs stammt fast ganz aus den 4~336 Schweizer Brücken.
-Beim Mittelwert stimmen der Vertrauensbereich aus der Normalverteilung und jener aus dem Bootstrap trotz der schiefen Verteilung gut überein.
-Der Mittelwert des #gls("nbi") ist 3.14-mal so hoch wie jener von ASTRA (95 %-VB 2.82–3.47).
+Ergänzend stellt @tab:unsicherheit-pc die Streuung der Einsturzwahrscheinlichkeit sowie die Unsicherheit von Mittelwert und Median im Detail dar.
+In beiden Datensätzen ist die Standardabweichung grösser als der Mittelwert; der Variationskoeffizient, also das Verhältnis der beiden, beträgt 2.65 beim #gls("nbi") und 3.45 bei ASTRA.
+Dies bestätigt die stark schiefe Form beider Verteilungen, bei der einzelne hohe Werte den Mittelwert prägen.
+Der Standardfehler des Mittelwerts ergibt sich direkt aus der Standardabweichung und der Anzahl Brücken.
+Da für den Median keine vergleichbar einfache Formel vorliegt, wird sein Standardfehler über die Standardabweichung der Mediane aus dem Bootstrap bestimmt.
+
+Aufgrund der grossen Zahl amerikanischer Brücken lassen sich Mittelwert und Median des #gls("nbi") sehr genau eingrenzen.
+Die statistische Unsicherheit des Ländervergleichs ergibt sich daher fast vollständig aus den 4~336 Schweizer Brücken.
+Trotz der schiefen Verteilung stimmen beim Mittelwert der Vertrauensbereich aus der Normalverteilung und jener aus dem Bootstrap gut überein.
+Insgesamt ist der Mittelwert des #gls("nbi") 3.14-mal so hoch wie jener von ASTRA (95 %-VB 2.82–3.47).
 
 #figure(
   table(
@@ -89,11 +90,11 @@ Der Mittelwert des #gls("nbi") ist 3.14-mal so hoch wie jener von ASTRA (95 %-VB
 
 === Beitrag der einzelnen Faktoren <sec:faktorbeitrag>
 
-Um zu sehen, welche Faktoren den Unterschied verursachen, werden die Faktoren beider Datensätze verglichen.
-Die Mediane der einzelnen Faktoren eignen sich dafür kaum, weil die Faktoren nur wenige Werte annehmen und ihre Mediane in beiden Datensätzen deshalb meist gleich sind.
-Verglichen wird stattdessen das geometrische Mittel jedes Faktors.
-Weil die Einsturzwahrscheinlichkeit ein Produkt der Faktoren ist, ergibt das Produkt der Verhältnisse aller Faktoren genau das Verhältnis der geometrischen Mittel der Einsturzwahrscheinlichkeit (2.09, @tab:faktorbeitrag).
-Ein Verhältnis über 1 bedeutet, dass der Faktor die amerikanischen Brücken ungünstiger macht.
+Um den Unterschied zwischen beiden Beständen auf einzelne Bauwerksmerkmale zurückzuführen, werden die Korrekturfaktoren getrennt gegenübergestellt.
+Ein Vergleich der Mediane ist dafür kaum geeignet, weil die meisten Faktoren nur wenige Werte annehmen und ihre Mediane in beiden Datensätzen daher häufig zusammenfallen.
+Als Mass dient deshalb das geometrische Mittel jedes Faktors.
+Da sich die Einsturzwahrscheinlichkeit multiplikativ aus den Einzelfaktoren zusammensetzt, entspricht das Produkt aller Faktorverhältnisse genau dem Verhältnis der geometrischen Mittel von $P_"c"$ (2.09, @tab:faktorbeitrag).
+Werte über 1 zeigen dabei an, dass der jeweilige Faktor die amerikanischen Brücken ungünstiger stellt.
 
 #figure(
   table(
@@ -116,24 +117,29 @@ Ein Verhältnis über 1 bedeutet, dass der Faktor die amerikanischen Brücken un
   caption: [Verhältnis der geometrischen Mittel der Faktoren (NBI / ASTRA) im Basisfall und Anteile der Brücken, die den Unterschied bestimmen; Anteile bezogen auf alle Brücken eines Datensatzes, bei der Zustandsklasse einschliesslich Brücken ohne Angabe],
 ) <tab:faktorbeitrag>
 
-Die amerikanischen Brücken sind vor allem wegen der statischen Bestimmtheit (1.80) und des Baustoffs (1.50) ungünstiger, in geringerem Mass wegen des Brückentyps (1.10).
-Sie haben deutlich weniger Durchlaufträger und deutlich mehr Stahlbrücken als die Schweizer Brücken; Platten, Plattenbalken und Rahmen mit dem tiefen Faktor 0.5 sind dagegen in der Schweiz häufiger.
-Die Spannweite hat keinen Einfluss.
+Wie @tab:faktorbeitrag zeigt, schneiden die amerikanischen Brücken vor allem bei der statischen Bestimmtheit (1.80) und beim Baustoff (1.50) sowie in geringerem Mass beim Brückentyp (1.10) ungünstiger ab.
+Im amerikanischen Bestand sind Durchlaufträger deutlich seltener und Stahlbrücken weit häufiger als in der Schweiz.
+Platten, Plattenbalken und Rahmen mit dem tiefen Faktor 0.5 kommen hingegen im ASTRA-Bestand öfter vor.
+Die Spannweite zeigt im Vergleich der geometrischen Mittel keinen Einfluss (1.00).
 
-Drei Faktoren fallen bei den Schweizer Brücken ungünstiger aus.
-Bei der Überführung (0.96) liegt das am grossen Anteil von ASTRA-Brücken ohne Angabe, die den ungünstigsten Wert 8.7 erhalten (A05).
-Bei $K_1$ (0.84) liegen 35.1 % der Schweizer Brücken in der Klasse 1967 bis 1972, weil für ASTRA das Jahr der Belastungsnorm verwendet wird; im #gls("nbi") gibt es nur das Baujahr (A21, @sec:mapping).
-Beim Faktor $P_"f" dot K_4$ (0.88) sind die amerikanischen Brücken zwar in deutlich schlechterem Zustand, der Zustandsanteil $H_1$ ist im #gls("nbi") 1.19-mal so hoch.
-Der Altersanteil $H_2$ ist aber 0.88-mal so hoch, weil die amerikanischen Brücken im Median etwas jünger sind, und $H_2$ bestimmt den Faktor stärker als $H_1$.
-Warum der Zustand so wenig Einfluss hat, wird in @sec:interpretation diskutiert.
+Umgekehrt fallen drei Faktoren auf Schweizer Seite ungünstiger aus.
+Für die Überführung (0.96) geht dies auf den grossen Anteil an ASTRA-Brücken ohne Angabe zurück, die den ungünstigsten Wert 8.7 erhalten (A05).
+Das Verhältnis bei $K_1$ (0.84) erklärt sich daraus, dass 35.1 % der Schweizer Brücken über das Jahr der Belastungsnorm in die Klasse 1967 bis 1972 fallen.
+Im #gls("nbi") steht dafür nur das Baujahr zur Verfügung (A21, @sec:mapping).
+Auch beim Faktor $P_"f" dot K_4$ (0.88) schneidet das #gls("nbi") günstiger ab, obwohl die amerikanischen Brücken einen deutlich schlechteren Zustand aufweisen ($H_1$ ist 1.19-mal so hoch).
+Den Ausschlag gibt der Altersanteil $H_2$, weil er den Faktor stärker bestimmt als $H_1$.
+$H_2$ ist 0.88-mal so hoch, weil die amerikanischen Brücken im Median etwas jünger sind.
+Warum der bauliche Zustand so wenig Einfluss hat, wird in @sec:interpretation näher diskutiert.
 
 == Auswertung nach Baustoff, Brückentyp und Verteilungsstruktur
 
-Die Zerlegung nach Faktoren zeigt, welche Merkmale den Unterschied im Durchschnitt erklären.
-Ob die Brücken eines Landes generell höher liegen oder ob der Unterschied aus der Zusammensetzung der Bestände entsteht, zeigt sie aber nicht.
-Dafür werden die Brücken in Gruppen aufgeteilt und die beiden Länder innerhalb jeder Gruppe verglichen.
+Die Zerlegung nach Faktoren macht sichtbar, welche Merkmale den Unterschied im Durchschnitt erklären.
+Sie lässt jedoch offen, ob die Brücken eines Landes grundsätzlich höhere Werte aufweisen oder ob vor allem die unterschiedliche Zusammensetzung der Bestände den Ausschlag gibt.
+Um dies zu klären, werden beide Datensätze nachfolgend nach Baustoff, Brückentyp und den Gipfeln der Verteilung in Teilgruppen aufgeteilt und direkt miteinander verglichen.
 
 === Baustoff
+
+Die Auswertung getrennt nach Baustoff in @tab:baustoff zeigt, dass beide Datensätze innerhalb derselben Materialgruppe nahe beieinander liegen.
 
 #figure(
   table(
@@ -153,17 +159,18 @@ Dafür werden die Brücken in Gruppen aufgeteilt und die beiden Länder innerhal
   caption: [Einsturzwahrscheinlichkeit pro Jahr nach Baustoff im Basisfall: Anteil der Brücken, Median und Anteil mit $P_"c"$ ≥ 10#super[−3]\; Brücken ohne Angabe zum Baustoff erhalten den ungünstigsten Wert (A08)],
 ) <tab:baustoff>
 
-@tab:baustoff zeigt die Einsturzwahrscheinlichkeit getrennt nach Baustoff.
-Innerhalb desselben Baustoffs liegen die beiden Datensätze nahe beieinander.
-Bei den Betonbrücken, die in beiden Ländern die Mehrheit bilden, ist der Median des #gls("nbi") 1.26-mal so hoch wie jener von ASTRA, bei den Stahlbrücken 1.03-mal.
-Der Unterschied im ganzen Bestand (1.47) entsteht deshalb vor allem durch die Zusammensetzung: Ein Drittel der amerikanischen Brücken ist aus Stahl, bei ASTRA sind es 0.6 %.
-Bei Holz und Mauerwerk sowie bei «Sonstiges» sind die Schweizer Gruppen mit 27 bzw. 19 Brücken zu klein für einen Vergleich.
+Für Betonbrücken, die in beiden Ländern die Mehrheit bilden, liegt der Median des #gls("nbi") 1.26-mal so hoch wie jener von ASTRA, für Stahlbrücken nahezu gleichauf (1.03-mal).
+Der Unterschied im Gesamtbestand (1.47) geht deshalb in erster Linie auf die Bestandszusammensetzung zurück: Rund ein Drittel der amerikanischen Brücken besteht aus Stahl, bei ASTRA hingegen nur 0.6 %.
+In den Kategorien «Holz, Mauerwerk» und «Sonstiges» umfassen die Schweizer Gruppen lediglich 27 bzw. 19 Brücken und sind damit zu klein für einen Vergleich.
 
-Bei ASTRA fehlt für 10.6 % der Brücken der Baustoff.
-Sie erhalten den ungünstigsten Wert und liegen mit einem Median von 5.3·10#super[−4] etwa so hoch wie Stahlbrücken; 46.2 % von ihnen haben eine Einsturzwahrscheinlichkeit ab 10#super[−3].
-Erhielten sie stattdessen den häufigsten Baustoff Beton, sänke der Anteil aller Schweizer Brücken ab 10#super[−3] von 11.8 % auf 7.5 % (@sec:sens-strafwerte).
+Im ASTRA-Datensatz fehlt für 10.6 % der Brücken die Angabe zum Baustoff.
+Sie erhalten deshalb den ungünstigsten Wert (A08) und liegen mit einem Median von 5.3·10#super[−4] etwa auf dem Niveau der Stahlbrücken.
+Bei 46.2 % dieser Brücken beträgt die Einsturzwahrscheinlichkeit 10#super[−3] oder mehr.
+Würde ihnen stattdessen der häufigste Baustoff Beton zugewiesen, sänke der Anteil aller Schweizer Brücken ab 10#super[−3] von 11.8 % auf 7.5 % (@sec:sens-strafwerte).
 
 === Brückentyp
+
+Teilt man die Bestände nach dem Brückentyp auf, treten deutlich grössere Unterschiede zwischen den beiden Ländern hervor als bei der Betrachtung nach Baustoff (@tab:brueckentyp).
 
 #figure(
   table(
@@ -183,44 +190,44 @@ Erhielten sie stattdessen den häufigsten Baustoff Beton, sänke der Anteil alle
   caption: [Einsturzwahrscheinlichkeit pro Jahr nach KUBA-Gruppe des Brückentyps ($K_8$) im Basisfall: Anteil der Brücken, Median und Anteil mit $P_"c"$ ≥ 10#super[−3]\; nicht aufgeführt sind Hängebrücken und Brücken mit unbekanntem Typ (zusammen weniger als 0.1 % der Brücken)],
 ) <tab:brueckentyp>
 
-Nach Brückentyp unterscheiden sich die beiden Länder deutlich stärker als nach Baustoff (@tab:brueckentyp).
-Am auffälligsten sind die Balkenbrücken, die im #gls("nbi") 70.2 % des Bestands ausmachen.
-Ihr Median liegt dort 10.3-mal so hoch wie bei ASTRA.
-Der Grund ist die statische Bestimmtheit: Bei ASTRA sind drei Viertel der Balkenbrücken Durchlaufträger (1~415 von 1~890), im #gls("nbi") ist es rund ein Viertel.
-Durchlaufträger erhalten $K_3 = 0.014$, ihre Einsturzwahrscheinlichkeit liegt deshalb fast zwei Zehnerpotenzen tiefer als jene der Einfeldträger.
+Am stärksten weichen die Balkenbrücken voneinander ab, die 70.2 % des #gls("nbi")-Bestands ausmachen und dort einen 10.3-mal so hohen Median aufweisen wie bei ASTRA.
+Ausschlaggebend dafür ist die statische Bestimmtheit: Bei ASTRA sind drei Viertel der Balkenbrücken Durchlaufträger (1~415 von 1~890), im amerikanischen Bestand dagegen nur rund ein Viertel.
+Da Durchlaufträger den Faktor $K_3 = 0.014$ erhalten, fällt ihre Einsturzwahrscheinlichkeit fast zwei Zehnerpotenzen tiefer aus als jene der Einfeldträger.
 
-Bei Platten und Rahmen liegen dagegen die Schweizer Brücken höher (0.77 bzw. 0.36).
-Rahmen machen bei ASTRA 39.0 % des Bestands aus, im #gls("nbi") nur 1.3 %.
+Ein umgekehrtes Bild zeigt sich bei Platten und Rahmen, wo die Schweizer Brücken höhere Mediane erreichen (0.77 bzw. 0.36).
+Rahmen stellen im ASTRA-Bestand 39.0 % aller Brücken, im #gls("nbi") hingegen nur 1.3 %.
 // TODO: Ursache für die höheren Werte der Schweizer Platten und Rahmen bei Bedarf prüfen (z. B. Überführung ohne Angabe, K_1 über das Normjahr); nicht ausgewertet.
-Bögen und die Gruppe «Andere» liegen im #gls("nbi") deutlich höher.
-Die Gruppe «Andere» enthält allerdings in den beiden Datensätzen unterschiedliche Bauwerke (A23, A26, A27).
-Im #gls("nbi") sind es überwiegend Fachwerke, dazu nicht näher bezeichnete Typen und bewegliche Brücken.
-Bei ASTRA sind es überwiegend Brückenanlagen, dazu Brücken auf Wanne, spezielle Brücken sowie Schrägseil- und Spannbandbrücken.
+Bei Bögen sowie in der Gruppe «Andere» liegen die Werte des #gls("nbi") wiederum deutlich über jenen von ASTRA.
+Allerdings fasst die Gruppe «Andere» in beiden Datensätzen unterschiedliche Bauwerke zusammen (A23, A26, A27).
+Auf amerikanischer Seite entfallen auf diese Gruppe überwiegend Fachwerke sowie nicht näher bezeichnete Typen und bewegliche Brücken.
+Der ASTRA-Datensatz vereint darin hingegen vor allem Brückenanlagen, Brücken auf Wanne, spezielle Brücken sowie Schrägseil- und Spannbandbrücken.
 // Quelle: Auszählung der Typ-Codes in data/processed mit mappings/brueckentyp_nbi.csv und brueckentyp_astra.csv.
-Ein Vergleich innerhalb dieser Gruppe ist deshalb nur bedingt aussagekräftig.
+Ein direkter Vergleich innerhalb dieser Gruppe bleibt deshalb nur bedingt aussagekräftig.
 
 === Verteilung mit mehreren Gipfeln <sec:gipfel>
 
-Die Verteilung der Einsturzwahrscheinlichkeit hat in beiden Datensätzen mehrere Gipfel (@fig:histogramm-basisfall).
-In feineren Klassen von einer Viertel-Zehnerpotenz werden sie deutlich (@fig:histogramm-gipfel).
-Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 beschreiben ebenfalls eine Verteilung mit zwei Gipfeln für beide Betreiber und deuten sie als Hinweis auf zwei Gruppen von Brücken, die sich grundsätzlich unterscheiden, etwa nach Norm, Brückentyp oder Baustoff @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
-Dass die Gipfel eine Folge der Klasseneinteilung sind, haben sie geprüft und ausgeschlossen.
-Hier zeigt sich, welche Faktoren die Gruppen bilden.
-Ursache sind die beiden Faktoren mit den grössten Sprüngen.
-$K_3$ trennt die Durchlaufträger (0.014) von den übrigen Brücken um fast zwei Zehnerpotenzen.
-$K_1$ trennt die Brücken vor 1973 (6 oder 9) von den neueren (0.5 bis 4) um etwa eine Zehnerpotenz.
-Teilt man die Brücken nach diesen beiden Faktoren in drei Gruppen, liegt jeder Gipfel fast ganz in einer Gruppe.
+Bereits im groben Histogramm (@fig:histogramm-basisfall) deutet sich an, dass die Verteilung der Einsturzwahrscheinlichkeit in beiden Datensätzen mehrere Gipfel aufweist.
+In der feineren Auflösung von einer Viertel-Zehnerpotenz treten diese Strukturen klar hervor (@fig:histogramm-gipfel).
+Auch Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 beschreiben für beide Betreiber eine Verteilung mit zwei Gipfeln.
+Sie deuten dieses Muster als Hinweis auf zwei grundsätzlich verschiedene Gruppen von Brücken, etwa nach Norm, Brückentyp oder Baustoff @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 154].
+Dass die Gipfel lediglich auf der Klasseneinteilung beruhen, haben sie geprüft und ausgeschlossen.
+
+In den vorliegenden Daten gehen diese Gipfel auf die beiden Faktoren mit den grössten Wertesprüngen zurück.
+Zum einen verschiebt $K_3$ die Durchlaufträger (0.014) gegenüber den übrigen Brücken um fast zwei Zehnerpotenzen nach unten.
+Zum anderen grenzt $K_1$ die Brücken vor 1973 (6 oder 9) um etwa eine Zehnerpotenz von den neueren Brücken (0.5 bis 4) ab.
+Teilt man beide Bestände anhand dieser beiden Faktoren in drei Gruppen ein, entfällt jeder Gipfel fast ganz auf eine einzige Gruppe.
 
 #figure(
   image("../bilder/auswertung/histogramm_gipfel.svg", width: 100%),
   caption: [Einsturzwahrscheinlichkeit im Basisfall in Klassen von einer Viertel-Zehnerpotenz, aufgeteilt in Durchlaufträger, übrige Brücken ab 1973 und übrige Brücken vor 1973 (nach $K_1$); Anteile bezogen auf alle Brücken eines Datensatzes],
 ) <fig:histogramm-gipfel>
 
-Die drei Gruppen erklären 65 % (#gls("nbi")) bzw. 71 % (ASTRA) der Varianz des Logarithmus der Einsturzwahrscheinlichkeit.
-Gemessen wird das mit dem Anteil der Varianz zwischen den Gruppen an der gesamten Varianz (η#super[2]).
-Beim #gls("nbi") erklärt $K_1$ allein mehr (49 %) als $K_3$ (34 %); die beiden höchsten Gipfel bei etwa 10#super[−4] und 10#super[−3] sind neuere und ältere Brücken.
-Bei ASTRA ist $K_3$ der wichtigere Faktor (59 % gegenüber 26 %); der tiefe Gipfel bei 10#super[−5] besteht fast nur aus Durchlaufträgern.
-Ein weiterer kleiner Gipfel des #gls("nbi") bei 10#super[−2] gehört ebenfalls zu den Brücken vor 1973.
+Zusammen erklären diese drei Gruppen 65 % (#gls("nbi")) bzw. 71 % (ASTRA) der Varianz des Logarithmus der Einsturzwahrscheinlichkeit.
+Als Mass dient der Anteil der Varianz zwischen den Gruppen an der gesamten Varianz (η#super[2]).
+Im #gls("nbi") trägt $K_1$ allein mehr dazu bei (49 %) als $K_3$ (34 %); die beiden höchsten Gipfel bei etwa 10#super[−4] und 10#super[−3] bilden neuere und ältere Brücken ab.
+Ein weiterer kleiner Gipfel bei 10#super[−2] entfällt im #gls("nbi") ebenfalls auf Brücken vor 1973.
+Im ASTRA-Bestand überwiegt dagegen der Einfluss von $K_3$ (59 % gegenüber 26 %); der tiefe Gipfel bei 10#super[−5] besteht dort fast nur aus Durchlaufträgern.
+Die Anteile und Mediane der drei Gruppen sind in @tab:gipfel gegenübergestellt.
 
 #figure(
   table(
@@ -234,11 +241,13 @@ Ein weiterer kleiner Gipfel des #gls("nbi") bei 10#super[−2] gehört ebenfalls
   caption: [Anteil der Brücken und Median der Einsturzwahrscheinlichkeit pro Jahr in den drei Gruppen von @fig:histogramm-gipfel im Basisfall],
 ) <tab:gipfel>
 
-Die Gruppen zeigen auch, wo der Unterschied zwischen den Ländern entsteht (@tab:gipfel).
-Bei den Durchlaufträgern liegt der Median des #gls("nbi") unter jenem von ASTRA, bei den neueren übrigen Brücken nur wenig darüber (1.19).
-Der grosse Unterschied liegt bei den älteren Brücken ohne Durchlaufwirkung: Hier ist der Median des #gls("nbi") 2.85-mal so hoch, und 58.6 % dieser amerikanischen Brücken haben eine Einsturzwahrscheinlichkeit ab 10#super[−3], gegenüber 26.1 % der Schweizer Brücken.
-Die Gruppe ist in beiden Ländern etwa gleich gross, ihre Zusammensetzung unterscheidet sich aber stark.
-80.8 % der amerikanischen Brücken dieser Gruppe sind vor 1967 gebaut oder ohne Baujahr ($K_1 = 9$), bei ASTRA 40.4 %.
-42.5 % haben einen höheren Baustofffaktor als Beton ($K_9$ > 1), bei ASTRA 12.8 %.
-Nur 34.2 % sind Platten, Plattenbalken oder Rahmen ($K_8 = 0.5$), bei ASTRA 74.2 %.
-Der Unterschied zwischen den Ländern geht damit vor allem auf alte, statisch bestimmte Stahl- und Holzbrücken im #gls("nbi") zurück.
+Die Aufteilung macht zugleich sichtbar, in welcher Teilgruppe der Länderunterschied entsteht.
+Bei den Durchlaufträgern liegt der Median des #gls("nbi") unter jenem von ASTRA (0.73), bei den neueren übrigen Brücken nur wenig darüber (1.19).
+Der grosse Abstand tritt bei den älteren Brücken ohne Durchlaufwirkung auf, wo der amerikanische Median 2.85-mal so hoch liegt wie der Schweizer.
+In dieser Gruppe erreichen 58.6 % der amerikanischen Brücken eine Einsturzwahrscheinlichkeit ab 10#super[−3], verglichen mit 26.1 % der Schweizer Brücken dieser Gruppe.
+
+Obwohl diese dritte Gruppe in beiden Ländern ähnlich gross ist, unterscheidet sich ihre Zusammensetzung stark.
+Von den amerikanischen Brücken dieser Gruppe stammen 80.8 % aus der Zeit vor 1967 oder weisen kein Baujahr auf ($K_1 = 9$), gegenüber 40.4 % in der Schweizer Gruppe.
+Zudem erhalten 42.5 % einen höheren Baustofffaktor als Beton ($K_9$ > 1), in der Schweizer Gruppe hingegen nur 12.8 %.
+Platten, Plattenbalken oder Rahmen mit dem tiefen Faktor $K_8 = 0.5$ stellen in dieser amerikanischen Gruppe lediglich 34.2 %, in der Schweizer Gruppe dagegen 74.2 %.
+Der Unterschied zwischen beiden Ländern geht damit vor allem auf alte, statisch bestimmte Stahl- und Holzbrücken im #gls("nbi") zurück.

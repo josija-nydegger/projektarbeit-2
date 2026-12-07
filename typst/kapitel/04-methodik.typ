@@ -54,7 +54,8 @@ Wie sich diese unterschiedlichen Wertebereiche auf die Verteilung der Ergebnisse
 
 Multipliziert man jeweils alle kleinsten und alle grössten Werte, liegt die Einsturzwahrscheinlichkeit zwischen rund 2·10#super[−9] und 7·10#super[−2] pro Jahr.
 Tatsächlich berechnet werden im Basisfall Werte zwischen 1.4·10#super[−7] und 4.4·10#super[−2] für die ASTRA-Brücken und zwischen 3.2·10#super[−8] und 6.8·10#super[−2] für die NBI-Brücken.
-Die absoluten Werte gelten nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
+Die absoluten Werte gelten nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157], und Anpassungen des Verfahrens sind geplant (D. Proske, persönliche Mitteilung, 07.12.2026).
+Wie stark die berechneten Werte über den beobachteten Einsturzhäufigkeiten in den USA und in der Schweiz liegen, zeigt @sec:plausibilisierung.
 Die Ergebnisse werden deshalb vor allem als relativer Vergleich der beiden Bestände ausgewertet; die absoluten Werte werden zusätzlich angegeben.
 
 Die Faktorwerte, Klassengrenzen und Ersatzwerte werden aus dem Referenzprogramm (`BridgeRisks.py`) übernommen, dessen fachliche Grundlage der ASTRA-Bericht bildet @proskeASTRABericht.

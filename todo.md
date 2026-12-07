@@ -53,13 +53,13 @@
 
 ### Kap. 4 Methodik (`04-methodik.typ`, S. 22)
 
-- [ ] Bei «absolute Werte … als überhöht»: Betreuer plant künftig Anpassungen; Aussage zur Einsturzhäufigkeit der Schweiz stimmt nur bedingt: im Mittel **1 Einsturz pro Jahr bei 50 000 Brücken** (Referenz beim Betreuer anfragen)
+- [x] Bei «absolute Werte … als überhöht»: Betreuer plant künftig Anpassungen; Aussage zur Einsturzhäufigkeit der Schweiz stimmt nur bedingt: im Mittel **1 Einsturz pro Jahr bei 50 000 Brücken** (Referenz beim Betreuer anfragen)
 
 ### Kap. 7 Diskussion (`07-diskussion.typ`, S. 45–51)
 
 - [ ] Interpretation (S. 45): ergänzen, dass Holzbrücken auch in der Schweiz ein Problem sind, aber nicht im ASTRA-Datensatz enthalten
 - [ ] Plausibilisierung US (S. 46): weitere Quellen nennen, aber sagen, dass sich die Arbeit auf Taricska stützt: Cook (2004), Wardhana & Hadipriono (2003), Lee et al. (2013); für Italien D'Angelo et al. (2025) → **in Zotero erfassen** (Angaben im PDF-Kommentar S. 46)
-- [ ] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4)
+- [x] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4) → Text angepasst, vorerst als persönliche Mitteilung; Proske & Gasparini noch in Zotero erfassen (TODO im Text)
 - [ ] Underreporting stärker gewichten: Einstürze kleiner Brücken (NBI-Definition) im ländlichen Raum werden kaum in Medien berichtet
 - [ ] Abgrenzung ASTRA vs. NBI (S. 47): Betreuer ergänzt: Autobahn-/Bundesnetzbrücken i. d. R. besser als kommunale, aber die US-Spannweitendefinition schliesst kleine Brücken aus → als offene Frage/Ausblick aufnehmen
 - [ ] Z. 134 «Da das NBI Brücken mit anderen Merkmalen beschreibt …» → «Die NBI-Datenbank …» (Formulierung prüfen)

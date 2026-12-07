@@ -75,9 +75,12 @@ Summiert über alle Brücken entspricht dies 933 erwarteten Einstürzen pro Jahr
 Dies bestätigt die Einschätzung der Autoren der Methode, dass die absoluten Werte überhöht sind @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zwar liegt der Median mit 1.46·10#super[−4] näher an der beobachteten Häufigkeit, für die Gesamtzahl der Einstürze ist jedoch die Summe über alle Brücken und damit der Mittelwert massgebend.
 
-Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung.
-Der ASTRA-Bericht schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken jedoch auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59].
-Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] liegt damit rund 6- bis 60-mal höher.
+// TODO: Proske & Gasparini (2027), Entwicklung der Brückeneinsturzhäufigkeit in der Schweiz, Beton- und Stahlbetonbau, Heft 3, in Zotero erfassen und anstelle der persönlichen Mitteilung zitieren.
+Auch für die Schweiz wurden beobachtete Brückeneinstürze ausgewertet: Im Durchschnitt stürzt etwa eine von 50~000 Brücken pro Jahr ein, was rund 2·10#super[−5] pro Jahr entspricht (D. Proske, persönliche Mitteilung, 07.12.2026).
+Diese Angabe bezieht sich auf einen deutlich grösseren Bestand als die 4~336 ASTRA-Brücken.
+Der ASTRA-Bericht schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59]; die beobachtete Häufigkeit liegt im unteren Teil dieses Bereichs.
+Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] (@tab:kennwerte-pc) liegt rund 6- bis 60-mal über diesem Bereich und rund 30-mal über der beobachteten Häufigkeit.
+Die Überschätzung liegt damit in derselben Grössenordnung wie bei den amerikanischen Brücken (25- bis 36-mal).
 
 Wichtiger als das absolute Niveau ist für diese Arbeit, ob die Methode die Unterschiede zwischen einzelnen Gruppen zutreffend abbildet.
 In @tab:plausibilisierung werden dafür jene Baustoffe gegenübergestellt, für die Taricska die Einstürze auf den jeweiligen Bestand bezogen hat @taricskaCivilEngineeringGraduate[S. 38].

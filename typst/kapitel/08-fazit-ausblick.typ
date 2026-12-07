@@ -24,19 +24,19 @@ Die eigentliche Berechnung aller amerikanischen Brücken dauert auf dem verwende
 *Ländervergleich und Ursachen.*
 Im Basisfall liegt die berechnete Einsturzwahrscheinlichkeit der amerikanischen Brücken im Median 1.47-mal so hoch wie jene der Schweizer Nationalstrassenbrücken (1.46·10#super[−4] gegenüber 9.91·10#super[−5] pro Jahr), im Mittelwert 3.14-mal.
 Besonders deutlich fällt der Abstand bei den hohen Werten aus, wo 23.3 % der amerikanischen und 11.8 % der Schweizer Brücken Werte ab 10#super[−3] pro Jahr erreichen.
-Die wichtigsten Treiber sind die statische Bestimmtheit und der Baustoff, weil der amerikanische Bestand weniger Durchlaufträger und sehr viel mehr Stahlbrücken umfasst.
+Massgebend sind die statische Bestimmtheit und der Baustoff, weil der amerikanische Bestand weniger Durchlaufträger und sehr viel mehr Stahlbrücken umfasst.
 Innerhalb desselben Baustoffs liegen die Mediane beider Länder nahe beieinander.
 Der Unterschied entsteht somit vor allem aus der Bestandszusammensetzung, insbesondere aus den alten, statisch bestimmten Stahl- und Holzbrücken im #gls("nbi") (@sec:interpretation).
 Der deutlich schlechtere Zustand der amerikanischen Brücken wirkt sich dagegen kaum aus.
-Im Zustands- und Alterungsmodell ist der Altersanteil trotz geringerer Gewichtung (0.3 gegenüber 0.7) meist deutlich grösser als der Zustandsanteil.
+Der Grund ist, dass im Zustands- und Alterungsmodell der Altersanteil trotz geringerer Gewichtung (0.3 gegenüber 0.7) meist deutlich grösser ist als der Zustandsanteil.
 
 *Robustheit und Plausibilität.*
-Ein grösserer Anteil amerikanischer Brücken ab 10#super[−3] pro Jahr zeigt sich in allen Varianten und Kombinationen, mit einem Verhältnis von mindestens 1.46 (@sec:sens-zusammenfassung).
+In allen Varianten und Kombinationen ist der Anteil der Brücken ab 10#super[−3] pro Jahr im #gls("nbi") höher als bei ASTRA, mit einem Verhältnis von mindestens 1.46 (@sec:sens-zusammenfassung).
 Das Verhältnis der Mediane ist dagegen nicht robust: Es reicht in den Einzelvarianten von 1.02 bis 3.50 und kehrt sich in den ungünstigen Kombinationen um.
 Den grössten Einfluss üben die Strafwerte für fehlende Angaben, die Klassengrenzen von $K_1$ sowie die Zuordnung der Brückentypen aus.
 Weil die Strafwerte fast ausschliesslich ASTRA treffen, wäre der Unterschied zwischen beiden Ländern ohne sie deutlich grösser.
 Der Abgleich mit beobachteten amerikanischen Einstürzen zeigt, dass die berechneten Absolutwerte rund 25- bis 36-mal zu hoch liegen (@sec:plausibilisierung).
-Dies bestätigt die Einschätzung der Autoren der Methode, dass die Ergebnisse trotz zusätzlich angegebener Absolutwerte nur relativ zu interpretieren sind.
+Dies bestätigt die Einschätzung der Autoren der Methode, dass nur relative Aussagen sinnvoll sind.
 Die relativen Unterschiede zwischen den Baustoffen bildet die Methode hingegen in der richtigen Grössenordnung ab.
 
 Zusammenfassend lässt sich das Verfahren von #gls("kuba") mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen.
@@ -56,7 +56,7 @@ Zu prüfen wäre zudem die Gewichtung von Zustand und Alter im Grundwert $P_"f" 
 
 *Normgenerationen für die USA.*
 Die Übernahme der Schweizer Normgenerationen für $K_1$ bleibt die wichtigste Vereinfachung dieser Arbeit (@sec:k1-diskussion).
-Klassengrenzen entlang amerikanischer Bemessungsnormen, etwa der AASHTO-Ausgaben, würden den Faktor für die amerikanischen Brücken fachlich besser begründen, setzen jedoch eine Quelle zur Geschichte dieser Normen voraus.
+Klassengrenzen entlang amerikanischer Bemessungsnormen, etwa der AASHTO-Ausgaben, würden den Faktor für die amerikanischen Brücken fachlich besser begründen, setzten jedoch eine Quelle zur Geschichte dieser Normen voraus.
 
 *Bessere Datengrundlage und Kontrollrechnung.*
 Die Empfehlungen zur Datenharmonisierung (@sec:empfehlungen) zielen vor allem auf die fehlenden Angaben bei ASTRA sowie das fehlende Normjahr im #gls("nbi") ab.
@@ -67,7 +67,7 @@ Als zusätzliche Prüfung der Zuordnung bietet sich eine Kontrollrechnung in umg
 Aus Zeitgründen offen blieben Auswertungen nach Teilbeständen, etwa nach Bundesstaat, Eigentümer, Klimazone oder mit einer an die Schweiz angeglichenen Altersverteilung.
 Auch Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 empfehlen solche Teilauswahlen, um Unterschiede in Klima, Alter und Brückentypen auszugleichen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 Über die Koordinaten des #gls("nbi") liessen sich zudem räumliche Auswertungen wie regionale Karten der Einsturzwahrscheinlichkeit erstellen.
-Ebenso wäre eine Variante mit dem Erdbebenfaktor $K_13$ denkbar, der in dieser Arbeit für beide Länder auf 1 gesetzt ist (A10).
+Mit den Koordinaten liesse sich auch eine Variante mit dem Erdbebenfaktor $K_13$ rechnen, der in dieser Arbeit für beide Länder auf 1 gesetzt ist (A10).
 
 *Risiko und weitere Länder.*
 Da sich diese Arbeit auf die Einsturzwahrscheinlichkeit beschränkt, müssten für eine Risikobetrachtung zusätzlich die Folgen eines Einsturzes über Verkehrsmengen, Umleitungen und Schadenskosten erfasst werden.

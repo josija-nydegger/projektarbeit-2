@@ -122,17 +122,17 @@ Zudem bestimmt der vergleichsweise kleine Schweizer Bestand fast die gesamte sta
 
 Auch bei der Datenvollständigkeit unterscheiden sich beide Quellen deutlich (@tab:fehlende-angaben).
 Im #gls("nbi") fehlen kaum Einträge, im ASTRA-Datensatz hingegen bei 79 % der Brücken die Überführung, bei 10.6 % der Baustoff und bei 4.6 % eine gültige Zustandsklasse.
-Wie in KUBA erhalten diese Brücken den ungünstigsten Wert; die Variante ohne Strafwerte zeigt, dass diese den ASTRA-Median mehr als verdoppeln (@sec:sens-strafwerte).
+Wie im Referenzprogramm erhalten diese Brücken den ungünstigsten Wert; die Variante ohne Strafwerte zeigt, dass diese den ASTRA-Median mehr als verdoppeln (@sec:sens-strafwerte).
 Das Ergebnis für die Schweiz hängt somit stark vom Umgang mit fehlenden Angaben ab, und der Vergleich spiegelt zum Teil auch Unterschiede in der Datenqualität wider.
 Welcher Faktorwert für die Brücken ohne Angabe zur Überführung tatsächlich zutrifft, lässt sich aus den vorliegenden Daten nicht klären.
 
-Da das Alter wie in KUBA anhand des aktuellen Jahres bestimmt wird, gelten alle Ergebnisse für das Rechenjahr 2026 (A01).
+Da das Alter wie im Referenzprogramm anhand des aktuellen Jahres bestimmt wird, gelten alle Ergebnisse für das Rechenjahr 2026 (A01).
 Für den relativen Vergleich spielt dies kaum eine Rolle, weil beide Datensätze im selben Lauf gerechnet werden.
 
 === Angleichung der Datensätze
 
-Da das #gls("nbi") Brücken mit anderen Merkmalen beschreibt als KUBA, lässt sich nicht jedes Merkmal eindeutig übertragen (@sec:mapping).
-Am deutlichsten zeigt sich diese Schwierigkeit beim Brückentyp, weil KUBA vor allem das Tragsystem erfasst, das #gls("nbi") dagegen eher die Querschnittsform wie Kastenträger oder Plattenbalken.
+Da das #gls("nbi") Brücken mit anderen Merkmalen beschreibt als die Datenbank KUBA, lässt sich nicht jedes Merkmal eindeutig übertragen (@sec:mapping).
+Am deutlichsten zeigt sich diese Schwierigkeit beim Brückentyp, weil die Datenbank KUBA vor allem das Tragsystem erfasst, das #gls("nbi") dagegen eher die Querschnittsform wie Kastenträger oder Plattenbalken.
 Die feineren Typen nach Taricska sind daher nur auf das #gls("nbi") anwendbar; diese Variante verletzt den gemeinsamen Faktorsatz und senkt das Medianverhältnis auf 1.02 (@sec:sensitivitaet[Kapitel]).
 Zudem erfasst das #gls("nbi") die Durchlaufwirkung ausschliesslich für Beton, Spannbeton und Stahl, weshalb Holz-, Mauerwerks- und Eisenbrücken als Einfeldträger gelten (A28).
 
@@ -165,7 +165,7 @@ Für einen Vergleich zweier Bestände, die sich gerade beim Zustand deutlich unt
 Die Faktorwerte und Klassengrenzen stammen aus dem ASTRA-Bericht für Schweizer Brücken @proskeASTRABericht und werden für einen einheitlichen Faktorsatz unverändert auf die amerikanischen Brücken übertragen.
 Dort, wo der ASTRA-Bericht spezifische Schweizer Verhältnisse berücksichtigt, bleibt diese Übertragung jedoch fraglich.
 Dies betrifft neben den Normgenerationen von $K_1$ (@sec:k1-diskussion) vor allem den Faktor für Stahl, den der ASTRA-Bericht wegen der in der Schweiz seltenen alten Fachwerke auf 3.67 absenkt.
-Im KUBA-Code und in dieser Arbeit gilt stattdessen der Wert 5.67 (A25).
+Im Referenzprogramm und in dieser Arbeit gilt stattdessen der Wert 5.67 (A25).
 Der Erdbebenfaktor $K_13$ bleibt in beiden Datensätzen unberücksichtigt (A10).
 
 === Statische Bestimmtheit ($K_3$) <sec:k3-diskussion>
@@ -185,7 +185,7 @@ Erreicht ein Querschnitt, etwa über einer Stütze, seine Tragfähigkeit, kommt 
 Das Tragwerk versagt erst, wenn sich genügend Fliessgelenke zu einem Mechanismus verbinden.
 Diese Systemreserven gehen über die Tragfähigkeit des einzelnen Querschnitts hinaus und werden bei einer Bemessung nach der Elastizitätstheorie in der Regel nicht vollständig ausgenutzt.
 Zudem kündigt sich ein Versagen bei duktilen, statisch unbestimmten Tragwerken eher durch grosse Verformungen und Risse an.
-Ein Gerberträger ist trotz mehrerer Felder statisch bestimmt und erhält in #gls("kuba") deshalb wie der Einfeldträger den Wert 1 @proskeASTRABericht[S. 43].
+Ein Gerberträger ist trotz mehrerer Felder statisch bestimmt und erhält im ASTRA-Bericht deshalb wie der Einfeldträger den Wert 1 @proskeASTRABericht[S. 43].
 Gerbergelenke gelten im ASTRA-Bericht zudem als bekannte konstruktive Schwachstelle @proskeASTRABericht[S. 88].
 
 Fachlich ist die Richtung des Faktors damit gut begründet, seine Grösse jedoch unsicher.
@@ -220,7 +220,7 @@ Eine Variante mit $K_3 = 0.1$ für Durchlaufträger wäre eine sinnvolle Ergänz
 Der Baustoff liefert nach $K_3$ den zweitgrössten Beitrag zum Unterschied zwischen beiden Beständen (Verhältnis 1.50, @tab:faktorbeitrag).
 Massgebend ist dafür eine Annahme, die in der Sensitivitätsanalyse nicht als Variante enthalten ist.
 Das #gls("nbi") kennt keine Kategorie für Verbundbrücken, weshalb die 140~450 Stahlträgerbrücken mit dem Faktor für Stahl (5.67) gerechnet werden (A33).
-In #gls("kuba") erhalten Verbundkonstruktionen dagegen den Faktor 1 wie Beton @proskeASTRABericht[S. 48].
+Im ASTRA-Bericht erhalten Verbundkonstruktionen dagegen den Faktor 1 wie Beton @proskeASTRABericht[S. 48].
 Tragwerkstechnisch dürfte ein Teil dieser Brücken als Verbundträger wirken, bei denen die Betonfahrbahnplatte über Schubverbinder mit den Stahlträgern zusammenwirkt.
 Wie gross dieser Anteil ist, lässt sich aus dem #gls("nbi") nicht ablesen.
 
@@ -297,9 +297,9 @@ Die Vereinfachung wirkt damit in beide Richtungen und stellt eine der wichtigste
 
 === Umsetzung und Referenzrechnung
 
-Die eigene Python-Umsetzung wurde für die ASTRA-Daten anhand eines direkt mit KUBA erzeugten Referenzergebnisses verifiziert (@sec:kuba-referenz).
+Die eigene Python-Umsetzung wurde für die ASTRA-Daten anhand eines direkt mit dem Referenzprogramm erzeugten Referenzergebnisses verifiziert (@sec:kuba-referenz).
 Für alle 4~336 Schweizer Brücken ausser 17 stimmen alle Faktoren sowie die Einsturzwahrscheinlichkeit ohne $K_13$ mit der Referenz überein.
-Bei diesen 17 Brücken fehlen sowohl Normjahr als auch Baujahr; der KUBA-Code vergibt ihnen den günstigsten Wert $K_1 = 0.5$, während die eigene Berechnung die dokumentierte Regel mit dem ungünstigsten Wert 9 umsetzt (A35).
+Bei diesen 17 Brücken fehlen sowohl Normjahr als auch Baujahr; das Referenzprogramm vergibt ihnen den günstigsten Wert $K_1 = 0.5$, während die eigene Berechnung die dokumentierte Regel mit dem ungünstigsten Wert 9 umsetzt (A35).
 Für das #gls("nbi") existiert kein entsprechendes Referenzergebnis; geprüft wurden dort die Zuordnungen und Zählungen mit Tests.
 
 == Empfehlungen zur Datenharmonisierung <sec:empfehlungen>
@@ -319,7 +319,7 @@ Aus den Erfahrungen dieser Arbeit lassen sich dafür sieben konkrete Ansatzpunkt
   Bisher führt das #gls("nbi") nur das Lastmodell, nicht aber die Bemessungsnorm und deren Ausgabe.
   Ein entsprechendes Feld würde die wichtigste Vereinfachung dieser Arbeit (A21) überflüssig machen.
 + *Tragsystem und Querschnitt getrennt erfassen.*
-  KUBA beschreibt vor allem das Tragsystem, das #gls("nbi") eher den Querschnitt.
+  Die Datenbank KUBA beschreibt vor allem das Tragsystem, das #gls("nbi") eher den Querschnitt.
   Zwei getrennte Merkmale würden eine eindeutige Zuordnung in beide Richtungen ermöglichen.
 + *Durchlaufwirkung für alle Baustoffe angeben.*
   Im #gls("nbi") fehlt diese Angabe für Holz, Mauerwerk und Eisen, obwohl $K_3$ den grössten Beitrag zum Unterschied zwischen beiden Ländern liefert.

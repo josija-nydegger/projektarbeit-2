@@ -7,7 +7,7 @@
 // (python -m src.berechnung --alle-varianten, python -m src.sensitivitaet, python -m src.plot_sensitivitaet), Rechenjahr 2026.
 
 Für den Vergleich beider Brückenbestände mussten die Datensätze in eine gemeinsame Beschreibung überführt werden (@sec:mapping).
-Da das #gls("nbi") teilweise andere Merkmale erfasst als KUBA und einzelne Angaben fehlen, waren dafür an mehreren Stellen Annahmen erforderlich.
+Da das #gls("nbi") teilweise andere Merkmale erfasst als die Datenbank KUBA und einzelne Angaben fehlen, waren dafür an mehreren Stellen Annahmen erforderlich.
 Die nachfolgende Sensitivitätsanalyse prüft, wie stark die Ergebnisse von diesen Annahmen abhängen und welche Aussagen auch unter veränderten Annahmen gelten.
 
 Methodisch lehnt sich das Vorgehen an Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 an.
@@ -26,17 +26,17 @@ Wie im Basisfall erfasst dieser Vertrauensbereich ausschliesslich die statistisc
 
 Die untersuchten Varianten und die jeweils geänderten Annahmen sind in @tab:varianten zusammengestellt.
 Die $K_1$-Grenzen werden mit zwei und die unbekannten Brückentypen mit drei Rechnungen geprüft; insgesamt sind es 14 Einzelvarianten und zwei Kombinationen.
-Der überwiegende Teil betrifft ausschliesslich das #gls("nbi"), weil die Angleichung an die KUBA-Kategorien dort die meisten Annahmen erforderte.
+Der überwiegende Teil betrifft ausschliesslich das #gls("nbi"), weil die Angleichung an die Kategorien des Referenzprogramms dort die meisten Annahmen erforderte.
 
 #figure(
   table(
     columns: (1.3fr, auto, 2.4fr, auto),
     table.header([Variante], [Annahme], [Änderung gegenüber dem Basisfall], [betrifft]),
     [Zustand nur Überbau], [A19], [Zustand nur aus der Überbaunote `059` statt aus der tiefsten Note aller Bauteile], [#gls("nbi")],
-    [Stahl 3.67], [A25], [$K_9$ für Stahl 3.67 gemäss ASTRA-Bericht statt 5.67 gemäss KUBA-Code], [beide],
-    [$K_8$ nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des ASTRA-Berichts statt der KUBA-Gruppen], [#gls("nbi")],
+    [Stahl 3.67], [A25], [$K_9$ für Stahl 3.67 gemäss ASTRA-Bericht statt 5.67 gemäss Referenzprogramm], [beide],
+    [$K_8$ nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des ASTRA-Berichts statt der Gruppen des Referenzprogramms], [#gls("nbi")],
     [Tee Beam ohne $K_3$], [A32], [Tee Beams erhalten kein $K_3$], [#gls("nbi")],
-    [$K_6$ KUBA-Reihenfolge], [A31], [bei mehreren «Überquert»-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
+    [$K_6$ Reihenfolge Referenzprogramm], [A31], [bei mehreren «Überquert»-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
     [$K_1$ nur Baujahr], [A21], [$K_1$ nur aus dem Baujahr, ohne Normjahr], [ASTRA],
     [$K_1$-Grenzen −5 und +5 Jahre], [A39], [alle Klassengrenzen von $K_1$ fünf Jahre früher bzw. später], [#gls("nbi")],
     [Einfeldträger bis 22 m], [A37], [Balken ohne Angabe zur Durchlaufwirkung ab 22 m Spannweite als Durchlaufträger], [#gls("nbi")],
@@ -51,10 +51,10 @@ Der überwiegende Teil betrifft ausschliesslich das #gls("nbi"), weil die Anglei
 
 === Varianten zur Angleichung der Daten
 
-Die erste Gruppe von Varianten prüft jene Entscheide, die bei der Zuordnung der amerikanischen Daten zu den KUBA-Kategorien getroffen wurden.
+Die erste Gruppe von Varianten prüft jene Entscheide, die bei der Zuordnung der amerikanischen Daten zu den Kategorien des Referenzprogramms getroffen wurden.
 Für den Zustand wird statt der tiefsten Note aller Bauteile nur die Überbaunote verwendet; dies betrifft 71~740 amerikanische Brücken.
-Beim Baustoff erhält Stahl den Wert 3.67 aus dem ASTRA-Bericht statt 5.67 aus dem KUBA-Code (156~519 amerikanische und 25 Schweizer Brücken).
-Der ASTRA-Bericht senkt diesen Faktor, weil alte Stahlfachwerke in der Schweiz selten sind; da diese Begründung auf die USA nicht zutrifft, gilt im Basisfall der KUBA-Wert.
+Beim Baustoff erhält Stahl den Wert 3.67 aus dem ASTRA-Bericht statt 5.67 aus dem Referenzprogramm (156~519 amerikanische und 25 Schweizer Brücken).
+Der ASTRA-Bericht senkt diesen Faktor, weil alte Stahlfachwerke in der Schweiz selten sind; da diese Begründung auf die USA nicht zutrifft, gilt im Basisfall der Wert des Referenzprogramms.
 
 Für den Faktor $K_1$ prüfen drei Varianten die Vereinfachung, im #gls("nbi") mangels Normjahr das Baujahr auf die Schweizer Normgenerationen anzuwenden (@sec:k1-diskussion).
 Zwei Rechnungen verschieben dafür alle Klassengrenzen im #gls("nbi") um fünf Jahre früher bzw. später.
@@ -73,14 +73,14 @@ Da selbst bei 22 m lediglich 115 Brücken die Kategorie wechseln und der Median 
 Ebenfalls aus dem Paper stammen die drei Varianten für unbekannte Brückentypen (Balken, Plattenbalken oder Platte statt $K_8 = 0.4$), von denen jedoch nur 64 amerikanische Brücken betroffen sind.
 
 Eine Sonderstellung nimmt die Variante $K_8$ nach Taricska ein, die für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des ASTRA-Berichts entsprechend den Typen nach Taricska @taricskaCivilEngineeringGraduate verwendet.
-Diese Variante wirkt jedoch einseitig, weil die KUBA-Typen vor allem das Tragsystem (Einfeld-, Durchlauf- oder Gerberträger, Rahmen, Bogen) und nicht den Querschnitt beschreiben.
+Diese Variante wirkt jedoch einseitig, weil die Brückentypen der Datenbank KUBA vor allem das Tragsystem (Einfeld-, Durchlauf- oder Gerberträger, Rahmen, Bogen) und nicht den Querschnitt beschreiben.
 Typen wie Kastenträger oder Brücken mit Querträgern lassen sich den Schweizer Brücken deshalb nicht zuordnen.
 So erhalten amerikanische Kastenträger $K_8 = 0.04$, Schweizer Hohlkastenbrücken, die vermutlich unter den Balkenbrücken erfasst sind, hingegen weiterhin $K_8 = 1$.
 Damit gilt für beide Datensätze nicht mehr derselbe Faktorsatz, und das Verhältnis zwischen #gls("nbi") und ASTRA wird nach unten verzerrt.
 Die Variante ist daher nicht als Annäherung beider Länder zu verstehen, sondern zeigt lediglich, wie stark die feinere Typeneinteilung die amerikanischen Werte beeinflusst.
 
 Auf Schweizer Seite prüft zudem eine Variante die Reihenfolge mehrerer «Überquert»-Einträge.
-Bei mehreren Einträgen ist im Basisfall das Gewässer massgebend, weil Hochwasser die Einstürze dominiert; der KUBA-Code wählt stattdessen den ersten Eintrag (24 Brücken ändern sich).
+Bei mehreren Einträgen ist im Basisfall das Gewässer massgebend, weil Hochwasser die Einstürze dominiert; das Referenzprogramm wählt stattdessen den ersten Eintrag (24 Brücken ändern sich).
 Schliesslich untersucht die Variante mit Durchlässen die Abgrenzung des amerikanischen Bestands.
 Die 147~782 Durchlässe sind im Basisfall ausgeschlossen, weil ASTRA keinen Typ Durchlass führt (A12), und werden in dieser Variante mit unbekanntem Brückentyp einbezogen.
 

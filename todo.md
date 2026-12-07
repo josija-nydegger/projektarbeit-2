@@ -4,6 +4,84 @@
 >
 > **Termine:** Abgabe Freitag, 11.12.2026 · Abgabe Präsentation Montag, 14.12.2026 · Präsentation Mittwoch, 16.12.2026 · Arbeitsversion an Betreuer am Sonntag, 6.12.2026 abends · Besprechung mit Betreuer Dienstag, 8.12.2026
 
+## Feedback Betreuer zur Arbeitsversion (07.12.2026)
+
+> PDF mit Kommentaren: `reference/betreuer/2026-12-07_Feedback_Arbeitsversion_Proske.pdf` (47 Markierungen, «S.» = PDF-Seite).
+> Branch: `feedback-arbeitsversion`.
+
+### Durchgehend
+
+- [x] KUBA überall als **Datenbank des ASTRA** bezeichnen, nicht als Programm/Berechnung der Einsturzwahrscheinlichkeit (S. 1, 6); z. B. «unter Verwendung der Datenbank KUBA»; Link https://www.astra.admin.ch/de/kuba-kunstbauten-und-tunnel. Betrifft auch «Programmcode von KUBA», «KUBA-Referenzergebnis», «wie in KUBA» in allen Kapiteln → Code heisst jetzt «Referenzprogramm» (Glossar, Kap. 0–8, Anhang, Abbildungen)
+- [ ] Begriff «Basisfall» beibehalten, evtl. einmal «Referenzfall» als Synonym nennen (S. 6)
+
+### Abstract (`00-abstract.typ`, S. 1)
+
+- [x] «im Programm KUBA umgesetzt» → «unter Verwendung der Datenbank KUBA»
+- [ ] «das NBI 2024» → «die amerikanische Brückendatenbank NBI»
+- [ ] Satz «…zugeordnet; wo das nicht eindeutig möglich ist…» teilen: neuer Satz «In Fällen, in denen das nicht …»
+- [x] «Rechenkern dieselben Ergebnisse wie KUBA» umformulieren (KUBA ist Datenbank, nicht Berechnungssoftware)
+- [ ] «Werte ab 10⁻³ pro Jahr» → «Einsturzwahrscheinlichkeiten ab 10⁻³ pro Jahr»
+- [ ] «aus der Bestandszusammensetzung» → «aus der Zusammensetzung des Brückenbestandes»
+- [ ] Übergangssatz vor «Dass im NBI ein höherer Anteil …»: «Neben der Untersuchung eines Referenzfalles wurden auch verschiedene Varianten im Rahmen einer Sensitivitätsanalyse berechnet.»
+- [ ] «ist damit nicht geprüft» → «wurde damit allerdings nicht geprüft»
+- [ ] Letzte Sätze («… nur relativ interpretiert werden. Die Arbeit zeigt, dass sich das Verfahren … übertragen lässt …») für Betreuer unverständlich → neu formulieren
+
+### Kap. 1 Einleitung (`01-einleitung.typ`, S. 5–7)
+
+- [ ] «Inspektionen und Zustandsklassen» → «… und daraus abgeleiteten Zustandsklassen»
+- [ ] «Einzelberechnungen auf ganze Netze … anwenden» unklar → z. B. «ohne aufwendige Berechnungen»
+- [ ] Zitat «[6, S. 2, 15–16]»: Betreuer versteht die Seitenangabe nicht → Seitenangabe klarer schreiben (z. B. «S. 2 und 15–16») oder im Zitierstil erklären
+- [x] «Da KUBA für die interaktive Auswertung weniger tausend Bauwerke ausgelegt ist …» umformulieren (KUBA = Datenbank)
+- [ ] Forschungsfrage 2 (Ländervergleich) ist eigentlich das **Hauptziel** → Gewichtung/Reihenfolge der Fragen anpassen
+- [ ] Absatz «Methodisch wird der Faktorsatz … übernommen, mit folgenden Einschränkungen …» als Aufzählung gestalten
+- [ ] Abgrenzung ASTRA: Hinweis ergänzen, dass das ASTRA vor einigen Jahren Brücken von Kantonen und Gemeinden übernommen hat (Zeitpunkt und Quelle beim Betreuer erfragen; möglicherweise Netzbeschluss 2020, unbestätigt)
+- [ ] Abgrenzung Deutschland: «… wird **innerhalb dieser Projektarbeit** ebenso wenig durchgeführt …»
+- [ ] «Der Bericht gliedert sich in acht inhaltliche Kapitel» → «inhaltlich» streichen bzw. Zahl mit Aufzählung abgleichen (Betreuer zählt nur 7)
+
+### Kap. 2 Grundlagen (`02-grundlagen.typ`, S. 8–12)
+
+- [ ] Risikodefinition (Z. 20): nur eine Quelle ist ok, es gäbe viele (kein Handlungsbedarf, evtl. «u. a.»)
+- [ ] Z. 43: «einzelnes Bauwerk» → «einzelnes Bauelement»; Formulierung vorsichtig: Versagenswahrscheinlichkeit für ganze Bauwerke ist möglich, aber sehr aufwendig (Verknüpfung der Nachweise und Bauteile)
+- [ ] Nach «… Korrelationen … bisher nicht berücksichtigt werden [2, S. 153]» Begründung ergänzen: Korrelation konvergiert statistisch sehr langsam, braucht grosse Stichproben, die kaum vorliegen → nur grobe Schätzungen, weitere Forschung nötig (Aussage des Betreuers, als persönliche Mitteilung zitieren?)
+- [ ] $K_6$ (Gewässerquerung): Problem der Überflutungsflächen ergänzen (Überführungen über Gewässer nur im Hochwasserfall)
+
+### Kap. 3 Datengrundlagen (`03-datengrundlagen.typ`, S. 16)
+
+- [ ] Abschnitte (z. B. 3.3.1 Baujahr, 3.3.2 Baustoff) nicht direkt mit Abbildung beginnen, zuerst kurzer Text
+- [ ] Alle Abbildungen und Tabellen im Text referenzieren («wie @fig:… zeigt»); im ganzen Bericht prüfen
+
+### Kap. 4 Methodik (`04-methodik.typ`, S. 22)
+
+- [ ] Bei «absolute Werte … als überhöht»: Betreuer plant künftig Anpassungen; Aussage zur Einsturzhäufigkeit der Schweiz stimmt nur bedingt: im Mittel **1 Einsturz pro Jahr bei 50 000 Brücken** (Referenz beim Betreuer anfragen)
+
+### Kap. 7 Diskussion (`07-diskussion.typ`, S. 45–51)
+
+- [ ] Interpretation (S. 45): ergänzen, dass Holzbrücken auch in der Schweiz ein Problem sind, aber nicht im ASTRA-Datensatz enthalten
+- [ ] Plausibilisierung US (S. 46): weitere Quellen nennen, aber sagen, dass sich die Arbeit auf Taricska stützt: Cook (2004), Wardhana & Hadipriono (2003), Lee et al. (2013); für Italien D'Angelo et al. (2025) → **in Zotero erfassen** (Angaben im PDF-Kommentar S. 46)
+- [ ] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4)
+- [ ] Underreporting stärker gewichten: Einstürze kleiner Brücken (NBI-Definition) im ländlichen Raum werden kaum in Medien berichtet
+- [ ] Abgrenzung ASTRA vs. NBI (S. 47): Betreuer ergänzt: Autobahn-/Bundesnetzbrücken i. d. R. besser als kommunale, aber die US-Spannweitendefinition schliesst kleine Brücken aus → als offene Frage/Ausblick aufnehmen
+- [ ] Z. 134 «Da das NBI Brücken mit anderen Merkmalen beschreibt …» → «Die NBI-Datenbank …» (Formulierung prüfen)
+- [ ] Zustandsklassen (S. 48): ergänzen, dass auch Parameter und Wichtungen bei der Ermittlung der Zustandsklassen in beiden Ländern verschieden sein können (Vorschriften im Einzelnen vergleichen → Ausblick)
+- [ ] Grenzen der Methode (S. 51, nach $K_1$-Diskussion): ergänzen, dass Faktoren für die Bemessungswirksamkeit der Gebrauchstauglichkeit und für die Korrelation der Grenzzustände nicht berücksichtigt sind; beide würden P_c verringern; Konservativitäten in den Schnittgrössen nachgewiesen (bis Faktor 2) → Quelle beim Betreuer anfragen
+
+### Kap. 8 Fazit und Ausblick (`08-fazit-ausblick.typ`, S. 53)
+
+- [ ] Ausblick: «Anpassung der Methode, sodass die berechneten Ergebnisse mit den beobachteten Einsturzhäufigkeiten übereinstimmen» (Kalibrierung) ergänzen
+
+### Literaturverzeichnis (S. 56)
+
+- [ ] Links in den Referenzen funktionieren nicht (laut Betreuer nicht nötig); prüfen oder bewusst lassen
+
+### Fragen an den Betreuer (Besprechung 08.12.2026)
+
+- [ ] Referenz für «1 Einsturz pro Jahr bei 50 000 Brücken» und Proske & Gasparini (2027) erhalten
+- [ ] Quelle für Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände)
+- [ ] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle
+- [x] Wie KUBA im Bericht bezeichnen, wenn der Berechnungscode gemeint ist (z. B. «Berechnungsmodul des Betreuers», «KUBA-Auswertung»)? → Student entschied: «Referenzprogramm»
+
+Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung Verfahren, Fussnote H2 (Kap. 2), Tabelle 5 (fehlende Angaben), Spannweite der P_c, Tabelle 7 (Abweichungen Code/Bericht), Kap. 7.1 Interpretation, 7.2 Vergleich mit 6- bis 60-fach, Kap. 7.4 Empfehlungen, Anhang 13.6.1 Rangliste.
+
 ## Offene Punkte aus der Durchsicht des Berichts (06.12.2026)
 
 ### Bis 06.12.2026 (Arbeitsversion an Betreuer)

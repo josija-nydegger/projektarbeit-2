@@ -2072,36 +2072,9 @@ z
 " clip-path="url(#pbddb234343)" style="fill: #eb6834"/>
    </g>
    <g id="text_15">
-    <!-- K$_6$ KUBA-Reihenfolge (A31) -->
+    <!-- K$_6$ Reihenfolge Referenzprogramm (A31) -->
     <g style="fill: #2b2b29" transform="translate(177.533333 136.172) scale(0.08 -0.08)">
      <defs>
-      <path id="LucidaSans-38" d="M 559 4625 
-L 1216 4625 
-L 1216 1706 
-Q 1216 944 1500 659 
-Q 1784 375 2294 375 
-Q 2616 375 2837 486 
-Q 3059 597 3181 847 
-Q 3303 1097 3303 1684 
-L 3303 4625 
-L 3878 4625 
-L 3878 1694 
-Q 3878 941 3692 608 
-Q 3506 275 3167 79 
-Q 2828 -116 2269 -116 
-Q 1672 -116 1303 87 
-Q 934 291 746 644 
-Q 559 997 559 1713 
-L 559 4625 
-z
-" transform="scale(0.015625)"/>
-      <path id="LucidaSans-10" d="M 347 1697 
-L 347 2159 
-L 1734 2159 
-L 1734 1697 
-L 347 1697 
-z
-" transform="scale(0.015625)"/>
       <path id="LucidaSans-35" d="M 597 0 
 L 597 4625 
 L 1997 4625 
@@ -2189,32 +2162,85 @@ Q 2056 616 2307 756
 Q 2559 897 2794 1175 
 z
 " transform="scale(0.015625)"/>
+      <path id="LucidaSans-5d" d="M 384 0 
+L 384 463 
+L 2484 2931 
+L 481 2931 
+L 481 3394 
+L 3244 3394 
+L 3244 2931 
+L 1144 463 
+L 3284 463 
+L 3284 0 
+L 384 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="LucidaSans-53" d="M 616 -1234 
+L 616 3394 
+L 1231 3394 
+L 1231 2756 
+Q 1422 3113 1705 3291 
+Q 1988 3469 2366 3469 
+Q 2994 3469 3337 3006 
+Q 3681 2544 3681 1800 
+Q 3681 1316 3522 878 
+Q 3363 441 3027 181 
+Q 2691 -78 2266 -78 
+Q 2097 -78 1820 -28 
+Q 1544 22 1231 384 
+L 1231 -1234 
+L 616 -1234 
+z
+M 1231 809 
+Q 1547 528 1734 456 
+Q 1922 384 2138 384 
+Q 2591 384 2808 765 
+Q 3025 1147 3025 1738 
+Q 3025 2288 2833 2609 
+Q 2641 2931 2238 2931 
+Q 1981 2931 1729 2792 
+Q 1478 2653 1231 2372 
+L 1231 809 
+z
+" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#LucidaSans-2e" transform="translate(0 0.671875)"/>
      <use xlink:href="#LucidaSans-19" transform="translate(66.21125 -15.2375) scale(0.7)"/>
      <use xlink:href="#LucidaSans-3" transform="translate(113.125508 0.671875)"/>
-     <use xlink:href="#LucidaSans-2e" transform="translate(144.766133 0.671875)"/>
-     <use xlink:href="#LucidaSans-38" transform="translate(210.049336 0.671875)"/>
-     <use xlink:href="#LucidaSans-25" transform="translate(279.336445 0.671875)"/>
-     <use xlink:href="#LucidaSans-24" transform="translate(336.855977 0.671875)"/>
-     <use xlink:href="#LucidaSans-10" transform="translate(405.850117 0.671875)"/>
-     <use xlink:href="#LucidaSans-35" transform="translate(438.369648 0.671875)"/>
-     <use xlink:href="#LucidaSans-48" transform="translate(501.60207 0.671875)"/>
-     <use xlink:href="#LucidaSans-4c" transform="translate(557.314961 0.671875)"/>
-     <use xlink:href="#LucidaSans-4b" transform="translate(586.221211 0.671875)"/>
-     <use xlink:href="#LucidaSans-48" transform="translate(648.281758 0.671875)"/>
-     <use xlink:href="#LucidaSans-51" transform="translate(703.994648 0.671875)"/>
-     <use xlink:href="#LucidaSans-49" transform="translate(766.055195 0.671875)"/>
-     <use xlink:href="#LucidaSans-52" transform="translate(802.822773 0.671875)"/>
-     <use xlink:href="#LucidaSans-4f" transform="translate(864.248555 0.671875)"/>
-     <use xlink:href="#LucidaSans-4a" transform="translate(893.154805 0.671875)"/>
-     <use xlink:href="#LucidaSans-48" transform="translate(955.50832 0.671875)"/>
-     <use xlink:href="#LucidaSans-3" transform="translate(1011.221211 0.671875)"/>
-     <use xlink:href="#LucidaSans-b" transform="translate(1042.861836 0.671875)"/>
-     <use xlink:href="#LucidaSans-24" transform="translate(1075.381367 0.671875)"/>
-     <use xlink:href="#LucidaSans-16" transform="translate(1144.375508 0.671875)"/>
-     <use xlink:href="#LucidaSans-14" transform="translate(1207.60793 0.671875)"/>
-     <use xlink:href="#LucidaSans-c" transform="translate(1270.840352 0.671875)"/>
+     <use xlink:href="#LucidaSans-35" transform="translate(144.766133 0.671875)"/>
+     <use xlink:href="#LucidaSans-48" transform="translate(207.998555 0.671875)"/>
+     <use xlink:href="#LucidaSans-4c" transform="translate(263.711445 0.671875)"/>
+     <use xlink:href="#LucidaSans-4b" transform="translate(292.617695 0.671875)"/>
+     <use xlink:href="#LucidaSans-48" transform="translate(354.678242 0.671875)"/>
+     <use xlink:href="#LucidaSans-51" transform="translate(410.391133 0.671875)"/>
+     <use xlink:href="#LucidaSans-49" transform="translate(472.45168 0.671875)"/>
+     <use xlink:href="#LucidaSans-52" transform="translate(509.219258 0.671875)"/>
+     <use xlink:href="#LucidaSans-4f" transform="translate(570.645039 0.671875)"/>
+     <use xlink:href="#LucidaSans-4a" transform="translate(599.551289 0.671875)"/>
+     <use xlink:href="#LucidaSans-48" transform="translate(661.904805 0.671875)"/>
+     <use xlink:href="#LucidaSans-3" transform="translate(717.617695 0.671875)"/>
+     <use xlink:href="#LucidaSans-35" transform="translate(749.25832 0.671875)"/>
+     <use xlink:href="#LucidaSans-48" transform="translate(812.490742 0.671875)"/>
+     <use xlink:href="#LucidaSans-49" transform="translate(868.203633 0.671875)"/>
+     <use xlink:href="#LucidaSans-48" transform="translate(904.971211 0.671875)"/>
+     <use xlink:href="#LucidaSans-55" transform="translate(960.684102 0.671875)"/>
+     <use xlink:href="#LucidaSans-48" transform="translate(1001.60207 0.671875)"/>
+     <use xlink:href="#LucidaSans-51" transform="translate(1057.314961 0.671875)"/>
+     <use xlink:href="#LucidaSans-5d" transform="translate(1119.375508 0.671875)"/>
+     <use xlink:href="#LucidaSans-53" transform="translate(1176.699727 0.671875)"/>
+     <use xlink:href="#LucidaSans-55" transform="translate(1239.63918 0.671875)"/>
+     <use xlink:href="#LucidaSans-52" transform="translate(1280.557148 0.671875)"/>
+     <use xlink:href="#LucidaSans-4a" transform="translate(1341.98293 0.671875)"/>
+     <use xlink:href="#LucidaSans-55" transform="translate(1404.336445 0.671875)"/>
+     <use xlink:href="#LucidaSans-44" transform="translate(1445.254414 0.671875)"/>
+     <use xlink:href="#LucidaSans-50" transform="translate(1500.479023 0.671875)"/>
+     <use xlink:href="#LucidaSans-50" transform="translate(1593.838398 0.671875)"/>
+     <use xlink:href="#LucidaSans-3" transform="translate(1687.197773 0.671875)"/>
+     <use xlink:href="#LucidaSans-b" transform="translate(1718.838398 0.671875)"/>
+     <use xlink:href="#LucidaSans-24" transform="translate(1751.35793 0.671875)"/>
+     <use xlink:href="#LucidaSans-16" transform="translate(1820.35207 0.671875)"/>
+     <use xlink:href="#LucidaSans-14" transform="translate(1883.584492 0.671875)"/>
+     <use xlink:href="#LucidaSans-c" transform="translate(1946.816914 0.671875)"/>
     </g>
    </g>
   </g>
@@ -2731,6 +2757,13 @@ z
     <!-- K$_1$-Grenzen -5 Jahre (A39) -->
     <g style="fill: #2b2b29" transform="translate(39.5 254.704) scale(0.08 -0.08)">
      <defs>
+      <path id="LucidaSans-10" d="M 347 1697 
+L 347 2159 
+L 1734 2159 
+L 1734 1697 
+L 347 1697 
+z
+" transform="scale(0.015625)"/>
       <path id="LucidaSans-2a" d="M 4072 125 
 Q 3466 -50 3186 -83 
 Q 2906 -116 2606 -116 
@@ -2753,19 +2786,6 @@ Q 3150 409 3419 491
 L 3419 1997 
 L 4072 1997 
 L 4072 125 
-z
-" transform="scale(0.015625)"/>
-      <path id="LucidaSans-5d" d="M 384 0 
-L 384 463 
-L 2484 2931 
-L 481 2931 
-L 481 3394 
-L 3244 3394 
-L 3244 2931 
-L 1144 463 
-L 3284 463 
-L 3284 0 
-L 384 0 
 z
 " transform="scale(0.015625)"/>
       <path id="LucidaSans-2d" d="M -575 -859 
@@ -3628,6 +3648,28 @@ z
    <g id="text_30">
     <!-- Unbekannt als Balken (A38) -->
     <g style="fill: #2b2b29" transform="translate(39.5 373.236) scale(0.08 -0.08)">
+     <defs>
+      <path id="LucidaSans-38" d="M 559 4625 
+L 1216 4625 
+L 1216 1706 
+Q 1216 944 1500 659 
+Q 1784 375 2294 375 
+Q 2616 375 2837 486 
+Q 3059 597 3181 847 
+Q 3303 1097 3303 1684 
+L 3303 4625 
+L 3878 4625 
+L 3878 1694 
+Q 3878 941 3692 608 
+Q 3506 275 3167 79 
+Q 2828 -116 2269 -116 
+Q 1672 -116 1303 87 
+Q 934 291 746 644 
+Q 559 997 559 1713 
+L 559 4625 
+z
+" transform="scale(0.015625)"/>
+     </defs>
      <use xlink:href="#LucidaSans-38"/>
      <use xlink:href="#LucidaSans-51" transform="translate(69.28125 0)"/>
      <use xlink:href="#LucidaSans-45" transform="translate(131.34375 0)"/>
@@ -4864,36 +4906,6 @@ z
   <g id="text_52">
    <!-- Einsturzwahrscheinlichkeit P$_c$ pro Jahr, Klasse ab (Zehnerpotenz) -->
    <g style="fill: #2b2b29" transform="translate(101.72 622.1) scale(0.08 -0.08)">
-    <defs>
-     <path id="LucidaSans-53" d="M 616 -1234 
-L 616 3394 
-L 1231 3394 
-L 1231 2756 
-Q 1422 3113 1705 3291 
-Q 1988 3469 2366 3469 
-Q 2994 3469 3337 3006 
-Q 3681 2544 3681 1800 
-Q 3681 1316 3522 878 
-Q 3363 441 3027 181 
-Q 2691 -78 2266 -78 
-Q 2097 -78 1820 -28 
-Q 1544 22 1231 384 
-L 1231 -1234 
-L 616 -1234 
-z
-M 1231 809 
-Q 1547 528 1734 456 
-Q 1922 384 2138 384 
-Q 2591 384 2808 765 
-Q 3025 1147 3025 1738 
-Q 3025 2288 2833 2609 
-Q 2641 2931 2238 2931 
-Q 1981 2931 1729 2792 
-Q 1478 2653 1231 2372 
-L 1231 809 
-z
-" transform="scale(0.015625)"/>
-    </defs>
     <use xlink:href="#LucidaSans-28" transform="translate(0 0.90625)"/>
     <use xlink:href="#LucidaSans-4c" transform="translate(54.199219 0.90625)"/>
     <use xlink:href="#LucidaSans-51" transform="translate(83.105469 0.90625)"/>

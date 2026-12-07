@@ -7,17 +7,17 @@
 = Datengrundlagen <sec:datengrundlagen>
 
 Dieses Kapitel beschreibt die beiden Datenbanken, aus denen die Brücken stammen.
-Zuerst wird der Auszug der Schweizer Nationalstrassenbrücken aus #gls("kuba") vorgestellt, danach das amerikanische #gls("nbi") mit seinem Umfang und seiner Codierung.
+Zuerst wird der Auszug der Schweizer Nationalstrassenbrücken aus der Datenbank #gls("kuba") vorgestellt, danach das amerikanische #gls("nbi") mit seinem Umfang und seiner Codierung.
 Am Schluss werden beide Bestände anhand der Merkmale gegenübergestellt, die in die Korrekturfaktoren und den Grundwert eingehen, und es wird gezeigt, wo Angaben fehlen (@sec:datensichtung).
 Wie die Daten für die Berechnung aufbereitet und zugeordnet werden, folgt in @sec:methodik[Kapitel].
 
-== ASTRA/KUBA-Datenbank
+== Datenbank KUBA des ASTRA
 
-Die Schweizer Nationalstrassenbrücken stammen aus der Fachanwendung #gls("kuba") des #gls("astra").
-Der Betreuer stellte einen Auszug als Excel-Datei zur Verfügung, mit dem auch das Programm KUBA rechnet @proskeASTRABericht.
+Die Schweizer Nationalstrassenbrücken stammen aus #gls("kuba") (Kunstbauten und Tunnel), der Datenbank des #gls("astra")#footnote[#link("https://www.astra.admin.ch/de/kuba-kunstbauten-und-tunnel")].
+Der Betreuer stellte einen Auszug als Excel-Datei zur Verfügung, mit dem auch das Referenzprogramm rechnet @proskeASTRABericht.
 Die Daten wurden 2024 abgefragt; wann die einzelnen Angaben erfasst wurden, ist nicht bekannt.
 Der Auszug umfasst die Brücken der Nationalstrassen, also nur einen Teil der Schweizer Strassenbrücken.
-Stützbauwerke sind ebenfalls in KUBA erfasst, werden in dieser Arbeit aber nicht einbezogen (A34).
+Stützbauwerke sind ebenfalls in der Datenbank KUBA erfasst, werden in dieser Arbeit aber nicht einbezogen (A34).
 @tab:astra-rohdaten fasst die verwendeten Teile der Datei zusammen.
 
 #figure(
@@ -80,14 +80,14 @@ Dieser Vergleich ist nur ungefähr, weil das #gls("nbi") die Öffnung zwischen d
 Der Coding Guide legt für alle nummerierten Datenfelder (Items) feste Codes, Wertebereiche und metrische Einheiten fest; einzelne Behörden können intern eigene Schemata führen, müssen ihre Daten für die Meldung an die #gls("fhwa") aber in dieses Format übersetzen @federalhighwayadministrationRecordingCodingGuide1995[S. vi–vii].
 Für die Berechnung der Einsturzwahrscheinlichkeit sind vor allem die codierten Angaben zu Baustoff und Durchlaufwirkung (`STRUCTURE_KIND_043A`), Brückentyp (`STRUCTURE_TYPE_043B`), überquertem Hindernis (`SERVICE_UND_042B`), die getrennt bewerteten Bauteil-Zustandsnoten von 0 bis 9 (`DECK_COND_058`, `SUPERSTRUCTURE_COND_059`, `SUBSTRUCTURE_COND_060`, `CULVERT_COND_062`) und die Längenangaben (`MAX_SPAN_LEN_MT_048`, `STRUCTURE_LEN_MT_049`) massgebend.
 Die tiefste der Zustandsnoten liegt in der Datei der #gls("fhwa") zusätzlich als abgeleitetes Feld `LOWEST_RATING` vor; dieses Feld ist kein Item des Coding Guide.
-Die Auswahl der 23 verwendeten Spalten und die Bereinigung der Rohdatei beschreibt @sec:aufbereitung, die Zuordnung der Codes zu den Kategorien von #gls("kuba") @sec:mapping.
+Die Auswahl der 23 verwendeten Spalten und die Bereinigung der Rohdatei beschreibt @sec:aufbereitung, die Zuordnung der Codes zu den Kategorien des Referenzprogramms @sec:mapping.
 
 == Gegenüberstellung der Bestände <sec:datensichtung>
 
 Im Folgenden werden die 476~122 Brücken des #gls("nbi") ohne Durchlässe (A12) den 4~336 Brücken des #gls("astra") gegenübergestellt.
 Mit «Schweizer Brücken» oder «ASTRA-Brücken» sind in dieser Arbeit stets diese Nationalstrassenbrücken gemeint, nicht der gesamte Schweizer Brückenbestand.
 Weil der amerikanische Bestand rund hundertmal grösser ist, zeigen alle Abbildungen den prozentualen Anteil der Brücken im jeweiligen Datensatz.
-Baustoff, Brückentyp, Überführung und Tragsystem sind bereits den KUBA-Gruppen im Basisfall zugeordnet (@sec:mapping), und die NBI-Zustandsnoten sind in ASTRA-Zustandsklassen umgerechnet (A18).
+Baustoff, Brückentyp, Überführung und Tragsystem sind bereits den Gruppen des Referenzprogramms im Basisfall zugeordnet (@sec:mapping), und die NBI-Zustandsnoten sind in ASTRA-Zustandsklassen umgerechnet (A18).
 Die Auswertung erstellt das Skript `src/datensichtung.py`, das zu jeder Abbildung auch eine Tabelle mit den Anzahlen speichert.
 
 === Baujahr
@@ -106,7 +106,7 @@ Im #gls("nbi") verteilt sich der Bestand wesentlich breiter, mit 22 % der Brück
 
 #figure(
   image("../bilder/datensichtung/baustoff.svg", width: 100%),
-  caption: [Baustoff nach KUBA-Gruppen ($K_9$), NBI und ASTRA],
+  caption: [Baustoff nach Gruppen des Referenzprogramms ($K_9$), NBI und ASTRA],
 ) <fig:baustoff>
 
 Bei ASTRA bestehen 86 % der Brücken aus Beton und nur 0.6 % aus Stahl, im #gls("nbi") dagegen 64 % aus Beton und ein Drittel aus Stahl (@fig:baustoff).
@@ -119,7 +119,7 @@ Auf Schweizer Seite fehlt bei 10.6 % der ASTRA-Brücken der Baustoff, weshalb di
 
 #figure(
   image("../bilder/datensichtung/brueckentyp.svg", width: 100%),
-  caption: [Brückentyp nach KUBA-Gruppen ($K_8$, Basisfall), NBI und ASTRA],
+  caption: [Brückentyp nach Gruppen des Referenzprogramms ($K_8$, Basisfall), NBI und ASTRA],
 ) <fig:brueckentyp>
 
 Im #gls("nbi") sind 70 % der Brücken Balkenbrücken gegenüber 44 % bei ASTRA (@fig:brueckentyp).
@@ -140,7 +140,7 @@ Die ASTRA-Brücken weisen im Mittel grössere Spannweiten auf, mit einem Median 
 Entsprechend liegen 55 % der ASTRA-Brücken in der obersten Spannweitenklasse von $K_7$ ab 18 m, gegenüber 41 % der amerikanischen Brücken.
 Auf die Einsturzwahrscheinlichkeit wirkt sich dieser Unterschied allerdings kaum aus, weil $K_7$ insgesamt nur zwischen 0.71 und 0.85 liegt.
 Bei 430 NBI-Brücken ist die grösste Spannweite mit 0 erfasst; für sie wird die Gesamtlänge verwendet (A30).
-Bei 51 ASTRA-Brücken fehlen alle Längenangaben, weshalb KUBA ersatzweise 25 m ansetzt (A06).
+Bei 51 ASTRA-Brücken fehlen alle Längenangaben, weshalb das Referenzprogramm ersatzweise 25 m ansetzt (A06).
 
 // TODO: Klassenverteilung (bilder/datensichtung/spannweite_klassen.svg) nur bei Bedarf zusätzlich zeigen.
 
@@ -161,7 +161,7 @@ Bei 4.6 % der ASTRA-Brücken ist sie unbekannt; diese Brücken erhalten den ung�
 
 #figure(
   image("../bilder/datensichtung/ueberfuehrung.svg", width: 100%),
-  caption: [Überführung nach KUBA-Gruppen ($K_6$), NBI und ASTRA],
+  caption: [Überführung nach Gruppen des Referenzprogramms ($K_6$), NBI und ASTRA],
 ) <fig:ueberfuehrung>
 
 Im #gls("nbi") überqueren 77 % der Brücken ein Gewässer und 22 % einen Verkehrsweg (@fig:ueberfuehrung).
@@ -184,7 +184,7 @@ Weil sich die beiden Faktorwerte um das Siebzigfache unterscheiden, ist dieser U
 
 @tab:fehlende-angaben fasst zusammen, bei wie vielen Brücken eine für die Faktoren benötigte Angabe fehlt oder nicht verwertbar ist.
 Solche Datenlücken betreffen fast ausschliesslich den ASTRA-Datensatz, vor allem bei der Überführung ($K_6$) und beim Baustoff ($K_9$).
-Da KUBA für fehlende Angaben meist den ungünstigsten Wert einsetzt, erhöhen diese Lücken die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken und müssen beim Vergleich der Ergebnisse berücksichtigt werden.
+Da das Referenzprogramm für fehlende Angaben meist den ungünstigsten Wert einsetzt, erhöhen diese Lücken die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken und müssen beim Vergleich der Ergebnisse berücksichtigt werden.
 Wie stark diese Ersatzwerte das Ergebnis beeinflussen, zeigt eine Variante, in der sie durch die häufigste bekannte Klasse ersetzt werden (@sec:sens-strafwerte).
 
 #figure(
@@ -198,7 +198,7 @@ Wie stark diese Ersatzwerte das Ergebnis beeinflussen, zeigt eine Variante, in d
     [Zustandsklasse ($H_1$)], [572], [201], [ungünstigster Wert (A03, A20)],
     [Spannweite ($K_7$)], [–], [51], [25 m (A06)],
     [Baujahr ($H_2$, $K_1$)], [25], [38], [ungünstigster Wert (A03)],
-    [Normjahr und Baujahr ($K_1$)], [25], [17], [9 (A02); im KUBA-Code 0.5 (A35)],
+    [Normjahr und Baujahr ($K_1$)], [25], [17], [9 (A02); im Referenzprogramm 0.5 (A35)],
   ),
   caption: [Brücken ohne verwertbare Angabe pro Faktor],
 ) <tab:fehlende-angaben>

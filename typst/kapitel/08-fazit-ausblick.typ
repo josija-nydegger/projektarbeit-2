@@ -9,15 +9,15 @@
 == Zusammenfassung der Kernaussagen <sec:kernaussagen>
 
 In dieser Arbeit wurde die jährliche Einsturzwahrscheinlichkeit der 476~122 amerikanischen Strassenbrücken des #gls("nbi") 2024 berechnet und mit jener der 4~336 Schweizer Nationalstrassenbrücken des #gls("astra") verglichen.
-Um beide Bestände vergleichbar zu halten, wurden sie mit derselben Methode und demselben Faktorsatz nach #gls("kuba") gerechnet.
+Um beide Bestände vergleichbar zu halten, wurden sie mit derselben Methode und demselben Faktorsatz des Referenzprogramms gerechnet.
 Die Ergebnisse lassen sich entlang der drei Forschungsfragen aus @sec:einleitung[Kapitel] wie folgt zusammenfassen.
 
 *Übertragbarkeit und Datenharmonisierung.*
-Die Felder des #gls("nbi") lassen sich für alle wirksamen Korrekturfaktoren auf die Kategorien von #gls("kuba") abbilden, erfordern dafür jedoch mehrere fachliche Annahmen (@sec:mapping).
-Zu den wichtigsten zählen die Zustandsumrechnung (A18), die Zuordnung der Brückentypen zu den KUBA-Gruppen (A23, A26) sowie die Ableitung des Tragsystems aus der Durchlaufwirkung (A28).
+Die Felder des #gls("nbi") lassen sich für alle wirksamen Korrekturfaktoren auf die Kategorien des Referenzprogramms abbilden, erfordern dafür jedoch mehrere fachliche Annahmen (@sec:mapping).
+Zu den wichtigsten zählen die Zustandsumrechnung (A18), die Zuordnung der Brückentypen zu den Gruppen des Referenzprogramms (A23, A26) sowie die Ableitung des Tragsystems aus der Durchlaufwirkung (A28).
 Die wichtigste Vereinfachung betrifft den Faktor $K_1$: Weil das #gls("nbi") kein Normjahr enthält, werden die Schweizer Normgenerationen mit dem Baujahr angewendet (A21).
 Für die Berechnung wurde der Rechenkern in Python spaltenweise vektorisiert neu aufgebaut.
-Bei den ASTRA-Daten reproduziert er die Ergebnisse von #gls("kuba") bis auf 17 Brücken ohne Norm- und Baujahr, bei denen er der dokumentierten Regel folgt (A35, @sec:kuba-referenz).
+Bei den ASTRA-Daten reproduziert er die Ergebnisse des Referenzprogramms bis auf 17 Brücken ohne Norm- und Baujahr, bei denen er der dokumentierten Regel folgt (A35, @sec:kuba-referenz).
 Die eigentliche Berechnung aller amerikanischen Brücken dauert auf dem verwendeten Rechner rund eine Sekunde.
 // Laufzeit: results/laufzeit/laufzeit.csv, NBI-Basisfall map 0.49 s + factors/compute_pc 0.42 s (Messung 29.10.2026, Rechner in laufzeit_meta.json).
 
@@ -39,7 +39,7 @@ Der Abgleich mit beobachteten amerikanischen Einstürzen zeigt, dass die berechn
 Dies bestätigt die Einschätzung der Autoren der Methode, dass nur relative Aussagen sinnvoll sind.
 Die relativen Unterschiede zwischen den Baustoffen bildet die Methode hingegen in der richtigen Grössenordnung ab.
 
-Zusammenfassend lässt sich das Verfahren von #gls("kuba") mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen.
+Zusammenfassend lässt sich das Verfahren der Korrekturfaktoren mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen.
 Die Aussage, dass im amerikanischen Bestand ein grösserer Anteil der Brücken hohe Einsturzwahrscheinlichkeiten aufweist als bei den Schweizer Nationalstrassenbrücken, ist gegenüber den geprüften Annahmen robust.
 Der Einfluss fehlender Korrelationen zwischen den Faktoren ist damit allerdings nicht geprüft (@sec:grenzen-methode).
 Wie gross der Unterschied im Einzelnen ausfällt, hängt stark von den Angleichungsannahmen und von der Vollständigkeit der Daten ab.

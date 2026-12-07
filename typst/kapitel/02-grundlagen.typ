@@ -84,6 +84,8 @@ Der wesentliche Vorteil des Verfahrens liegt darin, dass sich die Einsturzwahrsc
 Zugleich lässt sie sich wie die Einsturzhäufigkeit mit vertretbarem Aufwand für Bestände von Tausenden oder Zehntausenden Brücken berechnen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
 Die Einsturzhäufigkeit allein ist dagegen nur ein Parameter der Grundgesamtheit und erlaubt keine Aussage über einzelne Brücken @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
 Nachteilig sind die Vereinfachungen bei den Korrekturfaktoren, insbesondere dass Korrelationen zwischen Faktoren wie Brückentyp und Baustoff bisher nicht berücksichtigt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 153].
+Dies liegt unter anderem daran, dass die Korrelation ein statistischer Parameter ist, der nur sehr langsam konvergiert und für eine robuste Schätzung viele Stichproben benötigt (D. Proske, persönliche Mitteilung, 07.12.2026).
+Solche Stichprobenumfänge liegen jedoch nicht oder kaum vor, sodass Korrelationen zwischen den Faktoren nur grob geschätzt werden könnten und hierzu weitere Forschung notwendig ist (D. Proske, persönliche Mitteilung, 07.12.2026).
 
 In den Quellen wird die Einsturzwahrscheinlichkeit unterschiedlich bezeichnet, etwa als $E_"f"$, $E_"CB"$ oder $F_"c"$.
 In dieser Arbeit wird einheitlich $P_"c"$ für die jährliche Einsturzwahrscheinlichkeit verwendet.

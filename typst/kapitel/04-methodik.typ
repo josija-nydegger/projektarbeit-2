@@ -359,6 +359,7 @@ Da ein Drittel der NBI-Brücken aus Stahl ist, aber nur 0.6 % der ASTRA-Brücken
 Aluminium, Schmiede- und Gusseisen werden der Gruppe Stahl zugeordnet (A22).
 Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst; in KUBA erhalten sie den Wert 1.
 Die 140~450 Stahlträgerbrücken (`043A` = 3, 4 und `043B` = 02) werden deshalb als Stahl gerechnet, auch wenn ein Teil davon vermutlich als Verbundträger wirkt (A33).
+Wie stark diese Annahme den Vergleich beeinflusst, zeigt eine Zusatzrechnung in @sec:verbund-diskussion.
 
 == Annahmen bei fehlenden Daten <sec:fehlende-daten>
 

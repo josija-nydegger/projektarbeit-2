@@ -211,6 +211,32 @@ Zusammengefasst bildet $K_3$ einen tragwerkstechnisch begründeten Unterschied a
 Die Grösse des Faktors und die Codierung der Durchlaufwirkung im #gls("nbi") gehören aber zu den grössten Unsicherheiten des Vergleichs.
 Eine Variante mit $K_3 = 0.1$ für Durchlaufträger wäre eine sinnvolle Ergänzung der Sensitivitätsanalyse.
 
+=== Stahlträger als Verbundträger ($K_9$) <sec:verbund-diskussion>
+
+// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.
+// Zahlen: results/sensitivitaet/kennwerte.csv und stahltraeger_als_verbund.md, Variante stahltraeger_als_verbund
+// (python -m src.berechnung --alle-varianten, python -m src.sensitivitaet), Rechenjahr 2026.
+
+Der Baustoff liefert nach $K_3$ den zweitgrössten Beitrag zum Unterschied zwischen beiden Beständen (Verhältnis 1.50, @tab:faktorbeitrag).
+Massgebend ist dafür eine Annahme, die in der Sensitivitätsanalyse nicht als Variante enthalten ist.
+Das #gls("nbi") kennt keine Kategorie für Verbundbrücken, weshalb die 140~450 Stahlträgerbrücken mit dem Faktor für Stahl (5.67) gerechnet werden (A33).
+In #gls("kuba") erhalten Verbundkonstruktionen dagegen den Faktor 1 wie Beton @proskeASTRABericht[S. 48].
+Tragwerkstechnisch dürfte ein Teil dieser Brücken als Verbundträger wirken, bei denen die Betonfahrbahnplatte über Schubverbinder mit den Stahlträgern zusammenwirkt.
+Wie gross dieser Anteil ist, lässt sich aus dem #gls("nbi") nicht ablesen.
+
+Um die Bedeutung dieser Annahme abzuschätzen, wurde eine Zusatzrechnung durchgeführt, in der alle Stahlträgerbrücken als Verbund gelten (A44).
+Sie stellt eine obere Grenze dar, weil damit auch Stahlträger ohne Verbundwirkung den günstigen Wert erhalten.
+Der Median der amerikanischen Brücken sinkt dadurch auf das 0.64-Fache, und das Verhältnis der Mediane fällt von 1.47 auf 0.95 (95 %-VB 0.83–1.21).
+Der Anteil der amerikanischen Brücken ab 10#super[−3] pro Jahr sinkt von 23.3 % auf 17.9 %, liegt aber weiterhin 1.51-mal so hoch wie bei ASTRA (95 %-VB 1.39–1.65).
+Die Zusatzrechnung bestätigt damit das Muster der Sensitivitätsanalyse: Das Verhältnis der Mediane hängt stark von einzelnen Annahmen ab, während der höhere Anteil hoher Einsturzwahrscheinlichkeiten im #gls("nbi") bestehen bleibt (@sec:sens-zusammenfassung).
+
+Für den Basisfall spricht die Herkunft des Faktors.
+Taricska unterscheidet nur die Baustoffe Beton, Stahl, Stein und Holz und bezieht die Einstürze auf den Bestand nach dem #gls("nbi") @taricskaCivilEngineeringGraduate[S. 35, 37–38].
+Da das #gls("nbi") keine Verbundbrücken ausweist, enthält seine Gruppe Stahl auch die Stahlträgerbrücken mit Verbundwirkung.
+Aus diesen Daten ergibt sich das Verhältnis von Stahl zu Beton von 5.67 (@sec:einsturzursachen), das dem Faktor $K_9$ für Stahl entspricht.
+Für die amerikanischen Stahlträgerbrücken ist der Basisfall deshalb mit der Herleitung des Faktors vereinbar.
+Die Zusatzrechnung wird aus diesem Grund nicht in die Kombinationen der Sensitivitätsanalyse aufgenommen, sondern zeigt nur die Grösse dieser Unsicherheit.
+
 === Angaben des NBI zu Kolk und bruchkritischen Bauteilen <sec:nbi-kolk>
 
 // KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.

@@ -36,11 +36,12 @@ import pandas as pd
 from src.berechnung import RESULTS_DIR
 from src.regression_astra import PROJECT_ROOT
 from src.varianten import (BASISFALL, KOMBINATIONEN, VARIANTEN, ZERLEGUNG_OHNE_STRAFWERTE,
+                           ZUSATZRECHNUNGEN,
                            Variante, changed_switches)
 
 OUTPUT_DIR = PROJECT_ROOT / "results" / "sensitivitaet"
 DATA_SETS = {"astra": "ASTRA", "nbi": "NBI"}
-ALL_VARIANTS = VARIANTEN + ZERLEGUNG_OHNE_STRAFWERTE + KOMBINATIONEN
+ALL_VARIANTS = VARIANTEN + ZERLEGUNG_OHNE_STRAFWERTE + ZUSATZRECHNUNGEN + KOMBINATIONEN
 
 # High collapse probabilities: the two highest decade classes, where the data sets
 # differ most (as in Proske & Sarokhan 2026, Fig. 2).
@@ -154,6 +155,12 @@ BESCHREIBUNG = {
         "geaendert": "Wie `ohne_strafwerte`, aber nur für den Zustand: unbekannte Zustandsklasse erhält die häufigste bekannte Klasse (Zustandsklasse 2, H1 = 1e-6). Überführung und Baustoff wie im Basisfall.",
         "basisfall": "Unbekannte Zustandsklasse → H1 = 3e-5 (A03, A20).",
         "betroffen": "ASTRA (201 Brücken ohne gültige Zustandsklasse) und NBI (572 Brücken ohne Zustandsnote).",
+    },
+    "stahltraeger_als_verbund": {
+        "annahme": "A44 (Zusatzrechnung zu A33)",
+        "geaendert": "NBI-Stahlbrücken mit Trägern (`043A` = 3/4, `043B` = 02) gelten als Verbund (K_9 = 1) statt als Stahl (5.67). Obere Grenze, weil nur ein Teil davon tatsächlich als Verbundträger wirkt; nicht Teil der Kombinationen.",
+        "basisfall": "Stahlträgerbrücken werden als Stahl gerechnet (K_9 = 5.67, A25, A33).",
+        "betroffen": "nur NBI (Stahlträgerbrücken); ASTRA unverändert.",
     },
     "kombiniert_unguenstig": {
         "annahme": "A40 (A19, A21, A25, A26, A39)",

@@ -46,6 +46,10 @@ class Variante:
     # worst value: "k6" crossing (A05), "k9" material (A08), "zustand" condition
     # class for H1 (A03, A20). Empty: worst value as in KUBA.
     fehlend_haeufigste_klasse: tuple[str, ...] = ()
+    # A44: NBI steel stringer bridges (043A = 3/4, 043B = 02) count as composite
+    # (Verbund, K_9 = 1) instead of steel (5.67, A33). Upper bound: in reality only
+    # a part of them acts as composite girders.
+    stahltraeger_als_verbund: bool = False
 
 
 def changed_switches(variante: Variante) -> dict:
@@ -81,6 +85,13 @@ ZERLEGUNG_OHNE_STRAFWERTE = [
     Variante("ohne_strafwerte_nur_k6", fehlend_haeufigste_klasse=("k6",)),
     Variante("ohne_strafwerte_nur_k9", fehlend_haeufigste_klasse=("k9",)),
     Variante("ohne_strafwerte_nur_zustand", fehlend_haeufigste_klasse=("zustand",)),
+]
+
+# Additional calculation for the discussion (A44): an upper bound for the composite
+# question (A33). Kept apart from VARIANTEN and KOMBINATIONEN, so that the sensitivity
+# figures and combinations stay as in chapter 6; only key figures are computed.
+ZUSATZRECHNUNGEN = [
+    Variante("stahltraeger_als_verbund", stahltraeger_als_verbund=True),
 ]
 
 # Combinations of several switches (A40). Unfavourable for the main finding: every

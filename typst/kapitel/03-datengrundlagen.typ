@@ -185,7 +185,7 @@ Weil sich die beiden Faktorwerte um das Siebzigfache unterscheiden, ist dieser U
 @tab:fehlende-angaben fasst zusammen, bei wie vielen Brücken eine für die Faktoren benötigte Angabe fehlt oder nicht verwertbar ist.
 Solche Datenlücken betreffen fast ausschliesslich den ASTRA-Datensatz, vor allem bei der Überführung ($K_6$) und beim Baustoff ($K_9$).
 Da KUBA für fehlende Angaben meist den ungünstigsten Wert einsetzt, erhöhen diese Lücken die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken und müssen beim Vergleich der Ergebnisse berücksichtigt werden.
-Wie stark diese Ersatzwerte das Ergebnis beeinflussen, zeigt die Variante ohne Strafwerte in @sec:sens-strafwerte.
+Wie stark diese Ersatzwerte das Ergebnis beeinflussen, zeigt eine Variante, in der sie durch die häufigste bekannte Klasse ersetzt werden (@sec:sens-strafwerte).
 
 #figure(
   table(

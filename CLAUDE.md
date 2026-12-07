@@ -19,7 +19,7 @@ Die Themeneingabe erwähnt zusätzlich einen Vergleich mit deutschen Strassenbr�
   Faktoren: K_1 menschliche Fehler (Normjahr), K_3 statische Bestimmtheit, K_6 Überführung, K_7 Spannweite, K_8 Brückentyp, K_9 Baustoff, K_11 Robustheit, K_13 Erdbeben.
   K_11 = 1 (in K_1 enthalten) und K_13 = 1 für beide Datensätze (A09, A10); nur das Alterungsmodell aus KUBA (A17).
 - Fachliche Grundlage der Faktoren ist das Quelldokument `reference/kuba/ASTRA-Bericht.pdf` (Entwurf ASTRA-Dokumentation 82025, Proske & Standtke).
-  Im Bericht als „unveröffentlicht" zitieren.
+  Im Bericht als „unveröffentlicht" zitieren und immer „ASTRA-Bericht" nennen; „Quelldokument" ist nur ein internes Arbeitswort (annahmen.md, mappings, Code).
 - NBI und ASTRA müssen mit **demselben Faktorsatz** und derselben Pipeline gerechnet werden, sonst ist der Vergleich ungültig.
 - Ergebnisse sind als **relativer Vergleich** zu interpretieren; die absoluten Werte gelten laut Autoren als überhöht.
 - **Keine Vertraulichkeitsauflage:** Absolute Einsturzwahrscheinlichkeiten dürfen im Bericht gezeigt werden, und die Betreiber werden **namentlich genannt** (ASTRA für die Schweiz, FHWA/NBI für die USA), ohne Anonymisierung.

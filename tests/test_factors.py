@@ -102,11 +102,13 @@ def test_variant_names_unique_and_one_switch_each():
         assert len(changed_switches(variante)) == (0 if variante == BASISFALL else 1)
     # every variant except the base case has a description for its Markdown file
     from src.sensitivitaet import BESCHREIBUNG
-    from src.varianten import KOMBINATIONEN, ZERLEGUNG_OHNE_STRAFWERTE
+    from src.varianten import KOMBINATIONEN, ZERLEGUNG_OHNE_STRAFWERTE, ZUSATZRECHNUNGEN
     combination_names = [variante.name for variante in KOMBINATIONEN]
     decomposition_names = [variante.name for variante in ZERLEGUNG_OHNE_STRAFWERTE]
-    assert set(BESCHREIBUNG) == (set(names) | set(combination_names)
-                                 | set(decomposition_names)) - {BASISFALL.name}
+    additional_names = [variante.name for variante in ZUSATZRECHNUNGEN]
+    assert set(BESCHREIBUNG) == (set(names) | set(combination_names) | set(decomposition_names)
+                                 | set(additional_names)) - {BASISFALL.name}
+    assert not set(additional_names) & (set(names) | set(combination_names))
     assert not set(decomposition_names) & (set(names) | set(combination_names))
     # A40: combinations change several assumptions and do not reuse a variant name.
     assert not set(combination_names) & set(names)
@@ -160,6 +162,17 @@ def test_nbi_variant_values(nbi, nbi_base):
     tee = compute_pc(map_nbi(nbi, Variante("tb", teebeam_ohne_k3=True)))
     assert tee.loc[tee["k8_gruppe"] == "Plattenbalken", "k3"].isna().all()   # A32
     assert (tee["k3"] == 0.014).sum() == 89_917 - 8_109
+
+
+def test_nbi_composite_variant(nbi, nbi_base):
+    # A44: only K_9 of the 140 450 steel stringer bridges changes (5.67 -> 1, A33).
+    result = compute_pc(map_nbi(nbi, Variante("v", stahltraeger_als_verbund=True)))
+    others = ["k1", "k3", "pf_k4", "k6", "k7", "k8"]
+    pd.testing.assert_frame_equal(result[others], nbi_base[others])
+    changed = result["k9"] != nbi_base["k9"]
+    assert changed.sum() == 140_450
+    assert set(nbi_base.loc[changed, "k9"]) == {5.67}
+    assert set(result.loc[changed, "k9"]) == {1}
 
 
 def test_astra_k6_variant_changes_24_bridges():

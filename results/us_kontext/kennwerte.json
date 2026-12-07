@@ -1,0 +1,14 @@
+{
+  "nbi_bruecken": 476122,
+  "nbi_gewaesser": 368578,
+  "nbi_gewaesser_scour_critical": 19043,
+  "nbi_gewaesser_anteil_scour_critical": 0.05166613308444888,
+  "nbi_gewaesser_unbekannte_fundation_u": 23995,
+  "median_pc_gewaesser_scour_critical": 0.0008857235317499998,
+  "median_pc_gewaesser_uebrige": 0.00021154129970399994,
+  "nbi_fracture_critical": 16666,
+  "nbi_fracture_critical_anteil": 0.035003633522500535,
+  "nbi_fracture_critical_davon_stahl": 16223,
+  "median_pc_stahl_fracture_critical": 0.007077252224857498,
+  "median_pc_stahl_uebrige": 0.00045593376491249993
+}

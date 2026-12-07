@@ -17,7 +17,7 @@ Die Felder des #gls("nbi") lassen sich für alle wirksamen Korrekturfaktoren auf
 Zu den wichtigsten zählen die Zustandsumrechnung (A18), die Zuordnung der Brückentypen zu den KUBA-Gruppen (A23, A26) sowie die Ableitung des Tragsystems aus der Durchlaufwirkung (A28).
 Die wichtigste Vereinfachung betrifft den Faktor $K_1$: Weil das #gls("nbi") kein Normjahr enthält, werden die Schweizer Normgenerationen mit dem Baujahr angewendet (A21).
 Für die Berechnung wurde der Rechenkern in Python spaltenweise vektorisiert neu aufgebaut.
-Bei den ASTRA-Daten reproduziert er die Ergebnisse von #gls("kuba") bis auf 17 Brücken, bei denen der Originalcode wegen eines Programmfehlers einen zu günstigen Wert verwendet (A35, @sec:kuba-referenz).
+Bei den ASTRA-Daten reproduziert er die Ergebnisse von #gls("kuba") bis auf 17 Brücken ohne Norm- und Baujahr, bei denen er der dokumentierten Regel folgt (A35, @sec:kuba-referenz).
 Die eigentliche Berechnung aller amerikanischen Brücken dauert auf dem verwendeten Rechner rund eine Sekunde.
 // Laufzeit: results/laufzeit/laufzeit.csv, NBI-Basisfall map 0.49 s + factors/compute_pc 0.42 s (Messung 29.10.2026, Rechner in laufzeit_meta.json).
 
@@ -53,6 +53,7 @@ Aus den Grenzen dieser Arbeit (@sec:grenzen) ergeben sich mehrere Ansätze für 
 Bisher werden die Korrekturfaktoren multipliziert, als wären sie voneinander unabhängig, obwohl gerade bei alten, statisch bestimmten Stahl- und Holzbrücken mehrere ungünstige Merkmale zusammentreffen.
 Korrelationen zwischen den Faktoren zu berücksichtigen, wie Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 vorschlagen, würde realistischere Absolutwerte liefern und den Länderunterschied vermutlich verkleinern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zu prüfen wäre zudem die Gewichtung von Zustand und Alter im Grundwert $P_"f" dot K_4$, weil der Zustand in der bisherigen Form kaum Einfluss hat.
+Innerhalb des #gls("nbi") liessen sich zudem die Angaben zur Kolkgefährdung (Item 113) und zu bruchkritischen Bauteilen (Item 92A) nutzen, um $K_6$ und $K_3$ zu verfeinern (@sec:nbi-kolk).
 
 *Normgenerationen für die USA.*
 Die Übernahme der Schweizer Normgenerationen für $K_1$ bleibt die wichtigste Vereinfachung dieser Arbeit (@sec:k1-diskussion).

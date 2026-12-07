@@ -41,6 +41,10 @@ UNKNOWN_TYPE_GROUP = "Unbekannt"   # K_8 group of types without KUBA equivalent 
 # A25: group with the steel value from the source document (3.67).
 STEEL_GROUP = "Stahl"
 STEEL_GROUP_SOURCE_DOCUMENT = "Stahl (Quelldokument)"
+# A44: K_9 group for composite girders and NBI code for stringer/multi-beam bridges.
+COMPOSITE_GROUP = "Verbund"
+NBI_STRINGER_TYPE = "02"
+NBI_STEEL_CODES = ["3", "4"]
 
 # ASTRA condition classes 9 and 91 mean "not assessed" (A03).
 ASTRA_UNKNOWN_CONDITION = [9, 91]
@@ -214,6 +218,12 @@ def map_nbi(nbi: pd.DataFrame, variante: Variante = BASISFALL) -> pd.DataFrame:
 
     material = _map_codes(
         nbi["STRUCTURE_KIND_043A"], read_mapping("baustoff_nbi.csv", "nbi_043a", "k9_gruppe"))
+    if variante.stahltraeger_als_verbund:
+        # A44: steel stringer bridges count as composite girders (upper bound for A33).
+        # Only steel (043A = 3/4), not aluminium or iron (043A = 9, A22).
+        steel = nbi["STRUCTURE_KIND_043A"].astype("string").isin(NBI_STEEL_CODES)
+        stringer = nbi["STRUCTURE_TYPE_043B"].astype("string") == NBI_STRINGER_TYPE
+        material = material.mask((steel & stringer).fillna(False), COMPOSITE_GROUP)
     mapped["k9_gruppe"] = _most_frequent_variant(
         _steel_variant(material, variante), variante, "k9")
 

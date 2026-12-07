@@ -23,6 +23,7 @@ from src.prepare_nbi import PROCESSED_DIR
 from src.regression_astra import (
     PROJECT_ROOT, load_reference, unexplained, vergleich_mit_referenz)
 from src.varianten import (BASISFALL, KOMBINATIONEN, VARIANTEN, ZERLEGUNG_OHNE_STRAFWERTE,
+                           ZUSATZRECHNUNGEN,
                            Variante, changed_switches)
 
 NBI_FILE = PROCESSED_DIR / "nbi_2024.parquet"   # base case without culverts (A12)
@@ -75,7 +76,7 @@ def main() -> None:
     astra, nbi = load_astra(), load_nbi()
     nbi_with_culverts = None
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    all_variants = VARIANTEN + ZERLEGUNG_OHNE_STRAFWERTE + KOMBINATIONEN
+    all_variants = VARIANTEN + ZERLEGUNG_OHNE_STRAFWERTE + ZUSATZRECHNUNGEN + KOMBINATIONEN
     for variante in (all_variants if args.alle_varianten else [BASISFALL]):
         nbi_data = nbi
         if variante.mit_durchlaessen:

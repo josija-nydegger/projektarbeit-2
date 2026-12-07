@@ -25,5 +25,6 @@ Einzelheiten pro Variante in den Dateien `<variante>.md`.
 | [ohne_strafwerte_nur_k6](ohne_strafwerte_nur_k6.md) | A42 (Zerlegung) | 1.461e-04 | 1.000 | 0 | 5.935e-05 | 0.599 | 3 439 | 2.46 (2.13–2.72) | 2.67 (2.43–2.95) |
 | [ohne_strafwerte_nur_k9](ohne_strafwerte_nur_k9.md) | A42 (Zerlegung) | 1.461e-04 | 1.000 | 0 | 7.336e-05 | 0.740 | 459 | 1.99 (1.60–2.33) | 3.11 (2.82–3.49) |
 | [ohne_strafwerte_nur_zustand](ohne_strafwerte_nur_zustand.md) | A42 (Zerlegung) | 1.461e-04 | 1.000 | 572 | 8.240e-05 | 0.832 | 201 | 1.77 (1.45–1.95) | 2.06 (1.91–2.25) |
+| [stahltraeger_als_verbund](stahltraeger_als_verbund.md) | A44 (Zusatzrechnung zu A33) | 9.397e-05 | 0.643 | 140 450 | 9.908e-05 | 1.000 | 0 | 0.95 (0.83–1.21) | 1.51 (1.39–1.65) |
 | [kombiniert_unguenstig](kombiniert_unguenstig.md) | A40 (A19, A21, A25, A26, A39) | 7.462e-05 | 0.511 | 335 720 | 1.140e-04 | 1.151 | 2 114 | 0.65 (0.63–0.74) | 1.46 (1.35–1.58) |
 | [kombiniert_unguenstig_ohne_taricska](kombiniert_unguenstig_ohne_taricska.md) | A40 (A19, A21, A25, A39) | 1.007e-04 | 0.689 | 286 447 | 1.140e-04 | 1.151 | 2 114 | 0.88 (0.86–1.00) | 1.58 (1.47–1.71) |

@@ -33,8 +33,8 @@ Der überwiegende Teil betrifft ausschliesslich das #gls("nbi"), weil die Anglei
     columns: (1.3fr, auto, 2.4fr, auto),
     table.header([Variante], [Annahme], [Änderung gegenüber dem Basisfall], [betrifft]),
     [Zustand nur Überbau], [A19], [Zustand nur aus der Überbaunote `059` statt aus der tiefsten Note aller Bauteile], [#gls("nbi")],
-    [Stahl 3.67], [A25], [$K_9$ für Stahl 3.67 gemäss Quelldokument statt 5.67 gemäss KUBA-Code], [beide],
-    [$K_8$ nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments statt der KUBA-Gruppen], [#gls("nbi")],
+    [Stahl 3.67], [A25], [$K_9$ für Stahl 3.67 gemäss ASTRA-Bericht statt 5.67 gemäss KUBA-Code], [beide],
+    [$K_8$ nach Taricska], [A26], [alle 14 Brückentypen aus Tab. 3.27 des ASTRA-Berichts statt der KUBA-Gruppen], [#gls("nbi")],
     [Tee Beam ohne $K_3$], [A32], [Tee Beams erhalten kein $K_3$], [#gls("nbi")],
     [$K_6$ KUBA-Reihenfolge], [A31], [bei mehreren «Überquert»-Einträgen der erste Eintrag statt des Gewässers], [ASTRA],
     [$K_1$ nur Baujahr], [A21], [$K_1$ nur aus dem Baujahr, ohne Normjahr], [ASTRA],
@@ -53,8 +53,8 @@ Der überwiegende Teil betrifft ausschliesslich das #gls("nbi"), weil die Anglei
 
 Die erste Gruppe von Varianten prüft jene Entscheide, die bei der Zuordnung der amerikanischen Daten zu den KUBA-Kategorien getroffen wurden.
 Für den Zustand wird statt der tiefsten Note aller Bauteile nur die Überbaunote verwendet; dies betrifft 71~740 amerikanische Brücken.
-Beim Baustoff erhält Stahl den Wert 3.67 aus dem Quelldokument statt 5.67 aus dem KUBA-Code (156~519 amerikanische und 25 Schweizer Brücken).
-Das Quelldokument senkt diesen Faktor, weil alte Stahlfachwerke in der Schweiz selten sind; da diese Begründung auf die USA nicht zutrifft, gilt im Basisfall der KUBA-Wert.
+Beim Baustoff erhält Stahl den Wert 3.67 aus dem ASTRA-Bericht statt 5.67 aus dem KUBA-Code (156~519 amerikanische und 25 Schweizer Brücken).
+Der ASTRA-Bericht senkt diesen Faktor, weil alte Stahlfachwerke in der Schweiz selten sind; da diese Begründung auf die USA nicht zutrifft, gilt im Basisfall der KUBA-Wert.
 
 Für den Faktor $K_1$ prüfen drei Varianten die Vereinfachung, im #gls("nbi") mangels Normjahr das Baujahr auf die Schweizer Normgenerationen anzuwenden (@sec:k1-diskussion).
 Zwei Rechnungen verschieben dafür alle Klassengrenzen im #gls("nbi") um fünf Jahre früher bzw. später.
@@ -66,13 +66,13 @@ Weitere Varianten betreffen den Brückentyp und das Tragsystem.
 Tee Beams werden im Basisfall den Plattenbalken zugeordnet und erhalten wie Balken den Faktor $K_3$, der in der zugehörigen Variante für 8~109 durchlaufende Tee Beams entfällt.
 Für unbekannte Tragsysteme wird die 22-m-Regel von Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 übernommen: Balken ohne Angabe zur Durchlaufwirkung gelten ab dieser Spannweite als Durchlaufträger.
 Im Basisfall werden sie dagegen immer als Einfeldträger mit dem ungünstigsten Wert behandelt.
-Auf die zusätzliche 30-m-Variante aus dem Paper wird verzichtet, weil jede Brücke, die mit der Grenze von 30 m als Durchlaufträger gilt, dies auch mit der Grenze von 22 m tut.
+Auf die zusätzliche 30-m-Variante aus dem Paper wird verzichtet, weil jede Brücke, die mit der Grenze von 30 m als Durchlaufträger gilt, auch mit der Grenze von 22 m als Durchlaufträger gilt.
 Sie würde daher nur eine Teilmenge jener Brücken verändern, die schon bei 22 m wechseln (A37).
 Da selbst bei 22 m lediglich 115 Brücken die Kategorie wechseln und der Median unverändert bleibt, wäre der Einfluss bei 30 m noch kleiner.
 // TODO: Prüfen, ob diese Begründung deinem Entscheid entspricht (A37), sonst in eigenen Worten ersetzen.
 Ebenfalls aus dem Paper stammen die drei Varianten für unbekannte Brückentypen (Balken, Plattenbalken oder Platte statt $K_8 = 0.4$), von denen jedoch nur 64 amerikanische Brücken betroffen sind.
 
-Eine Sonderstellung nimmt die Variante $K_8$ nach Taricska ein, die für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des Quelldokuments entsprechend den Typen nach Taricska @taricskaCivilEngineeringGraduate verwendet.
+Eine Sonderstellung nimmt die Variante $K_8$ nach Taricska ein, die für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des ASTRA-Berichts entsprechend den Typen nach Taricska @taricskaCivilEngineeringGraduate verwendet.
 Diese Variante wirkt jedoch einseitig, weil die KUBA-Typen vor allem das Tragsystem (Einfeld-, Durchlauf- oder Gerberträger, Rahmen, Bogen) und nicht den Querschnitt beschreiben.
 Typen wie Kastenträger oder Brücken mit Querträgern lassen sich den Schweizer Brücken deshalb nicht zuordnen.
 So erhalten amerikanische Kastenträger $K_8 = 0.04$, Schweizer Hohlkastenbrücken, die vermutlich unter den Balkenbrücken erfasst sind, hingegen weiterhin $K_8 = 1$.
@@ -86,7 +86,7 @@ Die 147~782 Durchlässe sind im Basisfall ausgeschlossen, weil ASTRA keinen Typ 
 
 === Variante ohne Strafwerte für fehlende Angaben
 
-Wie in @sec:fehlende-daten beschrieben, erhalten Brücken ohne Angabe im Basisfall meist den ungünstigsten Faktorwert, im Folgenden Strafwert genannt.
+Wie in @sec:fehlende-daten beschrieben, erhalten Brücken ohne Angabe im Basisfall meist den ungünstigsten Faktorwert, den Strafwert.
 Diese Strafwerte treffen fast ausschliesslich den ASTRA-Datensatz (@tab:fehlende-angaben): Bei 79 % der Schweizer Brücken fehlt die Überführung, bei 10.6 % der Baustoff und bei 4.6 % eine gültige Zustandsklasse.
 In der Variante ohne Strafwerte wird diesen Brücken stattdessen die häufigste bekannte Klasse desselben Datensatzes zugewiesen.
 Für ASTRA entspricht dies der Überführung eines Verkehrswegs ($K_6 = 5$ statt 8.7), dem Baustoff Beton ($K_9 = 1$ statt 6.67) sowie der Zustandsklasse 2.

@@ -10,7 +10,7 @@
 Dieses Kapitel ordnet die Ergebnisse aus @sec:ergebnisse[Kapitel] und @sec:sensitivitaet[Kapitel] fachlich ein.
 Zunächst wird erläutert, worauf die Unterschiede zwischen beiden Beständen zurückgehen (@sec:interpretation).
 Danach werden die berechneten Werte anhand beobachteter Brückeneinstürze in den USA plausibilisiert (@sec:plausibilisierung).
-Im Anschluss stehen die Grenzen der Daten und der Methode im Mittelpunkt, insbesondere die Vereinfachung bei $K_1$ (@sec:grenzen).
+Im Anschluss stehen die Grenzen der Daten und der Methode im Mittelpunkt, insbesondere die Faktoren $K_3$ und $K_1$ (@sec:grenzen).
 Den Abschluss bilden konkrete Empfehlungen für eine bessere Abstimmung von Brückendatenbanken (@sec:empfehlungen).
 
 == Interpretation der Unterschiede <sec:interpretation>
@@ -40,13 +40,20 @@ Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewoll
 Wie die Gruppenauswertungen in @sec:ergebnisse[Kapitel] zeigen, geht der Unterschied zwischen beiden Ländern vor allem auf die Zusammensetzung der Bestände zurück.
 Innerhalb desselben Baustoffs liegen die Mediane von #gls("nbi") und ASTRA für Beton und Stahl nahe beieinander (@tab:baustoff), und bei den Durchlaufträgern liegt das #gls("nbi") sogar tiefer (@tab:gipfel).
 Der grosse Abstand entsteht erst bei den älteren Brücken ohne Durchlaufwirkung aus der Zeit vor 1973.
-Hier ist der Median des #gls("nbi") 2.85-mal so hoch wie bei ASTRA, und 58.6 % der amerikanischen Brücken liegen ab 10#super[−3] pro Jahr, gegenüber 26.1 % der Schweizer Brücken dieser Gruppe.
+Hier ist der Median des #gls("nbi") 2.85-mal so hoch wie bei ASTRA, und 58.6 % dieser amerikanischen Brücken liegen ab 10#super[−3] pro Jahr, gegenüber 26.1 % der Schweizer Brücken dieser Gruppe.
 Obwohl diese Gruppe in beiden Ländern einen ähnlichen Anteil ausmacht, haben ihre Brücken im #gls("nbi") viel häufiger ungünstige Merkmale (@sec:gipfel).
 Bei diesen Brücken treffen ein hohes $K_1$, ein hohes $K_9$ für Stahl oder Holz und das fehlende $K_3$ eines Durchlaufträgers zusammen.
 
 Die Methode führt den Unterschied somit nicht auf schlechtere gleichartige Brücken in den USA zurück, sondern auf den höheren Anteil alter, statisch bestimmter Stahl- und Holzbrücken.
 Für diese Bauweisen ergeben die aus Einsturzstatistiken abgeleiteten Korrekturfaktoren höhere Einsturzwahrscheinlichkeiten @proskeASTRABericht[S. 42].
 Das Ergebnis beschreibt damit, wie sich die bekannten Risikomerkmale auf beide Bestände verteilen, und stellt keine unabhängige Messung der tatsächlichen Sicherheit dar.
+
+// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten. Quelle: Taricska, Kap. 4.4.
+Ein bekanntes Beispiel für das Zusammentreffen solcher Merkmale ist der Einsturz der I-35W-Brücke in Minneapolis im Jahr 2007, bei dem das Hauptfeld in den Mississippi stürzte @taricskaCivilEngineeringGraduate[S. 54].
+Die 1967 eröffnete Brücke wurde über weite Teile von zwei stählernen Fachwerkträgern unter der Fahrbahn getragen @taricskaCivilEngineeringGraduate[S. 55–56].
+Ursache des Einsturzes waren nach Taricska zu dünn bemessene Knotenbleche, die unter der zusätzlichen Last von Unterhaltsarbeiten versagten; mit ihrem Bruch verlor das ganze Fachwerk seine Tragfähigkeit @taricskaCivilEngineeringGraduate[S. 56–57].
+In der Methode treffen bei einer solchen Brücke eine Gewässerquerung ($K_6$), Stahl ($K_9$), ein Fachwerk ($K_8$, Gruppe «Andere») und eine der beiden höchsten Klassen von $K_1$ zusammen.
+Der Bemessungsfehler entspricht dabei genau der Art menschlicher Fehler, die $K_1$ abbilden soll, und der Einsturz nach dem Versagen eines einzelnen Bauteils zeigt die fehlende Redundanz des Tragwerks (@sec:k3-diskussion).
 
 Wie belastbar diese Befunde gegenüber den geprüften Annahmen sind, zeigt die Sensitivitätsanalyse (@sec:sens-zusammenfassung).
 In allen Varianten und Kombinationen ist der Anteil der Brücken ab 10#super[−3] pro Jahr im #gls("nbi") höher als bei ASTRA, mit einem Verhältnis von mindestens 1.46.
@@ -69,7 +76,7 @@ Dies bestätigt die Einschätzung der Autoren der Methode, dass die absoluten We
 Zwar liegt der Median mit 1.46·10#super[−4] näher an der beobachteten Häufigkeit, für die Gesamtzahl der Einstürze ist jedoch die Summe über alle Brücken und damit der Mittelwert massgebend.
 
 Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung.
-Das Quelldokument schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken jedoch auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59].
+Der ASTRA-Bericht schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken jedoch auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59].
 Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] liegt damit rund 6- bis 60-mal höher.
 
 Wichtiger als das absolute Niveau ist für diese Arbeit, ob die Methode die Unterschiede zwischen einzelnen Gruppen zutreffend abbildet.
@@ -95,7 +102,7 @@ Ein Grund dürfte darin liegen, dass alte Stahl- und Holzbrücken zusätzlich un
 Weil das #gls("nbi") viel mehr Stahlbrücken enthält als ASTRA, ist das Verhältnis der Mittelwerte zwischen beiden Datensätzen (3.14) wahrscheinlich zu hoch.
 Auf das Verhältnis der Mediane (1.47) wirkt sich dieser Effekt dagegen weniger stark aus.
 
-Einzuordnen ist dieser Vergleich allerdings nur als grobe Plausibilisierung.
+Dieser Vergleich ist allerdings nur eine grobe Plausibilisierung.
 Taricska weist selbst darauf hin, dass nicht alle Bundesstaaten Einstürze melden, wodurch die beobachtete Häufigkeit eher zu tief ausfällt @taricskaCivilEngineeringGraduate[S. 15].
 Umgekehrt enthält ihre Auswertung auch Teileinstürze und Einstürze im Bauzustand, welche die berechnete Einsturzwahrscheinlichkeit nicht erfasst.
 Zudem nennt die Quelle uneinheitliche Bestandszahlen (rund 310~000 Brücken im Text gegenüber rund 340~000 in der Baustoffauswertung).
@@ -155,11 +162,74 @@ Wie in @sec:interpretation erläutert, prägt im Faktor $P_"f" dot K_4$ das Alte
 Ein schlechter Zustand erhöht die Einsturzwahrscheinlichkeit erst in Zustandsklasse 5 merklich.
 Für einen Vergleich zweier Bestände, die sich gerade beim Zustand deutlich unterscheiden, stellt dies eine wichtige Einschränkung dar.
 
-Die Faktorwerte und Klassengrenzen stammen aus dem Quelldokument für Schweizer Brücken @proskeASTRABericht und werden für einen einheitlichen Faktorsatz unverändert auf die amerikanischen Brücken übertragen.
-Dort, wo das Quelldokument spezifische Schweizer Verhältnisse berücksichtigt, bleibt diese Übertragung jedoch fraglich.
-Dies betrifft neben den Normgenerationen von $K_1$ (@sec:k1-diskussion) vor allem Stahl, den das Quelldokument wegen der in der Schweiz seltenen alten Fachwerke auf 3.67 absenkt.
+Die Faktorwerte und Klassengrenzen stammen aus dem ASTRA-Bericht für Schweizer Brücken @proskeASTRABericht und werden für einen einheitlichen Faktorsatz unverändert auf die amerikanischen Brücken übertragen.
+Dort, wo der ASTRA-Bericht spezifische Schweizer Verhältnisse berücksichtigt, bleibt diese Übertragung jedoch fraglich.
+Dies betrifft neben den Normgenerationen von $K_1$ (@sec:k1-diskussion) vor allem den Faktor für Stahl, den der ASTRA-Bericht wegen der in der Schweiz seltenen alten Fachwerke auf 3.67 absenkt.
 Im KUBA-Code und in dieser Arbeit gilt stattdessen der Wert 5.67 (A25).
 Der Erdbebenfaktor $K_13$ bleibt in beiden Datensätzen unberücksichtigt (A10).
+
+=== Statische Bestimmtheit ($K_3$) <sec:k3-diskussion>
+
+// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.
+// Zahlen: results/k3_diskussion/kennwerte.json und nbi_balken_durchlauf.csv (python -m src.auswertung_k3),
+// übrige Werte aus @tab:faktorbeitrag und @tab:brueckentyp (Kap. 5).
+// Redundanz, Umlagerung und Systemreserven sind Grundlagen der Baustatik; bei Bedarf ein eigenes Lehrbuch oder Vorlesungsskript zitieren.
+
+Der Faktor $K_3$ trägt am stärksten zum Unterschied zwischen beiden Beständen bei (Verhältnis 1.80, @tab:faktorbeitrag), und seine beiden Werte unterscheiden sich um das 71-Fache.
+Deshalb wird er hier aus tragwerkstechnischer Sicht eingeordnet.
+
+Ein Einfeldträger ist statisch bestimmt: Er besitzt genau so viele Lagerbedingungen, wie für das Gleichgewicht nötig sind.
+Versagt ein massgebender Querschnitt oder ein Lager, wird das System kinematisch, und es steht kein zweiter Lastpfad zur Verfügung.
+Ein Durchlaufträger ist dagegen statisch unbestimmt und besitzt damit eine Redundanz, also mehr Bindungen, als für das Gleichgewicht erforderlich sind.
+Erreicht ein Querschnitt, etwa über einer Stütze, seine Tragfähigkeit, kommt es zu einer Umlagerung der Schnittgrössen auf weniger beanspruchte Querschnitte, zum Beispiel vom Stützmoment ins Feldmoment.
+Das Tragwerk versagt erst, wenn sich genügend Fliessgelenke zu einem Mechanismus verbinden.
+Diese Systemreserven gehen über die Tragfähigkeit des einzelnen Querschnitts hinaus und werden bei einer Bemessung nach der Elastizitätstheorie in der Regel nicht vollständig ausgenutzt.
+Zudem kündigt sich ein Versagen bei duktilen, statisch unbestimmten Tragwerken eher durch grosse Verformungen und Risse an.
+Ein Gerberträger ist trotz mehrerer Felder statisch bestimmt und erhält in #gls("kuba") deshalb wie der Einfeldträger den Wert 1 @proskeASTRABericht[S. 43].
+Gerbergelenke gelten im ASTRA-Bericht zudem als bekannte konstruktive Schwachstelle @proskeASTRABericht[S. 88].
+
+Fachlich ist die Richtung des Faktors damit gut begründet, seine Grösse jedoch unsicher.
+Der ASTRA-Bericht stützt den Wert 0.014 auf Schneider et al., nach denen die statische Unbestimmtheit die Versagenswahrscheinlichkeit um rund zwei Zehnerpotenzen verändern kann @proskeASTRABericht[S. 76].
+In der ursprünglichen Fassung der Methode wurde mit Verweis auf dieselbe Quelle nur eine Zehnerpotenz und damit der Faktor 0.1 angesetzt @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020[S. 131].
+Der ASTRA-Bericht nennt selbst die Option, nur eine Zehnerpotenz zu verwenden, weil die statische Unbestimmtheit vor allem bei Verkehrslasten wirkt, nicht aber zwangsläufig bei Hochwasser, der Hauptursache der Einstürze @proskeASTRABericht[S. 76].
+Dies ist tragwerkstechnisch nachvollziehbar.
+Wird ein Pfeiler durch Kolk unterspült und setzt sich, erhält ein Durchlaufträger zusätzliche Zwangsschnittgrössen, während Einfeldträger auf Stützensenkungen nicht mit Zwang reagieren.
+Fällt der Pfeiler ganz aus, vergrössert sich die Stützweite stark, wofür auch ein Durchlaufträger in der Regel nicht bemessen ist.
+Mit dem Faktor 0.1 statt 0.014 würde der Vorteil der Durchlaufträger um das Siebenfache kleiner.
+Da Durchlaufträger im ASTRA-Bestand häufiger sind (32.6 % gegenüber 18.9 %), würde das Verhältnis zwischen #gls("nbi") und ASTRA dadurch kleiner; diese Variante wurde nicht gerechnet.
+
+Hinzu kommt eine Unsicherheit in der Codierung des #gls("nbi").
+Von den 211~463 amerikanischen Balken- und Plattenbalkenbrücken mit mehr als einem Feld sind nur 89~906 (42.5 %) als durchlaufend codiert; die übrigen 121~557 gelten als Einfeldträger.
+Bei Spannbeton beträgt dieser Anteil 33.3 %, bei Stahl 61.9 %.
+Bei ASTRA sind dagegen drei Viertel der Balkenbrücken Durchlaufträger (@tab:brueckentyp).
+Aus den Daten allein lässt sich nicht unterscheiden, ob diese Brücken tatsächlich als Ketten von Einfeldträgern gebaut sind oder ob die Durchlaufwirkung nicht einheitlich codiert wurde.
+Unklar ist insbesondere die Einordnung von Fertigteilträgern, die als Einfeldträger versetzt und erst nachträglich über den Stützen verbunden werden und damit nur teilweise als Durchlaufträger wirken.
+Wie verbreitet diese Bauweise ist und wie sie im #gls("nbi") codiert wird, wurde in dieser Arbeit nicht geprüft.
+Je nach Codierung wird die Einsturzwahrscheinlichkeit solcher Brücken über- oder unterschätzt.
+
+Zusammengefasst bildet $K_3$ einen tragwerkstechnisch begründeten Unterschied ab, nämlich die fehlende Redundanz statisch bestimmter Tragwerke.
+Die Grösse des Faktors und die Codierung der Durchlaufwirkung im #gls("nbi") gehören aber zu den grössten Unsicherheiten des Vergleichs.
+Eine Variante mit $K_3 = 0.1$ für Durchlaufträger wäre eine sinnvolle Ergänzung der Sensitivitätsanalyse.
+
+=== Angaben des NBI zu Kolk und bruchkritischen Bauteilen <sec:nbi-kolk>
+
+// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.
+// Zahlen: results/us_kontext/kennwerte.json, kolk_113.csv und fracture_092a.csv (python -m src.auswertung_us_kontext).
+
+Das #gls("nbi") enthält zwei Angaben, die eng mit den Einsturzursachen und den Faktoren der Methode zusammenhängen, in dieser Arbeit aber nicht in die Berechnung eingehen.
+Item 113 beschreibt die Kolkgefährdung.
+Als kolkkritisch (_scour critical_, Codes 0 bis 3) gilt eine Brücke, deren Widerlager- oder Pfeilerfundationen wegen beobachteter Kolkung oder nach einer Kolkuntersuchung als instabil eingestuft sind @federalhighwayadministrationRecordingCodingGuide1995[S. 75–76].
+Item 92A kennzeichnet Brücken mit bruchkritischen Bauteilen (_fracture critical details_), die besonders geprüft werden, weil ihr Versagen zum Einsturz eines Felds oder der ganzen Brücke führen kann @federalhighwayadministrationRecordingCodingGuide1995[S. 39, 63].
+Inhaltlich entspricht dies der fehlenden Redundanz aus @sec:k3-diskussion.
+
+Von den 368~578 Gewässerbrücken des Basisfalls sind 19~043 (5.2 %) als kolkkritisch eingestuft, bei weiteren 23~995 ist die Fundation unbekannt und nicht auf Kolk untersucht (Code U).
+Bruchkritische Bauteile weisen 16~666 Brücken (3.5 %) auf, davon 16~223 aus Stahl.
+Die Methode erfasst beide Merkmale nur indirekt, weil $K_6$ für alle Gewässerbrücken gleich ist und $K_3$ nur das Tragsystem unterscheidet.
+Trotzdem liegt der Median der kolkkritischen Gewässerbrücken mit 8.9·10#super[−4] pro Jahr rund viermal so hoch wie jener der übrigen Gewässerbrücken (2.1·10#super[−4]).
+Bruchkritische Stahlbrücken liegen mit 7.1·10#super[−3] rund 15-mal über den übrigen Stahlbrücken (4.6·10#super[−4]).
+Die Methode stuft diese Brücken also bereits über Alter, Brückentyp und Tragsystem höher ein.
+Da für die ASTRA-Brücken keine vergleichbaren Angaben verwendet wurden, würde ein Einbezug den gemeinsamen Faktorsatz verletzen.
+Für eine Verfeinerung von $K_6$ und $K_3$ innerhalb des amerikanischen Bestands bieten sich beide Angaben aber an (@sec:ausblick).
 
 === Menschliche Fehler mit Schweizer Normgenerationen ($K_1$) <sec:k1-diskussion>
 
@@ -203,8 +273,7 @@ Die Vereinfachung wirkt damit in beide Richtungen und stellt eine der wichtigste
 
 Die eigene Python-Umsetzung wurde für die ASTRA-Daten anhand eines direkt mit KUBA erzeugten Referenzergebnisses verifiziert (@sec:kuba-referenz).
 Für alle 4~336 Schweizer Brücken ausser 17 stimmen alle Faktoren sowie die Einsturzwahrscheinlichkeit ohne $K_13$ mit der Referenz überein.
-Bei diesen 17 Brücken fehlen sowohl Normjahr als auch Baujahr; der KUBA-Code vergibt ihnen wegen eines Programmfehlers den günstigsten Wert $K_1 = 0.5$ statt des vorgesehenen ungünstigsten Werts 9 (A35).
-Die eigene Berechnung setzt hier die dokumentierte Regel um.
+Bei diesen 17 Brücken fehlen sowohl Normjahr als auch Baujahr; der KUBA-Code vergibt ihnen den günstigsten Wert $K_1 = 0.5$, während die eigene Berechnung die dokumentierte Regel mit dem ungünstigsten Wert 9 umsetzt (A35).
 Für das #gls("nbi") existiert kein entsprechendes Referenzergebnis; geprüft wurden dort die Zuordnungen und Zählungen mit Tests.
 
 == Empfehlungen zur Datenharmonisierung <sec:empfehlungen>

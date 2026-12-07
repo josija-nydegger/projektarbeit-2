@@ -35,7 +35,7 @@ In dieser Altersklasse erreicht der Altersanteil $0.3 dot H_2$ rund 1.5·10#supe
 Erst in Zustandsklasse 5 erreichen beide Anteile eine ähnliche Grössenordnung.
 Der schlechtere Zustand der amerikanischen Brücken erhöht zwar $H_1$, doch senkt ihr im Median etwas tieferes Alter den Wert $H_2$ (@tab:faktorbeitrag).
 Obwohl $H_2$ mit 0.3 schwächer gewichtet ist als $H_1$ mit 0.7, überwiegt der Alterseffekt, weil $0.3 dot H_2$ meist deutlich grösser ist als $0.7 dot H_1$.
-Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt (D. Proske, persönliche Mitteilung, Dezember 2026).
+Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt (D. Proske, persönliche Mitteilung, 05.12.2026).
 
 Wie die Gruppenauswertungen in @sec:ergebnisse[Kapitel] zeigen, geht der Unterschied zwischen beiden Ländern vor allem auf die Zusammensetzung der Bestände zurück.
 Innerhalb desselben Baustoffs liegen die Mediane von #gls("nbi") und ASTRA für Beton und Stahl nahe beieinander (@tab:baustoff), und bei den Durchlaufträgern liegt das #gls("nbi") sogar tiefer (@tab:gipfel).

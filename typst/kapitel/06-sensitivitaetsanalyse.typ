@@ -97,8 +97,7 @@ Die häufigste Klasse dient dabei als einfacher Ersatzwert und ist nicht zwingen
 Die Variante macht daher vor allem sichtbar, wie stark die Strafwerte das Ergebnis beeinflussen.
 Um den Beitrag der einzelnen fehlenden Angaben zu trennen, wird sie zusätzlich in drei Teilrechnungen zerlegt, die jeweils nur eine Angabe ersetzen.
 Diese drei Rechnungen zählen nicht als eigene Varianten.
-Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42; D. Proske, persönliche Mitteilung, Dezember 2026).
-// TODO: Genaues Datum der Mail des Betreuers einsetzen (auch bei den übrigen Mitteilungen «Dezember 2026»).
+Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42; D. Proske, persönliche Mitteilung, 05.12.2026).
 
 === Kombinationen
 
@@ -220,7 +219,7 @@ Für die Aussage, dass die amerikanischen Brücken höhere Einsturzwahrscheinlic
 Die Strafwerte heben fast ausschliesslich die Werte der Schweizer Brücken an und verringern dadurch den Abstand zwischen beiden Ländern.
 Zugleich macht diese Variante sichtbar, wie stark die Ergebnisse von der Vollständigkeit der Daten abhängen, weshalb der Vergleich zum Teil auch ein Vergleich der Datenqualität ist.
 Welcher Wert für die 3~439 Schweizer Brücken ohne «Überquert»-Eintrag der Wirklichkeit näher liegt, lässt sich aus den vorliegenden Daten nicht klären.
-Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überqueren (D. Proske, persönliche Mitteilung, Dezember 2026).
+Auch dem Betreuer ist nicht bekannt, was diese Brücken typischerweise überqueren (D. Proske, persönliche Mitteilung, 05.12.2026).
 
 === Vergleich mit Proske und Sarokhan
 

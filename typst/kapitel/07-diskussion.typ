@@ -22,12 +22,12 @@ Entsprechend fällt der Unterschied beim Median am kleinsten aus, da dieser von 
 
 Auf den ersten Blick liesse sich erwarten, dass die amerikanischen Brücken vor allem wegen des Baustoffs Stahl, der statischen Bestimmtheit, der Überführung und des Zustands ungünstiger abschneiden.
 Die Zerlegung nach Korrekturfaktoren in @tab:faktorbeitrag bestätigt diese Erwartung jedoch nur teilweise.
-Tatsächlich liefern statische Bestimmtheit ($K_3$) und Baustoff ($K_9$) die grössten Beiträge, weil das #gls("nbi") deutlich weniger Durchlaufträger und sehr viel mehr Stahlbrücken enthält.
+Tatsächlich liefern statische Bestimmtheit ($K_3$, Verhältnis 1.80) und Baustoff ($K_9$, 1.50) die grössten Beiträge, weil das #gls("nbi") deutlich weniger Durchlaufträger und sehr viel mehr Stahlbrücken enthält.
 Der Brückentyp ($K_8$) trägt dagegen nur wenig zum Unterschied bei.
 Umgekehrt fallen die Überführung ($K_6$), der Faktor aus Zustand und Alter ($P_"f" dot K_4$) sowie $K_1$ bei den Schweizer Brücken ungünstiger aus.
 Bei der Überführung liegt dies an den fehlenden Angaben im ASTRA-Datensatz, bei $K_1$ am verwendeten Normjahr für die Schweizer Brücken; beides wird in @sec:grenzen diskutiert.
 
-Dass der Zustand kaum ins Gewicht fällt, obwohl amerikanische Brücken deutlich häufiger den schlechteren Zustandsklassen 3 bis 5 angehören (@tab:faktorbeitrag), folgt aus dem Aufbau des Zustands- und Alterungsmodells (@sec:alterungsmodell).
+Dass der Zustand kaum ins Gewicht fällt, obwohl amerikanische Brücken deutlich häufiger den schlechteren Zustandsklassen 3 bis 5 angehören (29.2 % gegenüber 8.5 %, @tab:faktorbeitrag), folgt aus dem Aufbau des Zustands- und Alterungsmodells (@sec:alterungsmodell).
 In die Formel geht der Faktor als $P_"f" dot K_4 = 0.7 dot H_1 + 0.3 dot H_2$ ein.
 Der Zustandswert $H_1$ liegt je nach Klasse zwischen 1·10#super[−6] (Klassen 1 und 2) und 3·10#super[−5] (Klasse 5).
 Der Alterswert $H_2$ beträgt dagegen bei einem Alter von 41 bis 50 Jahren bereits 5.1·10#super[−5].
@@ -40,7 +40,8 @@ Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewoll
 Wie die Gruppenauswertungen in @sec:ergebnisse[Kapitel] zeigen, geht der Unterschied zwischen beiden Ländern vor allem auf die Zusammensetzung der Bestände zurück.
 Innerhalb desselben Baustoffs liegen die Mediane von #gls("nbi") und ASTRA für Beton und Stahl nahe beieinander (@tab:baustoff), und bei den Durchlaufträgern liegt das #gls("nbi") sogar tiefer (@tab:gipfel).
 Der grosse Abstand entsteht erst bei den älteren Brücken ohne Durchlaufwirkung aus der Zeit vor 1973.
-Obwohl diese Gruppe in beiden Ländern einen ähnlichen Anteil ausmacht, vereinigt sie im #gls("nbi") viel häufiger ungünstige Merkmale (@sec:gipfel).
+Hier ist der Median des #gls("nbi") 2.85-mal so hoch wie bei ASTRA, und 58.6 % der amerikanischen Brücken liegen ab 10#super[−3] pro Jahr, gegenüber 26.1 % der Schweizer Brücken dieser Gruppe.
+Obwohl diese Gruppe in beiden Ländern einen ähnlichen Anteil ausmacht, haben ihre Brücken im #gls("nbi") viel häufiger ungünstige Merkmale (@sec:gipfel).
 Bei diesen Brücken treffen ein hohes $K_1$, ein hohes $K_9$ für Stahl oder Holz und das fehlende $K_3$ eines Durchlaufträgers zusammen.
 
 Die Methode führt den Unterschied somit nicht auf schlechtere gleichartige Brücken in den USA zurück, sondern auf den höheren Anteil alter, statisch bestimmter Stahl- und Holzbrücken.
@@ -48,7 +49,7 @@ Für diese Bauweisen ergeben die aus Einsturzstatistiken abgeleiteten Korrekturf
 Das Ergebnis beschreibt damit, wie sich die bekannten Risikomerkmale auf beide Bestände verteilen, und stellt keine unabhängige Messung der tatsächlichen Sicherheit dar.
 
 Wie belastbar diese Befunde gegenüber den geprüften Annahmen sind, zeigt die Sensitivitätsanalyse (@sec:sens-zusammenfassung).
-In allen Varianten und Kombinationen weist ein grösserer Anteil der amerikanischen Brücken Werte ab 10#super[−3] pro Jahr auf, mit einem Verhältnis von mindestens 1.46.
+In allen Varianten und Kombinationen ist der Anteil der Brücken ab 10#super[−3] pro Jahr im #gls("nbi") höher als bei ASTRA, mit einem Verhältnis von mindestens 1.46.
 Das Verhältnis der Mediane reagiert dagegen stark auf einzelne Annahmen und kehrt sich in den ungünstigen Kombinationen um.
 Verzichtet man auf die Strafwerte für fehlende Angaben, die fast nur ASTRA treffen, steigt dieses Verhältnis von 1.47 auf 3.50.
 Der Basisfall bleibt in dieser Hinsicht vorsichtig, macht aber zugleich sichtbar, wie stark der Vergleich von der Vollständigkeit der Daten abhängt.
@@ -148,7 +149,7 @@ Treffen bei solchen Brücken mehrere ungünstige Faktoren zusammen, verstärken 
 Darauf deutet auch die Plausibilisierung hin, bei der Stahl- und Holzbrücken deutlich stärker überschätzt werden als Betonbrücken.
 Da derartige Brücken im #gls("nbi") viel häufiger vorkommen, dürfte der berechnete Unterschied zwischen beiden Ländern vor allem beim Mittelwert und in den hohen Klassen zu gross ausfallen.
 Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 benennen die unberücksichtigten Korrelationen selbst als Schwäche des Verfahrens und schlagen vor, sie künftig einzubeziehen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155, 157].
-Bisher ist lediglich eine Abhängigkeit zwischen $K_11$ und $K_1$ abgebildet, indem die Robustheit vollständig in $K_1$ enthalten ist (A09).
+Bisher ist lediglich eine Abhängigkeit zwischen $K_11$ und $K_1$ abgebildet: Die Robustheit gilt als vollständig in $K_1$ enthalten (A09).
 
 Wie in @sec:interpretation erläutert, prägt im Faktor $P_"f" dot K_4$ das Alter das Ergebnis stärker als der Zustand.
 Ein schlechter Zustand erhöht die Einsturzwahrscheinlichkeit erst in Zustandsklasse 5 merklich.
@@ -173,7 +174,7 @@ Die Wirkung der ersten Vereinfachung lässt sich am ASTRA-Bestand abschätzen, i
 Rechnet man diese Brücken wie im #gls("nbi") allein mit dem Baujahr, behalten 1~063 denselben Wert $K_1$, 1~403 erhalten einen tieferen und 686 einen höheren Wert.
 Rund zwei Drittel dieser Brücken wechseln damit die Klasse.
 Im Median liegt das Baujahr 7 Jahre nach dem Normjahr, was dazu passt, dass eine Brücke nach der bei der Planung gültigen Norm bemessen wird.
-Bei 705 Brücken liegt das Baujahr allerdings vor dem Normjahr.
+Bei 705 Brücken liegt das Baujahr vor dem Normjahr.
 // TODO: Ursache prüfen (Vermutung: nach einer späteren Norm nachgerechnet oder verstärkt).
 Für den gesamten ASTRA-Bestand steigt der Median der Einsturzwahrscheinlichkeit durch den Wechsel zum Baujahr von 9.9·10#super[−5] auf 1.1·10#super[−4] und damit um rund 15 %.
 Die Vereinfachung verschiebt also viele einzelne Brücken deutlich, den Median hingegen nur mässig.
@@ -186,7 +187,7 @@ Die im Datensatz zusätzlich auftretenden Codes A, B und C sind im Coding Guide 
 // TODO: Bedeutung der Codes A, B, C in einer neueren FHWA-Quelle nachschlagen, nicht raten.
 Das Lastmodell HS 20 (Code 5) tritt in allen Altersklassen häufig auf, bei 28 % der Brücken mit $K_1 = 9$ und bei 25 % mit $K_1 = 0.5$.
 Die Bemessungslast trennt daher keine Normgenerationen und kann das Normjahr nicht ersetzen.
-Lediglich Code A tritt fast nur bei neueren Brücken auf, mit 44 % bei $K_1 = 0.5$ gegenüber 2 % bei $K_1 = 9$.
+Einzig Code A tritt fast nur bei neueren Brücken auf: Er betrifft 44 % der Brücken mit $K_1 = 0.5$, aber nur 2 % der Brücken mit $K_1 = 9$.
 Wie empfindlich der Vergleich auf die Lage der Klassengrenzen reagiert, zeigen die beiden Varianten mit um fünf Jahre verschobenen Grenzen im #gls("nbi").
 Das Verhältnis der Mediane reicht dann von 1.19 bis 2.38, womit $K_1$ zu den einflussreichsten Annahmen zählt (@sec:sens-zusammenfassung).
 Klassengrenzen entlang amerikanischer Normgenerationen, etwa nach den Ausgaben der AASHTO-Bemessungsnormen, wären fachlich besser begründet.
@@ -201,7 +202,7 @@ Die Vereinfachung wirkt damit in beide Richtungen und stellt eine der wichtigste
 === Umsetzung und Referenzrechnung
 
 Die eigene Python-Umsetzung wurde für die ASTRA-Daten anhand eines direkt mit KUBA erzeugten Referenzergebnisses verifiziert (@sec:kuba-referenz).
-Bis auf 17 Brücken stimmen alle Faktoren sowie die Einsturzwahrscheinlichkeit ohne $K_13$ für die 4~336 Schweizer Brücken mit der Referenz überein.
+Für alle 4~336 Schweizer Brücken ausser 17 stimmen alle Faktoren sowie die Einsturzwahrscheinlichkeit ohne $K_13$ mit der Referenz überein.
 Bei diesen 17 Brücken fehlen sowohl Normjahr als auch Baujahr; der KUBA-Code vergibt ihnen wegen eines Programmfehlers den günstigsten Wert $K_1 = 0.5$ statt des vorgesehenen ungünstigsten Werts 9 (A35).
 Die eigene Berechnung setzt hier die dokumentierte Regel um.
 Für das #gls("nbi") existiert kein entsprechendes Referenzergebnis; geprüft wurden dort die Zuordnungen und Zählungen mit Tests.

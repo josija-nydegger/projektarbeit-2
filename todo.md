@@ -28,15 +28,15 @@
 
 ### Kap. 1 Einleitung (`01-einleitung.typ`, S. 5–7)
 
-- [ ] «Inspektionen und Zustandsklassen» → «… und daraus abgeleiteten Zustandsklassen»
-- [ ] «Einzelberechnungen auf ganze Netze … anwenden» unklar → z. B. «ohne aufwendige Berechnungen»
-- [ ] Zitat «[6, S. 2, 15–16]»: Betreuer versteht die Seitenangabe nicht → Seitenangabe klarer schreiben (z. B. «S. 2 und 15–16») oder im Zitierstil erklären
+- [x] «Inspektionen und Zustandsklassen» → «… und daraus abgeleiteten Zustandsklassen»
+- [x] «Einzelberechnungen auf ganze Netze … anwenden» unklar → z. B. «ohne aufwendige Berechnungen»
+- [x] Zitat «[6, S. 2, 15–16]»: Betreuer versteht die Seitenangabe nicht → Seitenangabe klarer schreiben (z. B. «S. 2 und 15–16») oder im Zitierstil erklären
 - [x] «Da KUBA für die interaktive Auswertung weniger tausend Bauwerke ausgelegt ist …» umformulieren (KUBA = Datenbank)
 - [ ] Forschungsfrage 2 (Ländervergleich) ist eigentlich das **Hauptziel** → Gewichtung/Reihenfolge der Fragen anpassen
-- [ ] Absatz «Methodisch wird der Faktorsatz … übernommen, mit folgenden Einschränkungen …» als Aufzählung gestalten
-- [ ] Abgrenzung ASTRA: Hinweis ergänzen, dass das ASTRA vor einigen Jahren Brücken von Kantonen und Gemeinden übernommen hat (Zeitpunkt und Quelle beim Betreuer erfragen; möglicherweise Netzbeschluss 2020, unbestätigt)
-- [ ] Abgrenzung Deutschland: «… wird **innerhalb dieser Projektarbeit** ebenso wenig durchgeführt …»
-- [ ] «Der Bericht gliedert sich in acht inhaltliche Kapitel» → «inhaltlich» streichen bzw. Zahl mit Aufzählung abgleichen (Betreuer zählt nur 7)
+- [x] Absatz «Methodisch wird der Faktorsatz … übernommen, mit folgenden Einschränkungen …» als Aufzählung gestalten
+- [x] Abgrenzung ASTRA: Hinweis ergänzen, dass das ASTRA vor einigen Jahren Brücken von Kantonen und Gemeinden übernommen hat (Zeitpunkt und Quelle beim Betreuer erfragen; möglicherweise Netzbeschluss 2020, unbestätigt)
+- [x] Abgrenzung Deutschland: «… wird **innerhalb dieser Projektarbeit** ebenso wenig durchgeführt …»
+- [x] «Der Bericht gliedert sich in acht inhaltliche Kapitel» → «inhaltlich» streichen bzw. Zahl mit Aufzählung abgleichen (Betreuer zählt nur 7)
 
 ### Kap. 2 Grundlagen (`02-grundlagen.typ`, S. 8–12)
 
@@ -77,8 +77,9 @@
 
 - [ ] Referenz für «1 Einsturz pro Jahr bei 50 000 Brücken» und Proske & Gasparini (2027) erhalten
 - [ ] Quelle für Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände)
-- [ ] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle
+- [x] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle (nicht mehr nötig: als persönliche Mitteilung zitiert)
 - [x] Wie KUBA im Bericht bezeichnen, wenn der Berechnungscode gemeint ist (z. B. «Berechnungsmodul des Betreuers», «KUBA-Auswertung»)? → Student entschied: «Referenzprogramm»
+- [ ] Kapitel 1.2: Abschnitt 2. Sollte ich es anders formulieren? Fast überall "Basisfall" verwendet bisher
 
 Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung Verfahren, Fussnote H2 (Kap. 2), Tabelle 5 (fehlende Angaben), Spannweite der P_c, Tabelle 7 (Abweichungen Code/Bericht), Kap. 7.1 Interpretation, 7.2 Vergleich mit 6- bis 60-fach, Kap. 7.4 Empfehlungen, Anhang 13.6.1 Rangliste.
 

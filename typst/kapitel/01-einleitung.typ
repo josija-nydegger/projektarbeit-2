@@ -21,11 +21,11 @@ Zu den knapp 16~000 Kunstbauten des Nationalstrassennetzes zählen rund 4~500 Br
 Das #gls("astra") investiert jährlich rund 220 Millionen Franken in deren Unterhalt, was 0.84 % des Wiederbeschaffungswerts entspricht @proskeASTRABericht[S. 7].
 Bei begrenzten finanziellen und personellen Mitteln müssen grosse Infrastrukturbetreiber deshalb laufend entscheiden, nach welchen Kriterien Erhaltungsmassnahmen priorisiert werden.
 
-Bislang stützt sich die Erhaltungsplanung grosser Betreiber überwiegend auf regelmässige Inspektionen und Zustandsklassen @proskeASTRABericht[S. 7].
+Bislang stützt sich die Erhaltungsplanung grosser Betreiber überwiegend auf regelmässige Inspektionen und daraus abgeleiteten Zustandsklassen @proskeASTRABericht[S. 7].
 Diese Bewertungen bilden den baulichen Zustand ab, erfassen jedoch nur teilweise die Einsturzgefährdung und die Folgen eines möglichen Versagens @proskeRiskAssessmentAll2025.
 Zur Ergänzung berechnet ein datenbankgestütztes Verfahren die jährliche Einsturzwahrscheinlichkeit, indem es eine generische Ausgangsversagenswahrscheinlichkeit über Korrekturfaktoren aus Einsturzstatistiken und der Literatur bauwerksspezifisch anpasst @proskeKorrekturfaktorenEinsturzwahrscheinlichkeitBruecken2020 @proskeASTRABericht[S. 18, 42].
 Die benötigten Merkmale wie Baustoff, Brückentyp, statisches System, Spannweite, Alter und überquertes Hindernis liegen meist bereits in Bestandsdatenbanken vor.
-Das Verfahren lässt sich daher ohne aufwendige Einzelberechnungen auf ganze Netze mit Tausenden oder Hunderttausenden Bauwerken anwenden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
+Das Verfahren lässt sich daher ohne aufwendige Berechnungen auf ganze Netze mit Tausenden oder Hunderttausenden Bauwerken anwenden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
 In der Schweiz wurde dieser Ansatz bereits für die rund 6~000 SBB-Eisenbahnbrücken und die Nationalstrassenbrücken des #gls("astra") umgesetzt @proskeRiskBasedMaintenance2022 @proskeRiskAssessmentAll2025.
 Zudem zeigten Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 am Beispiel zweier benachbarter Betreiber mit insgesamt rund 35~000 Brücken, dass die Einsturzwahrscheinlichkeit auch als Leistungsparameter für Betreiber- und Ländervergleiche dienen kann.
@@ -35,7 +35,7 @@ Gleichzeitig zeigte dieser erste Vergleich, dass unterschiedliche Datenbankstruk
 Vor diesem Hintergrund liegt es nahe, das Verfahren auf einen deutlich grösseren, strukturell anders geprägten Bestand ausserhalb Europas zu übertragen.
 Die USA bieten sich dafür aus mehreren Gründen an.
 Der Zustand der amerikanischen Brücken gilt als kritisch: Laut der American Society of Civil Engineers (ASCE) waren 2012 rund 67~000 Brücken, etwa jede neunte, strukturell mangelhaft (_structurally deficient_) @taricskaCivilEngineeringGraduate[S. 1].
-Für die Jahre 2000 bis 2012 trug Taricska @taricskaCivilEngineeringGraduate 341 Voll- und Teileinstürze amerikanischer Brücken zusammen, darunter den Einsturz der I-35-Brücke in Minnesota 2007 @taricskaCivilEngineeringGraduate[S. 2, 15–16].
+Für die Jahre 2000 bis 2012 trug Taricska @taricskaCivilEngineeringGraduate 341 Voll- und Teileinstürze amerikanischer Brücken zusammen, darunter den Einsturz der I-35-Brücke in Minnesota 2007 @taricskaCivilEngineeringGraduate[S. 2].
 Diese beobachteten Einstürze erlauben zumindest eine grobe Plausibilisierung der berechneten Werte.
 Zudem ist die Datengrundlage gut: Das #gls("nbi") der #gls("fhwa") erfasst die öffentlichen Strassenbrücken nach einheitlichen Codierungsrichtlinien und ist frei zugänglich @federalhighwayadministrationRecordingCodingGuide1995.
 Der verwendete Datensatz von 2024 umfasst 623~904 Brücken einschliesslich der Durchlässe (@tab:nbi-filter).
@@ -67,23 +67,26 @@ Folgen eines Einsturzes wie Schadenskosten, Verkehrsdaten, Umleitungslängen ode
 Die absoluten Werte gelten nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 Die Ergebnisse werden daher vorrangig als relativer Vergleich interpretiert, die Absolutwerte aber zusätzlich angegeben.
 
-Methodisch wird der Faktorsatz des Referenzprogramms @proskeASTRABericht für beide Datensätze übernommen, mit folgenden Einschränkungen und Abweichungen.
+Methodisch wird der Faktorsatz des Referenzprogramms @proskeASTRABericht für beide Datensätze übernommen.
 Die getroffenen Annahmen tragen im Text ihre Kennung (A01, A02, …) und sind im Anhang zusammengestellt (@sec:annahmen).
-Für die Altersabhängigkeit wird ausschliesslich das Alterungsmodell des Referenzprogramms verwendet (A17), ohne Vergleich mit weiteren Literaturmodellen.
-Der Robustheitsfaktor $K_11$ wird in beiden Datensätzen auf 1 gesetzt, da er bereits über die Normgeneration in $K_1$ abgebildet ist (A09).
-Ebenso wird der Erdbebenfaktor $K_13$ für beide Länder auf 1 gesetzt (A10), da seine Bestimmung unterschiedliche nationale Gefährdungskarten erfordern würde und er nicht zu den Kernparametern zählt.
-Die Rechnung für die ASTRA-Brücken weicht damit bewusst vom ursprünglichen Ergebnis des Referenzprogramms ab, das $K_13$ einbezieht.
-Das Referenzergebnis für die Verifikation des eigenen Codes wird daher ohne $K_13$ gebildet (@sec:kuba-referenz).
-Weil das #gls("nbi") kein Normjahr enthält, werden für $K_1$ die Schweizer Normgenerationen auf das Baujahr der amerikanischen Brücken angewendet (A21).
-Der Einfluss dieser wesentlichen Vereinfachung wird in der Sensitivitätsanalyse geprüft und in @sec:k1-diskussion diskutiert.
-Aus der ASTRA-Datenbank werden nur Brücken berücksichtigt, nicht aber die dort ebenfalls geführten Stützbauwerke (A34).
+Dabei gelten folgende Einschränkungen und Abweichungen:
+
+- *Alterungsmodell:* Für die Altersabhängigkeit wird ausschliesslich das Alterungsmodell des Referenzprogramms verwendet (A17), ohne Vergleich mit weiteren Literaturmodellen.
+- *Robustheit ($K_11$):* Der Faktor wird in beiden Datensätzen auf 1 gesetzt, da er bereits über die Normgeneration in $K_1$ abgebildet ist (A09).
+- *Erdbeben ($K_13$):* Der Faktor wird für beide Länder auf 1 gesetzt (A10), da seine Bestimmung unterschiedliche nationale Gefährdungskarten erfordern würde und er nicht zu den Kernparametern zählt.
+  Die Rechnung für die ASTRA-Brücken weicht damit bewusst vom ursprünglichen Ergebnis des Referenzprogramms ab, das $K_13$ einbezieht.
+  Das Referenzergebnis für die Verifikation des eigenen Codes wird daher ohne $K_13$ gebildet (@sec:kuba-referenz).
+- *Menschliche Fehler ($K_1$):* Weil das #gls("nbi") kein Normjahr enthält, werden die Schweizer Normgenerationen auf das Baujahr der amerikanischen Brücken angewendet (A21).
+  Der Einfluss dieser wesentlichen Vereinfachung wird in der Sensitivitätsanalyse geprüft und in @sec:k1-diskussion diskutiert.
+- *Stützbauwerke:* Aus der ASTRA-Datenbank werden nur Brücken berücksichtigt, nicht aber die dort ebenfalls geführten Stützbauwerke (A34).
 
 Datenseitig stützt sich die Arbeit auf 4~336 Schweizer Nationalstrassenbrücken aus der Datenbank #gls("kuba") (Abfrage 2024) sowie auf den Gesamtdatensatz des #gls("nbi") 2024.
-Auf Schweizer Seite ist damit nur das Nationalstrassennetz eines einzelnen Betreibers, des #gls("astra"), erfasst, ohne Kantons- und Gemeindestrassen.
+Auf Schweizer Seite ist damit nur das Nationalstrassennetz eines einzelnen Betreibers, des #gls("astra"), erfasst, ohne die Brücken der Kantons- und Gemeindestrassen.
+Dazu gehören allerdings auch Brücken, die das #gls("astra") vor einigen Jahren von Kantonen und Gemeinden übernommen hat (D. Proske, persönliche Mitteilung, 07.12.2026).
 Das #gls("nbi") umfasst dagegen den gesamten öffentlichen Strassenbrückenbestand aller Verwaltungsebenen.
 Alle 50 Bundesstaaten, der District of Columbia sowie die Territorien Puerto Rico, Guam und die Virgin Islands werden vollständig berücksichtigt (A13).
 Unterschiede im Ergebnis können daher auch auf diese ungleiche Abgrenzung zurückgehen und sind nicht allein als Länderunterschied zu deuten.
-Der in der Themeneingabe vorgesehene Vergleich mit deutschen Strassenbrücken wird ebenso wenig durchgeführt wie der Einbezug weiterer Länder (A14).
+Der in der Themeneingabe vorgesehene Vergleich mit deutschen Strassenbrücken wird innerhalb dieser Projektarbeit ebenso wenig durchgeführt wie der Einbezug weiterer Länder (A14).
 // TODO: Evtl. noch kürzen (Verweis auf Themeneingabe prüfen).
 Durchlässe (`STRUCTURE_TYPE_043B` = 19; 147~782 Datensätze) werden im Basisfall ausgeschlossen, weil ASTRA keine entsprechende Bauwerkskategorie führt (A12), in der Sensitivitätsanalyse jedoch als Variante geprüft (@sec:sensitivitaet).
 Räumliche Auswertungen über Koordinaten, Erdbebenvarianten sowie Teilauswertungen nach Eigentümerschaft, Klimazonen oder angeglichener Altersverteilung bleiben dem Ausblick vorbehalten (@sec:ausblick).

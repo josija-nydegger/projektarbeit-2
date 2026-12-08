@@ -10,7 +10,7 @@
 
 In dieser Arbeit wurde die jährliche Einsturzwahrscheinlichkeit der 476~122 amerikanischen Strassenbrücken des #gls("nbi") 2024 berechnet und mit jener der 4~336 Schweizer Nationalstrassenbrücken des #gls("astra") verglichen.
 Um beide Bestände vergleichbar zu halten, wurden sie mit derselben Methode und demselben Faktorsatz des Referenzprogramms gerechnet.
-Die Ergebnisse lassen sich entlang der drei Forschungsfragen aus @sec:einleitung[Kapitel] wie folgt zusammenfassen.
+Die Ergebnisse werden im Folgenden entlang der drei Teilfragen aus @sec:einleitung[Kapitel] zusammengefasst, bevor abschliessend die Hauptfrage beantwortet wird.
 
 *Übertragbarkeit und Datenharmonisierung.*
 Die Felder des #gls("nbi") lassen sich für alle wirksamen Korrekturfaktoren auf die Kategorien des Referenzprogramms abbilden, erfordern dafür jedoch mehrere fachliche Annahmen (@sec:mapping).
@@ -39,11 +39,12 @@ Der Abgleich mit beobachteten amerikanischen Einstürzen zeigt, dass die berechn
 Dies bestätigt die Einschätzung der Autoren der Methode, dass nur relative Aussagen sinnvoll sind.
 Die relativen Unterschiede zwischen den Baustoffen bildet die Methode hingegen in der richtigen Grössenordnung ab.
 
-Zusammenfassend lässt sich das Verfahren der Korrekturfaktoren mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen.
-Die Aussage, dass im amerikanischen Bestand ein grösserer Anteil der Brücken hohe Einsturzwahrscheinlichkeiten aufweist als bei den Schweizer Nationalstrassenbrücken, ist gegenüber den geprüften Annahmen robust.
+Damit lässt sich die Hauptfrage wie folgt beantworten: Im amerikanischen Bestand weist ein grösserer Anteil der Brücken hohe Einsturzwahrscheinlichkeiten auf als bei den Schweizer Nationalstrassenbrücken, und diese Aussage ist gegenüber den geprüften Annahmen robust.
 Der Einfluss fehlender Korrelationen zwischen den Faktoren ist damit allerdings nicht geprüft (@sec:grenzen-methode).
+Der Unterschied geht vor allem auf die Zusammensetzung der Bestände zurück und kaum auf Unterschiede zwischen Brücken desselben Baustoffs.
 Wie gross der Unterschied im Einzelnen ausfällt, hängt stark von den Angleichungsannahmen und von der Vollständigkeit der Daten ab.
 Die Ergebnisse beschreiben somit, wie sich bekannte Risikomerkmale auf beide Bestände verteilen, stellen aber kein unmittelbares Mass für die tatsächliche Sicherheit der Brücken dar.
+Methodisch zeigt die Arbeit zudem, dass sich das Verfahren der Korrekturfaktoren mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen lässt.
 
 == Ausblick <sec:ausblick>
 

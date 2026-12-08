@@ -12,7 +12,7 @@
 ### Durchgehend
 
 - [x] KUBA überall als **Datenbank des ASTRA** bezeichnen, nicht als Programm/Berechnung der Einsturzwahrscheinlichkeit (S. 1, 6); z. B. «unter Verwendung der Datenbank KUBA»; Link https://www.astra.admin.ch/de/kuba-kunstbauten-und-tunnel. Betrifft auch «Programmcode von KUBA», «KUBA-Referenzergebnis», «wie in KUBA» in allen Kapiteln → Code heisst jetzt «Referenzprogramm» (Glossar, Kap. 0–8, Anhang, Abbildungen)
-- [ ] Begriff «Basisfall» beibehalten, evtl. einmal «Referenzfall» als Synonym nennen (S. 6)
+- [x] Begriff «Basisfall» beibehalten, evtl. einmal «Referenzfall» als Synonym nennen (S. 6) → in Kap. 1.2 definiert, mit «(auch Referenzfall)»
 
 ### Abstract (`00-abstract.typ`, S. 1)
 
@@ -32,7 +32,7 @@
 - [x] «Einzelberechnungen auf ganze Netze … anwenden» unklar → z. B. «ohne aufwendige Berechnungen»
 - [x] Zitat «[6, S. 2, 15–16]»: Betreuer versteht die Seitenangabe nicht → Seitenangabe klarer schreiben (z. B. «S. 2 und 15–16») oder im Zitierstil erklären
 - [x] «Da KUBA für die interaktive Auswertung weniger tausend Bauwerke ausgelegt ist …» umformulieren (KUBA = Datenbank)
-- [ ] Forschungsfrage 2 (Ländervergleich) ist eigentlich das **Hauptziel** → Gewichtung/Reihenfolge der Fragen anpassen
+- [x] Forschungsfrage 2 (Ländervergleich) ist eigentlich das **Hauptziel** → Gewichtung/Reihenfolge der Fragen anpassen → Hauptfrage mit drei Teilfragen; Kap. 8 beantwortet die Hauptfrage am Schluss der Zusammenfassung
 - [x] Absatz «Methodisch wird der Faktorsatz … übernommen, mit folgenden Einschränkungen …» als Aufzählung gestalten
 - [x] Abgrenzung ASTRA: Hinweis ergänzen, dass das ASTRA vor einigen Jahren Brücken von Kantonen und Gemeinden übernommen hat (Zeitpunkt und Quelle beim Betreuer erfragen; möglicherweise Netzbeschluss 2020, unbestätigt)
 - [x] Abgrenzung Deutschland: «… wird **innerhalb dieser Projektarbeit** ebenso wenig durchgeführt …»
@@ -80,7 +80,7 @@
 - [ ] Quelle für Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände)
 - [x] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle (nicht mehr nötig: als persönliche Mitteilung zitiert)
 - [x] Wie KUBA im Bericht bezeichnen, wenn der Berechnungscode gemeint ist (z. B. «Berechnungsmodul des Betreuers», «KUBA-Auswertung»)? → Student entschied: «Referenzprogramm»
-- [ ] Kapitel 1.2: Abschnitt 2. Sollte ich es anders formulieren? Fast überall "Basisfall" verwendet bisher
+- [x] Kapitel 1.2: Abschnitt 2. Sollte ich es anders formulieren? Fast überall "Basisfall" verwendet bisher → «Basisfall» bleibt, einmal «Referenzfall» als Synonym
 - [ ] Einsturzhäufigkeit CH: Quelle?
 
 Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung Verfahren, Fussnote H2 (Kap. 2), Tabelle 5 (fehlende Angaben), Spannweite der P_c, Tabelle 7 (Abweichungen Code/Bericht), Kap. 7.1 Interpretation, 7.2 Vergleich mit 6- bis 60-fach, Kap. 7.4 Empfehlungen, Anhang 13.6.1 Rangliste.

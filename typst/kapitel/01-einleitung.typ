@@ -51,7 +51,10 @@ Die Einsturzwahrscheinlichkeit der ASTRA-Brücken wird bisher mit einem Python-P
 Da dieses für die interaktive Auswertung weniger tausend Bauwerke ausgelegt ist, wird der Rechenkern in Python vektorisiert neu aufgebaut und an einem Referenzergebnis des Referenzprogramms verifiziert.
 Zudem wird geprüft, wie robust der Vergleich gegenüber den Annahmen ist und wie sich die berechneten Werte gegenüber beobachteten Einstürzen einordnen.
 
-Daraus ergeben sich drei Forschungsfragen:
+Im Zentrum der Arbeit steht der Ländervergleich und damit die Hauptfrage:
+_Wie unterscheidet sich die berechnete Einsturzwahrscheinlichkeit amerikanischer Strassenbrücken und Schweizer Nationalstrassenbrücken, und worauf ist dieser Unterschied zurückzuführen?_
+
+Zu ihrer Beantwortung dienen drei Teilfragen:
 
 + *Übertragbarkeit und Datenharmonisierung:* Wie lassen sich Felder und Codierungen des #gls("nbi") auf das Kategoriensystem und den Faktorsatz des Referenzprogramms abbilden?
   Welche fachlichen Annahmen sind dafür erforderlich?
@@ -59,6 +62,9 @@ Daraus ergeben sich drei Forschungsfragen:
   Welche Korrekturfaktoren und Bestandsmerkmale bestimmen diesen Unterschied massgeblich?
 + *Robustheit und Plausibilität:* Wie empfindlich reagieren die Vergleichsergebnisse in einer Sensitivitätsanalyse auf die getroffenen Zuordnungs- und Modellannahmen?
   Wie ordnen sich die berechneten Werte gegenüber beobachteten amerikanischen Brückeneinstürzen ein?
+
+Die erste Teilfrage schafft die Voraussetzung für den Vergleich, die zweite beantwortet die Hauptfrage und die dritte prüft, wie belastbar diese Antwort ist.
+Als Basisfall (auch Referenzfall) wird dabei die Berechnung mit den in dieser Arbeit gewählten Zuordnungen und Annahmen bezeichnet; die Sensitivitätsanalyse verändert jeweils einzelne davon.
 
 == Abgrenzung <sec:abgrenzung>
 

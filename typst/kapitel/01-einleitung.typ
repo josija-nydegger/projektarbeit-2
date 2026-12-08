@@ -27,14 +27,14 @@ Zur Ergänzung berechnet ein datenbankgestütztes Verfahren die jährliche Einst
 Die benötigten Merkmale wie Baustoff, Brückentyp, statisches System, Spannweite, Alter und überquertes Hindernis liegen meist bereits in Bestandsdatenbanken vor.
 Das Verfahren lässt sich daher ohne aufwendige Berechnungen auf ganze Netze mit Tausenden oder Hunderttausenden Bauwerken anwenden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
-In der Schweiz wurde dieser Ansatz bereits für die rund 6~000 SBB-Eisenbahnbrücken und die Nationalstrassenbrücken des #gls("astra") umgesetzt @proskeRiskBasedMaintenance2022 @proskeRiskAssessmentAll2025.
+In der Schweiz wurde dieser Ansatz bereits für die rund 6~000 #gls("sbb")-Eisenbahnbrücken und die Nationalstrassenbrücken des #gls("astra") umgesetzt @proskeRiskBasedMaintenance2022 @proskeRiskAssessmentAll2025.
 Zudem zeigten Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 am Beispiel zweier benachbarter Betreiber mit insgesamt rund 35~000 Brücken, dass die Einsturzwahrscheinlichkeit auch als Leistungsparameter für Betreiber- und Ländervergleiche dienen kann.
 Solche Vergleiche machen Unterschiede in Bauweisen, Altersstruktur und Erhaltungsstrategien sichtbar und können Hinweise auf wirksame Vorgehensweisen liefern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 Gleichzeitig zeigte dieser erste Vergleich, dass unterschiedliche Datenbankstrukturen und Begriffsfestlegungen erhebliche Anpassungen und Annahmen erfordern, deren Einfluss systematisch über Sensitivitätsanalysen geprüft werden muss @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026.
 
 Vor diesem Hintergrund liegt es nahe, das Verfahren auf einen deutlich grösseren, strukturell anders geprägten Bestand ausserhalb Europas zu übertragen.
 Die USA bieten sich dafür aus mehreren Gründen an.
-Der Zustand der amerikanischen Brücken gilt als kritisch: Laut der American Society of Civil Engineers (ASCE) waren 2012 rund 67~000 Brücken, etwa jede neunte, strukturell mangelhaft (_structurally deficient_) @taricskaCivilEngineeringGraduate[S. 1].
+Der Zustand der amerikanischen Brücken gilt als kritisch: Laut der American Society of Civil Engineers (#gls("asce")) waren 2012 rund 67~000 Brücken, etwa jede neunte, strukturell mangelhaft (_structurally deficient_) @taricskaCivilEngineeringGraduate[S. 1].
 Für die Jahre 2000 bis 2012 trug Taricska @taricskaCivilEngineeringGraduate 341 Voll- und Teileinstürze amerikanischer Brücken zusammen, darunter den Einsturz der I-35-Brücke in Minnesota 2007 @taricskaCivilEngineeringGraduate[S. 2].
 Diese beobachteten Einstürze erlauben zumindest eine grobe Plausibilisierung der berechneten Werte.
 Zudem ist die Datengrundlage gut: Das #gls("nbi") der #gls("fhwa") erfasst die öffentlichen Strassenbrücken nach einheitlichen Codierungsrichtlinien und ist frei zugänglich @federalhighwayadministrationRecordingCodingGuide1995.

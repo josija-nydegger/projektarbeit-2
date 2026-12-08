@@ -68,7 +68,7 @@ Eine Datenzeile entspricht nicht immer einer Brücke.
 Das Feld `RECORD_TYPE_005A` unterscheidet die Brücke selbst (Record Type 1) von Zeilen, die einen unter der Brücke verlaufenden Verkehrsweg beschreiben (Record Types 2 und A bis Z) @federalhighwayadministrationRecordingCodingGuide1995.
 Ohne Filter würden Brücken mit mehreren unterführten Verkehrswegen mehrfach gezählt.
 
-Das #gls("nbi") dient den US-Bundesstaaten und Bundesbehörden zur Erfüllung der Meldepflichten gemäss den National Bridge Inspection Standards (NBIS, 23 CFR 650.3) @federalhighwayadministrationRecordingCodingGuide1995[S. vi, viii].
+Das #gls("nbi") dient den US-Bundesstaaten und Bundesbehörden zur Erfüllung der Meldepflichten gemäss den National Bridge Inspection Standards (#gls("nbis"), 23 CFR 650.3) @federalhighwayadministrationRecordingCodingGuide1995[S. vi, viii].
 Als Brücke gilt darin jedes Verkehrsbauwerk mit einer lichten Öffnung von mehr als 20 ft (6.1 m) entlang der Strassenachse, einschliesslich mehrzelliger Rahmendurchlässe und eng liegender Rohrgruppen @federalhighwayadministrationRecordingCodingGuide1995[S. viii, 73].
 Das Feld `BRIDGE_LEN_IND_112` gibt an, ob ein Bauwerk diese Mindestlänge erfüllt (`Y` oder `N`) @federalhighwayadministrationRecordingCodingGuide1995[S. 73].
 Im Datensatz 2024 erfüllen fast alle Bauwerke das Kriterium: Von den 623~904 Datensätzen mit Record Type 1 sind 623~713 mit `Y`, 163 mit `N` und 28 ohne Angabe erfasst; im Basisfall ohne Durchlässe (476~122 Brücken) sind es 71 mit `N` und 28 ohne Angabe.

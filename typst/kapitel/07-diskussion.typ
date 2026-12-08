@@ -311,14 +311,14 @@ Wird ASTRA wie das #gls("nbi") nur mit dem Baujahr gerechnet, sinkt das Verhält
 Die zweite Vereinfachung lässt sich mit den vorhandenen Daten nicht direkt prüfen.
 Mit der Bemessungslast (`DESIGN_LOAD_031`) enthält das #gls("nbi") zwar eine Angabe zur Bemessung, jedoch kein zugehöriges Jahr @federalhighwayadministrationRecordingCodingGuide1995[S. 16].
 Die Codes 1 bis 9 bezeichnen Lastmodelle wie H 15 oder HS 20.
-Die im Datensatz zusätzlich auftretenden Codes A, B und C sind im Coding Guide von 1995 nicht beschrieben.
-// TODO: Bedeutung der Codes A, B, C in einer neueren FHWA-Quelle nachschlagen, nicht raten.
+Die im Datensatz zusätzlich auftretenden Codes A, B und C hat die FHWA erst 2011 eingeführt, mit Wirkung ab der NBI-Lieferung 2012 @federalhighwayadministrationRevisionsRecordingCoding2011.
+Code A steht für das Lastmodell HL 93 der #gls("aashto")-#gls("lrfd")-Bemessung, Code B für ein darüber hinausgehendes Lastmodell und Code C für andere, nicht auf #gls("aashto") beruhende Lastmodelle @federalhighwayadministrationRevisionsRecordingCoding2011.
 Das Lastmodell HS 20 (Code 5) tritt in allen Altersklassen häufig auf, bei 28 % der Brücken mit $K_1 = 9$ und bei 25 % mit $K_1 = 0.5$.
 Die Bemessungslast trennt daher keine Normgenerationen und kann das Normjahr nicht ersetzen.
 Einzig Code A tritt fast nur bei neueren Brücken auf: Er betrifft 44 % der Brücken mit $K_1 = 0.5$, aber nur 2 % der Brücken mit $K_1 = 9$.
 Wie empfindlich der Vergleich auf die Lage der Klassengrenzen reagiert, zeigen die beiden Varianten mit um fünf Jahre verschobenen Grenzen im #gls("nbi").
 Das Verhältnis der Mediane reicht dann von 1.19 bis 2.38, womit $K_1$ zu den einflussreichsten Annahmen zählt (@sec:sens-zusammenfassung).
-Klassengrenzen entlang amerikanischer Normgenerationen, etwa nach den Ausgaben der AASHTO-Bemessungsnormen, wären fachlich besser begründet.
+Klassengrenzen entlang amerikanischer Normgenerationen, etwa nach den Ausgaben der #gls("aashto")-Bemessungsnormen, wären fachlich besser begründet.
 Da sie zunächst aus einer Quelle zur amerikanischen Normengeschichte hergeleitet werden müssten, bleiben sie ein Ansatz für weiterführende Arbeiten.
 // TODO: Quelle zur AASHTO-Normengeschichte, falls die Variante «K_1 für NBI mit anderen Klassengrenzen» (A21) gerechnet wird.
 

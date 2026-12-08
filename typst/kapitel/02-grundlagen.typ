@@ -109,7 +109,7 @@ Ebenso zeigen frühere statistische Auswertungen, dass Betonbrücken deutlich se
 Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate das 5.67-Fache der Einsturzhäufigkeit von Betonbrücken für Stahl- und Verbundbrücken, das 6.67-Fache für Holzbrücken und das 6.80-Fache für Mauerwerksbrücken @gunerAIMLassistedAnalysis2023[S. 2].
 Die Werte für Stahl und Holz entsprechen den Baustofffaktoren ($K_9$) im Referenzprogramm.
 Andere Datenbanken zeigen zwar dieselbe Tendenz, aber teils deutlich andere Verhältnisse.
-Die Datenbank der International Association for Bridge and Structural Engineering (IABSE) umfasst 834 Einstürze zwischen 1966 und 2020.
+Die Datenbank der International Association for Bridge and Structural Engineering (#gls("iabse")) umfasst 834 Einstürze zwischen 1966 und 2020.
 Dort liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2].
 Die naheliegende Erklärung, dass das hohe Eigengewicht Betonbrücken bei Hochwasser und Anprall robuster macht, konnte mit einer KI-gestützten Auswertung dieser Datenbank nicht bestätigt werden @gunerAIMLassistedAnalysis2023[S. 1].
 Die Faktoren sind deshalb als statistisch begründete, aber mit Unsicherheiten behaftete Grössen zu verstehen.
@@ -203,9 +203,9 @@ In dieser Arbeit wird ausschliesslich das im Referenzprogramm hinterlegte Modell
 
 == Bisherige Anwendungen und Vergleiche <sec:anwendungen>
 
-Erstmals praktisch umgesetzt wurde das Verfahren für die rund 6~000 Brücken der Schweizerischen Bundesbahnen (SBB) @proskeRiskBasedMaintenance2022[S. 167].
-Die SBB hatten ihre Erhaltung bis dahin über die Zustandsklassen der einzelnen Brücken gesteuert und wollten langfristig zu einem risikobasierten Vorgehen wechseln @proskeRiskBasedMaintenance2022[S. 167].
-Die dafür entwickelte Software in Excel und Python ist mit den Datenbanken der SBB verbunden und verwendet 12 Parameter zur Anpassung der Ausgangsversagenswahrscheinlichkeit sowie 15 Schadensparameter @proskeRiskBasedMaintenance2022[S. 167].
+Erstmals praktisch umgesetzt wurde das Verfahren für die rund 6~000 Brücken der Schweizerischen Bundesbahnen (#gls("sbb")) @proskeRiskBasedMaintenance2022[S. 167].
+Die #gls("sbb") hatten ihre Erhaltung bis dahin über die Zustandsklassen der einzelnen Brücken gesteuert und wollten langfristig zu einem risikobasierten Vorgehen wechseln @proskeRiskBasedMaintenance2022[S. 167].
+Die dafür entwickelte Software in Excel und Python ist mit den Datenbanken der #gls("sbb") verbunden und verwendet 12 Parameter zur Anpassung der Ausgangsversagenswahrscheinlichkeit sowie 15 Schadensparameter @proskeRiskBasedMaintenance2022[S. 167].
 Die risikobasierte Rangliste zeigte, dass bestimmte Brückentypen dominieren, und stimmte gut mit früheren, von Hand durchgeführten Untersuchungen überein @proskeRiskBasedMaintenance2022[S. 167].
 Zugleich zeigte sich, dass einige der ursprünglich vorgesehenen Faktoren mangels Eingangsdaten nicht umsetzbar waren @proskeRiskBasedMaintenance2022[S. 167].
 

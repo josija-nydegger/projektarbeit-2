@@ -61,7 +61,7 @@ Innerhalb des #gls("nbi") liessen sich zudem die Angaben zur Kolkgefährdung (It
 
 *Normgenerationen für die USA.*
 Die Übernahme der Schweizer Normgenerationen für $K_1$ bleibt die wichtigste Vereinfachung dieser Arbeit (@sec:k1-diskussion).
-Klassengrenzen entlang amerikanischer Bemessungsnormen, etwa der AASHTO-Ausgaben, würden den Faktor für die amerikanischen Brücken fachlich besser begründen, setzten jedoch eine Quelle zur Geschichte dieser Normen voraus.
+Klassengrenzen entlang amerikanischer Bemessungsnormen, etwa der #gls("aashto")-Ausgaben, würden den Faktor für die amerikanischen Brücken fachlich besser begründen, setzten jedoch eine Quelle zur Geschichte dieser Normen voraus.
 
 *Bessere Datengrundlage und Kontrollrechnung.*
 Die Empfehlungen zur Datenharmonisierung (@sec:empfehlungen) zielen vor allem auf die fehlenden Angaben bei ASTRA sowie das fehlende Normjahr im #gls("nbi") ab.

@@ -17,8 +17,8 @@ Die konkreten Zahlenwerte der Faktoren und ihre Zuordnung zu den Daten folgen er
 
 === Risikobegriff
 
-Für den Begriff Risiko finden sich in der Literatur über 30 verschiedene Definitionen, die sich vor allem darin unterscheiden, wie der Schaden berücksichtigt wird @proskeKatalogRisikenRisiken2004[S. 31].
-Gemeinsam ist den meisten, dass Risiko als Kombination aus der Häufigkeit oder Wahrscheinlichkeit eines Ereignisses und dem Umfang seiner negativen Konsequenzen verstanden wird @proskeKatalogRisikenRisiken2004[S. 31] @proskeASTRABericht[S. 16].
+Für den Begriff Risiko finden sich in der Literatur zahlreiche Definitionen, die meist auf ein bestimmtes Fachgebiet zugeschnitten sind @proskeKatalogRisikenRisiken2022[S. 5].
+Gemeinsam ist den meisten, dass Risiko als Kombination aus der Häufigkeit oder Wahrscheinlichkeit eines Ereignisses und dem Umfang seiner negativen Konsequenzen verstanden wird @proskeKatalogRisikenRisiken2022[S. 41, 53] @proskeASTRABericht[S. 16].
 Kaplan und Garrick fassen dies in drei Fragen: Was kann geschehen, wie wahrscheinlich ist es, und welche Folgen hat es, wenn es eintritt @kaplanQuantitativeDefinitionRisk1981[Abschn. 3.1]?
 Für die Brücken des #gls("astra") wird das Risiko als Produkt aus der Einsturzwahrscheinlichkeit und den Schadensfolgen eines Einsturzes berechnet @proskeASTRABericht[S. 42]:
 

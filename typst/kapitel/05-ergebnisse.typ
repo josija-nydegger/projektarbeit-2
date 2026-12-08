@@ -196,7 +196,7 @@ Da Durchlaufträger den Faktor $K_3 = 0.014$ erhalten, fällt ihre Einsturzwahrs
 
 Ein umgekehrtes Bild zeigt sich bei Platten und Rahmen, wo die Schweizer Brücken höhere Mediane erreichen (0.77 bzw. 0.36).
 Rahmen stellen im ASTRA-Bestand 39.0 % aller Brücken, im #gls("nbi") hingegen nur 1.3 %.
-// TODO: Ursache für die höheren Werte der Schweizer Platten und Rahmen bei Bedarf prüfen (z. B. Überführung ohne Angabe, K_1 über das Normjahr); nicht ausgewertet.
+Die Ursache dafür konnte im Rahmen dieser Arbeit nicht abschliessend geklärt werden.
 Bei Bögen sowie in der Gruppe «Andere» liegen die Werte des #gls("nbi") wiederum deutlich über jenen von ASTRA.
 Allerdings fasst die Gruppe «Andere» in beiden Datensätzen unterschiedliche Bauwerke zusammen (A23, A26, A27).
 Auf amerikanischer Seite entfallen auf diese Gruppe überwiegend Fachwerke sowie nicht näher bezeichnete Typen und bewegliche Brücken.

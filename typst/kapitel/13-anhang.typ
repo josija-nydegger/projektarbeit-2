@@ -600,5 +600,7 @@ Bei den 20 % der Brücken mit den höchsten Werten im Basisfall beträgt die Spa
 Im mittleren Fünftel sind es 8.8 % bzw. 14.4 %.
 Für ASTRA ändern nur vier Varianten die Rangliste.
 Die Streuung stammt dort vor allem aus der Variante ohne Strafwerte, die 3~567 der 4~336 Schweizer Brücken betrifft (@sec:sens-strafwerte).
-Die diagonalen Bänder in der Darstellung des #gls("nbi") entstehen vermutlich durch grosse Gruppen von Brücken mit gleicher Einsturzwahrscheinlichkeit, die gemeinsam den Rang wechseln.
+Darin unterscheidet sich die Auswertung von jener bei Proske und Sarokhan, die die Eingangsgrössen zehnmal zufällig variierten (@proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155]; D. Proske, persönliche Mitteilung, 08.12.2026).
+Hier besteht die Rangliste dagegen aus wenigen Varianten, die jeweils eine Annahme für ganze Gruppen von Brücken ändern.
+Die diagonalen Bänder in der Darstellung des #gls("nbi") entstehen vermutlich dadurch, dass solche Gruppen von Brücken mit gleicher Einsturzwahrscheinlichkeit gemeinsam den Rang wechseln.
 // TODO: Diskutieren, dass im NBI auch das unterste Fünftel stärker schwankt (Median 9.5 %) als im Paper beschrieben.

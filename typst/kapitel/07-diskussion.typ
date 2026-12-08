@@ -36,6 +36,8 @@ Erst in Zustandsklasse 5 erreichen beide Anteile eine ähnliche Grössenordnung.
 Der schlechtere Zustand der amerikanischen Brücken erhöht zwar $H_1$, doch senkt ihr im Median etwas tieferes Alter den Wert $H_2$ (@tab:faktorbeitrag).
 Obwohl $H_2$ mit 0.3 schwächer gewichtet ist als $H_1$ mit 0.7, überwiegt der Alterseffekt, weil $0.3 dot H_2$ meist deutlich grösser ist als $0.7 dot H_1$.
 Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt (D. Proske, persönliche Mitteilung, 05.12.2026).
+Es handelt sich um eine vereinfachende Festlegung, weil die Zusammenhänge zwischen Gebrauchstauglichkeit, Tragsicherheit, Versagen, Einsturz und Zustandsklassen sehr komplex sind und ihre genaue Abbildung den Rahmen dieser Arbeit übersteigt (D. Proske, persönliche Mitteilung, 08.12.2026).
+Die höhere Gewichtung des Zustands lässt sich damit begründen, dass in die Zustandsklasse wesentlich mehr Einflüsse eingehen als in das Alter (D. Proske, persönliche Mitteilung, 08.12.2026).
 
 Wie die Gruppenauswertungen in @sec:ergebnisse[Kapitel] zeigen, geht der Unterschied zwischen beiden Ländern vor allem auf die Zusammensetzung der Bestände zurück.
 Innerhalb desselben Baustoffs liegen die Mediane von #gls("nbi") und ASTRA für Beton und Stahl nahe beieinander (@tab:baustoff), und bei den Durchlaufträgern liegt das #gls("nbi") sogar tiefer (@tab:gipfel).
@@ -47,9 +49,9 @@ Bei diesen Brücken treffen ein hohes $K_1$, ein hohes $K_9$ für Stahl oder Hol
 Die Methode führt den Unterschied somit nicht auf schlechtere gleichartige Brücken in den USA zurück, sondern auf den höheren Anteil alter, statisch bestimmter Stahl- und Holzbrücken.
 Für diese Bauweisen ergeben die aus Einsturzstatistiken abgeleiteten Korrekturfaktoren höhere Einsturzwahrscheinlichkeiten @proskeASTRABericht[S. 42].
 Das Ergebnis beschreibt damit, wie sich die bekannten Risikomerkmale auf beide Bestände verteilen, und stellt keine unabhängige Messung der tatsächlichen Sicherheit dar.
-Auch in der Schweiz zählen Holzbrücken zu den Bauweisen mit erhöhter Einsturzwahrscheinlichkeit (D. Proske, persönliche Mitteilung, 07.12.2026).
+Auch in der Schweiz stürzen Holzbrücken bezogen auf ihren Bestand deutlich häufiger ein als Massivbrücken, nach Proske und Gasparini rund 6-mal so häufig @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 6].
 Im ASTRA-Datensatz kommen sie jedoch kaum vor: Nur 11 der 4~336 Brücken sind als Holzkonstruktion erfasst.
-Weil der Datensatz nur die Nationalstrassen umfasst (@sec:abgrenzung), dürfte der Anteil an Holzbrücken im gesamten Schweizer Brückenbestand höher liegen.
+Weil der Datensatz nur die Nationalstrassen umfasst (@sec:abgrenzung), dürfte der Anteil an Holzbrücken im gesamten Schweizer Brückenbestand höher liegen, da Holzbrücken überwiegend Gemeinden gehören und auf Nebenstrecken liegen @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 8].
 Der Unterschied beim Baustoff besteht deshalb zwischen dem #gls("nbi") und dem Schweizer Nationalstrassennetz, nicht unbedingt zwischen den Brückenbeständen beider Länder.
 
 // KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten. Quelle: Taricska, Kap. 4.4.
@@ -79,11 +81,15 @@ Summiert über alle Brücken entspricht dies 933 erwarteten Einstürzen pro Jahr
 Dies bestätigt die Einschätzung der Autoren der Methode, dass die absoluten Werte überhöht sind @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zwar liegt der Median mit 1.46·10#super[−4] näher an der beobachteten Häufigkeit, für die Gesamtzahl der Einstürze ist jedoch die Summe über alle Brücken und damit der Mittelwert massgebend.
 
-// TODO: Proske & Gasparini (2027), Entwicklung der Brückeneinsturzhäufigkeit in der Schweiz, Beton- und Stahlbetonbau, Heft 3, in Zotero erfassen und anstelle der persönlichen Mitteilung zitieren.
-Auch für die Schweiz wurden beobachtete Brückeneinstürze ausgewertet: Im Durchschnitt stürzt etwa eine von 50~000 Brücken pro Jahr ein, was rund 2·10#super[−5] pro Jahr entspricht (D. Proske, persönliche Mitteilung, 07.12.2026).
-Diese Angabe bezieht sich auf einen deutlich grösseren Bestand als die 4~336 ASTRA-Brücken.
+// Seitenzahlen Proske & Gasparini nach der Fahnenkorrektur (Zotero-PDF); nach Erscheinen prüfen.
+Auch für die Schweiz liegen ausgewertete Brückeneinstürze vor.
+Proske und Gasparini erfassen 124 Einstürze aus den Jahren 1852 bis 2025 und beziehen sie auf den gesamten Schweizer Brückenbestand, den sie aus dem topografischen Landschaftsmodell von swisstopo auf rund 55~000 Brücken schätzen @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 2–3].
+Ab 1910 liegt die Einsturzhäufigkeit nach ihrer Auswertung relativ stabil bei 1.1 bis 1.2·10#super[−5] pro Jahr, im Mittel bei 1.36·10#super[−5] @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 6].
+Seit dem Jahr 2000 stürzt im Durchschnitt mehr als eine Brücke pro Jahr ein @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 6], was bei diesem Bestand rund 2·10#super[−5] pro Jahr entspricht.
+Die meisten dieser Einstürze betreffen Brücken im ländlichen Raum und nur selten Autobahnbrücken (D. Proske, persönliche Mitteilung, 08.12.2026).
+Die beobachtete Häufigkeit bezieht sich damit auf einen deutlich grösseren und anders zusammengesetzten Bestand als die 4~336 ASTRA-Brücken; für die Nationalstrassenbrücken allein dürfte sie tiefer liegen.
 Der ASTRA-Bericht schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59]; die beobachtete Häufigkeit liegt im unteren Teil dieses Bereichs.
-Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] (@tab:kennwerte-pc) liegt rund 6- bis 60-mal über diesem Bereich und rund 30-mal über der beobachteten Häufigkeit.
+Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] (@tab:kennwerte-pc) liegt rund 6- bis 60-mal über diesem Bereich und rund 30- bis 46-mal über der beobachteten Häufigkeit.
 Die Überschätzung liegt damit in derselben Grössenordnung wie bei den amerikanischen Brücken (25- bis 36-mal).
 
 Wichtiger als das absolute Niveau ist für diese Arbeit, ob die Methode die Unterschiede zwischen einzelnen Gruppen zutreffend abbildet.
@@ -103,6 +109,7 @@ In @tab:plausibilisierung werden dafür jene Baustoffe gegenübergestellt, für 
 ) <tab:plausibilisierung>
 
 Beobachtet stürzen Stahlbrücken 5.7-mal so häufig ein wie Betonbrücken, was dem Faktor $K_9$ für Stahl (5.67) und dem Verhältnis der berechneten Mediane (6.3) fast genau entspricht.
+Für die Schweiz ermitteln Proske und Gasparini ein ähnliches Bild: Bezogen auf den Bestand stürzen Stahlbrücken 8.2-mal und Holzbrücken 5.8-mal so häufig ein wie Massivbrücken @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 6].
 Beim Verhältnis der berechneten Mittelwerte ergibt sich mit 12 hingegen der doppelte Wert.
 Die Methode überschätzt Stahlbrücken (34-fach) sowie Holz- und Mauerwerksbrücken (48-fach) demnach stärker als Betonbrücken (16-fach).
 Ein Grund dürfte darin liegen, dass alte Stahl- und Holzbrücken zusätzlich ungünstige Werte bei $K_1$ und $K_3$ erhalten (@sec:gipfel) und sich die Faktoren dadurch gegenseitig verstärken (@sec:grenzen-methode).
@@ -170,7 +177,6 @@ Zur Überschätzung dürfte auch beitragen, dass einige Einflüsse, welche die E
 Dazu gehört die Bemessungswirksamkeit der Gebrauchstauglichkeit ($K_12$): Werden Nachweise der Gebrauchstauglichkeit für die Bemessung massgebend, erhöht dies die Tragsicherheit @proskeASTRABericht[S. 88].
 In aktuellen Normen ist dies häufig der Fall @proskeASTRABericht[S. 146], für Brücken aus Beton und Stahl wird es im ASTRA-Bericht jedoch bisher nicht berücksichtigt @proskeASTRABericht[S. 88].
 Ebenfalls auf 1 gesetzt ist der Faktor für die Korrelation der Grenzzustände ($K_2$, @tab:faktoren-uebersicht).
-// TODO: Quelle für die Konservativität der Schnittgrössen (bis Faktor 2) beim Betreuer anfragen und anstelle der persönlichen Mitteilung zitieren.
 Zudem sind in den berechneten Schnittgrössen Konservativitäten bis zu einem Faktor 2 nachgewiesen (D. Proske, persönliche Mitteilung, 07.12.2026).
 Diese Einflüsse dürften einen Teil der Überschätzung erklären; ob sie beide Länder gleich stark betreffen, lässt sich mit den vorliegenden Daten nicht beurteilen.
 
@@ -297,7 +303,7 @@ Rechnet man diese Brücken wie im #gls("nbi") allein mit dem Baujahr, behalten 1
 Rund zwei Drittel dieser Brücken wechseln damit die Klasse.
 Im Median liegt das Baujahr 7 Jahre nach dem Normjahr, was dazu passt, dass eine Brücke nach der bei der Planung gültigen Norm bemessen wird.
 Bei 705 Brücken liegt das Baujahr vor dem Normjahr.
-// TODO: Ursache prüfen (Vermutung: nach einer späteren Norm nachgerechnet oder verstärkt).
+Die Ursache dafür konnte im Rahmen dieser Arbeit nicht geklärt werden; denkbar ist, dass diese Brücken später nach einer neueren Norm nachgerechnet oder verstärkt wurden.
 Für den gesamten ASTRA-Bestand steigt der Median der Einsturzwahrscheinlichkeit durch den Wechsel zum Baujahr von 9.9·10#super[−5] auf 1.1·10#super[−4] und damit um rund 15 %.
 Die Vereinfachung verschiebt also viele einzelne Brücken deutlich, den Median hingegen nur mässig.
 Wird ASTRA wie das #gls("nbi") nur mit dem Baujahr gerechnet, sinkt das Verhältnis der Mediane entsprechend von 1.47 auf 1.28 (@sec:sensitivitaet[Kapitel]).
@@ -355,4 +361,3 @@ Aus den Erfahrungen dieser Arbeit lassen sich dafür sieben konkrete Ansatzpunkt
 + *Zuordnungen offenlegen und in beide Richtungen prüfen.*
   Die Zuordnungstabellen dieser Arbeit liegen als eigene Dateien vor und lassen sich auf weitere Länder übertragen.
   Ergänzend empfehlen Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 eine Kontrollrechnung, bei der die Daten jeweils in die Beschreibung des anderen Betreibers überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].
-// TODO: Empfehlungen in eigenen Worten prüfen und gewichten; allenfalls mit dem Betreuer abstimmen, welche für ASTRA realistisch sind.

@@ -25,4 +25,3 @@ Der Einfluss fehlender Korrelationen zwischen den Faktoren wurde damit allerding
 Das Verhältnis der Mediane hängt dagegen stark von den Annahmen ab, insbesondere von den Klassengrenzen für menschliche Fehler und den Strafwerten für fehlende Angaben, die fast nur ASTRA betreffen.
 Der Abgleich mit beobachteten Einstürzen bestätigt, dass die berechneten Absolutwerte deutlich überhöht sind.
 Die Arbeit zeigt, dass sich das Verfahren auf einen sehr grossen, anders aufgebauten Bestand übertragen lässt, und formuliert abschliessend Empfehlungen zur besseren Abstimmung der Brückendatenbanken.
-// TODO: Prüfen, ob die Vorlage zusätzlich ein englisches Abstract oder eine Längenvorgabe verlangt.

@@ -55,7 +55,7 @@ Bisher werden die Korrekturfaktoren multipliziert, als wären sie voneinander un
 Korrelationen zwischen den Faktoren zu berücksichtigen, wie Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 vorschlagen, würde realistischere Absolutwerte liefern und den Länderunterschied vermutlich verkleinern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zu prüfen wäre zudem die Gewichtung von Zustand und Alter im Grundwert $P_"f" dot K_4$, weil der Zustand in der bisherigen Form kaum Einfluss hat.
 Ein wesentlicher nächster Schritt wäre, die Methode so anzupassen, dass die berechneten Ergebnisse mit den beobachteten Einsturzhäufigkeiten übereinstimmen (D. Proske, persönliche Mitteilung, 07.12.2026).
-Wie gross diese Anpassung ausfallen müsste, deutet die Plausibilisierung an: Die berechneten Mittelwerte liegen für die amerikanischen Brücken rund 25- bis 36-mal und für die ASTRA-Brücken rund 30-mal über den beobachteten Häufigkeiten (@sec:plausibilisierung).
+Wie gross diese Anpassung ausfallen müsste, deutet die Plausibilisierung an: Die berechneten Mittelwerte liegen für die amerikanischen Brücken rund 25- bis 36-mal und für die ASTRA-Brücken rund 30- bis 46-mal über den beobachteten Häufigkeiten (@sec:plausibilisierung).
 Eine solche Kalibrierung setzt allerdings voraus, dass die Einstürze vollständig erfasst sind, da die beobachteten Häufigkeiten wegen der Untererfassung eher zu tief liegen.
 Innerhalb des #gls("nbi") liessen sich zudem die Angaben zur Kolkgefährdung (Item 113) und zu bruchkritischen Bauteilen (Item 92A) nutzen, um $K_6$ und $K_3$ zu verfeinern (@sec:nbi-kolk).
 
@@ -73,6 +73,8 @@ Als zusätzliche Prüfung der Zuordnung bietet sich eine Kontrollrechnung in umg
 *Vertiefte Auswertungen.*
 Aus Zeitgründen offen blieben Auswertungen nach Teilbeständen, etwa nach Bundesstaat, Eigentümer, Klimazone oder mit einer an die Schweiz angeglichenen Altersverteilung.
 Auch Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 empfehlen solche Teilauswahlen, um Unterschiede in Klima, Alter und Brückentypen auszugleichen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
+In der Sensitivitätsanalyse wurde abgesehen von zwei Kombinationen (@sec:sens-kombinationen) jeweils nur eine Annahme verändert.
+Mit einer Hauptkomponentenanalyse (Principal component analysis) liesse sich untersuchen, welche Parameter die Streuung der Einsturzwahrscheinlichkeit gemeinsam bestimmen, um anschliessend gezielt zwei Varianten oder Parameter miteinander verknüpft zu prüfen (D. Proske, persönliche Mitteilung, 08.12.2026).
 Über die Koordinaten des #gls("nbi") liessen sich zudem räumliche Auswertungen wie regionale Karten der Einsturzwahrscheinlichkeit erstellen.
 Mit den Koordinaten liesse sich auch eine Variante mit dem Erdbebenfaktor $K_13$ rechnen, der in dieser Arbeit für beide Länder auf 1 gesetzt ist (A10).
 

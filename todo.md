@@ -10,18 +10,31 @@
 
 ### Offene Fragen
 
-- [ ] Quelle für die Einsturzhäufigkeit der Schweiz («im Mittel 1 Einsturz pro Jahr bei 50 000 Brücken») und Angaben zu Proske & Gasparini (2027) erhalten → Kap. 7.2, S. 47 (zurzeit persönliche Mitteilung, TODO im Text)
-- [ ] Quelle für die Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände) → Kap. 7.3.3, S. 49 (zurzeit persönliche Mitteilung, TODO im Text); dabei klären, warum eine Korrelation der Grenzzustände P_c verringert, obwohl der ASTRA-Bericht (S. 76) für K_2 früher 1.25 nennt
-- [ ] Vorgabe zum Abstract: zusätzlich ein englisches Abstract nötig? Längenvorgabe? → Abstract, S. 2 (`00-abstract.typ`)
-- [ ] Empfehlungen an das ASTRA gemeinsam gewichten: welche sind realistisch? → Kap. 7.4, S. 53
-- [ ] Warum nennen Proske & Standtke (2025) 4 551 Brücken in der ASTRA-Datenbank, der verwendete Auszug aber 4 336 (anderer Abfragezeitpunkt, andere Bauwerkstypen)? → Kap. 2.5, S. 14
-- [ ] Bei 705 ASTRA-Brücken liegt das Baujahr vor dem Normjahr: nach einer späteren Norm nachgerechnet oder verstärkt? → Kap. 7.3.7, S. 52 (TODO im Text)
-- [ ] Rangliste für den Ländervergleich nötig oder weglassen? In den erledigten Fragen als beantwortet markiert, aber keine Antwort in `meetings/` oder `mails/` gefunden; im Bericht noch TODO → Kap. 6, S. 44, und Anhang, S. 75–76
-- [ ] Optional: Erklärung, warum die Schweizer Platten und Rahmen höhere Mediane haben als im NBI? → Kap. 5, S. 35 (TODO im Text)
+- [x] Quelle für die Einsturzhäufigkeit der Schweiz («im Mittel 1 Einsturz pro Jahr bei 50 000 Brücken») und Angaben zu Proske & Gasparini (2027) erhalten → Kap. 7.2, S. 47 (zurzeit persönliche Mitteilung, TODO im Text)
+    - Ich habe hier eine Neue Quelle zum zitieren: Proske/Gasparini: Entwicklung der Brückeneinsturzhäufigkeit in der Schweiz. Ist in Zotero (proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz)
+    - hier auch erwähnen, dass es allerdings hauptsächlich Einstürze im ländlichen Raum und selten bei Autobahnen waren
+- [x] Quelle für die Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände) → Kap. 7.3.3, S. 49 (zurzeit persönliche Mitteilung, TODO im Text); dabei klären, warum eine Korrelation der Grenzzustände P_c verringert, obwohl der ASTRA-Bericht (S. 76) für K_2 früher 1.25 nennt
+    - hier braucht es keine zusätzliche Quelle. "Persönliche Mitteilung" passt so
+- [x] Vorgabe zum Abstract: zusätzlich ein englisches Abstract nötig? Längenvorgabe? → Abstract, S. 2 (`00-abstract.typ`)
+    - nein, Abstract passt so
+- [x] Empfehlungen an das ASTRA gemeinsam gewichten: welche sind realistisch? → Kap. 7.4, S. 53
+    - nicht gemacht -> einfach so lassen
+- [x] Warum nennen Proske & Standtke (2025) 4 551 Brücken in der ASTRA-Datenbank, der verwendete Auszug aber 4 336 (anderer Abfragezeitpunkt, andere Bauwerkstypen)? → Kap. 2.5, S. 14
+    - müsste man beim ASTRA nachfragen aber das lassen wir
+- [x] Bei 705 ASTRA-Brücken liegt das Baujahr vor dem Normjahr: nach einer späteren Norm nachgerechnet oder verstärkt? → Kap. 7.3.7, S. 52 (TODO im Text)
+    - konnte nicht gekärt werden. Passt so für diesen Umfang der Arbeit
+- [x] Rangliste für den Ländervergleich nötig oder weglassen? In den erledigten Fragen als beantwortet markiert, aber keine Antwort in `meetings/` oder `mails/` gefunden; im Bericht noch TODO → Kap. 6, S. 44, und Anhang, S. 75–76
+    - Rangliste unbedingt so lassen. Betreuer findet sie gut. Einen Unterschied gibt es zu Proske/Sarokhan: dort wurden die Faktoren zufällig variert und so die Ranglisten-Grafik erstellt. In unserer Abbildung 13 wurden ja die einzelnen Varianten kombiniert. Deshalb gibt es wohl diese diagonalen Bänder
+- [x] Optional: Erklärung, warum die Schweizer Platten und Rahmen höhere Mediane haben als im NBI? → Kap. 5, S. 35 (TODO im Text)
+    - konnte nicht aus dem Stand beurteilt werden. Bei Platten könnte evtl. eine Rolle spielen, dass ASTRA mehr Anteil bei Brücken in >10^-3 hat gegenüber dem allgemeinen Anteil.
+- [x] H1/H2: "Nach Auskunft des Betreuers ist diese Gewichtung von Zustand und Alter so gewollt (D. Proske, persönliche Mitteilung, 05.12.2026)." S. 46
+    - Das Verhältnis von Alter zu Zustand soll in diesem Stil begründet werden: "Im vorliegenden Fall handelt es sich um eine vereinfachende Festlegung, weil die Interaktion zwischen Gebrauchstauglichkeit, Tragsicherheit, Versagen, Einsturz, Zustandsklassen sehr komplex ist und den Rahmen dieser Arbeit übersteigt." Im Zustand stecken viel mehr Faktoren als im Alter
 
 ### Nach der Besprechung
 
-- [ ] Rückmeldungen zur Arbeitsversion notieren und in `meetings/2026-12-08.md` festhalten
+- [x] Rückmeldungen zur Arbeitsversion notieren und in `meetings/2026-12-08-besprechung.md` festhalten
+- [x] Antworten im Bericht umgesetzt: Proske & Gasparini in Kap. 7.1 und 7.2 zitiert (Seitenzahlen der Fahnenkorrektur, nach Erscheinen prüfen), TODOs zu Schnittgrössen, 705 Brücken, Platten/Rahmen, Rangliste, Abstract und Empfehlungen aufgelöst, H1/H2-Begründung in Kap. 7.1, Unterschied der Rangliste zu Proske & Sarokhan im Anhang, Hauptkomponentenanalyse im Ausblick
+- [ ] Präsentation: zu Beginn das Erhaltungsmanagement erwähnen (Was kann man von anderen Betreibern lernen?)
 
 ### Erledigte Fragen
 
@@ -85,7 +98,7 @@
 
 - [x] Interpretation (S. 45): ergänzen, dass Holzbrücken auch in der Schweiz ein Problem sind, aber nicht im ASTRA-Datensatz enthalten → vier Sätze in Kap. 7.1 (11 von 4 336 ASTRA-Brücken aus Holz)
 - [ ] Plausibilisierung US (S. 46): weitere Quellen nennen, aber sagen, dass sich die Arbeit auf Taricska stützt: Cook (2004), Wardhana & Hadipriono (2003), Lee et al. (2013); für Italien D'Angelo et al. (2025) → **in Zotero erfassen** (Angaben im PDF-Kommentar S. 46)
-- [x] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4) → Text angepasst, vorerst als persönliche Mitteilung; Proske & Gasparini noch in Zotero erfassen (TODO im Text)
+- [x] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4) → in Zotero (2026, im Druck) und in Kap. 7.1 und 7.2 zitiert; ASTRA-Mittelwert neu 30- bis 46-mal über der beobachteten Häufigkeit
 - [x] Underreporting stärker gewichten: Einstürze kleiner Brücken (NBI-Definition) im ländlichen Raum werden kaum in Medien berichtet → drei Sätze in Kap. 7.2 (beobachtete Häufigkeit als Untergrenze)
 - [x] Abgrenzung ASTRA vs. NBI (S. 47): Betreuer ergänzt: Autobahn-/Bundesnetzbrücken i. d. R. besser als kommunale, aber die US-Spannweitendefinition schliesst kleine Brücken aus → als offene Frage/Ausblick aufnehmen
 - [x] Z. 134 «Da das NBI Brücken mit anderen Merkmalen beschreibt …» → «Die NBI-Datenbank …» (Formulierung prüfen) → «Die Datenbank NBI beschreibt …»
@@ -121,7 +134,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben (Branch `strukturelle-ueberarbeitung`)
 - [ ] Wiederholte Zahlen und fast wortgleiche Standardsätze (z. B. überhöhte Absolutwerte, 79 % fehlende Überführung) in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
 - [x] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren → Kap. 8 und Abstract nennen die nicht geprüften Korrelationen
-- [ ] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO)
+- [x] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO) → «nicht abschliessend geklärt» (Besprechung 08.12.)
 - [x] Einleitende Sätze zu Kap. 3 und 7 ergänzen (Branch `strukturelle-ueberarbeitung`)
 - [x] Aussagen des Betreuers formal als persönliche Mitteilung zitieren (Branch `strukturelle-ueberarbeitung` erledigt; Datum der Mail 05.12.2026 am 07.12. in Kap. 6 und 7 eingesetzt)
 - [x] „Schweizer Brücken“ präzisieren, wo nur die Nationalstrassenbrücken gemeint sind (Branch `strukturelle-ueberarbeitung`: Definition in Kap. 3.3, Kernaussagen in Abstract, Kap. 5, 7, 8)
@@ -130,7 +143,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [ ] Kleinigkeiten: ~~H3 schon in Kap. 4 erklären~~ (erklärt bei $K_7$, Kap. 4, S. 27; noch prüfen, ob es genügt); ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten` in `typst/bilder/sensitivitaet/`) verwenden oder entfernen
 - [x] Typografie vereinheitlichen: Formelzeichen im Text als Mathe (z. B. `$P_"c"$`, `$K_1$`, `$H_1$`); Anführungszeichen Schweizer «…»; Tausendertrennzeichen mit `~`
 - [x] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
-- [ ] Offene Detail-TODOs schliessen: Kap. 2.5 (Unterschied 4 551 vs. 4 336 ASTRA-Brücken kurz erklären, Frage an Betreuer oben); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen, 705 ASTRA-Brücken mit Baujahr vor Normjahr prüfen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
+- [ ] Offene Detail-TODOs schliessen: ~~Kap. 2.5 (Unterschied 4 551 vs. 4 336)~~ und ~~705 ASTRA-Brücken mit Baujahr vor Normjahr~~ (entfallen bzw. «nicht geklärt», Besprechung 08.12.); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
 - [ ] Formales: Glossar ggf. um weitere verwendete Abkürzungen (`NBIS`, `AASHTO`, `ASCE`, `IABSE`, `SBB`) prüfen, Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
 - [ ] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
 - [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)

@@ -99,7 +99,7 @@ Um den Beitrag der einzelnen fehlenden Angaben zu trennen, wird sie zusätzlich 
 Diese drei Rechnungen zählen nicht als eigene Varianten.
 Der Betreuer hat diese Ersatzregel als Variante bestätigt (A42; D. Proske, persönliche Mitteilung, 05.12.2026).
 
-=== Kombinationen
+=== Kombinationen <sec:sens-kombinationen>
 
 Die beiden Kombinationen fassen alle Einzelvarianten zusammen, die das Verhältnis der Mediane für sich genommen senken.
 Dazu zählen Zustand nur aus dem Überbau, fünf Jahre frühere $K_1$-Grenzen, $K_8$ nach Taricska, $K_1$ bei ASTRA nur aus dem Baujahr und Stahl mit 3.67.
@@ -238,7 +238,6 @@ In der vorliegenden Arbeit sind dagegen auch die Schweizer Daten von einzelnen V
 
 Ergänzend ist im Anhang ausgewertet, wie stabil die Rangliste über alle Varianten bleibt (@fig:rangliste-stabilitaet).
 Wie bei Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 sind die Ränge der Brücken mit den höchsten Einsturzwahrscheinlichkeiten am stabilsten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155].
-// TODO: Entscheiden, ob die Rangliste für den Ländervergleich überhaupt nötig ist (im Paper für die Erhaltungsplanung eines Betreibers gedacht).
 
 == Zusammenfassung <sec:sens-zusammenfassung>
 

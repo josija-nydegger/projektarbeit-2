@@ -166,6 +166,14 @@ Die Bestandsabgrenzung beeinflusst den Vergleich also merklich, ändert aber nic
 Die Plausibilisierung bestätigt, dass die berechneten Einsturzwahrscheinlichkeiten absolut überhöht sind (@sec:plausibilisierung), wie es auch die Autoren der Methode festhalten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Die berechneten Werte lassen sich deshalb nur als relativer Vergleich heranziehen.
 
+Zur Überschätzung dürfte auch beitragen, dass einige Einflüsse, welche die Einsturzwahrscheinlichkeit verringern würden, in der Methode derzeit nicht berücksichtigt sind (D. Proske, persönliche Mitteilung, 07.12.2026).
+Dazu gehört die Bemessungswirksamkeit der Gebrauchstauglichkeit ($K_12$): Werden Nachweise der Gebrauchstauglichkeit für die Bemessung massgebend, erhöht dies die Tragsicherheit @proskeASTRABericht[S. 88].
+In aktuellen Normen ist dies häufig der Fall @proskeASTRABericht[S. 146], für Brücken aus Beton und Stahl wird es im ASTRA-Bericht jedoch bisher nicht berücksichtigt @proskeASTRABericht[S. 88].
+Ebenfalls auf 1 gesetzt ist der Faktor für die Korrelation der Grenzzustände ($K_2$, @tab:faktoren-uebersicht).
+// TODO: Quelle für die Konservativität der Schnittgrössen (bis Faktor 2) beim Betreuer anfragen und anstelle der persönlichen Mitteilung zitieren.
+Zudem sind in den berechneten Schnittgrössen Konservativitäten bis zu einem Faktor 2 nachgewiesen (D. Proske, persönliche Mitteilung, 07.12.2026).
+Diese Einflüsse dürften einen Teil der Überschätzung erklären; ob sie beide Länder gleich stark betreffen, lässt sich mit den vorliegenden Daten nicht beurteilen.
+
 Eine wesentliche methodische Grenze liegt in der Annahme unabhängiger Korrekturfaktoren, die einfach miteinander multipliziert werden.
 Tatsächlich hängen mehrere Merkmale zusammen: Alte Brücken bestehen häufiger aus Stahl oder Holz, sind öfter statisch bestimmt und wurden nach älteren Normen bemessen.
 Treffen bei solchen Brücken mehrere ungünstige Faktoren zusammen, verstärken sie sich im Produkt.

@@ -9,15 +9,15 @@
 == Zusammenfassung der Kernaussagen <sec:kernaussagen>
 
 In dieser Arbeit wurde die jährliche Einsturzwahrscheinlichkeit der 476~122 amerikanischen Strassenbrücken des #gls("nbi") 2024 berechnet und mit jener der 4~336 Schweizer Nationalstrassenbrücken des #gls("astra") verglichen.
-Um beide Bestände vergleichbar zu halten, wurden sie mit derselben Methode und demselben Faktorsatz nach #gls("kuba") gerechnet.
-Die Ergebnisse lassen sich entlang der drei Forschungsfragen aus @sec:einleitung[Kapitel] wie folgt zusammenfassen.
+Um beide Bestände vergleichbar zu halten, wurden sie mit derselben Methode und demselben Faktorsatz des Referenzprogramms gerechnet.
+Die Ergebnisse werden im Folgenden entlang der drei Teilfragen aus @sec:einleitung[Kapitel] zusammengefasst, bevor abschliessend die Hauptfrage beantwortet wird.
 
 *Übertragbarkeit und Datenharmonisierung.*
-Die Felder des #gls("nbi") lassen sich für alle wirksamen Korrekturfaktoren auf die Kategorien von #gls("kuba") abbilden, erfordern dafür jedoch mehrere fachliche Annahmen (@sec:mapping).
-Zu den wichtigsten zählen die Zustandsumrechnung (A18), die Zuordnung der Brückentypen zu den KUBA-Gruppen (A23, A26) sowie die Ableitung des Tragsystems aus der Durchlaufwirkung (A28).
+Die Felder des #gls("nbi") lassen sich für alle wirksamen Korrekturfaktoren auf die Kategorien des Referenzprogramms abbilden, erfordern dafür jedoch mehrere fachliche Annahmen (@sec:mapping).
+Zu den wichtigsten zählen die Zustandsumrechnung (A18), die Zuordnung der Brückentypen zu den Gruppen des Referenzprogramms (A23, A26) sowie die Ableitung des Tragsystems aus der Durchlaufwirkung (A28).
 Die wichtigste Vereinfachung betrifft den Faktor $K_1$: Weil das #gls("nbi") kein Normjahr enthält, werden die Schweizer Normgenerationen mit dem Baujahr angewendet (A21).
 Für die Berechnung wurde der Rechenkern in Python spaltenweise vektorisiert neu aufgebaut.
-Bei den ASTRA-Daten reproduziert er die Ergebnisse von #gls("kuba") bis auf 17 Brücken ohne Norm- und Baujahr, bei denen er der dokumentierten Regel folgt (A35, @sec:kuba-referenz).
+Bei den ASTRA-Daten reproduziert er die Ergebnisse des Referenzprogramms bis auf 17 Brücken ohne Norm- und Baujahr, bei denen er der dokumentierten Regel folgt (A35, @sec:kuba-referenz).
 Die eigentliche Berechnung aller amerikanischen Brücken dauert auf dem verwendeten Rechner rund eine Sekunde.
 // Laufzeit: results/laufzeit/laufzeit.csv, NBI-Basisfall map 0.49 s + factors/compute_pc 0.42 s (Messung 29.10.2026, Rechner in laufzeit_meta.json).
 
@@ -39,11 +39,12 @@ Der Abgleich mit beobachteten amerikanischen Einstürzen zeigt, dass die berechn
 Dies bestätigt die Einschätzung der Autoren der Methode, dass nur relative Aussagen sinnvoll sind.
 Die relativen Unterschiede zwischen den Baustoffen bildet die Methode hingegen in der richtigen Grössenordnung ab.
 
-Zusammenfassend lässt sich das Verfahren von #gls("kuba") mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen.
-Die Aussage, dass im amerikanischen Bestand ein grösserer Anteil der Brücken hohe Einsturzwahrscheinlichkeiten aufweist als bei den Schweizer Nationalstrassenbrücken, ist gegenüber den geprüften Annahmen robust.
+Damit lässt sich die Hauptfrage wie folgt beantworten: Im amerikanischen Bestand weist ein grösserer Anteil der Brücken hohe Einsturzwahrscheinlichkeiten auf als bei den Schweizer Nationalstrassenbrücken, und diese Aussage ist gegenüber den geprüften Annahmen robust.
 Der Einfluss fehlender Korrelationen zwischen den Faktoren ist damit allerdings nicht geprüft (@sec:grenzen-methode).
+Der Unterschied geht vor allem auf die Zusammensetzung der Bestände zurück und kaum auf Unterschiede zwischen Brücken desselben Baustoffs.
 Wie gross der Unterschied im Einzelnen ausfällt, hängt stark von den Angleichungsannahmen und von der Vollständigkeit der Daten ab.
 Die Ergebnisse beschreiben somit, wie sich bekannte Risikomerkmale auf beide Bestände verteilen, stellen aber kein unmittelbares Mass für die tatsächliche Sicherheit der Brücken dar.
+Methodisch zeigt die Arbeit zudem, dass sich das Verfahren der Korrekturfaktoren mit vertretbarem Aufwand auf einen sehr grossen, anders aufgebauten Brückenbestand übertragen lässt.
 
 == Ausblick <sec:ausblick>
 
@@ -53,6 +54,9 @@ Aus den Grenzen dieser Arbeit (@sec:grenzen) ergeben sich mehrere Ansätze für 
 Bisher werden die Korrekturfaktoren multipliziert, als wären sie voneinander unabhängig, obwohl gerade bei alten, statisch bestimmten Stahl- und Holzbrücken mehrere ungünstige Merkmale zusammentreffen.
 Korrelationen zwischen den Faktoren zu berücksichtigen, wie Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 vorschlagen, würde realistischere Absolutwerte liefern und den Länderunterschied vermutlich verkleinern @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zu prüfen wäre zudem die Gewichtung von Zustand und Alter im Grundwert $P_"f" dot K_4$, weil der Zustand in der bisherigen Form kaum Einfluss hat.
+Ein wesentlicher nächster Schritt wäre, die Methode so anzupassen, dass die berechneten Ergebnisse mit den beobachteten Einsturzhäufigkeiten übereinstimmen (D. Proske, persönliche Mitteilung, 07.12.2026).
+Wie gross diese Anpassung ausfallen müsste, deutet die Plausibilisierung an: Die berechneten Mittelwerte liegen für die amerikanischen Brücken rund 25- bis 36-mal und für die ASTRA-Brücken rund 30- bis 46-mal über den beobachteten Häufigkeiten (@sec:plausibilisierung).
+Eine solche Kalibrierung setzt allerdings voraus, dass die Einstürze vollständig erfasst sind, da die beobachteten Häufigkeiten wegen der Untererfassung eher zu tief liegen.
 Innerhalb des #gls("nbi") liessen sich zudem die Angaben zur Kolkgefährdung (Item 113) und zu bruchkritischen Bauteilen (Item 92A) nutzen, um $K_6$ und $K_3$ zu verfeinern (@sec:nbi-kolk).
 
 *Normgenerationen für die USA.*
@@ -62,11 +66,15 @@ Klassengrenzen entlang amerikanischer Bemessungsnormen, etwa der AASHTO-Ausgaben
 *Bessere Datengrundlage und Kontrollrechnung.*
 Die Empfehlungen zur Datenharmonisierung (@sec:empfehlungen) zielen vor allem auf die fehlenden Angaben bei ASTRA sowie das fehlende Normjahr im #gls("nbi") ab.
 Mit vollständigeren Daten liesse sich der Einfluss der Strafwerte vermeiden.
+Offen ist zudem, wie sich die unterschiedliche Abgrenzung der Bestände auswirkt: Nationalstrassenbrücken sind meist in besserem Zustand als kommunale Brücken, das #gls("nbi") schliesst aber kleine Brücken unter 6.1 m aus (@sec:grenzen).
+Ebenso wäre zu prüfen, ob die Vorschriften zur Ermittlung der Zustandsklassen in beiden Ländern dieselben Parameter und Wichtungen verwenden.
 Als zusätzliche Prüfung der Zuordnung bietet sich eine Kontrollrechnung in umgekehrter Richtung an, bei der die Schweizer Daten in die Beschreibung des #gls("nbi") überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].
 
 *Vertiefte Auswertungen.*
 Aus Zeitgründen offen blieben Auswertungen nach Teilbeständen, etwa nach Bundesstaat, Eigentümer, Klimazone oder mit einer an die Schweiz angeglichenen Altersverteilung.
 Auch Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 empfehlen solche Teilauswahlen, um Unterschiede in Klima, Alter und Brückentypen auszugleichen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
+In der Sensitivitätsanalyse wurde abgesehen von zwei Kombinationen (@sec:sens-kombinationen) jeweils nur eine Annahme verändert.
+Mit einer Hauptkomponentenanalyse (Principal component analysis) liesse sich untersuchen, welche Parameter die Streuung der Einsturzwahrscheinlichkeit gemeinsam bestimmen, um anschliessend gezielt zwei Varianten oder Parameter miteinander verknüpft zu prüfen (D. Proske, persönliche Mitteilung, 08.12.2026).
 Über die Koordinaten des #gls("nbi") liessen sich zudem räumliche Auswertungen wie regionale Karten der Einsturzwahrscheinlichkeit erstellen.
 Mit den Koordinaten liesse sich auch eine Variante mit dem Erdbebenfaktor $K_13$ rechnen, der in dieser Arbeit für beide Länder auf 1 gesetzt ist (A10).
 

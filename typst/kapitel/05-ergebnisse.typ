@@ -187,7 +187,7 @@ Teilt man die Bestände nach dem Brückentyp auf, treten deutlich grössere Unte
     [Bogen], [1.4 %], [4.0·10#super[−3]], [78.6 %], [2.7 %], [9.6·10#super[−4]], [48.7 %], [4.16],
     [Andere], [2.4 %], [2.7·10#super[−2]], [80.0 %], [6.5 %], [1.6·10#super[−3]], [57.1 %], [16.9],
   ),
-  caption: [Einsturzwahrscheinlichkeit pro Jahr nach KUBA-Gruppe des Brückentyps ($K_8$) im Basisfall: Anteil der Brücken, Median und Anteil mit $P_"c"$ ≥ 10#super[−3]\; nicht aufgeführt sind Hängebrücken und Brücken mit unbekanntem Typ (zusammen weniger als 0.1 % der Brücken)],
+  caption: [Einsturzwahrscheinlichkeit pro Jahr nach Brückentypgruppe des Referenzprogramms ($K_8$) im Basisfall: Anteil der Brücken, Median und Anteil mit $P_"c"$ ≥ 10#super[−3]\; nicht aufgeführt sind Hängebrücken und Brücken mit unbekanntem Typ (zusammen weniger als 0.1 % der Brücken)],
 ) <tab:brueckentyp>
 
 Am stärksten weichen die Balkenbrücken voneinander ab, die 70.2 % des #gls("nbi")-Bestands ausmachen und dort einen 10.3-mal so hohen Median aufweisen wie bei ASTRA.
@@ -196,7 +196,7 @@ Da Durchlaufträger den Faktor $K_3 = 0.014$ erhalten, fällt ihre Einsturzwahrs
 
 Ein umgekehrtes Bild zeigt sich bei Platten und Rahmen, wo die Schweizer Brücken höhere Mediane erreichen (0.77 bzw. 0.36).
 Rahmen stellen im ASTRA-Bestand 39.0 % aller Brücken, im #gls("nbi") hingegen nur 1.3 %.
-// TODO: Ursache für die höheren Werte der Schweizer Platten und Rahmen bei Bedarf prüfen (z. B. Überführung ohne Angabe, K_1 über das Normjahr); nicht ausgewertet.
+Die Ursache dafür konnte im Rahmen dieser Arbeit nicht abschliessend geklärt werden.
 Bei Bögen sowie in der Gruppe «Andere» liegen die Werte des #gls("nbi") wiederum deutlich über jenen von ASTRA.
 Allerdings fasst die Gruppe «Andere» in beiden Datensätzen unterschiedliche Bauwerke zusammen (A23, A26, A27).
 Auf amerikanischer Seite entfallen auf diese Gruppe überwiegend Fachwerke sowie nicht näher bezeichnete Typen und bewegliche Brücken.

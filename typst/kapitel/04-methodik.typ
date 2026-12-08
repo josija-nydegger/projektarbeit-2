@@ -8,9 +8,9 @@
 = Methodik <sec:methodik>
 
 Dieses Kapitel beschreibt, wie die Einsturzwahrscheinlichkeit für jede Brücke der beiden Datensätze berechnet wird.
-Zunächst werden die Berechnungsformel und der verwendete Faktorsatz festgelegt (@sec:formel), gefolgt von der Aufbereitung der Rohdaten (@sec:aufbereitung) und der Zuordnung der NBI-Codes zu den Kategorien von #gls("kuba") (@sec:mapping).
+Zunächst werden die Berechnungsformel und der verwendete Faktorsatz festgelegt (@sec:formel), gefolgt von der Aufbereitung der Rohdaten (@sec:aufbereitung) und der Zuordnung der NBI-Codes zu den Kategorien des Referenzprogramms (@sec:mapping).
 Anschliessend erläutert @sec:fehlende-daten, welche Werte Brücken mit fehlenden Angaben erhalten.
-Den Abschluss bilden die Umsetzung in Python und ihre Prüfung an einem Referenzergebnis von #gls("kuba") (@sec:umsetzung).
+Den Abschluss bilden die Umsetzung in Python und ihre Prüfung an einem Referenzergebnis des Referenzprogramms (@sec:umsetzung).
 Technische Einzelheiten wie Skripte, gespeicherte Dateien, Rechenzeiten und automatische Tests sind im Anhang dokumentiert (@sec:code-reproduktion).
 
 Leitgedanke aller Schritte ist es, die Brücken des #gls("astra") und des #gls("nbi") mit demselben Faktorsatz und derselben Berechnung zu bewerten.
@@ -20,15 +20,15 @@ Wo beide Datensätze nicht dieselben Angaben enthalten, ist eine dokumentierte A
 == Berechnungsformel und verwendeter Faktorsatz <sec:formel>
 
 Ausgangspunkt ist die Formel des ASTRA-Berichts mit dem Grundwert $P_"f" dot K_4$ und zwölf Korrekturfaktoren (@eq:pc-allgemein in @sec:korrekturfaktoren).
-Die Faktoren $K_2$, $K_5$, $K_10$ und $K_12$ sind bereits in #gls("kuba") fest auf 1 gesetzt.
+Die Faktoren $K_2$, $K_5$, $K_10$ und $K_12$ sind bereits im Referenzprogramm fest auf 1 gesetzt.
 Damit wird in dieser Arbeit für jede Brücke folgende Einsturzwahrscheinlichkeit pro Jahr berechnet:
 
 $ P_"c" = (0.7 dot H_1 + 0.3 dot H_2) dot K_1 dot K_3 dot K_6 dot K_7 dot K_8 dot K_9 dot K_11 dot K_13 $ <eq:pc-arbeit>
 
 Der Klammerausdruck ist der Grundwert nach @eq:grundwert aus Zustand ($H_1$) und Alter ($H_2$).
-Die Robustheit $K_11$ ist wie in #gls("kuba") gleich 1, weil sie über die Normgeneration bereits in $K_1$ enthalten ist (A09).
+Die Robustheit $K_11$ ist wie im Referenzprogramm gleich 1, weil sie über die Normgeneration bereits in $K_1$ enthalten ist (A09).
 Der Erdbebenfaktor $K_13$ wird für beide Datensätze auf 1 gesetzt (A10).
-Er ist in #gls("kuba") zwar wirksam, würde aber eine räumliche Verschneidung mit unterschiedlichen nationalen Gefährdungskarten erfordern und zählt nicht zu den Kernparametern des Vergleichs (@sec:einleitung[Kapitel]).
+Er ist im Referenzprogramm zwar wirksam, würde aber eine räumliche Verschneidung mit unterschiedlichen nationalen Gefährdungskarten erfordern und zählt nicht zu den Kernparametern des Vergleichs (@sec:einleitung[Kapitel]).
 Wirksam sind damit der Grundwert und die sechs Faktoren $K_1$, $K_3$, $K_6$, $K_7$, $K_8$ und $K_9$.
 
 Der Wertebereich der wirksamen Faktoren im Basisfall ist in @tab:faktoren-bereich zusammengestellt und unterscheidet sich stark zwischen den einzelnen Merkmalen.
@@ -54,27 +54,28 @@ Wie sich diese unterschiedlichen Wertebereiche auf die Verteilung der Ergebnisse
 
 Multipliziert man jeweils alle kleinsten und alle grössten Werte, liegt die Einsturzwahrscheinlichkeit zwischen rund 2·10#super[−9] und 7·10#super[−2] pro Jahr.
 Tatsächlich berechnet werden im Basisfall Werte zwischen 1.4·10#super[−7] und 4.4·10#super[−2] für die ASTRA-Brücken und zwischen 3.2·10#super[−8] und 6.8·10#super[−2] für die NBI-Brücken.
-Die absoluten Werte gelten nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
+Die absoluten Werte gelten nach Einschätzung der Autoren der Methode als überhöht @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157], und Anpassungen des Verfahrens sind geplant (D. Proske, persönliche Mitteilung, 07.12.2026).
+Wie stark die berechneten Werte über den beobachteten Einsturzhäufigkeiten in den USA und in der Schweiz liegen, zeigt @sec:plausibilisierung.
 Die Ergebnisse werden deshalb vor allem als relativer Vergleich der beiden Bestände ausgewertet; die absoluten Werte werden zusätzlich angegeben.
 
-Die Faktorwerte, Klassengrenzen und Ersatzwerte werden aus dem Programmcode von #gls("kuba") (`BridgeRisks.py`) übernommen, dessen fachliche Grundlage der ASTRA-Bericht bildet @proskeASTRABericht.
-An einigen Stellen weichen Programmcode und Bericht voneinander ab (@tab:abweichungen-kuba).
-Im Basisfall gilt dann der Programmcode, damit die neue Berechnung für die ASTRA-Brücken mit #gls("kuba") übereinstimmt und daran geprüft werden kann (@sec:regressionstest).
+Die Faktorwerte, Klassengrenzen und Ersatzwerte werden aus dem Referenzprogramm (`BridgeRisks.py`) übernommen, dessen fachliche Grundlage der ASTRA-Bericht bildet @proskeASTRABericht.
+An einigen Stellen weichen Referenzprogramm und ASTRA-Bericht voneinander ab (@tab:abweichungen-kuba).
+Im Basisfall gilt dann das Referenzprogramm, damit die neue Berechnung für die ASTRA-Brücken mit dessen Ergebnis übereinstimmt und daran geprüft werden kann (@sec:regressionstest).
 Eine Ausnahme bildet der Wert bei fehlendem Norm- und Baujahr: Hier folgt die neue Berechnung der vorgesehenen Regel, weil der Programmcode in diesem Fall davon abweicht (A35).
-Die Regel für mehrere Überführungen wurde mit dem Betreuer festgelegt und gilt sowohl in der neuen Berechnung als auch in der KUBA-Referenz (A31; D. Proske, persönliche Mitteilung, 28.10.2026).
+Die Regel für mehrere Überführungen wurde mit dem Betreuer festgelegt und gilt sowohl in der neuen Berechnung als auch in der Referenzrechnung (A31; D. Proske, persönliche Mitteilung, 28.10.2026).
 
 #figure(
   table(
     columns: (auto, 1fr, 1fr, auto),
     align: (left, left, left, left),
-    table.header([Angabe], [Programmcode KUBA], [ASTRA-Bericht], [Basisfall]),
+    table.header([Angabe], [Referenzprogramm], [ASTRA-Bericht], [Basisfall]),
     [$K_9$ Stahl], [5.67], [3.67], [Code (A25)],
     [$H_2$ zweite Stufe], [bis 2 Jahre], [bis 3 Jahre], [Code (A41)],
     [$K_1$ ohne Norm- und Baujahr], [0.5], [ungünstigster Wert 9], [Bericht (A35)],
     [$K_7$ Spannweite 0], [gilt als Angabe], [gilt als fehlend], [Bericht (A30)],
     [$K_6$ mehrere Überführungen], [erster Eintrag], [nicht geregelt], [Gewässer massgebend (A31)],
   ),
-  caption: [Abweichungen zwischen Programmcode von #gls("kuba") und ASTRA-Bericht und gewählte Regel im Basisfall],
+  caption: [Abweichungen zwischen Referenzprogramm und ASTRA-Bericht und gewählte Regel im Basisfall],
 ) <tab:abweichungen-kuba>
 
 Die Abweichung bei $K_7$ betrifft nur das #gls("nbi") (430 Brücken), weil im ASTRA-Datensatz keine Spannweite 0 vorkommt.
@@ -82,7 +83,7 @@ Die Abweichung bei $K_6$ betrifft dagegen nur ASTRA: 35 Brücken haben mehrere �
 Im #gls("nbi") ist jede Kombination als ein einziger Code erfasst; dieselbe Regel gilt dort über die Zuordnung (A29).
 Der Wert für Stahl wird in der Sensitivitätsanalyse als Variante geprüft (@sec:sensitivitaet[Kapitel]).
 
-Das Alter jeder Brücke wird wie in #gls("kuba") aus dem aktuellen Kalenderjahr und dem Baujahr berechnet (A01).
+Das Alter jeder Brücke wird wie im Referenzprogramm aus dem aktuellen Kalenderjahr und dem Baujahr berechnet (A01).
 Alle Ergebnisse dieser Arbeit beziehen sich auf das Rechenjahr 2026, das mit den Ergebnissen gespeichert wird.
 Eine Rechnung in einem späteren Jahr ergibt für ältere Brücken einen höheren Grundwert.
 
@@ -94,7 +95,7 @@ Das Ergebnis ist eine gespeicherte Tabelle mit einer Zeile pro Brücke und nur j
 Alle weiteren Schritte greifen ausschliesslich auf diese Tabelle zurück.
 
 Bei der Aufbereitung werden die Werte nur gelesen und in ihren Datentyp umgewandelt, aber noch nicht fachlich interpretiert.
-Eine Zustandsnote «N» (nicht bewertet) bleibt zum Beispiel erhalten und erhält erst bei der Berechnung der Faktoren nach den Regeln von #gls("kuba") den ungünstigsten Wert (@sec:fehlende-daten).
+Eine Zustandsnote «N» (nicht bewertet) bleibt zum Beispiel erhalten und erhält erst bei der Berechnung der Faktoren nach den Regeln des Referenzprogramms den ungünstigsten Wert (@sec:fehlende-daten).
 So liegen alle fachlichen Regeln an einer Stelle.
 Technische Einzelheiten wie das Einlesen, die behaltenen Spalten, die Datentypen, die Skripte und die automatischen Tests sind im Anhang beschrieben (@sec:aufbereitung-technik).
 
@@ -130,30 +131,30 @@ Die Koordinaten werden für die Einsturzwahrscheinlichkeit nicht benötigt, weil
 === Aufbereitung der ASTRA-Daten <sec:aufbereitung-astra>
 
 Die ASTRA-Daten werden nach demselben Muster aufbereitet (@sec:aufbereitung-technik).
-Gelesen werden die beiden Tabellenblätter der Excel-Datei, die auch KUBA verwendet: «Alle Brücken mit Zusatzinfos» mit einer Zeile pro Brücke und «Alle Bauwerke mit Zusatzinfo» mit der Funktion der Bauwerke.
+Gelesen werden die beiden Tabellenblätter der Excel-Datei, die auch das Referenzprogramm verwendet: «Alle Brücken mit Zusatzinfos» mit einer Zeile pro Brücke und «Alle Bauwerke mit Zusatzinfo» mit der Funktion der Bauwerke.
 Einträge wie die Zustandsklasse 9 oder das Baujahr −1 bleiben erhalten und werden erst bei der Berechnung der Faktoren als unbekannt behandelt (A03).
 Alle 4~336 Brücken bleiben im Datensatz, auch die 8 Brücken ohne Koordinaten, weil die Koordinaten nur für die hier nicht berücksichtigte Erdbebenzone ($K_13$) benötigt werden (A10, A11).
 
 Die Angabe, was eine Brücke überquert ($K_6$), steht nicht im Brückenblatt, sondern wird über die Bauwerksnummer aus dem zweiten Tabellenblatt zugeordnet.
 Berücksichtigt werden dabei nur Einträge, die mit «Überquert» beginnen, was für 897 Brücken (21 %) zutrifft.
 Insgesamt 35 Brücken weisen mehrere solche Einträge auf, etwa «Überquert Strasse / Weg» und «Überquert Gewässer».
-KUBA verwendet in diesem Fall den ersten Eintrag in der Reihenfolge des Tabellenblatts.
+Das Referenzprogramm verwendet in diesem Fall den ersten Eintrag in der Reihenfolge des Tabellenblatts.
 In dieser Arbeit ist dagegen das Gewässer massgebend, sobald einer der Einträge ein Gewässer ist, weil Hochwasser die Einstürze dominiert @proskeASTRABericht (A31).
 Dies betrifft 24 Brücken, bei denen ein anderer Eintrag vor dem Gewässer steht (22 mit Strasse oder Bahn, 2 mit «Überquert Natur»).
 Dieselbe Regel gilt für Kombinationen im #gls("nbi") (A29).
-Für den Vergleich mit KUBA wird deshalb auch die Referenzrechnung mit dieser Regel durchgeführt (@sec:kuba-referenz).
+Für den Vergleich mit dem Referenzprogramm wird deshalb auch die Referenzrechnung mit dieser Regel durchgeführt (@sec:kuba-referenz).
 
-== Mapping NBI → KUBA-Kategorien <sec:mapping>
+== Mapping NBI → Kategorien des Referenzprogramms <sec:mapping>
 
 // Zahlen aus data/processed/nbi_2024.parquet (476 122 Brücken ohne Durchlässe)
 // und results/datensichtung/ (python -m src.datensichtung); Entscheide: meetings/2026-10-28.md.
 
 === Vorgehen
 
-Die Korrekturfaktoren von KUBA sind für die Codes der ASTRA-Datenbank festgelegt @proskeASTRABericht.
-Damit das #gls("nbi") mit denselben Faktoren gerechnet werden kann, werden seine Codes zuerst den Gruppen von KUBA zugeordnet.
+Die Korrekturfaktoren des Referenzprogramms sind für die Codes der Datenbank KUBA festgelegt @proskeASTRABericht.
+Damit das #gls("nbi") mit denselben Faktoren gerechnet werden kann, werden seine Codes zuerst den Gruppen des Referenzprogramms zugeordnet.
 Diese Zuordnung ist nicht im Programmcode hinterlegt, sondern in Tabellen im Ordner `mappings/` festgelegt (@tab:mapping-tabellen).
-Pro Faktor ordnet eine Tabelle jedem NBI-Code eine KUBA-Gruppe mit Begründung und Verweis auf die jeweilige Annahme zu.
+Pro Faktor ordnet eine Tabelle jedem NBI-Code eine Gruppe des Referenzprogramms mit Begründung und Verweis auf die jeweilige Annahme zu.
 Die Faktorwerte selbst stehen ausschliesslich in der gemeinsamen Tabelle `faktoren.csv`, auf die beide Datensätze über ihre jeweiligen Gruppentabellen zugreifen.
 Damit ist sichergestellt, dass beide Bestände mit demselben Faktorsatz gerechnet werden.
 
@@ -170,7 +171,7 @@ Damit ist sichergestellt, dass beide Bestände mit demselben Faktorsatz gerechne
   caption: [Zuordnungstabellen in `mappings/`; die Faktorwerte stehen in `faktoren.csv`],
 ) <tab:mapping-tabellen>
 
-Die Faktorwerte stammen aus dem KUBA-Code und dem ASTRA-Bericht @proskeASTRABericht, die Bedeutung der NBI-Codes aus dem Coding Guide @federalhighwayadministrationRecordingCodingGuide1995.
+Die Faktorwerte stammen aus dem Referenzprogramm und dem ASTRA-Bericht @proskeASTRABericht, die Bedeutung der NBI-Codes aus dem Coding Guide @federalhighwayadministrationRecordingCodingGuide1995.
 Für das Alter ($H_2$), $K_1$ und $K_7$ braucht es keine Zuordnungstabelle, weil diese Faktoren direkt aus Jahreszahlen und Längen berechnet werden.
 Ein automatischer Test (`tests/test_mappings.py`) prüft, dass jeder Code, der in den Daten vorkommt, zugeordnet ist und jede Gruppe einen Faktorwert hat.
 Die Tabellen in den folgenden Abschnitten enthalten alle Codes, die im Basisfall vorkommen, mit der Anzahl betroffener NBI-Brücken.
@@ -182,7 +183,7 @@ Das #gls("nbi") bewertet Fahrbahn, Überbau, Unterbau und Durchlass einzeln mit 
 Massgebend ist die tiefste dieser Noten (`LOWEST_RATING`), also das Bauteil im schlechtesten Zustand (A19).
 Die Noten werden nach einer Tabelle des Betreuers in die fünf ASTRA-Zustandsklassen umgerechnet (A18, @tab:mapping-zustand; D. Proske, persönliche Mitteilung, 14.10.2026).
 Die Note 0 («failed») fehlt in dieser Tabelle und wird der Klasse 5 zugeordnet (A20).
-Brücken ohne Note («N») erhalten wie in KUBA den ungünstigsten Wert (A03).
+Brücken ohne Note («N») erhalten wie im Referenzprogramm den ungünstigsten Wert (A03).
 
 #figure(
   table(
@@ -202,13 +203,13 @@ Brücken ohne Note («N») erhalten wie in KUBA den ungünstigsten Wert (A03).
 Nach der Umrechnung liegen 29 % der NBI-Brücken in den Klassen 3 bis 5, bei ASTRA 8 % (@sec:datensichtung).
 Der Betreuer beurteilt diesen Unterschied als plausibel (D. Proske, persönliche Mitteilung, 28.10.2026).
 
-Das Alter für $H_2$ wird wie in KUBA aus dem aktuellen Kalenderjahr und dem im Feld `YEAR_BUILT_027` erfassten Baujahr berechnet (A01).
-Ein späterer Umbau (`YEAR_RECONSTRUCTED_106`) bleibt unberücksichtigt, da auch KUBA ausschliesslich das Baujahr verwendet (A16).
+Das Alter für $H_2$ wird wie im Referenzprogramm aus dem aktuellen Kalenderjahr und dem im Feld `YEAR_BUILT_027` erfassten Baujahr berechnet (A01).
+Ein späterer Umbau (`YEAR_RECONSTRUCTED_106`) bleibt unberücksichtigt, da auch das Referenzprogramm ausschliesslich das Baujahr verwendet (A16).
 
 === Menschliche Fehler ($K_1$)
 
 $K_1$ hängt von der Normengeneration ab, nach der eine Brücke bemessen wurde @proskeASTRABericht.
-KUBA liest dafür das Jahr der Belastungsnorm aus der ASTRA-Datenbank und verwendet nur ersatzweise das Baujahr (A02).
+Das Referenzprogramm liest dafür das Jahr der Belastungsnorm aus der Datenbank KUBA und verwendet nur ersatzweise das Baujahr (A02).
 Da das #gls("nbi") kein Normjahr enthält, wird für alle amerikanischen Brücken ersatzweise das Baujahr mit den Klassengrenzen der Schweizer Normengenerationen verwendet (A21, @tab:mapping-k1).
 
 #figure(
@@ -234,7 +235,7 @@ Ihr Einfluss wird in der Sensitivitätsanalyse mit um fünf Jahre verschobenen K
 
 $K_3$ unterscheidet bei Balkenbrücken zwischen statisch bestimmten Einfeld- und Gerberträgern (1) und statisch unbestimmten Durchlaufträgern (0.014) @proskeASTRABericht.
 Alle anderen Brücken erhalten 1 (A04).
-In KUBA ergibt sich die Unterscheidung direkt aus dem ASTRA-Typ-Code.
+Bei den ASTRA-Brücken ergibt sich die Unterscheidung direkt aus dem Typ-Code der Datenbank KUBA.
 Im #gls("nbi") ist die Durchlaufwirkung dagegen im Baustoff-Code `043A` enthalten: Die Codes 2, 4 und 6 bezeichnen durchlaufenden Beton, Stahl und Spannbeton @federalhighwayadministrationRecordingCodingGuide1995.
 Gerberträger sind im #gls("nbi") nicht erkennbar, sie haben aber denselben Faktor wie Einfeldträger.
 
@@ -255,7 +256,7 @@ $K_6$ berücksichtigt, was eine Brücke überquert, weil Hochwasser die Einstür
 Im #gls("nbi") ist das im Feld `SERVICE_UND_042B` erfasst (@tab:mapping-k6).
 Kombinationen mit einem Gewässer und Entlastungsbrücken für Hochwasser («Relief for waterway») werden wie Gewässer behandelt (A29).
 Der Code «Other» entspricht dem ASTRA-Eintrag «Überquert anderes» und erhält 5.
-Bei fehlender Angabe gilt wie in KUBA der ungünstigste Wert 8.7 (A05).
+Bei fehlender Angabe gilt wie im Referenzprogramm der ungünstigste Wert 8.7 (A05).
 Für ASTRA-Brücken mit mehreren Einträgen gilt dieselbe Regel: Ist ein Gewässer darunter, ist dieses massgebend (A31, @sec:aufbereitung-astra).
 
 #figure(
@@ -282,7 +283,7 @@ Für ASTRA-Brücken mit mehreren Einträgen gilt dieselbe Regel: Ist ein Gewäss
 
 Der Faktor $K_7$ hängt von der Spannweite ab und berechnet sich über einen vierstufigen Hilfswert $H_3$ als $K_7 = 0.7 + 5 dot H_3$ (@tab:faktoruebersicht) @proskeASTRABericht.
 $K_7$ liegt damit nur zwischen 0.71 und 0.85 und erfordert keine eigene Code-Zuordnungstabelle, sondern nur eine Regel für fehlende Werte.
-KUBA verwendet dafür die grösste Spannweite, ersatzweise die Spannweite, dann die Länge und zuletzt den Ersatzwert 25 m (A06).
+Das Referenzprogramm verwendet dafür die grösste Spannweite, ersatzweise die Spannweite, dann die Länge und zuletzt den Ersatzwert 25 m (A06).
 Da das #gls("nbi") keine separate Spannweite führt, wird dort die grösste Spannweite (`MAX_SPAN_LEN_MT_048`) und ersatzweise die Gesamtlänge (`STRUCTURE_LEN_MT_049`) herangezogen.
 Eine grösste Spannweite von 0 gilt wie im ASTRA-Bericht als fehlend (A30), was 430 NBI-Brücken betrifft.
 Im ASTRA-Datensatz treten keine Nullwerte auf, weshalb diese Regel dort nichts ändert.
@@ -290,7 +291,7 @@ Im ASTRA-Datensatz treten keine Nullwerte auf, weshalb diese Regel dort nichts �
 === Brückentyp ($K_8$) <sec:mapping-k8>
 
 Der Brückentyp ist im #gls("nbi") im Feld `STRUCTURE_TYPE_043B` mit 23 Codes erfasst @federalhighwayadministrationRecordingCodingGuide1995.
-KUBA kennt dagegen nur sieben Gruppen: Platte, Balken, Bogen, Rahmen, Andere, Hängebrücke und Unbekannt.
+Das Referenzprogramm kennt dagegen nur sieben Gruppen: Platte, Balken, Bogen, Rahmen, Andere, Hängebrücke und Unbekannt.
 Im Basisfall werden die NBI-Typen diesen Gruppen nach ihrer Bezeichnung zugeordnet (A23), damit beide Datensätze mit denselben Faktoren gerechnet werden (@tab:mapping-k8).
 
 Der ASTRA-Bericht enthält in Tab. 3.27 zusätzlich Werte für Typen, die in der ASTRA-Datenbank nicht vorkommen, etwa Kastenbalken oder Fachwerke @proskeASTRABericht.
@@ -351,13 +352,13 @@ Der Baustoff ist im #gls("nbi") in der ersten Stelle des Bauwerkstyps (`STRUCTUR
   caption: [Zuordnung der NBI-Baustoffe (`043A`) zu $K_9$],
 ) <tab:mapping-k9>
 
-Für Stahl wird im Basisfall der Wert 5.67 aus dem KUBA-Code übernommen (A25), statt des im ASTRA-Bericht genannten Werts 3.67 @proskeASTRABericht.
+Für Stahl wird im Basisfall der Wert 5.67 aus dem Referenzprogramm übernommen (A25), statt des im ASTRA-Bericht genannten Werts 3.67 @proskeASTRABericht.
 Der ASTRA-Bericht senkte diesen Faktor, weil der höhere Ausgangswert vor allem auf alte Stahlfachwerkbrücken zurückgeht, die in der Schweiz kaum vorkommen.
-Da diese Begründung auf die USA nicht zutrifft und der Basisfall mit dem KUBA-Code übereinstimmen muss, wird 3.67 nur als Variante gerechnet.
+Da diese Begründung auf die USA nicht zutrifft und der Basisfall mit dem Referenzprogramm übereinstimmen muss, wird 3.67 nur als Variante gerechnet.
 Da ein Drittel der NBI-Brücken aus Stahl ist, aber nur 0.6 % der ASTRA-Brücken, betrifft diese Wahl fast nur den amerikanischen Bestand.
 
 Aluminium, Schmiede- und Gusseisen werden der Gruppe Stahl zugeordnet (A22).
-Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst; in KUBA erhalten sie den Wert 1.
+Verbundbrücken sind im #gls("nbi") nicht als eigene Kategorie erfasst; im Referenzprogramm erhalten sie den Wert 1.
 Die 140~450 Stahlträgerbrücken (`043A` = 3, 4 und `043B` = 02) werden deshalb als Stahl gerechnet, auch wenn ein Teil davon vermutlich als Verbundträger wirkt (A33).
 Wie stark diese Annahme den Vergleich beeinflusst, zeigt eine Zusatzrechnung in @sec:verbund-diskussion.
 
@@ -366,7 +367,7 @@ Wie stark diese Annahme den Vergleich beeinflusst, zeigt eine Zusatzrechnung in 
 // Anzahlen: results/datensichtung/fehlende_werte.csv (über @tab:fehlende-angaben),
 // results/pc/*_basisfall.parquet (K_3 nicht definiert), data/processed/*.parquet (Sonderwerte).
 
-Da nicht für jede Brücke alle benötigten Angaben vorliegen, legt #gls("kuba") für jeden Faktor Regeln für fehlende Werte fest.
+Da nicht für jede Brücke alle benötigten Angaben vorliegen, legt das Referenzprogramm für jeden Faktor Regeln für fehlende Werte fest.
 Diese Regeln wurden mit dem Betreuer abgesprochen und unverändert für beide Datensätze übernommen (A02–A08; D. Proske, persönliche Mitteilung, 14.10.2026).
 Eine Übersicht der geltenden Ersatzwerte gibt @tab:fehlende-regeln; die Anzahl betroffener Brücken ist in @tab:fehlende-angaben (@sec:datensichtung) aufgeführt.
 
@@ -395,7 +396,7 @@ Dabei sind drei Fälle zu unterscheiden:
     [$K_8$], [Brückentyp unbekannt oder nicht zuordenbar], [0.4], [günstigster], [A07],
     [$K_9$], [Bauart unbekannt oder «Andere Bauart»], [6.67], [ungünstigster], [A08],
   ),
-  caption: [Ersatzwerte bei fehlenden Angaben nach #gls("kuba"), für ASTRA und #gls("nbi") gleich],
+  caption: [Ersatzwerte bei fehlenden Angaben nach dem Referenzprogramm, für ASTRA und #gls("nbi") gleich],
 ) <tab:fehlende-regeln>
 
 Als fehlend gilt nicht nur ein leeres Feld.
@@ -409,14 +410,14 @@ Ein unbekannter Brückentyp erhält wie im ASTRA-Bericht den Faktor 0.4 @proskeA
 Das betrifft nur 64 NBI-Brücken und keine ASTRA-Brücke; in der Sensitivitätsanalyse werden sie stattdessen als Balken, Plattenbalken oder Platte gerechnet (A38).
 Bei fehlender Spannweite gilt 25 m, was mit $K_7 = 0.819$ nahe am grössten Wert von 0.846 liegt.
 
-Fehlen bei einer ASTRA-Brücke sowohl das Normjahr als auch das Baujahr, ist nach der Regel von #gls("kuba") der ungünstigste Wert $K_1 = 9$ vorgesehen (A02).
+Fehlen bei einer ASTRA-Brücke sowohl das Normjahr als auch das Baujahr, ist nach der Regel des Referenzprogramms der ungünstigste Wert $K_1 = 9$ vorgesehen (A02).
 Der Programmcode liefert in diesem Fall den günstigsten Wert 0.5, weil ein fehlendes Baujahr dort nicht als fehlend erkannt wird (A35).
-Die neue Berechnung folgt der vorgesehenen Regel; die Folgen für den Vergleich mit #gls("kuba") sind in @sec:regressionstest beschrieben.
+Die neue Berechnung folgt der vorgesehenen Regel; die Folgen für den Vergleich mit dem Referenzprogramm sind in @sec:regressionstest beschrieben.
 
 Die Strafwerte betreffen fast nur den ASTRA-Datensatz: Dort fehlt bei 79 % der Brücken die Überführung, bei 10.6 % der Baustoff und bei 4.6 % eine gültige Zustandsklasse (@tab:fehlende-angaben).
 Im #gls("nbi") sind diese Angaben dagegen fast vollständig vorhanden.
 Die Strafwerte erhöhen damit vor allem die berechnete Einsturzwahrscheinlichkeit der Schweizer Brücken und verkleinern den Unterschied zwischen beiden Ländern.
-Im Basisfall werden sie trotzdem beibehalten, weil beide Datensätze nach denselben Regeln wie in #gls("kuba") gerechnet werden sollen.
+Im Basisfall werden sie trotzdem beibehalten, weil beide Datensätze nach denselben Regeln wie im Referenzprogramm gerechnet werden sollen.
 Wie stark sie das Ergebnis beeinflussen, zeigt die Variante ohne Strafwerte, in der fehlende Angaben die häufigste bekannte Klasse desselben Datensatzes erhalten (A42, @sec:sens-strafwerte).
 
 == Umsetzung in Python <sec:umsetzung>
@@ -425,9 +426,9 @@ Wie stark sie das Ergebnis beeinflussen, zeigt die Variante ohne Strafwerte, in 
 // Zahlen: results/laufzeit/laufzeit.csv und laufzeit_meta.json (gemessen 2026-10-29),
 // results/regression/astra_abweichungen.csv, results/pc/meta_basisfall.json; Tests: python -m pytest tests (2026-12-04).
 
-#gls("kuba") ist für die Anzeige der Ergebnisse geschrieben und rechnet die Brücken einzeln nacheinander.
+Das Referenzprogramm ist für die Anzeige der Ergebnisse geschrieben und rechnet die Brücken einzeln nacheinander.
 Für die 476~122 amerikanischen Brücken des Basisfalls, mit Durchlässen über 600~000, und rund 20 Rechenvarianten wurde die Berechnung deshalb in Python neu aufgebaut.
-Der fachliche Inhalt, also Faktorwerte, Klassengrenzen und Ersatzwerte, stammt aus #gls("kuba"); neu sind der Aufbau und die Art der Berechnung.
+Der fachliche Inhalt, also Faktorwerte, Klassengrenzen und Ersatzwerte, stammt aus dem Referenzprogramm; neu sind der Aufbau und die Art der Berechnung.
 Skripte, Ergebnisdateien, Rechenzeit und automatische Tests sind im Anhang beschrieben (@sec:code-reproduktion).
 
 === Aufbau der Berechnung <sec:pipeline>
@@ -448,19 +449,19 @@ Jeder Wert lässt sich so an einer einzigen Stelle ändern und gilt automatisch 
 Die Varianten der Sensitivitätsanalyse (@tab:varianten) wirken nur im Schritt der Zuordnung: Sie ändern, welcher Gruppe oder Klasse eine Brücke angehört, aber nie die Faktorfunktionen selbst.
 Jede Regel wird auf alle Brücken gleichzeitig angewendet statt Brücke für Brücke; für die 476~122 NBI-Brücken dauert die Berechnung dadurch rund eine Sekunde (@tab:laufzeit im Anhang).
 
-=== Referenzrechnung mit KUBA <sec:kuba-referenz>
+=== Referenzrechnung <sec:kuba-referenz>
 
 // Zahlen aus results/kuba_referenz/astra_kuba_referenz_meta.json und der Prüfung der Referenz (ki-log.md, 2026-10-29).
 
-Die neue Berechnung wird an einem Referenzergebnis geprüft, das mit dem Programm KUBA selbst erzeugt wird.
-Da KUBA seine Ergebnisse nur anzeigt, aber nicht speichert, wird es dafür mit einem eigenen Steuerskript ausgeführt, das alle berechneten Werte pro Brücke festhält (@sec:kuba-umgebung).
-Die Berechnung selbst läuft im Code von KUBA.
+Die neue Berechnung wird an einem Referenzergebnis geprüft, das mit dem Referenzprogramm selbst erzeugt wird.
+Da das Referenzprogramm seine Ergebnisse nur anzeigt, aber nicht speichert, wird es dafür mit einem eigenen Steuerskript ausgeführt, das alle berechneten Werte pro Brücke festhält (@sec:kuba-umgebung).
+Die Berechnung selbst läuft im Referenzprogramm.
 Geändert wird daran nur die Regel für mehrere «Überquert»-Einträge (A31); sie betrifft 24 Brücken, die dadurch $K_6 = 8.7$ erhalten, 22 davon statt 5 und 2 statt 1.
-Da KUBA die Einsturzwahrscheinlichkeit mit $K_13$ berechnet, bildet das Produkt aller übrigen Faktoren ohne $K_13$ das Referenzergebnis für diese Arbeit (A10).
+Da das Referenzprogramm die Einsturzwahrscheinlichkeit mit $K_13$ berechnet, bildet das Produkt aller übrigen Faktoren ohne $K_13$ das Referenzergebnis für diese Arbeit (A10).
 
-Fehlen bei einer Brücke sowohl Normjahr als auch Baujahr, vergibt der KUBA-Code den günstigsten Wert $K_1 = 0.5$ statt des vorgesehenen ungünstigsten Werts 9 (A02).
+Fehlen bei einer Brücke sowohl Normjahr als auch Baujahr, vergibt das Referenzprogramm den günstigsten Wert $K_1 = 0.5$ statt des vorgesehenen ungünstigsten Werts 9 (A02).
 Ursache ist, dass ein fehlendes Baujahr im Code nicht als fehlend erkannt wird und daher für 17 ASTRA-Brücken keine der Jahresgrenzen zutrifft.
-Die Referenz rechnet bewusst wie KUBA, damit sie nur in der dokumentierten Regel A31 vom Original abweicht.
+Die Referenzrechnung folgt bewusst dem Referenzprogramm, damit sie nur in der dokumentierten Regel A31 vom Original abweicht.
 Die neue Berechnung verwendet für diese Brücken den Wert 9; im Vergleich mit der Referenz werden sie gesondert behandelt (A35).
 
 === Vergleich mit dem Referenzergebnis <sec:regressionstest>
@@ -472,11 +473,11 @@ Weil das Alter vom Rechenjahr abhängt, prüft der Vergleich zuerst, dass die Re
 
 Der Vergleich liefert ein eindeutiges Ergebnis: Alle 4~336 Brücken sind in beiden Ergebnissen enthalten, einschliesslich der 8 Brücken ohne Koordinaten.
 Bei allen Brücken stimmen alle verglichenen Werte überein, ausgenommen die 17 Brücken ohne Norm- und Baujahr (A35).
-Bei diesen unterscheidet sich nur $K_1$ (9 statt 0.5), und ihre Einsturzwahrscheinlichkeit liegt genau 18-mal so hoch wie in #gls("kuba").
+Bei diesen unterscheidet sich nur $K_1$ (9 statt 0.5), und ihre Einsturzwahrscheinlichkeit liegt genau 18-mal so hoch wie im Referenzprogramm.
 Weitere Abweichungen treten nicht auf.
-Auf den Median der ASTRA-Brücken haben die 17 Brücken praktisch keinen Einfluss: Mit dem Wert aus dem KUBA-Code wäre er um weniger als 0.1 % tiefer.
+Auf den Median der ASTRA-Brücken haben die 17 Brücken praktisch keinen Einfluss: Mit dem Wert aus dem Referenzprogramm wäre er um weniger als 0.1 % tiefer.
 
-Damit ist gezeigt, dass die neue Berechnung die Methode von #gls("kuba") für die ASTRA-Daten korrekt wiedergibt.
+Damit ist gezeigt, dass die neue Berechnung die Methode des Referenzprogramms für die ASTRA-Daten korrekt wiedergibt.
 Weil das #gls("nbi") ab der Zuordnung dieselben Funktionen durchläuft (@sec:pipeline), gilt das auch für die Berechnung der amerikanischen Brücken.
 Nicht abgedeckt ist dadurch die Zuordnung der NBI-Codes selbst; sie beruht auf den Annahmen in @sec:mapping und wird mit eigenen Tests sowie der Sensitivitätsanalyse geprüft.
 

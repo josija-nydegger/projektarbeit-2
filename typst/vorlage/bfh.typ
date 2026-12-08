@@ -102,12 +102,29 @@
   ergebnis
 }
 
-// Form wie in der Vorlage: Kurzbeleg fett, Vollbeleg kursiv, Seite der
-// ersten Zitierung. Reihenfolge: bei IEEE (nummeriert) die erste Zitierung im
+// Bei IEEE ist die Liste die Typst-Bibliografie selbst (Nummer, Vollbeleg),
+// damit jedes Zitat im Text genau auf seinen Eintrag springt. Bei
+// Autor-Jahr-Stilen wie in der Vorlage: Kurzbeleg fett, Vollbeleg kursiv,
+// Seite der ersten Zitierung. Reihenfolge: bei IEEE (nummeriert) die erste Zitierung im
 // Text, bei Autor-Jahr-Stilen wie APA alphabetisch nach Autoren und Jahr;
 // gleiche Autoren und gleiches Jahr bleiben in der Reihenfolge der Zitierung
 // (passend zu den Buchstaben a, b, die Typst vergibt).
-#let literaturverzeichnis(quelle, stil) = {
+#let literaturverzeichnis(quelle, stil) = if stil == "ieee" {
+  // IEEE: the visible list is Typst's own bibliography, so that every
+  // citation in the text jumps to its own entry (a self-built list would lose
+  // these link targets). Typst lays the entries out as a grid with the number
+  // [n] in column 0 and the full entry in column 1. The number links back to
+  // the first citation in the text.
+  show bibliography: it => {
+    // Typst takes the row gap of the bibliography from the paragraph spacing.
+    set par(spacing: 6pt)
+    // Smaller gap between the number [n] and the entry than Typst's default
+    // column gap (moves the entry column to the left).
+    show grid.cell: c => if c.x == 1 { pad(left: -0.25em, c.body) } else { c }
+    it
+  }
+  bibliography(quelle, style: stil, title: none)
+} else {
   block(width: 100%, context {
     let zitate = query(cite)
     let schluessel = ()
@@ -118,8 +135,7 @@
     }
     for k in schluessel {
       let loc = zitate.find(z => z.key == k).location()
-      // IEEE: the full entry already starts with its number [n], so no short label.
-      if stil != "ieee" { block(above: 0pt, below: durchschuss, strong(cite(k))) }
+      block(above: 0pt, below: durchschuss, strong(cite(k)))
       verz-zeile(text(style: "italic", cite(k, form: "full")), seite-von(loc))
     }
   })
@@ -134,6 +150,10 @@
 // =============================================================================
 //  Öffentliche Funktionen für main.typ
 // =============================================================================
+
+/// Kennung einer Annahme in der Annahmentabelle im Anhang: #annahme("A01")
+/// Setzt das Sprungziel, auf das die Kennungen im Text verlinken.
+#let annahme(id) = [#metadata(id)#label("annahme-" + id)#id]
 
 /// Abstract (ohne Nummer, nicht im Inhaltsverzeichnis)
 #let abstract(body) = {
@@ -332,6 +352,15 @@ Durch meine Unterschrift erkläre ich, dass
   show figure: set block(above: zeile, below: 14.7pt)
   show figure.caption: set text(size: 8pt)
   show figure.caption: set align(left)
+
+  // ---------------------------------------------------------- Annahmen
+  // Every assumption ID in the text (A plus two digits, e.g. A18) links to its
+  // row in the assumption table in the appendix (set there with annahme()).
+  // IDs without such a row stay plain text, so the report still compiles.
+  show regex("\\bA\\d{2}\\b"): it => context {
+    let ziel = label("annahme-" + it.text)
+    if query(ziel).len() > 0 { link(ziel, it) } else { it }
+  }
 
   set table(
     fill: (_, y) => if y == 0 { farbe-tab-kopf } else { farbe-tab-zelle },

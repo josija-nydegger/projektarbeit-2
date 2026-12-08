@@ -37,7 +37,7 @@ from matplotlib.ticker import NullLocator
 from src.berechnung import RESULTS_DIR
 from src.regression_astra import PROJECT_ROOT
 from src.sensitivitaet import BESCHREIBUNG, OUTPUT_DIR
-from src.varianten import BASISFALL, KOMBINATIONEN, VARIANTEN
+from src.varianten import BASISFALL, KOMBINATIONEN, VARIANTEN, ZUSATZRECHNUNGEN
 from src.plot_style import (ASTRA, BLUE_RAMP, COLORS, GRID, INK, INK_MUTED, NBI, SHARE_LABEL,
                             plt, save_figure, style)
 
@@ -58,7 +58,7 @@ LABELS = {
     "stahl_367": "Stahl 3.67 (A25)",
     "k8_taricska": "K$_8$ nach Taricska (A26)",
     "teebeam_ohne_k3": "Tee Beam ohne K$_3$ (A32)",
-    "k6_kuba_reihenfolge": "K$_6$ KUBA-Reihenfolge (A31)",
+    "k6_kuba_reihenfolge": "K$_6$ Reihenfolge Referenzprogramm (A31)",
     "k1_nur_baujahr": "K$_1$ ASTRA nur Baujahr (A21)",
     "k1_grenzen_minus5": "K$_1$-Grenzen -5 Jahre (A39)",
     "k1_grenzen_plus5": "K$_1$-Grenzen +5 Jahre (A39)",
@@ -216,13 +216,13 @@ TORNADO_ROWS = {
 # A42 also changes 572 NBI bridges (condition), but not the NBI median.
 ASTRA_ONLY_ROWS = {
     "K$_1$ ASTRA nur Baujahr (A21)": ["k1_nur_baujahr"],
-    "K$_6$ ASTRA KUBA-Reihenfolge (A31)": ["k6_kuba_reihenfolge"],
+    "K$_6$ ASTRA Reihenfolge Referenzprogramm (A31)": ["k6_kuba_reihenfolge"],
     "ohne Strafwerte für fehlende Angaben (A42)": ["ohne_strafwerte"],
 }
 # Variants without effect on the median (fewer than 120 bridges change); they are
 # named in the text of the report instead of taking a row in the NBI / ASTRA tornado.
 NEGLIGIBLE_ROWS = ["Einfeldträger bis 22 m (A37)", "Unbekannte Typen (A38)",
-                   "K$_6$ ASTRA KUBA-Reihenfolge (A31)"]
+                   "K$_6$ ASTRA Reihenfolge Referenzprogramm (A31)"]
 COMBINATION_ROWS = {
     "Kombination ungünstig (A40)": ["kombiniert_unguenstig"],
     "Kombination ungünstig ohne Taricska (A40)": ["kombiniert_unguenstig_ohne_taricska"],
@@ -416,7 +416,9 @@ def plot_rank_stability() -> pd.DataFrame:
 def main() -> None:
     histogram = pd.read_csv(OUTPUT_DIR / "histogramm.csv")
     figures = pd.read_csv(OUTPUT_DIR / "kennwerte.csv")
-    assert set(LABELS) == set(BESCHREIBUNG) | {BASISFALL.name}
+    # Additional calculations (e.g. A44) are discussed in chapter 7 only and get no label here.
+    extra = {v.name for v in ZUSATZRECHNUNGEN}
+    assert set(LABELS) == (set(BESCHREIBUNG) - extra) | {BASISFALL.name}
     plot_base_histogram(histogram, figures)
     plot_variant_histograms(histogram, figures)
     plot_normalised_medians(figures)

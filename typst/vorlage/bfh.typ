@@ -151,6 +151,10 @@
 //  Öffentliche Funktionen für main.typ
 // =============================================================================
 
+/// Kennung einer Annahme in der Annahmentabelle im Anhang: #annahme("A01")
+/// Setzt das Sprungziel, auf das die Kennungen im Text verlinken.
+#let annahme(id) = [#metadata(id)#label("annahme-" + id)#id]
+
 /// Abstract (ohne Nummer, nicht im Inhaltsverzeichnis)
 #let abstract(body) = {
   titel-ohne-nummer[Abstract]
@@ -348,6 +352,15 @@ Durch meine Unterschrift erkläre ich, dass
   show figure: set block(above: zeile, below: 14.7pt)
   show figure.caption: set text(size: 8pt)
   show figure.caption: set align(left)
+
+  // ---------------------------------------------------------- Annahmen
+  // Every assumption ID in the text (A plus two digits, e.g. A18) links to its
+  // row in the assumption table in the appendix (set there with annahme()).
+  // IDs without such a row stay plain text, so the report still compiles.
+  show regex("\\bA\\d{2}\\b"): it => context {
+    let ziel = label("annahme-" + it.text)
+    if query(ziel).len() > 0 { link(ziel, it) } else { it }
+  }
 
   set table(
     fill: (_, y) => if y == 0 { farbe-tab-kopf } else { farbe-tab-zelle },

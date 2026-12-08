@@ -74,6 +74,8 @@
 
 - [x] Links in den Referenzen funktionieren nicht (laut Betreuer nicht nötig); prüfen oder bewusst lassen → Literaturverzeichnis (IEEE) ist jetzt die Typst-Bibliografie selbst: Zitat im Text springt zum Eintrag, Nummer führt zur ersten Zitierung zurück; ohne Linien, Kursivschrift und Seitenzahlen
 
+- [x] Annahmen-Kennungen im Text mit der Annahmentabelle im Anhang verlinkt (eigener Wunsch, `annahme()` in `bfh.typ`; neue Annahmen in der Tabelle mit `annahme("A45")` eintragen)
+
 ### Fragen an den Betreuer (Besprechung 08.12.2026)
 
 - [ ] Referenz für «1 Einsturz pro Jahr bei 50 000 Brücken» und Proske & Gasparini (2027) erhalten

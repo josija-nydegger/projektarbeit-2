@@ -99,7 +99,7 @@ Räumliche Auswertungen über Koordinaten, Erdbebenvarianten sowie Teilauswertun
 
 == Aufbau der Arbeit
 
-Der Bericht gliedert sich in sieben Kapitel und einen Anhang:
+Nach dieser Einleitung gliedert sich der Bericht in sieben weitere Kapitel und einen Anhang:
 
 - *@sec:grundlagen[Kapitel] (Grundlagen)* grenzt Versagens- und Einsturzwahrscheinlichkeit ab, erklärt Korrekturfaktoren und Alterungsmodell und ordnet bisherige Ländervergleiche ein.
 - *@sec:datengrundlagen[Kapitel] (Datengrundlagen)* beschreibt die Datenbank #gls("kuba") des #gls("astra") und das #gls("nbi") und stellt beide Brückenbestände deskriptiv gegenüber.

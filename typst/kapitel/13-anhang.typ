@@ -229,7 +229,7 @@ $K_3$ gilt nur für Balken und Plattenbalken, und als durchlaufend codierte Brü
 
 == Annahmen <sec:annahmen>
 
-@tab:anhang-annahmen enthält alle fachlichen und technischen Annahmen der Berechnung mit ihren Kennungen (A01–A43), Begründungen, Status und Sensitivitätsvarianten gemäss `annahmen.md`.
+@tab:anhang-annahmen enthält alle fachlichen und technischen Annahmen der Berechnung mit ihren Kennungen (A01–A44), Begründungen, Status und Sensitivitätsvarianten gemäss `annahmen.md`.
 Die Annahmen A01–A09, A16 und A17 übernehmen Festlegungen aus dem Referenzprogramm und gelten für beide Datensätze gleich.
 Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Übertragung auf das #gls("nbi"), für Abweichungen vom Referenzprogramm und für die Sensitivitätsanalyse.
 
@@ -242,7 +242,7 @@ Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Üb
       table.header([ID], [Bereich], [Annahme], [Begründung / Quelle], [Status / Sensitivität]),
       annahme("A01"), [Alter], [Alter = aktuelles Kalenderjahr minus Baujahr, wie im Referenzprogramm. Die Ergebnisse ändern sich deshalb von Jahr zu Jahr; das Rechenjahr wird mit den Ergebnissen gespeichert, ASTRA und #gls("nbi") werden im selben Lauf gerechnet.], [Vorgehen im Referenzprogramm; Code: `BridgeRisks.getAge()` nutzt `datetime.now().year`], [bestätigt (14.10.2026)],
       annahme("A02"), [$K_1$ menschliche Fehler], [Normjahr aus der Belastungsnorm; fehlt es, wird das Baujahr verwendet; fehlen beide, gilt der ungünstigste Wert 9.], [ASTRA-Bericht S. 43, Tab. 3.21; Code: `BridgeRisks.`#sym.zws`getHumanErrorFactor()`], [bestätigt (14.10.2026)],
-      annahme("A03"), [$P_"f" dot K_4$ Zustand/Alter], [Unbekannte Zustandsklasse und Zustandsklasse 9/91 → $H_1$ = 3·10#super[−5] (ungünstigster Wert); unbekanntes, negatives oder als −1 erfasstes Baujahr → $H_2 = 1$.019·10#super[−4] (ungünstigster Wert).], [ASTRA-Bericht S. 44, Tab. 3.23 und 3.24; Code: `BridgeRisks.`#sym.zws`__getCondition`#sym.zws`FactorH1/H2()`], [bestätigt (14.10.2026)],
+      annahme("A03"), [$P_"f" dot K_4$ Zustand/Alter], [Unbekannte Zustandsklasse und Zustandsklasse 9/91 → $H_1$ = 3·10#super[−5] (ungünstigster Wert); unbekanntes, negatives oder als −1 erfasstes Baujahr → $H_2$ = 1.019·10#super[−4] (ungünstigster Wert).], [ASTRA-Bericht S. 44, Tab. 3.23 und 3.24; Code: `BridgeRisks.`#sym.zws`__getCondition`#sym.zws`FactorH1/H2()`], [bestätigt (14.10.2026)],
       annahme("A04"), [$K_3$ statische Bestimmtheit], [Faktor nur für Einfeld- und Gerberträger (1) und Durchlaufträger (0.014); alle anderen Typen und Brücken ohne Angabe erhalten 1.], [ASTRA-Bericht S. 43, Tab. 3.22; Code: `BridgeRisks.`#sym.zws`getStaticalDeterminacy`#sym.zws`Factor()`], [bestätigt (14.10.2026); Sensitivität: ja],
       annahme("A05"), [$K_6$ Überführung], [Unbekannte Überführung → 8.7 (Gewässer, ungünstigster Wert). Bei ASTRA betrifft das 79 % der Brücken; so belassen.], [ASTRA-Bericht S. 45, Tab. 3.25; Code: `BridgeRisks.getOverpassFactor()`], [bestätigt (14.10.2026)],
       annahme("A06"), [$K_7$ Spannweite], [Fallback: grösste Spannweite → Spannweite → Länge → 25 m.], [Vorgehen im Referenzprogramm; Code: `KUBA.py`, Abschnitt $K_7$], [bestätigt (14.10.2026)],
@@ -270,7 +270,7 @@ Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Üb
       annahme("A28"), [$K_3$ statische Bestimmtheit], [$K_3$ gilt wie im Referenzprogramm nur für Balken und Plattenbalken (A32) nach der Basisfall-Zuordnung. Durchlaufträger sind `043A` = 2, 4, 6; alle anderen (inkl. `043A` = 7, 8, 9, 0 und durchlaufend mit `045` = 1) gelten als Einfeldträger (1); durchlaufende Platten erhalten 1. Damit erhalten 89~917 NBI-Brücken $K_3 = 0.014$.], [ASTRA-Bericht S. 43, Tab. 3.22; Coding Guide S. 24; Betreuer (Sitzung 28.10.2026); Code: `BridgeRisks.`#sym.zws`getStaticalDeterminacy`#sym.zws`Factor()`], [bestätigt (28.10.2026); Sensitivität: ja],
       annahme("A29"), [$K_6$ Überführung], [`042B`: 1–4 → Verkehr (5); 5–8 (Gewässer und Kombinationen) und 9 Relief for waterway (4~082) → Wasser (8.7); 0 Other (3~867) → Überquert anderes (5); leer (26) → 8.7 (A05).], [ASTRA-Bericht S. 45, Tab. 3.25 (Hochwasser dominiert); Coding Guide S. 24], [bestätigt (28.10.2026)],
       annahme("A30"), [$K_7$ Spannweite], [Für #gls("nbi"): grösste Spannweite `048`, bei 0 die Gesamtlänge `049`, sonst 25 m. Eine Spannweite von 0 (430 Brücken) gilt wie im ASTRA-Bericht als fehlend (im ASTRA-Datensatz kommen keine Nullwerte vor).], [ASTRA-Bericht S. 46; Code: `KUBA.py`, Abschnitt $K_7$], [bestätigt (28.10.2026)],
-      annahme("A31"), [$K_6$ Überführung], [Hat eine ASTRA-Brücke im Blatt «Alle Bauwerke mit Zusatzinfo» mehrere «Überquert»-Einträge (35 Brücken), ist das Gewässer massgebend: Ist einer der Einträge Fluss, Gewässer oder Kanal, gilt 8.7, sonst der erste Eintrag (24 Brücken weichen vom Referenzprogramm ab: 22 Strasse/Bahn mit 5, 2 «Überquert Natur» mit 1). Gleiche Regel wie A29.], [Betreuer (Sitzung 28.10.2026); ASTRA-Bericht S. 45 (Hochwasser dominiert); Code: `KUBA.py` `__load_bridge()`; Tests: `tests/test_astra.py`, `tests/test_factors.py`], [bestätigt (28.10.2026); Sensitivität: ja (Reihenfolge wie KUBA)],
+      annahme("A31"), [$K_6$ Überführung], [Hat eine ASTRA-Brücke im Blatt «Alle Bauwerke mit Zusatzinfo» mehrere «Überquert»-Einträge (35 Brücken), ist das Gewässer massgebend: Ist einer der Einträge Fluss, Gewässer oder Kanal, gilt 8.7, sonst der erste Eintrag (24 Brücken weichen vom Referenzprogramm ab: 22 Strasse/Bahn mit 5, 2 «Überquert Natur» mit 1). Gleiche Regel wie A29.], [Betreuer (Sitzung 28.10.2026); ASTRA-Bericht S. 45 (Hochwasser dominiert); Code: `KUBA.py` `__load_bridge()`; Tests: `tests/test_astra.py`, `tests/test_factors.py`], [bestätigt (28.10.2026); Sensitivität: ja (Reihenfolge wie Referenzprogramm)],
       annahme("A32"), [$K_8$ Brückentyp], [Tee Beam (`043B` = 04, 35~027 Brücken) bildet die eigene Gruppe Plattenbalken mit $K_8 = 0.5$ (Tab. 3.27). Da ein T-Träger wie ein Balken trägt, gilt $K_3$ (A28): 8~109 durchlaufende Tee Beams erhalten 0.014. Variante: ohne $K_3$.], [Betreuer (Faktor 0.5, Sitzung 28.10.2026; eigene Gruppe mit $K_3$ per Mail bestätigt, 29.10.2026); Taricska @taricskaCivilEngineeringGraduate[Abb. 3-12]], [bestätigt (29.10.2026); Sensitivität: ja (ohne $K_3$)],
       annahme("A33"), [$K_9$ Baustoff], [NBI-Stahlbrücken mit Trägern (`043A` = 3/4, `043B` = 02, 140~450 Brücken) werden als Stahl (5.67) gerechnet, auch wenn ein Teil vermutlich als Verbundträger wirkt; das #gls("nbi") hat keine Kategorie für Verbund.], [Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
       annahme("A34"), [Umfang], [Stützbauwerke werden weder berechnet noch einbezogen; verwendet werden nur die Brücken aus der Datenbank #gls("kuba"). Das Referenzprogramm rechnet Stützbauwerke separat (`SupportStructure*`).], [Betreuer (Sitzung 28.10.2026)], [bestätigt (28.10.2026)],
@@ -293,7 +293,7 @@ Alle übrigen Annahmen wurden in dieser Arbeit getroffen, vor allem für die Üb
 
 // Aus Kap. 4 verschoben (2026-12-06 und 2026-12-07), Text weitgehend unverändert.
 // Zahlen: Ausgabe von python -m src.prepare_nbi und prepare_astra, notebooks/nbi_rohdaten_sichtung.py;
-// results/laufzeit/laufzeit.csv und laufzeit_meta.json (gemessen 2026-10-29); Tests: python -m pytest tests (2026-12-04);
+// results/laufzeit/laufzeit.csv und laufzeit_meta.json (gemessen 2026-10-29); Tests: python -m pytest tests (2026-12-08);
 // Referenz: results/kuba_referenz/astra_kuba_referenz_meta.json und Prüfung der Referenz (ki-log.md, 2026-10-29).
 
 Dieser Abschnitt beschreibt die Skripte, die gespeicherten Dateien, die Rechenzeit, die Referenzrechnung mit dem Referenzprogramm und die automatischen Tests.
@@ -531,8 +531,8 @@ Beim Vergleich mit der neuen Berechnung (@sec:regressionstest) wird die Liste de
 === Automatische Tests <sec:tests>
 
 Die Berechnung wird mit automatischen Tests im Ordner `tests/` geprüft, die mit dem Befehl `python -m pytest tests` ausgeführt werden.
-Die 106 Tests in 13 Dateien prüfen die Aufbereitung, die Zuordnungstabellen, die Faktorfunktionen mit Beispielwerten an den Klassengrenzen, die Varianten, den Vergleich mit dem Referenzprogramm und die Auswertungen.
-Beim letzten Lauf am 4.12.2026 waren alle Tests bestanden.
+Die 107 Tests in 13 Dateien prüfen die Aufbereitung, die Zuordnungstabellen, die Faktorfunktionen mit Beispielwerten an den Klassengrenzen, die Varianten, den Vergleich mit dem Referenzprogramm und die Auswertungen.
+Beim letzten Lauf am 8.12.2026 waren alle Tests bestanden.
 
 @tab:nbi-tests listet die Tests der NBI-Datenaufbereitung und was sie sicherstellen; alle 19 Tests sind bestanden.
 

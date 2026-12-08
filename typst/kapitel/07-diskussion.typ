@@ -211,6 +211,8 @@ Diese Systemreserven gehen über die Tragfähigkeit des einzelnen Querschnitts h
 Zudem kündigt sich ein Versagen bei duktilen, statisch unbestimmten Tragwerken eher durch grosse Verformungen und Risse an.
 Ein Gerberträger ist trotz mehrerer Felder statisch bestimmt und erhält im ASTRA-Bericht deshalb wie der Einfeldträger den Wert 1 @proskeASTRABericht[S. 43].
 Gerbergelenke gelten im ASTRA-Bericht zudem als bekannte konstruktive Schwachstelle @proskeASTRABericht[S. 88].
+Umgekehrt sind Rahmenbrücken wie Durchlaufträger meist statisch unbestimmt, erhalten im Verfahren aber wie alle anderen Brückentypen ausser Balken und Plattenbalken den Wert 1 (A04, A32).
+Darauf geht zu einem grossen Teil zurück, dass die Schweizer Rahmenbrücken in @tab:brueckentyp einen deutlich höheren Median aufweisen als die Schweizer Balkenbrücken.
 
 Fachlich ist die Richtung des Faktors damit gut begründet, seine Grösse jedoch unsicher.
 Der ASTRA-Bericht stützt den Wert 0.014 auf Schneider et al., nach denen die statische Unbestimmtheit die Versagenswahrscheinlichkeit um rund zwei Zehnerpotenzen verändern kann @proskeASTRABericht[S. 76].

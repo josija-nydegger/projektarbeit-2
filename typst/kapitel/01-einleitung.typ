@@ -60,7 +60,7 @@ Daraus ergeben sich drei Forschungsfragen:
 + *Robustheit und Plausibilität:* Wie empfindlich reagieren die Vergleichsergebnisse in einer Sensitivitätsanalyse auf die getroffenen Zuordnungs- und Modellannahmen?
   Wie ordnen sich die berechneten Werte gegenüber beobachteten amerikanischen Brückeneinstürzen ein?
 
-== Abgrenzung
+== Abgrenzung <sec:abgrenzung>
 
 Untersucht wird ausschliesslich die rechnerische jährliche Einsturzwahrscheinlichkeit $P_"c"$ als erste Komponente einer Risikobewertung.
 Folgen eines Einsturzes wie Schadenskosten, Verkehrsdaten, Umleitungslängen oder Personenschäden bleiben unberücksichtigt, ebenso finanzielle Risiken und Risikoranglisten.
@@ -93,7 +93,7 @@ Räumliche Auswertungen über Koordinaten, Erdbebenvarianten sowie Teilauswertun
 
 == Aufbau der Arbeit
 
-Der Bericht gliedert sich in acht inhaltliche Kapitel und einen Anhang:
+Der Bericht gliedert sich in sieben Kapitel und einen Anhang:
 
 - *@sec:grundlagen[Kapitel] (Grundlagen)* grenzt Versagens- und Einsturzwahrscheinlichkeit ab, erklärt Korrekturfaktoren und Alterungsmodell und ordnet bisherige Ländervergleiche ein.
 - *@sec:datengrundlagen[Kapitel] (Datengrundlagen)* beschreibt die Datenbank #gls("kuba") des #gls("astra") und das #gls("nbi") und stellt beide Brückenbestände deskriptiv gegenüber.

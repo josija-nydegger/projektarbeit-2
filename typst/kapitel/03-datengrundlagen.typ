@@ -43,7 +43,7 @@ Am häufigsten fehlt die Angabe, was die Brücke überquert: Nur 897 Brücken (2
 Bei 459 Brücken (10.6 %) fehlt der Baustoff, bei 442 (10.2 %) die Belastungsnorm und bei 201 (4.6 %) eine gültige Zustandsklasse.
 Wie diese Lücken behandelt werden, beschreibt @sec:datensichtung.
 
-== National Bridge Inventory
+== National Bridge Inventory <sec:nbi-datensatz>
 
 Verwendet wird das #gls("nbi") 2024 mit allen Bundesstaaten, dem District of Columbia und den Territorien Puerto Rico, Guam und Virgin Islands (A13).
 Die #gls("fhwa") stellt die Daten als Textdatei bereit, die Bedeutung der Felder ist im Coding Guide beschrieben @federalhighwayadministrationRecordingCodingGuide1995.

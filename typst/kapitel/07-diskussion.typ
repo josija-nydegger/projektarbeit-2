@@ -47,6 +47,10 @@ Bei diesen Brücken treffen ein hohes $K_1$, ein hohes $K_9$ für Stahl oder Hol
 Die Methode führt den Unterschied somit nicht auf schlechtere gleichartige Brücken in den USA zurück, sondern auf den höheren Anteil alter, statisch bestimmter Stahl- und Holzbrücken.
 Für diese Bauweisen ergeben die aus Einsturzstatistiken abgeleiteten Korrekturfaktoren höhere Einsturzwahrscheinlichkeiten @proskeASTRABericht[S. 42].
 Das Ergebnis beschreibt damit, wie sich die bekannten Risikomerkmale auf beide Bestände verteilen, und stellt keine unabhängige Messung der tatsächlichen Sicherheit dar.
+Auch in der Schweiz zählen Holzbrücken zu den Bauweisen mit erhöhter Einsturzwahrscheinlichkeit (D. Proske, persönliche Mitteilung, 07.12.2026).
+Im ASTRA-Datensatz kommen sie jedoch kaum vor: Nur 11 der 4~336 Brücken sind als Holzkonstruktion erfasst.
+Weil der Datensatz nur die Nationalstrassen umfasst (@sec:abgrenzung), dürfte der Anteil an Holzbrücken im gesamten Schweizer Brückenbestand höher liegen.
+Der Unterschied beim Baustoff besteht deshalb zwischen dem #gls("nbi") und dem Schweizer Nationalstrassennetz, nicht unbedingt zwischen den Brückenbeständen beider Länder.
 
 // KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten. Quelle: Taricska, Kap. 4.4.
 Ein bekanntes Beispiel für das Zusammentreffen solcher Merkmale ist der Einsturz der I-35W-Brücke in Minneapolis im Jahr 2007, bei dem das Hauptfeld in den Mississippi stürzte @taricskaCivilEngineeringGraduate[S. 54].
@@ -107,6 +111,9 @@ Auf das Verhältnis der Mediane (1.47) wirkt sich dieser Effekt dagegen weniger 
 
 Dieser Vergleich ist allerdings nur eine grobe Plausibilisierung.
 Taricska weist selbst darauf hin, dass nicht alle Bundesstaaten Einstürze melden, wodurch die beobachtete Häufigkeit eher zu tief ausfällt @taricskaCivilEngineeringGraduate[S. 15].
+Diese Untererfassung dürfte erheblich sein.
+Das #gls("nbi") erfasst bereits Bauwerke ab einer lichten Öffnung von 6.1 m (@sec:nbi-datensatz), und Einstürze solch kleiner Brücken im ländlichen Raum werden kaum oder gar nicht in öffentlichen Medien berichtet (D. Proske, persönliche Mitteilung, 07.12.2026).
+Die beobachtete Einsturzhäufigkeit ist deshalb als Untergrenze zu verstehen, und die tatsächliche Überschätzung durch die Methode dürfte kleiner sein als der hier ermittelte Faktor.
 Umgekehrt enthält ihre Auswertung auch Teileinstürze und Einstürze im Bauzustand, welche die berechnete Einsturzwahrscheinlichkeit nicht erfasst.
 Zudem nennt die Quelle uneinheitliche Bestandszahlen (rund 310~000 Brücken im Text gegenüber rund 340~000 in der Baustoffauswertung).
 Ausserdem liegt der Beobachtungszeitraum 2000 bis 2012 vor dem hier verwendeten #gls("nbi") 2024.
@@ -121,6 +128,10 @@ Eine erste Einschränkung ergibt sich aus der unterschiedlichen Abgrenzung der b
 Auf Schweizer Seite umfasst die Auswertung die 4~336 Nationalstrassenbrücken und damit das Netz eines einzelnen Betreibers.
 Auf amerikanischer Seite steht dem mit 476~122 Brücken der gesamte öffentliche Strassenbrückenbestand aller Verwaltungsebenen gegenüber.
 Ein Teil des Unterschieds kann daher auf diese ungleiche Abgrenzung zurückgehen und lässt sich nicht allein als Länderunterschied deuten.
+In welche Richtung diese Abgrenzung wirkt, ist allerdings offen.
+Brücken im Autobahn- und Bundesnetz sind in der Regel in einem besseren Zustand als kommunale Brücken (D. Proske, persönliche Mitteilung, 07.12.2026).
+Umgekehrt schliesst die Mindestlänge des #gls("nbi") kleine Brücken aus, die im ASTRA-Datensatz enthalten sind (@sec:nbi-datensatz).
+Wie stark sich diese beiden Effekte auf den Vergleich auswirken, lässt sich mit den vorliegenden Daten nicht beantworten und bleibt eine offene Frage (@sec:ausblick).
 Zudem bestimmt der vergleichsweise kleine Schweizer Bestand fast die gesamte statistische Unsicherheit des Vergleichs (@tab:unsicherheit-pc).
 
 Auch bei der Datenvollständigkeit unterscheiden sich beide Quellen deutlich (@tab:fehlende-angaben).
@@ -134,13 +145,15 @@ Für den relativen Vergleich spielt dies kaum eine Rolle, weil beide Datensätze
 
 === Angleichung der Datensätze
 
-Da das #gls("nbi") Brücken mit anderen Merkmalen beschreibt als die Datenbank KUBA, lässt sich nicht jedes Merkmal eindeutig übertragen (@sec:mapping).
+Die Datenbank #gls("nbi") beschreibt Brücken mit anderen Merkmalen als die Datenbank KUBA, weshalb sich nicht jedes Merkmal eindeutig übertragen lässt (@sec:mapping).
 Am deutlichsten zeigt sich diese Schwierigkeit beim Brückentyp, weil die Datenbank KUBA vor allem das Tragsystem erfasst, das #gls("nbi") dagegen eher die Querschnittsform wie Kastenträger oder Plattenbalken.
 Die feineren Typen nach Taricska sind daher nur auf das #gls("nbi") anwendbar; diese Variante verletzt den gemeinsamen Faktorsatz und senkt das Medianverhältnis auf 1.02 (@sec:sensitivitaet[Kapitel]).
 Zudem erfasst das #gls("nbi") die Durchlaufwirkung ausschliesslich für Beton, Spannbeton und Stahl, weshalb Holz-, Mauerwerks- und Eisenbrücken als Einfeldträger gelten (A28).
 
 Auch der Zustand basiert in beiden Ländern auf Inspektionen mit unterschiedlichen Bewertungsskalen.
 Die amerikanischen Noten werden anhand einer Umrechnungstabelle des Betreuers in Schweizer Zustandsklassen überführt (A18; D. Proske, persönliche Mitteilung, 14.10.2026).
+Neben den Skalen können sich auch die bewerteten Parameter und deren Wichtung bei der Ermittlung der Zustandsklassen zwischen beiden Ländern unterscheiden (D. Proske, persönliche Mitteilung, 07.12.2026).
+Um dies zu beurteilen, müssten die Vorschriften zur Zustandserfassung beider Länder im Einzelnen verglichen werden, was über den Rahmen dieser Arbeit hinausgeht.
 Zwar stellt diese Zuordnung eine Annahme dar, wegen des geringen Einflusses des Zustands auf den Grundwert (@sec:interpretation) wirkt sie sich aber nur wenig aus.
 Ebenso verändert die Variante mit alleiniger Verwendung der Überbaunote das Verhältnis der Mediane kaum (1.44 statt 1.47).
 

@@ -57,13 +57,13 @@
 
 ### Kap. 7 Diskussion (`07-diskussion.typ`, S. 45–51)
 
-- [ ] Interpretation (S. 45): ergänzen, dass Holzbrücken auch in der Schweiz ein Problem sind, aber nicht im ASTRA-Datensatz enthalten
+- [x] Interpretation (S. 45): ergänzen, dass Holzbrücken auch in der Schweiz ein Problem sind, aber nicht im ASTRA-Datensatz enthalten → vier Sätze in Kap. 7.1 (11 von 4 336 ASTRA-Brücken aus Holz)
 - [ ] Plausibilisierung US (S. 46): weitere Quellen nennen, aber sagen, dass sich die Arbeit auf Taricska stützt: Cook (2004), Wardhana & Hadipriono (2003), Lee et al. (2013); für Italien D'Angelo et al. (2025) → **in Zotero erfassen** (Angaben im PDF-Kommentar S. 46)
 - [x] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4) → Text angepasst, vorerst als persönliche Mitteilung; Proske & Gasparini noch in Zotero erfassen (TODO im Text)
-- [ ] Underreporting stärker gewichten: Einstürze kleiner Brücken (NBI-Definition) im ländlichen Raum werden kaum in Medien berichtet
-- [ ] Abgrenzung ASTRA vs. NBI (S. 47): Betreuer ergänzt: Autobahn-/Bundesnetzbrücken i. d. R. besser als kommunale, aber die US-Spannweitendefinition schliesst kleine Brücken aus → als offene Frage/Ausblick aufnehmen
-- [ ] Z. 134 «Da das NBI Brücken mit anderen Merkmalen beschreibt …» → «Die NBI-Datenbank …» (Formulierung prüfen)
-- [ ] Zustandsklassen (S. 48): ergänzen, dass auch Parameter und Wichtungen bei der Ermittlung der Zustandsklassen in beiden Ländern verschieden sein können (Vorschriften im Einzelnen vergleichen → Ausblick)
+- [x] Underreporting stärker gewichten: Einstürze kleiner Brücken (NBI-Definition) im ländlichen Raum werden kaum in Medien berichtet → drei Sätze in Kap. 7.2 (beobachtete Häufigkeit als Untergrenze)
+- [x] Abgrenzung ASTRA vs. NBI (S. 47): Betreuer ergänzt: Autobahn-/Bundesnetzbrücken i. d. R. besser als kommunale, aber die US-Spannweitendefinition schliesst kleine Brücken aus → als offene Frage/Ausblick aufnehmen
+- [x] Z. 134 «Da das NBI Brücken mit anderen Merkmalen beschreibt …» → «Die NBI-Datenbank …» (Formulierung prüfen) → «Die Datenbank NBI beschreibt …»
+- [x] Zustandsklassen (S. 48): ergänzen, dass auch Parameter und Wichtungen bei der Ermittlung der Zustandsklassen in beiden Ländern verschieden sein können (Vorschriften im Einzelnen vergleichen → Ausblick)
 - [ ] Grenzen der Methode (S. 51, nach $K_1$-Diskussion): ergänzen, dass Faktoren für die Bemessungswirksamkeit der Gebrauchstauglichkeit und für die Korrelation der Grenzzustände nicht berücksichtigt sind; beide würden P_c verringern; Konservativitäten in den Schnittgrössen nachgewiesen (bis Faktor 2) → Quelle beim Betreuer anfragen
 
 ### Kap. 8 Fazit und Ausblick (`08-fazit-ausblick.typ`, S. 53)
@@ -81,6 +81,7 @@
 - [x] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle (nicht mehr nötig: als persönliche Mitteilung zitiert)
 - [x] Wie KUBA im Bericht bezeichnen, wenn der Berechnungscode gemeint ist (z. B. «Berechnungsmodul des Betreuers», «KUBA-Auswertung»)? → Student entschied: «Referenzprogramm»
 - [ ] Kapitel 1.2: Abschnitt 2. Sollte ich es anders formulieren? Fast überall "Basisfall" verwendet bisher
+- [ ] Einsturzhäufigkeit CH: Quelle?
 
 Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung Verfahren, Fussnote H2 (Kap. 2), Tabelle 5 (fehlende Angaben), Spannweite der P_c, Tabelle 7 (Abweichungen Code/Bericht), Kap. 7.1 Interpretation, 7.2 Vergleich mit 6- bis 60-fach, Kap. 7.4 Empfehlungen, Anhang 13.6.1 Rangliste.
 
@@ -92,14 +93,14 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Kap. 2, K_1: Satz „durch Schäden sichtbar … nicht zwingend zu Schäden führen“ klären (Quelldokument S. 43: Fehler können auch zu Überbemessung führen)
 - [x] Kap. 1, Ausgangslage: Quelle für „1.5 Millionen Brücken in Europa“ ergänzen oder Satz streichen (Proske & Sarokhan 2026, S. 151)
 - [x] Zotero: englische Titel in Satzschreibung ([1], [5], [6], [7], [8]); optional `ce/papers` klein schützen
-- [ ] Mail an Betreuer mit offenen Fragen: Rangliste nötig?, A43 (beantwortet bzw. erledigt: Gewichtung Zustand/Alter so gewollt, Ersatzregel A42 bestätigt, „Überquert“ auch dem Betreuer unbekannt); Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen; Entwurf in `mails/2026-12-06-arbeitsversion-betreuer.md`, noch zu senden
+- [x] Mail an Betreuer mit offenen Fragen: Rangliste nötig?, A43 (beantwortet bzw. erledigt: Gewichtung Zustand/Alter so gewollt, Ersatzregel A42 bestätigt, „Überquert“ auch dem Betreuer unbekannt); Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen; Entwurf in `mails/2026-12-06-arbeitsversion-betreuer.md`, noch zu senden
 - [x] Anhang (`13-anhang.typ`, A42): Status „Bestätigung Betreuer ausstehend“ an Kap. 6 und `annahmen.md` angleichen (dort bereits als bestätigt geführt)
 
 ### Besprechung mit Betreuer, Dienstag 08.12.2026
 
 - [ ] Vorgabe zum Abstract klären: zusätzlich ein englisches Abstract nötig? Längenvorgabe? (`00-abstract.typ`)
 - [ ] Empfehlungen an das ASTRA (Kap. 7.4) gemeinsam gewichten: welche sind realistisch?
-- [ ] Falls nicht schon per Mail beantwortet: Rangliste im Anhang behalten oder weglassen?; A43 (NBI-Bauwerke unter der Mindestlänge im Datensatz belassen)
+- [x] Falls nicht schon per Mail beantwortet: Rangliste im Anhang behalten oder weglassen?; A43 (NBI-Bauwerke unter der Mindestlänge im Datensatz belassen)
 - [ ] Rückmeldungen zur Arbeitsversion notieren und danach in `meetings/2026-12-08.md` festhalten
 
 ### Bis 11.12.2026 (Abgabe)

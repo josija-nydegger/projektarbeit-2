@@ -62,6 +62,8 @@ Klassengrenzen entlang amerikanischer Bemessungsnormen, etwa der AASHTO-Ausgaben
 *Bessere Datengrundlage und Kontrollrechnung.*
 Die Empfehlungen zur Datenharmonisierung (@sec:empfehlungen) zielen vor allem auf die fehlenden Angaben bei ASTRA sowie das fehlende Normjahr im #gls("nbi") ab.
 Mit vollständigeren Daten liesse sich der Einfluss der Strafwerte vermeiden.
+Offen ist zudem, wie sich die unterschiedliche Abgrenzung der Bestände auswirkt: Nationalstrassenbrücken sind meist in besserem Zustand als kommunale Brücken, das #gls("nbi") schliesst aber kleine Brücken unter 6.1 m aus (@sec:grenzen).
+Ebenso wäre zu prüfen, ob die Vorschriften zur Ermittlung der Zustandsklassen in beiden Ländern dieselben Parameter und Wichtungen verwenden.
 Als zusätzliche Prüfung der Zuordnung bietet sich eine Kontrollrechnung in umgekehrter Richtung an, bei der die Schweizer Daten in die Beschreibung des #gls("nbi") überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].
 
 *Vertiefte Auswertungen.*

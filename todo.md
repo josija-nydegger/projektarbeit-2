@@ -4,6 +4,32 @@
 >
 > **Termine:** Abgabe Freitag, 11.12.2026 · Abgabe Präsentation Montag, 14.12.2026 · Präsentation Mittwoch, 16.12.2026 · Arbeitsversion an Betreuer am Sonntag, 6.12.2026 abends · Besprechung mit Betreuer Dienstag, 8.12.2026
 
+## Besprechung mit Betreuer, Dienstag 08.12.2026
+
+> Seitenangaben: Seite im aktuellen Bericht (Seitenzahl in der Fusszeile, Stand 08.12.2026), nicht im Feedback-PDF.
+
+### Offene Fragen
+
+- [ ] Quelle für die Einsturzhäufigkeit der Schweiz («im Mittel 1 Einsturz pro Jahr bei 50 000 Brücken») und Angaben zu Proske & Gasparini (2027) erhalten → Kap. 7.2, S. 47 (zurzeit persönliche Mitteilung, TODO im Text)
+- [ ] Quelle für die Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände) → Kap. 7.3.3, S. 49 (zurzeit persönliche Mitteilung, TODO im Text); dabei klären, warum eine Korrelation der Grenzzustände P_c verringert, obwohl der ASTRA-Bericht (S. 76) für K_2 früher 1.25 nennt
+- [ ] Vorgabe zum Abstract: zusätzlich ein englisches Abstract nötig? Längenvorgabe? → Abstract, S. 2 (`00-abstract.typ`)
+- [ ] Empfehlungen an das ASTRA gemeinsam gewichten: welche sind realistisch? → Kap. 7.4, S. 53
+- [ ] Warum nennen Proske & Standtke (2025) 4 551 Brücken in der ASTRA-Datenbank, der verwendete Auszug aber 4 336 (anderer Abfragezeitpunkt, andere Bauwerkstypen)? → Kap. 2.5, S. 14
+- [ ] Bei 705 ASTRA-Brücken liegt das Baujahr vor dem Normjahr: nach einer späteren Norm nachgerechnet oder verstärkt? → Kap. 7.3.7, S. 52 (TODO im Text)
+- [ ] Rangliste für den Ländervergleich nötig oder weglassen? In den erledigten Fragen als beantwortet markiert, aber keine Antwort in `meetings/` oder `mails/` gefunden; im Bericht noch TODO → Kap. 6, S. 44, und Anhang, S. 75–76
+- [ ] Optional: Erklärung, warum die Schweizer Platten und Rahmen höhere Mediane haben als im NBI? → Kap. 5, S. 35 (TODO im Text)
+
+### Nach der Besprechung
+
+- [ ] Rückmeldungen zur Arbeitsversion notieren und in `meetings/2026-12-08.md` festhalten
+
+### Erledigte Fragen
+
+- [x] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle (nicht mehr nötig: als persönliche Mitteilung zitiert)
+- [x] Wie KUBA im Bericht bezeichnen, wenn der Berechnungscode gemeint ist (z. B. «Berechnungsmodul des Betreuers», «KUBA-Auswertung»)? → Student entschied: «Referenzprogramm»
+- [x] Kapitel 1.2: Abschnitt 2. Sollte ich es anders formulieren? Fast überall "Basisfall" verwendet bisher → «Basisfall» bleibt, einmal «Referenzfall» als Synonym
+- [x] Falls nicht schon per Mail beantwortet: Rangliste im Anhang behalten oder weglassen?; A43 (NBI-Bauwerke unter der Mindestlänge im Datensatz belassen)
+
 ## Feedback Betreuer zur Arbeitsversion (07.12.2026)
 
 > PDF mit Kommentaren: `reference/betreuer/2026-12-07_Feedback_Arbeitsversion_Proske.pdf` (47 Markierungen, «S.» = PDF-Seite).
@@ -76,15 +102,6 @@
 
 - [x] Annahmen-Kennungen im Text mit der Annahmentabelle im Anhang verlinkt (eigener Wunsch, `annahme()` in `bfh.typ`; neue Annahmen in der Tabelle mit `annahme("A45")` eintragen)
 
-### Fragen an den Betreuer (Besprechung 08.12.2026)
-
-- [ ] Referenz für «1 Einsturz pro Jahr bei 50 000 Brücken» und Proske & Gasparini (2027) erhalten
-- [ ] Quelle für Konservativität der Schnittgrössen (bis Faktor 2) und für die nicht berücksichtigten Faktoren (Gebrauchstauglichkeit, Korrelation der Grenzzustände)
-- [x] Übernahme von Kantons-/Gemeindebrücken durch das ASTRA: Zeitpunkt und Quelle (nicht mehr nötig: als persönliche Mitteilung zitiert)
-- [x] Wie KUBA im Bericht bezeichnen, wenn der Berechnungscode gemeint ist (z. B. «Berechnungsmodul des Betreuers», «KUBA-Auswertung»)? → Student entschied: «Referenzprogramm»
-- [x] Kapitel 1.2: Abschnitt 2. Sollte ich es anders formulieren? Fast überall "Basisfall" verwendet bisher → «Basisfall» bleibt, einmal «Referenzfall» als Synonym
-- [ ] Einsturzhäufigkeit CH: Quelle?
-
 Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung Verfahren, Fussnote H2 (Kap. 2), Tabelle 5 (fehlende Angaben), Spannweite der P_c, Tabelle 7 (Abweichungen Code/Bericht), Kap. 7.1 Interpretation, 7.2 Vergleich mit 6- bis 60-fach, Kap. 7.4 Empfehlungen, Anhang 13.6.1 Rangliste.
 
 ## Offene Punkte aus der Durchsicht des Berichts (06.12.2026)
@@ -98,29 +115,22 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Mail an Betreuer mit offenen Fragen: Rangliste nötig?, A43 (beantwortet bzw. erledigt: Gewichtung Zustand/Alter so gewollt, Ersatzregel A42 bestätigt, „Überquert“ auch dem Betreuer unbekannt); Hinweis, dass Code/Reproduktion, KI-Log und KI-Hilfsmittelverzeichnis in der Schlussversion folgen; Entwurf in `mails/2026-12-06-arbeitsversion-betreuer.md`, noch zu senden
 - [x] Anhang (`13-anhang.typ`, A42): Status „Bestätigung Betreuer ausstehend“ an Kap. 6 und `annahmen.md` angleichen (dort bereits als bestätigt geführt)
 
-### Besprechung mit Betreuer, Dienstag 08.12.2026
-
-- [ ] Vorgabe zum Abstract klären: zusätzlich ein englisches Abstract nötig? Längenvorgabe? (`00-abstract.typ`)
-- [ ] Empfehlungen an das ASTRA (Kap. 7.4) gemeinsam gewichten: welche sind realistisch?
-- [x] Falls nicht schon per Mail beantwortet: Rangliste im Anhang behalten oder weglassen?; A43 (NBI-Bauwerke unter der Mindestlänge im Datensatz belassen)
-- [ ] Rückmeldungen zur Arbeitsversion notieren und danach in `meetings/2026-12-08.md` festhalten
-
 ### Bis 11.12.2026 (Abgabe)
 
 - [ ] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
 - [x] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben (Branch `strukturelle-ueberarbeitung`)
 - [ ] Wiederholte Zahlen und fast wortgleiche Standardsätze (z. B. überhöhte Absolutwerte, 79 % fehlende Überführung) in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
-- [ ] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren
+- [x] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren → Kap. 8 und Abstract nennen die nicht geprüften Korrelationen
 - [ ] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO)
 - [x] Einleitende Sätze zu Kap. 3 und 7 ergänzen (Branch `strukturelle-ueberarbeitung`)
 - [x] Aussagen des Betreuers formal als persönliche Mitteilung zitieren (Branch `strukturelle-ueberarbeitung` erledigt; Datum der Mail 05.12.2026 am 07.12. in Kap. 6 und 7 eingesetzt)
 - [x] „Schweizer Brücken“ präzisieren, wo nur die Nationalstrassenbrücken gemeint sind (Branch `strukturelle-ueberarbeitung`: Definition in Kap. 3.3, Kernaussagen in Abstract, Kap. 5, 7, 8)
 - [ ] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren (Branch `strukturelle-ueberarbeitung` umformuliert; noch offen: TODO im Text, ob die Begründung deinem Entscheid entspricht)
 - [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren
-- [ ] Kleinigkeiten: H3 schon in Kap. 4 erklären; ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten`) verwenden oder entfernen
+- [ ] Kleinigkeiten: ~~H3 schon in Kap. 4 erklären~~ (erklärt bei $K_7$, Kap. 4, S. 27; noch prüfen, ob es genügt); ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten` in `typst/bilder/sensitivitaet/`) verwenden oder entfernen
 - [x] Typografie vereinheitlichen: Formelzeichen im Text als Mathe (z. B. `$P_"c"$`, `$K_1$`, `$H_1$`); Anführungszeichen Schweizer «…»; Tausendertrennzeichen mit `~`
 - [x] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
-- [ ] Offene Detail-TODOs schliessen: Kap. 2.5 (Unterschied 4 551 vs. 4 336 ASTRA-Brücken kurz erklären); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen, 705 ASTRA-Brücken mit Baujahr vor Normjahr prüfen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
+- [ ] Offene Detail-TODOs schliessen: Kap. 2.5 (Unterschied 4 551 vs. 4 336 ASTRA-Brücken kurz erklären, Frage an Betreuer oben); Kap. 7.3.4 (NBI-`DESIGN_LOAD_031`-Codes A/B/C in FHWA-Quelle nachschlagen, 705 ASTRA-Brücken mit Baujahr vor Normjahr prüfen); Baustoff Code 4 (`Steel continuous`) wie Code 3 um `A33` ergänzen (`baustoff_nbi.csv`, `13-anhang.typ`)
 - [ ] Formales: Glossar ggf. um weitere verwendete Abkürzungen (`NBIS`, `AASHTO`, `ASCE`, `IABSE`, `SBB`) prüfen, Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
 - [ ] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
 - [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)
@@ -154,7 +164,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Neues Dokument Taricska ablegen (in Zotero und lokal) und durchgehen betreffend Sitzungsnotizen, Faktoren etc. (Abbildung 3-12): Tab. 3.27 = NBI-Typen aus Abb. 3-12 (A26)
 - [x] Notizen von Besprechung in Obsidian zu `meetings/2026-10-28.md` zurückführen
 - [x] Zotero: beim Coding Guide die 124 von „Seiten" nach „Anzahl Seiten" verschieben (erscheint sonst als „S. 124" im Literaturverzeichnis)
-- [ ] Umzug auf den Mac (bei Bedarf):
+- [ ] Umzug auf den Mac: erledigt bis auf `.gitattributes` (Arbeit läuft auf dem Mac mit `.venv`)
   - Repo klonen; `data/raw/` und `reference/` über Google Drive kopieren (Repo selbst nicht in den Drive-Ordner legen)
   - Python-Umgebung neu anlegen: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`
   - Typst mit `--font-path typst/fonts` kompilieren; sonst fehlt „Lucida Sans" und Typst weicht still auf eine andere Schrift aus (unter Windows auf „Lucida Sans Unicode")
@@ -235,14 +245,14 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 
 ## Phase 5 – Code neu aufbauen (vektorisiert)
 
-- [ ] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot`
+- [x] Pipeline getrennt aufbauen: `load` → `clean` → `map` → `factors` → `compute_pc` → `export` → `plot` (ohne `plot`, siehe unten)
   - [x] `map` (`src/mapping.py`), `factors` (`src/factors.py`), `compute_pc` (`src/compute_pc.py`), `export` (`python -m src.berechnung`, Varianten in `src/varianten.py`)
-  - [ ] `plot`: kein eigener Pipeline-Schritt (Entscheid 17.11., siehe Phase 8)
+  - [x] `plot`: entfällt, kein eigener Pipeline-Schritt (Entscheid 17.11., siehe Phase 8)
   - [x] Code durchsehen (Student)
 - [x] NBI-Skript neu erstellen (es gibt keine Vorlage): Einlesen und Bereinigung (`src/nbi_load.py`, `src/nbi_clean.py`), Mapping `map_nbi()` in `src/mapping.py`
 - [x] Faktorfunktionen aus `BridgeRisks.py` auf ganze Spalten umschreiben; Klassengrenzen K_1, H1, H2, H3 in `mappings/klassengrenzen.csv`
 - [x] Lookups in Schleifen durch einmaligen `merge` bzw. `.map` ersetzen
-- [ ] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante (Platzhalter `factors.k13()` = 1 vorhanden)
+- [x] K_13 als schaltbaren Faktor vorsehen, im Basisfall = 1 (A10); Erdbebenzonen mit `gpd.sjoin` nur für eine spätere Variante (Platzhalter `factors.k13()` = 1 vorhanden) → Variante im Ausblick (Kap. 8.2)
 - [x] P_c als Produkt der Faktoren (`fillna(1).prod(axis=1)`, nach Anwendung der KUBA-Defaults)
 - [x] Regressionstest (`tests/test_regression_astra.py`): alle Faktoren und P_c (ohne K_13) für alle 4 336 Brücken gleich wie KUBA, einzige Abweichung die 17 Brücken nach A35 (K_1 9 statt 0.5, P_c × 18); Liste pro Brücke in `results/regression/astra_abweichungen.csv`
 
@@ -270,13 +280,13 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Optional: Stabilität der Rangliste (analog Bild 5): `abbildungen/rangliste_stabilitaet` (ASTRA Punkte, NBI Hexbin), Zahlen pro Fünftel der Rangliste in `rangliste_stabilitaet.csv`
 - [x] Abbildungen und Ergebnisse der Sensitivitätsanalyse in den Bericht übernehmen (Kap. 6): Variantentabelle, drei Abbildungen (Kopie in `typst/bilder/sensitivitaet/`) und Text als KI-Entwurf
 - [x] Kritische Durchsicht (09.11.): ein Tornado (Median NBI/ASTRA mit 95 %-Vertrauensbereichen), Taricska als einseitig gekennzeichnet, Anteil ab 10⁻³ mit Vertrauensbereich (Tabelle), ungünstige Kombinationen (A40), Differenz-Histogramme statt aller Histogramme, Rangliste in den Anhang
-- [ ] ASTRA-Varianten (K_6 unbekannt A05, Baustoff unbekannt A08, Umrechnung Zustand A18): vorerst nicht gerechnet (Entscheid Student 09.11.)
+- [x] ASTRA-Varianten (K_6 unbekannt A05, Baustoff unbekannt A08, Umrechnung Zustand A18): entfällt, nicht gerechnet (Entscheid Student 09.11.)
 - [ ] Kap. 6 in eigenen Worten überarbeiten und TODO-Hinweise erledigen (u. a. Vergleich mit Tab. 2 des Papers, Text zu Taricska ergänzen); Median-Verhältnis kehrt sich in der Kombination um
 
 ## Phase 8 – Vergleich und Auswertung
 
-- [ ] ~~`plot`-Schritt der Pipeline~~: in den Ausblick verschoben (Entscheid 17.11.); die Abbildungen entstehen schon in den Skripten, ein eigener Pipeline-Schritt bringt dem Bericht nichts
-- [ ] ~~Koordinaten umrechnen (Grad-Minuten-Sekunden → Dezimalgrad, Länge negativ) und Hexbin-Karten~~: in den Ausblick verschoben (Entscheid 17.11.); nur für Karten und eine K_13-Variante nötig, beides braucht es für die Hauptaussage nicht
+- [x] ~~`plot`-Schritt der Pipeline~~: in den Ausblick verschoben (Entscheid 17.11.); die Abbildungen entstehen schon in den Skripten, ein eigener Pipeline-Schritt bringt dem Bericht nichts
+- [x] ~~Koordinaten umrechnen (Grad-Minuten-Sekunden → Dezimalgrad, Länge negativ) und Hexbin-Karten~~: in den Ausblick verschoben (Entscheid 17.11.); nur für Karten und eine K_13-Variante nötig, beides braucht es für die Hauptaussage nicht
 - [x] Histogramme (Zehnerpotenz-Klassen, relative Häufigkeiten) NBI vs. ASTRA: Basisfall in Kap. 5.2 (`@fig:histogramm-basisfall`)
 - [x] Mediane auf ASTRA normieren: Kennwerte mit Verhältnis NBI/ASTRA und Vertrauensbereichen in Kap. 5.2 (`@tab:kennwerte-pc`), Beitrag der Faktoren in Kap. 5.2.1 (`@tab:faktorbeitrag`)
 - [x] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen (Median, Mittelwert, geometrisches Mittel, Anteil ab 10⁻³ und Vertrauensbereiche in Kap. 5.2; neu Standardabweichung, Variationskoeffizient, Standardfehler und Vertrauensbereiche von Mittelwert und Median in `@tab:unsicherheit-pc`, `results/faktorvergleich/unsicherheit_pc.csv`) (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
@@ -284,18 +294,18 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Auswertung pro Baustoff: `python -m src.auswertung_gruppen` → `results/auswertung_gruppen/`, Kap. 5.3.1 (`@tab:baustoff`); auch nach Brückentyp gerechnet (`gruppen_brueckentyp.csv`, nicht im Bericht)
 - [ ] Unterauswahlen (Entscheid 17.11. wegen Abgabetermin): höchstens eine Auswertung, sonst streichen
   - [ ] Optional: Bundesstaat als Choroplethenkarte; Staatscode `STATE_CODE_001` genügt, keine Koordinaten nötig; gute Abbildung für die Präsentation
-  - [ ] Eigentümer (`OWNER_022`), Klimazone und angeglichene Alters- und Typverteilung weglassen und im Ausblick erwähnen (Kap. 8.2)
+  - [x] Eigentümer (`OWNER_022`), Klimazone und angeglichene Alters- und Typverteilung weglassen und im Ausblick erwähnen (Kap. 8.2) → steht im Ausblick
 - [x] Bimodalität prüfen und Ursache untersuchen: Gipfel durch K_3 (Durchlaufträger) und K_1 (vor/ab 1973), drei Gruppen erklären 65 % (NBI) bzw. 71 % (ASTRA) der Varianz von log10 P_c; Kap. 5.3.2 (`@fig:histogramm-gipfel`, `@tab:gipfel`); Unterschied NBI/ASTRA vor allem bei alten, nicht durchlaufenden Brücken (Median-Verhältnis 2.85)
 
 ## Phase 9 – Plausibilisierung und Kritik
 
 - [x] Vergleich mit beobachteten US-Einstürzen (Taricska 2014): `python -m src.plausibilisierung` → `results/plausibilisierung/vergleich.csv`, Quellenwerte in `mappings/einstuerze_beobachtet.csv`; Kap. 7.2 als KI-Entwurf (`@tab:plausibilisierung`): berechnet rund 25- bis 36-mal mehr Einstürze als beobachtet, Stahl und Holz stärker überschätzt als Beton
-- [ ] Grenzen diskutieren: Korrelationen, überhöhte Absolutwerte, Datenqualität
+- [x] Grenzen diskutieren: Korrelationen, überhöhte Absolutwerte, Datenqualität → Kap. 7.3
 
 ## Phase 10 – Bericht und Abgabe
 
-- [ ] Bericht schreiben (siehe `aufbau.md`)
-- [ ] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken, verschoben auf Sonntag, 6.12.2026 abends (Angebot Betreuer 28.10.)
+- [x] Bericht schreiben (siehe `aufbau.md`) → Arbeitsversion am 06.12. verschickt; Überarbeitung siehe unten und «Bis 11.12.2026»
+- [x] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken, verschoben auf Sonntag, 6.12.2026 abends (Angebot Betreuer 28.10.)
 - [ ] Bericht abgeben: Freitag, 11.12.2026
 - [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2, 4.1, 4.2, 4.4 und 4.5) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)

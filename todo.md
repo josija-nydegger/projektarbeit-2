@@ -72,7 +72,7 @@
 
 ### Literaturverzeichnis (S. 56)
 
-- [ ] Links in den Referenzen funktionieren nicht (laut Betreuer nicht nötig); prüfen oder bewusst lassen
+- [x] Links in den Referenzen funktionieren nicht (laut Betreuer nicht nötig); prüfen oder bewusst lassen → Literaturverzeichnis (IEEE) ist jetzt die Typst-Bibliografie selbst: Zitat im Text springt zum Eintrag, Nummer führt zur ersten Zitierung zurück; ohne Linien, Kursivschrift und Seitenzahlen
 
 ### Fragen an den Betreuer (Besprechung 08.12.2026)
 

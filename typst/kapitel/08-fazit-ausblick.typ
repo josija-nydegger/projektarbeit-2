@@ -71,7 +71,8 @@ Ebenso wäre zu prüfen, ob die Vorschriften zur Ermittlung der Zustandsklassen 
 Als zusätzliche Prüfung der Zuordnung bietet sich eine Kontrollrechnung in umgekehrter Richtung an, bei der die Schweizer Daten in die Beschreibung des #gls("nbi") überführt werden @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156–157].
 
 *Vertiefte Auswertungen.*
-Aus Zeitgründen offen blieben Auswertungen nach Teilbeständen, etwa nach Bundesstaat, Eigentümer, Klimazone oder mit einer an die Schweiz angeglichenen Altersverteilung.
+Aus Zeitgründen offen blieben Auswertungen nach Teilbeständen, etwa nach Eigentümer, Klimazone oder mit einer an die Schweiz angeglichenen Altersverteilung.
+Für die Bundesstaaten zeigt eine erste Übersicht im Anhang deutliche regionale Unterschiede (@sec:bundesstaaten), deren Ursachen aber nicht vertieft untersucht wurden.
 Auch Proske und Sarokhan @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026 empfehlen solche Teilauswahlen, um Unterschiede in Klima, Alter und Brückentypen auszugleichen @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 In der Sensitivitätsanalyse wurde abgesehen von zwei Kombinationen (@sec:sens-kombinationen) jeweils nur eine Annahme verändert.
 Mit einer Hauptkomponentenanalyse (Principal component analysis) liesse sich untersuchen, welche Parameter die Streuung der Einsturzwahrscheinlichkeit gemeinsam bestimmen, um anschliessend gezielt zwei Varianten oder Parameter miteinander verknüpft zu prüfen (D. Proske, persönliche Mitteilung, 08.12.2026).

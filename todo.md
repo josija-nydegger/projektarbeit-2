@@ -307,7 +307,10 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Faktorvergleich NBI / ASTRA im Basisfall (Frage Betreuer, Mail): `python -m src.faktorvergleich` → `results/faktorvergleich/` (Median, Mittelwert, geometrisches Mittel pro Faktor, Beitrag jedes Faktors zum Verhältnis von P_c, Anteile pro Faktorwert, Alter und Zustand)
 - [x] Auswertung pro Baustoff: `python -m src.auswertung_gruppen` → `results/auswertung_gruppen/`, Kap. 5.3.1 (`@tab:baustoff`); auch nach Brückentyp gerechnet (`gruppen_brueckentyp.csv`, nicht im Bericht)
 - [ ] Unterauswahlen (Entscheid 17.11. wegen Abgabetermin): höchstens eine Auswertung, sonst streichen
-  - [ ] Optional: Bundesstaat als Choroplethenkarte; Staatscode `STATE_CODE_001` genügt, keine Koordinaten nötig; gute Abbildung für die Präsentation
+  - [x] Optional: Bundesstaat als Choroplethenkarte (09.12.): `python -m src.auswertung_bundesstaaten` → `results/auswertung_bundesstaaten/`, Anhang 13.6.2 (`@fig:karte-bundesstaaten`, KI-Entwurf); Satz im Ausblick angepasst
+    - [ ] Text im Anhang in eigenen Worten überarbeiten
+    - [x] Quelle der Umrisse (US Census Bureau, Cartographic Boundary File 2024, 1:20 Mio.) in Zotero erfasst und in der Bildunterschrift zitiert (09.12.)
+    - [ ] Karte in die Präsentation übernehmen (PNG `results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten.png` oder SVG)
   - [x] Eigentümer (`OWNER_022`), Klimazone und angeglichene Alters- und Typverteilung weglassen und im Ausblick erwähnen (Kap. 8.2) → steht im Ausblick
 - [x] Bimodalität prüfen und Ursache untersuchen: Gipfel durch K_3 (Durchlaufträger) und K_1 (vor/ab 1973), drei Gruppen erklären 65 % (NBI) bzw. 71 % (ASTRA) der Varianz von log10 P_c; Kap. 5.3.2 (`@fig:histogramm-gipfel`, `@tab:gipfel`); Unterschied NBI/ASTRA vor allem bei alten, nicht durchlaufenden Brücken (Median-Verhältnis 2.85)
 

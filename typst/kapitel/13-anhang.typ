@@ -611,3 +611,33 @@ Diese Brücken stammen aus allen Fünfteln und fallen in dieser Variante ans End
 Bei ASTRA liegt der Median im untersten Fünftel mit 9.4 % ebenfalls über jenem des vierten Fünftels (6.8 %); hier verschiebt vor allem die Variante mit $K_1$ allein aus dem Baujahr (A21) die Brücken zwischen den Klassen.
 Auch diese Abweichung vom Paper geht damit auf Varianten zurück, die ganze Gruppen von Brücken gleichzeitig verschieben.
 Für die Praxis ist sie von geringer Bedeutung, weil vor allem die hohen Ränge interessieren @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155–156].
+
+=== Einsturzwahrscheinlichkeit nach Bundesstaat <sec:bundesstaaten>
+
+// KI-Entwurf (Claude Code), vom Studenten zu überarbeiten. Zahlen: results/auswertung_bundesstaaten/bundesstaaten.csv und kennwerte.json (Rechenjahr 2026), Skript src/auswertung_bundesstaaten.py.
+
+Als erste räumliche Auswertung zeigt @fig:karte-bundesstaaten den Median der Einsturzwahrscheinlichkeit im Basisfall für jeden Bundesstaat, bezogen auf den Median der ASTRA-Brücken ($9.9 dot 10^(-5)$ pro Jahr).
+Die Zuordnung erfolgt allein über den Staatscode `STATE_CODE_001`; Koordinaten der einzelnen Brücken werden dafür nicht benötigt.
+Dargestellt ist das Verhältnis statt des Absolutwerts, weil die absoluten Einsturzwahrscheinlichkeiten überhöht sind und die Karte wie der übrige Bericht als relativer Vergleich zu lesen ist.
+Die Absolutwerte stehen zusammen mit Mittelwert, geometrischem Mittel und Anteil ab $10^(-3)$ für alle Staaten in der Ergebnistabelle `bundesstaaten.csv`.
+
+#figure(
+  image("../bilder/auswertung/karte_bundesstaaten.svg", width: 100%),
+  caption: [Median der Einsturzwahrscheinlichkeit pro Bundesstaat im Verhältnis zum Median der ASTRA-Brücken (Basisfall, #gls("nbi") 2024); Alaska, Hawaii und Puerto Rico in eigenem Massstab, Guam (2.0) und die Virgin Islands (0.55) nicht dargestellt; Umrisse der Bundesstaaten nach @u.s.censusbureaugeographydivision2024CartographicBoundary2025],
+) <fig:karte-bundesstaaten>
+
+Die Mediane der 54 Bundesstaaten und Territorien liegen zwischen dem 0.25-Fachen (Nevada) und dem 15.8-Fachen (District of Columbia, 250 Brücken) des Schweizer Medians.
+Für den Gesamtbestand des #gls("nbi") beträgt das Verhältnis 1.47 (@tab:kennwerte-pc).
+14 Staaten und Territorien liegen unter dem Median von ASTRA; sie umfassen 38 % der amerikanischen Brücken.
+Ebenfalls 14 liegen in der mittleren Klasse von 0.8 bis 1.25 und damit etwa gleichauf mit der Schweiz.
+In 19 Staaten ist der Median mindestens viermal so hoch wie bei ASTRA.
+Diese Staaten liegen vor allem im Nordosten, etwa Massachusetts, New Jersey und Vermont (je 9.3), Connecticut (8.9), Rhode Island (8.9) und New York (8.4).
+Weitere sind Michigan, Nebraska, North Dakota und Montana im Norden sowie Alaska und Hawaii.
+Weil die Faktoren nur wenige diskrete Werte annehmen, haben mehrere Staaten genau denselben Median, zum Beispiel die drei Staaten mit dem Verhältnis 9.3.
+
+Die Unterschiede zwischen den Staaten folgen weitgehend den Faktoren, die schon den Unterschied zwischen #gls("nbi") und ASTRA erklären.
+Über die Staaten gerechnet beträgt die Rangkorrelation des Medians mit dem medianen Alter der Brücken 0.74, mit dem Anteil der Brücken vor 1973 ($K_1 >= 6$) 0.70 und mit dem Stahlanteil 0.59.
+Mit dem Anteil der Durchlaufträger ist sie negativ (−0.36).
+So sind die Brücken in Massachusetts im Median 66 Jahre alt, 69 % stammen aus der Zeit vor 1973 und 59 % sind aus Stahl; in Nevada sind es 35 Jahre, 28 % und 20 %.
+Die Rangkorrelationen beschreiben nur den Zusammenhang über die Staaten und gewichten jeden Staat gleich, unabhängig von der Anzahl seiner Brücken; sie sind keine eigene Ursachenanalyse.
+Eine vertiefte Auswertung, etwa mit angeglichener Alters- und Baustoffverteilung oder nach Klimazone, bleibt dem Ausblick vorbehalten (@sec:ausblick).

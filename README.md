@@ -84,11 +84,18 @@ Alle Rechnungen und der Regressionstest müssen deshalb im selben Kalenderjahr l
    .venv/bin/python -m src.plot_sensitivitaet
    .venv/bin/python -m src.faktorvergleich
    .venv/bin/python -m src.auswertung_gruppen
+   .venv/bin/python -m src.auswertung_bundesstaaten
    .venv/bin/python -m src.plausibilisierung
    .venv/bin/python -m src.auswertung_k1
    .venv/bin/python -m src.auswertung_k3
    .venv/bin/python -m src.auswertung_us_kontext
    .venv/bin/python -m src.plot_grundwert
+   ```
+
+   `src.auswertung_bundesstaaten` braucht die Umrisse der US-Bundesstaaten des US Census Bureau (gemeinfrei, rund 190 KB) in `data/raw/us_states/`:
+
+   ```bash
+   mkdir -p data/raw/us_states && curl -L -o data/raw/us_states/cb_2024_us_state_20m.zip https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_state_20m.zip
    ```
 
 5. Prüfen, unter anderem mit dem Regressionstest gegen das Referenzergebnis (`tests/test_regression_astra.py`):

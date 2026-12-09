@@ -1,0 +1,36 @@
+{
+  "rechenjahr": 2026,
+  "median_astra": 9.907794029999997e-05,
+  "staaten_und_gebiete": 54,
+  "anzahl_pro_klasse": {
+    "< 0.5": 2,
+    "0.5 bis 0.8": 4,
+    "0.8 bis 1.25": 14,
+    "1.25 bis 2": 4,
+    "2 bis 4": 11,
+    "4 bis 8": 12,
+    "≥ 8": 7
+  },
+  "anzahl_unter_astra": 14,
+  "anteil_bruecken_unter_astra": 0.38096538282204984,
+  "tiefste": {
+    "Nevada": 0.25,
+    "Wisconsin": 0.41,
+    "Virgin Islands": 0.55,
+    "Arizona": 0.66,
+    "Tennessee": 0.66
+  },
+  "hoechste": {
+    "District of Columbia": 15.81,
+    "Massachusetts": 9.34,
+    "New Jersey": 9.34,
+    "Vermont": 9.34,
+    "Connecticut": 8.94
+  },
+  "rangkorrelation_mit_median": {
+    "median_alter": 0.74,
+    "anteil_vor_1973": 0.7,
+    "anteil_durchlauftraeger": -0.36,
+    "anteil_stahl": 0.59
+  }
+}

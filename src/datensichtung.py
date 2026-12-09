@@ -13,7 +13,7 @@ Writes to results/datensichtung/:
 - fehlende_werte.csv      missing or unknown values per input, with the KUBA rule applied later
 - verteilung_*.csv        number and share per class and dataset (table view of each figure)
 - brueckentyp_nbi_codes.csv  NBI type codes with their KUBA group
-- *.png, *.svg            one bar chart per feature
+- *.png, *.svg            one chart per feature (form chosen per feature, see main())
 
 The SVG figures are also copied to typst/bilder/datensichtung/ for the report.
 """
@@ -267,17 +267,29 @@ def nbi_type_codes(nbi: pd.DataFrame) -> pd.DataFrame:
 # Figures
 # ----------------------------------------------------------------------------
 
-def bar_chart(table: pd.DataFrame, title: str, xlabel: str, path: Path, rotate: bool = False) -> None:
-    """Grouped bars NBI vs ASTRA, share in percent; legend shows the number of bridges."""
+def bar_chart(table: pd.DataFrame, title: str, xlabel: str, path: Path, rotate: bool = False,
+              value_labels: bool = False) -> None:
+    """Grouped bars NBI vs ASTRA, share in percent; legend shows the number of bridges.
+
+    With value_labels, the share is written above every bar (e.g. bridge type).
+    """
     classes = table.index.tolist()
     x = np.arange(len(classes))
     width = 0.38
     fig, ax = plt.subplots(figsize=(7.5, 3.8), dpi=300)
     for offset, dataset in zip([-width / 2, width / 2], DATASETS):
         total = table[f"anzahl_{dataset}"].sum()
-        ax.bar(x + offset, table[f"anteil_prozent_{dataset}"], width=width * 0.92,
+        shares = table[f"anteil_prozent_{dataset}"]
+        ax.bar(x + offset, shares, width=width * 0.92,
                color=COLORS[dataset], label=f"{dataset} (n = {total:,})".replace(",", " "),
                zorder=3)
+        if value_labels:
+            for xi, share in zip(x + offset, shares):
+                if share > 0:
+                    # A small gap above the bar, so the number never touches it.
+                    ax.annotate(percent_text(share, unit=False), (xi, share), xytext=(0, 2),
+                                textcoords="offset points", ha="center", va="bottom",
+                                fontsize=7, color=INK_MUTED)
     ax.set_xticks(x, classes, rotation=35 if rotate else 0, ha="right" if rotate else "center")
     ax.set_ylabel(SHARE_LABEL, color=INK)
     ax.set_xlabel(xlabel, color=INK)
@@ -290,6 +302,146 @@ def bar_chart(table: pd.DataFrame, title: str, xlabel: str, path: Path, rotate: 
     # Headroom above the highest bar, so the legend never covers a bar.
     ax.set_ylim(0, ax.get_ylim()[1] * 1.25)
     ax.legend(frameon=False, loc="upper right")
+    fig.tight_layout()
+    save_figure(fig, path.with_suffix(""), REPORT_FIGURES_DIR)
+
+
+def percent_text(share: float, unit: bool = True) -> str:
+    """Share as text with one decimal (decimal point as in the report); tiny shares as < 0.1."""
+    text = "< 0.1" if 0 < share < 0.05 else f"{share:.1f}"
+    return f"{text} %" if unit else text
+
+
+def dataset_label(table: pd.DataFrame, dataset: str) -> str:
+    """Legend text with the number of bridges, e.g. 'NBI (n = 476 122)'."""
+    return f"{dataset} (n = {table[f'anzahl_{dataset}'].sum():,})".replace(",", "\u2009")
+
+
+def mirror_chart(table: pd.DataFrame, title: str, path: Path) -> None:
+    """Back-to-back bars (like an age pyramid): NBI to the left, ASTRA to the right.
+
+    Used for the year built: shows at a glance that most ASTRA bridges were built
+    between 1960 and 1989, while the NBI spreads over the whole century.
+    """
+    rows = table.index.tolist()[::-1]  # first class at the top
+    y = np.arange(len(rows))
+    nbi = table[f"anteil_prozent_{NBI}"].reindex(rows)
+    astra = table[f"anteil_prozent_{ASTRA}"].reindex(rows)
+    limit = np.ceil(max(nbi.max(), astra.max()) / 10) * 10
+    fig, ax = plt.subplots(figsize=(7.5, 4.6), dpi=300)
+    ax.barh(y, -nbi, color=COLORS[NBI], height=0.75, zorder=3)
+    ax.barh(y, astra, color=COLORS[ASTRA], height=0.75, zorder=3)
+    ax.axvline(0, color=INK_MUTED, linewidth=0.8, zorder=4)
+    ax.set_yticks(y, rows)
+    ticks = np.arange(-limit, limit + 1, 10)
+    ax.set_xticks(ticks, [f"{abs(t):.0f}" for t in ticks])
+    ax.set_xlim(-limit, limit)
+    ax.set_ylim(-0.6, len(rows) + 0.4)
+    ax.text(-limit, len(rows) - 0.1, dataset_label(table, NBI), color=COLORS[NBI], va="bottom", ha="left")
+    ax.text(limit, len(rows) - 0.1, dataset_label(table, ASTRA), color=COLORS[ASTRA], va="bottom", ha="right")
+    ax.set_xlabel(SHARE_LABEL, color=INK)
+    ax.set_title(title, loc="left", color=INK, fontsize=11, pad=12)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
+    for side in ["top", "right", "left", "bottom"]:
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=INK_MUTED, length=0)
+    fig.tight_layout()
+    save_figure(fig, path.with_suffix(""), REPORT_FIGURES_DIR)
+
+
+def horizontal_bar_chart(table: pd.DataFrame, title: str, path: Path) -> None:
+    """Horizontal grouped bars with the share written next to each bar (e.g. material)."""
+    rows = table.index.tolist()[::-1]  # first class at the top
+    y = np.arange(len(rows))
+    height = 0.38
+    fig, ax = plt.subplots(figsize=(7.5, 3.8), dpi=300)
+    for offset, dataset in zip([height / 2, -height / 2], DATASETS):
+        shares = table[f"anteil_prozent_{dataset}"].reindex(rows)
+        ax.barh(y + offset, shares, height=height * 0.9, color=COLORS[dataset],
+                label=dataset_label(table, dataset), zorder=3)
+        for yi, share in zip(y + offset, shares):
+            if share > 0:
+                ax.text(share + 1, yi, percent_text(share), va="center", fontsize=7.5, color=INK_MUTED)
+    ax.set_yticks(y, rows)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel(SHARE_LABEL, color=INK)
+    ax.set_title(title, loc="left", color=INK, fontsize=11)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
+    for side in ["top", "right", "left", "bottom"]:
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=INK_MUTED, length=0)
+    ax.legend(frameon=False, loc="lower right")
+    fig.tight_layout()
+    save_figure(fig, path.with_suffix(""), REPORT_FIGURES_DIR)
+
+
+# Condition classes from good (light) to poor (dark), unknown in grey.
+CONDITION_COLORS = ["#9ec5f4", "#5598e7", "#2a78d6", "#1c5cab", "#0d366b", "#c9c8c1"]
+
+
+def spread_positions(positions: list[float], gap: float, upper: float) -> list[float]:
+    """Move label positions apart so that neighbours are at least `gap` apart, within 0..upper."""
+    spread: list[float] = []
+    for position in positions:
+        spread.append(max(position, spread[-1] + gap) if spread else position)
+    overflow = spread[-1] - upper if spread else 0
+    if overflow > 0:  # shift the whole group back to the left
+        spread = [p - overflow for p in spread]
+    return spread
+
+
+def stacked_chart(table: pd.DataFrame, title: str, path: Path) -> None:
+    """100 % stacked bars per dataset (condition classes), every share written as text.
+
+    Shares of at least 6 % stand inside their segment. Smaller shares are written
+    outside with a short line: above the NBI bar and below the ASTRA bar, spread
+    apart so that neighbouring small shares do not overlap.
+    """
+    classes = table.index.tolist()
+    labels = [f"Klasse {c}" if c != UNKNOWN_CONDITION else c for c in classes]
+    colors = CONDITION_COLORS[:len(classes) - 1] + CONDITION_COLORS[-1:] \
+        if classes[-1] == UNKNOWN_CONDITION else CONDITION_COLORS[:len(classes)]
+    rows = {NBI: 1, ASTRA: 0}  # NBI on top
+    bar_height = 0.5
+    fig, ax = plt.subplots(figsize=(7.5, 3.0), dpi=300)
+    for dataset, row in rows.items():
+        shares = table[f"anteil_prozent_{dataset}"]
+        left = 0.0
+        small = []  # (segment centre, share) of shares written outside
+        for color, share in zip(colors, shares):
+            ax.barh(row, share, left=left, color=color, height=bar_height,
+                    edgecolor="white", linewidth=1.2, zorder=3)
+            centre = left + share / 2
+            if share >= 6:
+                text_color = "white" if color in CONDITION_COLORS[2:5] else INK
+                ax.text(centre, row, percent_text(share), ha="center", va="center",
+                        fontsize=7.5, color=text_color, zorder=4)
+            elif share > 0:
+                small.append((centre, share))
+            left += share
+        if small:
+            above = dataset == NBI
+            edge = row + bar_height / 2 if above else row - bar_height / 2
+            text_y = row + 0.55 if above else row - 0.55
+            positions = spread_positions([c for c, _ in small], gap=7, upper=97)
+            for (centre, share), text_x in zip(small, positions):
+                ax.plot([centre, text_x], [edge, text_y - (0.08 if above else -0.08)],
+                        color=INK_MUTED, linewidth=0.6, zorder=2)
+                ax.text(text_x, text_y, percent_text(share), ha="center",
+                        va="bottom" if above else "top", fontsize=7.5, color=INK_MUTED)
+    ax.set_yticks(list(rows.values()), [dataset_label(table, d) for d in rows])
+    ax.set_ylim(-1.0, 2.0)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel(SHARE_LABEL, color=INK)
+    ax.set_title(title, loc="left", color=INK, fontsize=11, pad=24)
+    handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in colors]
+    ax.legend(handles, labels, frameon=False, ncol=len(labels), loc="lower left",
+              bbox_to_anchor=(0, 1.0), fontsize=7.5, handlelength=1.2, columnspacing=1.2,
+              borderaxespad=0.2)
+    ax.grid(axis="x", color=GRID, linewidth=0.8, zorder=0)
+    for side in ["top", "right", "left", "bottom"]:
+        ax.spines[side].set_visible(False)
+    ax.tick_params(colors=INK_MUTED, length=0)
     fig.tight_layout()
     save_figure(fig, path.with_suffix(""), REPORT_FIGURES_DIR)
 
@@ -351,11 +503,22 @@ def main() -> None:
         "tragsystem": (distribution(features, "tragsystem", SYSTEM_CLASSES),
                        "Tragsystem (K$_3$, nur für Balken)", "Tragsystem", False),
     }
+    # Chart form per feature (decision of the student, 09.12.2026): year built as
+    # back-to-back bars, material as horizontal bars with values, bridge type as
+    # grouped bars with values, condition as stacked bars; the rest as grouped bars.
     for name, (table, title, xlabel, rotate) in tables.items():
         # Drop classes that are empty in both datasets (e.g. "keine Angabe" for NBI materials).
         table = table[table.filter(like="anzahl").sum(axis=1) > 0]
         table.to_csv(OUTPUT_DIR / f"verteilung_{name}.csv")
-        bar_chart(table, title, xlabel, OUTPUT_DIR / f"{name}.png", rotate)
+        path = OUTPUT_DIR / f"{name}.png"
+        if name == "baujahr":
+            mirror_chart(table, title, path)
+        elif name == "baustoff":
+            horizontal_bar_chart(table, title, path)
+        elif name == "zustand":
+            stacked_chart(table, title, path)
+        else:
+            bar_chart(table, title, xlabel, path, rotate, value_labels=(name == "brueckentyp"))
     span_histogram(features, OUTPUT_DIR / "spannweite.png")
 
     key_figures(features).to_csv(OUTPUT_DIR / "kennwerte.csv", index=False)

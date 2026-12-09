@@ -574,11 +574,11 @@ Die Tests stellen sicher, dass alle 4~336 Brücken erhalten bleiben, beim Umwand
 Der Vergleich mit dem Referenzergebnis des Referenzprogramms (@sec:regressionstest) ist ebenfalls Teil der Tests.
 Dass der Vergleich eine Abweichung auch tatsächlich erkennt, wurde mit einem absichtlich verfälschten Wert geprüft.
 
-== KI-Log
+== KI-Log <sec:ki-log>
 
-Folgt in der Schlussversion.
-
-// TODO: Aus ki-log.md.
+Alle Einsätze von KI-Werkzeugen sind in der Datei `ki-log.md` protokolliert, die zusammen mit dem Code im Repository der Arbeit liegt (#link("https://github.com/josija-nydegger/projektarbeit-2")[github.com/josija-nydegger/projektarbeit-2]).
+Jeder der rund 100 Einträge nennt Datum, Werkzeug, Zweck, die übernommenen oder veränderten Inhalte und die Art der Prüfung.
+Wegen seines Umfangs ist das Protokoll nicht im Bericht abgedruckt; eine Zusammenfassung steht im KI-Hilfsmittelverzeichnis (@sec:ki-hilfsmittel).
 
 == Zusätzliche Auswertungen
 
@@ -603,4 +603,11 @@ Die Streuung stammt dort vor allem aus der Variante ohne Strafwerte, die 3~567 d
 Darin unterscheidet sich die Auswertung von jener bei Proske und Sarokhan, die die Eingangsgrössen zehnmal zufällig variierten (@proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155]; D. Proske, persönliche Mitteilung, 08.12.2026).
 Hier besteht die Rangliste dagegen aus wenigen Varianten, die jeweils eine Annahme für ganze Gruppen von Brücken ändern.
 Die diagonalen Bänder in der Darstellung des #gls("nbi") entstehen vermutlich dadurch, dass solche Gruppen von Brücken mit gleicher Einsturzwahrscheinlichkeit gemeinsam den Rang wechseln.
-// TODO: Diskutieren, dass im NBI auch das unterste Fünftel stärker schwankt (Median 9.5 %) als im Paper beschrieben.
+
+Anders als bei Proske und Sarokhan, bei denen auch die sehr niedrigen Platzierungen stabil bleiben @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155], schwankt im #gls("nbi") auch das unterste Fünftel deutlich.
+Die Spannweite der Ränge beträgt dort im Median 9.5 % der Brückenanzahl und damit etwas mehr als im mittleren Fünftel (8.8 %).
+Ursache ist vor allem die Variante mit den Brückentypen nach Taricska (A26), in der die 75~511 Kastenbalkenbrücken (16 % des #gls("nbi")) mit $K_8 = 0.04$ statt 1 eingehen.
+Diese Brücken stammen aus allen Fünfteln und fallen in dieser Variante ans Ende der Rangliste, sodass die übrigen Brücken des untersten Fünftels entsprechend weit nach oben rücken.
+Bei ASTRA liegt der Median im untersten Fünftel mit 9.4 % ebenfalls über jenem des vierten Fünftels (6.8 %); hier verschiebt vor allem die Variante mit $K_1$ allein aus dem Baujahr (A21) die Brücken zwischen den Klassen.
+Auch diese Abweichung vom Paper geht damit auf Varianten zurück, die ganze Gruppen von Brücken gleichzeitig verschieben.
+Für die Praxis ist sie von geringer Bedeutung, weil vor allem die hohen Ränge interessieren @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 155–156].

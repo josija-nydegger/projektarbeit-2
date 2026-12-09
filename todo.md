@@ -97,7 +97,7 @@
 ### Kap. 7 Diskussion (`07-diskussion.typ`, S. 45–51)
 
 - [x] Interpretation (S. 45): ergänzen, dass Holzbrücken auch in der Schweiz ein Problem sind, aber nicht im ASTRA-Datensatz enthalten → vier Sätze in Kap. 7.1 (11 von 4 336 ASTRA-Brücken aus Holz)
-- [ ] Plausibilisierung US (S. 46): weitere Quellen nennen, aber sagen, dass sich die Arbeit auf Taricska stützt: Cook (2004), Wardhana & Hadipriono (2003), Lee et al. (2013); für Italien D'Angelo et al. (2025) → **in Zotero erfassen** (Angaben im PDF-Kommentar S. 46)
+- [x] Plausibilisierung US (S. 46): weitere Quellen nennen, aber sagen, dass sich die Arbeit auf Taricska stützt: Cook (2004), Wardhana & Hadipriono (2003), Lee et al. (2013); für Italien D'Angelo et al. (2025) → **in Zotero erfassen** (Angaben im PDF-Kommentar S. 46) — Angaben am 09.12. herausgesucht (Jahr bei Cook prüfen: 2004 oder 2014?) → 09.12.: in Kap. 7.2 zitiert (Cook ist 2014); offen in Zotero: Typ bei Cook und Lee für das Literaturverzeichnis ergänzen
 - [x] «Für die Schweiz stehen keine vergleichbaren Einsturzzählungen zur Verfügung» **stimmt nicht**: Proske & Gasparini (2027), Beton- und Stahlbetonbau, Heft 3 → in Zotero erfassen, Satz und Vergleich anpassen (zusammen mit 1/50 000 aus Kap. 4) → in Zotero (2026, im Druck) und in Kap. 7.1 und 7.2 zitiert; ASTRA-Mittelwert neu 30- bis 46-mal über der beobachteten Häufigkeit
 - [x] Underreporting stärker gewichten: Einstürze kleiner Brücken (NBI-Definition) im ländlichen Raum werden kaum in Medien berichtet → drei Sätze in Kap. 7.2 (beobachtete Häufigkeit als Untergrenze)
 - [x] Abgrenzung ASTRA vs. NBI (S. 47): Betreuer ergänzt: Autobahn-/Bundesnetzbrücken i. d. R. besser als kommunale, aber die US-Spannweitendefinition schliesst kleine Brücken aus → als offene Frage/Ausblick aufnehmen
@@ -132,20 +132,21 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 
 - [ ] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
 - [x] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben (Branch `strukturelle-ueberarbeitung`)
-- [ ] Wiederholte Zahlen und fast wortgleiche Standardsätze (z. B. überhöhte Absolutwerte, 79 % fehlende Überführung) in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen)
+- [x] Wiederholte Zahlen und fast wortgleiche Standardsätze (z. B. überhöhte Absolutwerte, 79 % fehlende Überführung) in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen) → 08.12.: grösstenteils schon erledigt; in Kap. 7 noch zwei Doppelungen gestrichen (79 %/10.6 %/4.6 % wie Kap. 6, «überhöht» wie Kap. 7.2)
 - [x] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren → Kap. 8 und Abstract nennen die nicht geprüften Korrelationen
 - [x] Ursache klären, warum ASTRA-Rahmen und -Platten höher liegen als im NBI (Kap. 5, TODO) → «nicht abschliessend geklärt» (Besprechung 08.12.)
 - [x] Einleitende Sätze zu Kap. 3 und 7 ergänzen (Branch `strukturelle-ueberarbeitung`)
 - [x] Aussagen des Betreuers formal als persönliche Mitteilung zitieren (Branch `strukturelle-ueberarbeitung` erledigt; Datum der Mail 05.12.2026 am 07.12. in Kap. 6 und 7 eingesetzt)
 - [x] „Schweizer Brücken“ präzisieren, wo nur die Nationalstrassenbrücken gemeint sind (Branch `strukturelle-ueberarbeitung`: Definition in Kap. 3.3, Kernaussagen in Abstract, Kap. 5, 7, 8)
-- [ ] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren (Branch `strukturelle-ueberarbeitung` umformuliert; noch offen: TODO im Text, ob die Begründung deinem Entscheid entspricht)
-- [ ] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren
-- [ ] Kleinigkeiten: ~~H3 schon in Kap. 4 erklären~~ (erklärt bei $K_7$, Kap. 4, S. 27; noch prüfen, ob es genügt); ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten` in `typst/bilder/sensitivitaet/`) verwenden oder entfernen
+- [x] Kap. 6: Begründung zur 30-m-Grenze (A37) verständlicher formulieren (Branch `strukturelle-ueberarbeitung` umformuliert; vom Studenten am 09.12. bestätigt, TODO gestrichen)
+- [x] Kap. 2: Baustoffverhältnisse direkt aus Taricska statt über Güner & Proske zitieren; optional Proske et al. (2023, Beton- und Stahlbetonbau) zitieren → Anteile 0.030/0.170/0.200/0.204 % aus Taricska S. 37–38, IABSE-Werte zusätzlich mit Proske et al. (2023) S. 77
+- [x] Kleinigkeiten: ~~H3 schon in Kap. 4 erklären~~ (erklärt bei $K_7$, Kap. 4; genügt, Seitenangabe ASTRA-Bericht S. 46 ergänzt, 08.12.); ~~ungenutzte Abbildungen (`median_normiert`, `median_tornado_nbi`, `histogramme_varianten` in `typst/bilder/sensitivitaet/`) verwenden oder entfernen~~ (09.12. entfernt, nur noch in `results/`)
 - [x] Typografie vereinheitlichen: Formelzeichen im Text als Mathe (z. B. `$P_"c"$`, `$K_1$`, `$H_1$`); Anführungszeichen Schweizer «…»; Tausendertrennzeichen mit `~`
 - [x] Abbildungen finalisieren: Export als SVG mit Schrift Lucida Sans; y-Achsenbeschriftung vereinheitlichen (`[%]` vs. `in %` bei `histogramm_gipfel`); in `histogramme_differenz` die y-Skala im Teilbild „ohne Strafwerte (A42)“ erweitern (Balken bei 10⁻³ ragt unter −5 hinaus)
-- [ ] Offene Detail-TODOs schliessen: ~~Kap. 2.5 (Unterschied 4 551 vs. 4 336)~~ und ~~705 ASTRA-Brücken mit Baujahr vor Normjahr~~ (entfallen bzw. «nicht geklärt», Besprechung 08.12.); ~~Kap. 7.3.4 `DESIGN_LOAD_031`-Codes A/B/C~~ (im Text erklärt und mit dem FHWA-Memo vom 02.02.2011 belegt); ~~Baustoff Code 4 um `A33` ergänzen~~ (erledigt 08.12.)
-- [ ] Formales: ~~Glossar um weitere Abkürzungen ergänzen~~ (NBIS, AASHTO, LRFD, ASCE, IABSE, SBB am 08.12. ergänzt); Selbständigkeitserklärung ausfüllen (Ort, Datum, Unterschrift)
-- [ ] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen
+- [x] Offene Detail-TODOs schliessen: ~~Kap. 2.5 (Unterschied 4 551 vs. 4 336)~~ und ~~705 ASTRA-Brücken mit Baujahr vor Normjahr~~ (entfallen bzw. «nicht geklärt», Besprechung 08.12.); ~~Kap. 7.3.4 `DESIGN_LOAD_031`-Codes A/B/C~~ (im Text erklärt und mit dem FHWA-Memo vom 02.02.2011 belegt); ~~Baustoff Code 4 um `A33` ergänzen~~ (erledigt 08.12.)
+- [x] Formales: Glossar um weitere Abkürzungen ergänzen (NBIS, AASHTO, LRFD, ASCE, IABSE, SBB am 08.12. ergänzt)
+- [ ] Formales: Selbständigkeitserklärung ausfüllen (~~Ort, Datum~~: Lyss, 10.12.2026, eingetragen am 09.12.; offen: Unterschrift)
+- [x] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen → 08.12.: Anhang verweist auf `ki-log.md` im Repository, KI-Hilfsmittelverzeichnis mit Einleitung und 9 Zeilen (vor Abgabe auf Aktualität prüfen; Repo öffentlich machen, sonst Link anpassen)
 - [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)
 
 ## Phase 0 – Klären und Einrichten
@@ -177,7 +178,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Neues Dokument Taricska ablegen (in Zotero und lokal) und durchgehen betreffend Sitzungsnotizen, Faktoren etc. (Abbildung 3-12): Tab. 3.27 = NBI-Typen aus Abb. 3-12 (A26)
 - [x] Notizen von Besprechung in Obsidian zu `meetings/2026-10-28.md` zurückführen
 - [x] Zotero: beim Coding Guide die 124 von „Seiten" nach „Anzahl Seiten" verschieben (erscheint sonst als „S. 124" im Literaturverzeichnis)
-- [ ] Umzug auf den Mac: erledigt bis auf `.gitattributes` (Arbeit läuft auf dem Mac mit `.venv`)
+- [x] Umzug auf den Mac: erledigt, `.gitattributes` am 08.12. angelegt (Arbeit läuft auf dem Mac mit `.venv`)
   - Repo klonen; `data/raw/` und `reference/` über Google Drive kopieren (Repo selbst nicht in den Drive-Ordner legen)
   - Python-Umgebung neu anlegen: `python3 -m venv .venv`, `.venv/bin/pip install -r requirements.txt`
   - Typst mit `--font-path typst/fonts` kompilieren; sonst fehlt „Lucida Sans" und Typst weicht still auf eine andere Schrift aus (unter Windows auf „Lucida Sans Unicode")
@@ -294,7 +295,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Abbildungen und Ergebnisse der Sensitivitätsanalyse in den Bericht übernehmen (Kap. 6): Variantentabelle, drei Abbildungen (Kopie in `typst/bilder/sensitivitaet/`) und Text als KI-Entwurf
 - [x] Kritische Durchsicht (09.11.): ein Tornado (Median NBI/ASTRA mit 95 %-Vertrauensbereichen), Taricska als einseitig gekennzeichnet, Anteil ab 10⁻³ mit Vertrauensbereich (Tabelle), ungünstige Kombinationen (A40), Differenz-Histogramme statt aller Histogramme, Rangliste in den Anhang
 - [x] ASTRA-Varianten (K_6 unbekannt A05, Baustoff unbekannt A08, Umrechnung Zustand A18): entfällt, nicht gerechnet (Entscheid Student 09.11.)
-- [ ] Kap. 6 in eigenen Worten überarbeiten und TODO-Hinweise erledigen (u. a. Vergleich mit Tab. 2 des Papers, Text zu Taricska ergänzen); Median-Verhältnis kehrt sich in der Kombination um
+- [ ] Kap. 6 in eigenen Worten überarbeiten und TODO-Hinweise erledigen (~~Vergleich mit Tab. 2 des Papers~~ und Umkehr des Median-Verhältnisses in der Kombination: Absatz am 08.12. ergänzt; Text zu Taricska steht bei den Varianten)
 
 ## Phase 8 – Vergleich und Auswertung
 
@@ -322,7 +323,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [ ] Bericht abgeben: Freitag, 11.12.2026
 - [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2, 4.1, 4.2, 4.4 und 4.5) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
-- [ ] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`); SVG und Lucida Sans erledigt (06.12.), offen: Diagrammformen, Titel in den Abbildungen der Datensichtung weglassen?
-- [ ] Code aufräumen: README, Reproduktionsanleitung, Mapping-Tabellen im Anhang
-- [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen
+- [x] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`); SVG und Lucida Sans erledigt (06.12.); 09.12.: Titel bleiben; Baujahr als Spiegelbalken, Baustoff als horizontale Balken mit Werten, Brückentyp mit Prozentwerten, Zustand gestapelt mit allen Prozenten, übrige wie bisher (`src/datensichtung.py`)
+- [ ] Code aufräumen: ~~README, Reproduktionsanleitung~~ (`README.md`, 08.12.), Mapping-Tabellen im Anhang
+- [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen (Verzeichnis am 08.12. befüllt; vor Abgabe nur noch nachführen)
 - [ ] Kernergebnisse für mögliche Veröffentlichung aufbereiten

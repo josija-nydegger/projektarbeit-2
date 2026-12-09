@@ -22,7 +22,8 @@ Writes PNG and SVG to results/sensitivitaet/abbildungen/:
                                   spread of its ranks (as Fig. 5); NBI as hexbin
     rangliste_stabilitaet.csv     the numbers behind the rank figure, per data set
 
-The SVG files are also copied to typst/bilder/sensitivitaet/ for the report.
+The SVG files of the figures used in the report are also copied to typst/bilder/sensitivitaet/
+(not histogramme_varianten, median_normiert and median_tornado_nbi, see NOT_IN_REPORT).
 
 Only aggregated figures: histograms, dot plot and hexbin. The 4 336 ASTRA bridges
 are shown as single points, the 476 122 NBI bridges only as hexbin (CLAUDE.md).
@@ -77,9 +78,16 @@ LABELS = {
 }
 
 
+# Figures that are not used in the report (decision of the student, 09.12.2026): their
+# content is shown by verhaeltnis_tornado, histogramme_differenz and the tables in
+# chapter 6. They are still written to results/ (e.g. for the presentation).
+NOT_IN_REPORT = {"histogramme_varianten", "median_normiert", "median_tornado_nbi"}
+
+
 def save(fig: plt.Figure, name: str) -> None:
-    """PNG and SVG in results/, SVG also in typst/bilder/ for the report."""
-    save_figure(fig, FIGURE_DIR / name, REPORT_FIGURES_DIR)
+    """PNG and SVG in results/; the SVG also in typst/bilder/ if the report uses it."""
+    report_dir = None if name in NOT_IN_REPORT else REPORT_FIGURES_DIR
+    save_figure(fig, FIGURE_DIR / name, report_dir)
 
 
 def class_shares(histogram: pd.DataFrame, variant: str, data_set: str) -> np.ndarray:
@@ -439,7 +447,7 @@ def main() -> None:
     summary.to_csv(OUTPUT_DIR / "rangliste_stabilitaet.csv", index=False)
     print(summary.to_string(index=False))
     print(f"Figures in {FIGURE_DIR.relative_to(PROJECT_ROOT)}, "
-          f"SVG copied to {REPORT_FIGURES_DIR.relative_to(PROJECT_ROOT)}")
+          f"SVG of the report figures copied to {REPORT_FIGURES_DIR.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":

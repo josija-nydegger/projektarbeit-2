@@ -3,7 +3,7 @@
 // KI-Entwurf (Claude Code, Opus 5.5), vom Studenten zu überarbeiten und zu ergänzen.
 // Quellen: ASTRA-Bericht 82025 (@proskeASTRABericht, gedruckte Seitenzahlen),
 // Proske et al. (2020), Proske & Sarokhan (2026), Proske et al. (2022, 2025),
-// Taricska (2014), Güner & Proske (2023).
+// Taricska (2014), Güner et al. (2023), Proske et al. (2023).
 // Abbildung: `python -m src.plot_grundwert` (Werte aus mappings/klassengrenzen.csv).
 
 = Grundlagen <sec:grundlagen>
@@ -106,11 +106,12 @@ Schwierig einzuordnen sind dabei Überflutungsflächen, also Brücken, die ein G
 Im #gls("nbi") sind solche Entlastungsbrücken als «Relief for waterway» erfasst und werden in dieser Arbeit wie Gewässerquerungen behandelt (A29, @sec:mapping).
 
 Ebenso zeigen frühere statistische Auswertungen, dass Betonbrücken deutlich seltener einstürzen als Brücken aus Stahl oder Holz @gunerAIMLassistedAnalysis2023[S. 1].
-Bezogen auf den Bestand und normiert auf Betonbrücken ergeben sich nach Taricska @taricskaCivilEngineeringGraduate das 5.67-Fache der Einsturzhäufigkeit von Betonbrücken für Stahl- und Verbundbrücken, das 6.67-Fache für Holzbrücken und das 6.80-Fache für Mauerwerksbrücken @gunerAIMLassistedAnalysis2023[S. 2].
+Taricska bezog die Einstürze der Jahre 2000 bis 2012 auf den Bestand im #gls("nbi") und erhielt je Baustoff einen Anteil eingestürzter Brücken von 0.030 % für Beton, 0.170 % für Stahl, 0.200 % für Holz und 0.204 % für Mauerwerk @taricskaCivilEngineeringGraduate[S. 37–38].
+Normiert auf Betonbrücken entspricht dies dem 5.67-Fachen der Einsturzhäufigkeit von Betonbrücken für Stahl- und Verbundbrücken, dem 6.67-Fachen für Holzbrücken und dem 6.80-Fachen für Mauerwerksbrücken @gunerAIMLassistedAnalysis2023[S. 2].
 Die Werte für Stahl und Holz entsprechen den Baustofffaktoren ($K_9$) im Referenzprogramm.
 Andere Datenbanken zeigen zwar dieselbe Tendenz, aber teils deutlich andere Verhältnisse.
 Die Datenbank der International Association for Bridge and Structural Engineering (#gls("iabse")) umfasst 834 Einstürze zwischen 1966 und 2020.
-Dort liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2].
+Dort liegt das Verhältnis für Stahl- und Verbundbrücken nur bei 1.50 und für Mauerwerk bei 0.78 @gunerAIMLassistedAnalysis2023[S. 1–2] @proskeKIMLgestuetzteAuswertung2023[S. 77].
 Die naheliegende Erklärung, dass das hohe Eigengewicht Betonbrücken bei Hochwasser und Anprall robuster macht, konnte mit einer KI-gestützten Auswertung dieser Datenbank nicht bestätigt werden @gunerAIMLassistedAnalysis2023[S. 1].
 Die Faktoren sind deshalb als statistisch begründete, aber mit Unsicherheiten behaftete Grössen zu verstehen.
 

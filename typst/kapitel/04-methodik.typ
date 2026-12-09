@@ -281,7 +281,7 @@ Für ASTRA-Brücken mit mehreren Einträgen gilt dieselbe Regel: Ist ein Gewäss
 
 === Spannweite ($K_7$)
 
-Der Faktor $K_7$ hängt von der Spannweite ab und berechnet sich über einen vierstufigen Hilfswert $H_3$ als $K_7 = 0.7 + 5 dot H_3$ (@tab:faktoruebersicht) @proskeASTRABericht.
+Der Faktor $K_7$ hängt von der Spannweite ab und berechnet sich über einen vierstufigen Hilfswert $H_3$ als $K_7 = 0.7 + 5 dot H_3$ (@tab:faktoruebersicht) @proskeASTRABericht[S. 46].
 $K_7$ liegt damit nur zwischen 0.71 und 0.85 und erfordert keine eigene Code-Zuordnungstabelle, sondern nur eine Regel für fehlende Werte.
 Das Referenzprogramm verwendet dafür die grösste Spannweite, ersatzweise die Spannweite, dann die Länge und zuletzt den Ersatzwert 25 m (A06).
 Da das #gls("nbi") keine separate Spannweite führt, wird dort die grösste Spannweite (`MAX_SPAN_LEN_MT_048`) und ersatzweise die Gesamtlänge (`STRUCTURE_LEN_MT_049`) herangezogen.

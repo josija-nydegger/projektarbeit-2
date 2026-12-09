@@ -152,8 +152,6 @@ Auf die Einsturzwahrscheinlichkeit wirkt sich dieser Unterschied allerdings kaum
 Bei 430 NBI-Brücken ist die grösste Spannweite mit 0 erfasst; für sie wird die Gesamtlänge verwendet (A30).
 Bei 51 ASTRA-Brücken fehlen alle Längenangaben, weshalb das Referenzprogramm ersatzweise 25 m ansetzt (A06).
 
-// TODO: Klassenverteilung (bilder/datensichtung/spannweite_klassen.svg) nur bei Bedarf zusätzlich zeigen.
-
 === Zustand
 
 Die Zustandsklasse geht über $H_1$ in den Grundwert ein; die NBI-Noten werden dafür nach A18 in ASTRA-Zustandsklassen umgerechnet.
@@ -220,4 +218,3 @@ Wie stark diese Ersatzwerte das Ergebnis beeinflussen, zeigt eine Variante, in d
   caption: [Brücken ohne verwertbare Angabe pro Faktor],
 ) <tab:fehlende-angaben>
 
-// TODO: Gegenüberstellung als Tabelle analog Tab. 1 in Proske & Sarokhan (2026) prüfen.

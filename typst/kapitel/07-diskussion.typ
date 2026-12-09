@@ -75,6 +75,8 @@ Für die USA lassen sich die berechneten Einsturzwahrscheinlichkeiten grob anhan
 Taricska @taricskaCivilEngineeringGraduate dokumentiert für den Zeitraum 2000 bis 2012 insgesamt 341 Voll- und Teileinstürze amerikanischer Brücken, was 26 Einstürzen pro Jahr entspricht @taricskaCivilEngineeringGraduate[S. 15–16].
 Bezogen auf die 476~122 Brücken des #gls("nbi") im Basisfall ergibt sich daraus eine beobachtete Einsturzhäufigkeit von 5.5·10#super[−5] pro Jahr.
 Legt man stattdessen die rund 340~000 Brücken zugrunde, die Taricska für die vier Baustoffe zählt, resultieren 7.7·10#super[−5] pro Jahr.
+Auch andere Arbeiten haben Brückeneinstürze in den USA ausgewertet, etwa Wardhana und Hadipriono @wardhanaAnalysisRecentBridge2003, Lee et al. @leeStudyUSBridge und Cook @cookBridgeFailureRates.
+Diese Arbeit stützt sich auf Taricska, weil er die Einstürze je Baustoff auf den Bestand im #gls("nbi") bezieht @taricskaCivilEngineeringGraduate[S. 37–38] und seine Auswertung bereits dem ASTRA-Bericht als Grundlage für die Brückentypen dient (A26).
 
 Demgegenüber beträgt der Mittelwert der berechneten Einsturzwahrscheinlichkeit 1.96·10#super[−3] pro Jahr (@tab:kennwerte-pc).
 Summiert über alle Brücken entspricht dies 933 erwarteten Einstürzen pro Jahr und damit rund 25- bis 36-mal so vielen wie beobachtet.
@@ -91,6 +93,7 @@ Die beobachtete Häufigkeit bezieht sich damit auf einen deutlich grösseren und
 Der ASTRA-Bericht schätzt die mittlere Einsturzhäufigkeit Schweizer Brücken auf 10#super[−5] bis 10#super[−4] pro Jahr @proskeASTRABericht[S. 59]; die beobachtete Häufigkeit liegt im unteren Teil dieses Bereichs.
 Der berechnete Mittelwert der ASTRA-Brücken von 6.25·10#super[−4] (@tab:kennwerte-pc) liegt rund 6- bis 60-mal über diesem Bereich und rund 30- bis 46-mal über der beobachteten Häufigkeit.
 Die Überschätzung liegt damit in derselben Grössenordnung wie bei den amerikanischen Brücken (25- bis 36-mal).
+Ausgewertete Brückeneinstürze liegen auch für weitere Länder vor, etwa für Italien @dangeloBridgeCollapsesItaly2025; ein Vergleich mit diesen Werten geht jedoch über den Rahmen dieser Arbeit hinaus.
 
 Wichtiger als das absolute Niveau ist für diese Arbeit, ob die Methode die Unterschiede zwischen einzelnen Gruppen zutreffend abbildet.
 In @tab:plausibilisierung werden dafür jene Baustoffe gegenübergestellt, für die Taricska die Einstürze auf den jeweiligen Bestand bezogen hat @taricskaCivilEngineeringGraduate[S. 38].
@@ -142,7 +145,7 @@ Wie stark sich diese beiden Effekte auf den Vergleich auswirken, lässt sich mit
 Zudem bestimmt der vergleichsweise kleine Schweizer Bestand fast die gesamte statistische Unsicherheit des Vergleichs (@tab:unsicherheit-pc).
 
 Auch bei der Datenvollständigkeit unterscheiden sich beide Quellen deutlich (@tab:fehlende-angaben).
-Im #gls("nbi") fehlen kaum Einträge, im ASTRA-Datensatz hingegen bei 79 % der Brücken die Überführung, bei 10.6 % der Baustoff und bei 4.6 % eine gültige Zustandsklasse.
+Im #gls("nbi") fehlen kaum Einträge, im ASTRA-Datensatz hingegen vor allem die Überführung, daneben der Baustoff und die Zustandsklasse.
 Wie im Referenzprogramm erhalten diese Brücken den ungünstigsten Wert; die Variante ohne Strafwerte zeigt, dass diese den ASTRA-Median mehr als verdoppeln (@sec:sens-strafwerte).
 Das Ergebnis für die Schweiz hängt somit stark vom Umgang mit fehlenden Angaben ab, und der Vergleich spiegelt zum Teil auch Unterschiede in der Datenqualität wider.
 Welcher Faktorwert für die Brücken ohne Angabe zur Überführung tatsächlich zutrifft, lässt sich aus den vorliegenden Daten nicht klären.
@@ -170,8 +173,7 @@ Die Bestandsabgrenzung beeinflusst den Vergleich also merklich, ändert aber nic
 
 === Methode der Korrekturfaktoren <sec:grenzen-methode>
 
-Die Plausibilisierung bestätigt, dass die berechneten Einsturzwahrscheinlichkeiten absolut überhöht sind (@sec:plausibilisierung), wie es auch die Autoren der Methode festhalten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
-Die berechneten Werte lassen sich deshalb nur als relativer Vergleich heranziehen.
+Weil die absoluten Werte überhöht sind (@sec:plausibilisierung), lassen sich die berechneten Einsturzwahrscheinlichkeiten nur als relativer Vergleich heranziehen.
 
 Zur Überschätzung dürfte auch beitragen, dass einige Einflüsse, welche die Einsturzwahrscheinlichkeit verringern würden, in der Methode derzeit nicht berücksichtigt sind (D. Proske, persönliche Mitteilung, 07.12.2026).
 Dazu gehört die Bemessungswirksamkeit der Gebrauchstauglichkeit ($K_12$): Werden Nachweise der Gebrauchstauglichkeit für die Bemessung massgebend, erhöht dies die Tragsicherheit @proskeASTRABericht[S. 88].
@@ -320,7 +322,6 @@ Wie empfindlich der Vergleich auf die Lage der Klassengrenzen reagiert, zeigen d
 Das Verhältnis der Mediane reicht dann von 1.19 bis 2.38, womit $K_1$ zu den einflussreichsten Annahmen zählt (@sec:sens-zusammenfassung).
 Klassengrenzen entlang amerikanischer Normgenerationen, etwa nach den Ausgaben der #gls("aashto")-Bemessungsnormen, wären fachlich besser begründet.
 Da sie zunächst aus einer Quelle zur amerikanischen Normengeschichte hergeleitet werden müssten, bleiben sie ein Ansatz für weiterführende Arbeiten.
-// TODO: Quelle zur AASHTO-Normengeschichte, falls die Variante «K_1 für NBI mit anderen Klassengrenzen» (A21) gerechnet wird.
 
 Für den Ländervergleich hat $K_1$ grosses Gewicht, weil die Werte zwischen 0.5 und 9 und damit um den Faktor 18 streuen.
 Ein Drittel der amerikanischen Brücken (33 %) erhält den Höchstwert 9, im ASTRA-Bestand sind es 21 %.

@@ -228,18 +228,44 @@ Durch meine Unterschrift erkläre ich, dass
 
 
   #v(zeile)
-  Ort, Datum:
+  Ort, Datum: Lyss, 10.12.2026
 
   #v(zeile)
   Unterschrift:
 
-  = KI-Hilfsmittelverzeichnis
+  = KI-Hilfsmittelverzeichnis <sec:ki-hilfsmittel>
 
-  // TODO: Vor der Schlussabgabe aus ki-log.md befüllen.
+  // Zusammenfassung von ki-log.md (Stand 08.12.2026); Einzelheiten pro Einsatz in ki-log.md.
+
+  Die fachlichen Entscheide dieser Arbeit, also Abgrenzung, Zuordnungen, Annahmen und Varianten, habe ich selbst getroffen, zum Teil in Absprache mit dem Betreuer.
+  Sie sind mit Kennung und Begründung in @sec:annahmen festgehalten.
+  Auf dieser Grundlage habe ich die KI-Werkzeuge als ausführende Hilfsmittel eingesetzt: Ich habe die einzelnen Arbeitsschritte vorgegeben und die Ergebnisse geprüft.
+
+  Code, Tests und Abbildungen hat überwiegend Claude Code nach meinen Vorgaben erstellt.
+  Den Code habe ich durchgesehen, und die Ergebnisse sind mit automatischen Tests und dem Regressionstest gegen das Referenzprogramm abgesichert.
+
+  Auch beim Text habe ich durchgehend gesteuert.
+  Gliederung und Aufbau der Kapitel habe ich festgelegt oder aus Vorschlägen ausgewählt, und ich habe vorgegeben, welche Aussagen, Annahmen und Quellen in die Abschnitte gehören.
+  Die Entwürfe der KI-Werkzeuge habe ich in mehreren Runden kommentiert, Vorschläge übernommen oder verworfen und Formulierungen selbst angepasst.
+  Begriffe wie «Referenzprogramm» und «Basisfall» sowie die Darstellung der Ergebnisse habe ich bestimmt.
+  Für den Inhalt des Berichts trage ich die Verantwortung.
+
+  Fachliche Aussagen stützen sich ausschliesslich auf die Annahmen, die zitierten Quellen und die berechneten Ergebnisse, nicht auf Wissen der KI-Werkzeuge.
+  Die Quellen habe ich selbst in Zotero geführt; Quellen, welche die KI-Werkzeuge zusätzlich vorgeschlagen haben, habe ich am Original geprüft und erst danach aufgenommen.
+  Jeder Einsatz ist mit Datum, Werkzeug, Zweck, Änderung und Prüfung in der Datei `ki-log.md` protokolliert (@sec:ki-log).
+
   #table(
-    columns: (1fr, 1fr, 1fr),
+    columns: (1fr, 2fr, 1.2fr),
     table.header([Hilfsmittel], [Verwendungszweck], [Betroffene Stellen der Arbeit]),
-    table.cell(colspan: 3)[Folgt in der Schlussversion.],
+    [Claude Opus 5.5 (claude.ai)], [Einarbeitung: Erklärung des Papers von Proske und Sarokhan und des Referenzprogramms; erster Arbeitsplan und Gliederung], [Planung und Gliederung; kein Text im Bericht],
+    [Claude Code (Opus 5.5)], [Python-Berechnung nach den festgelegten Annahmen: Einlesen, Bereinigen, Zuordnen, Faktoren, Einsturzwahrscheinlichkeit, Varianten; Referenzrechnung lauffähig machen; automatische Tests und Regressionstest], [Code und Zuordnungstabellen; alle Ergebnisse in Kap. 3 bis 7; @sec:code-reproduktion],
+    [Claude Code (Opus 5.5)], [Auswertungen und Abbildungen: Datensichtung, Sensitivitätsanalyse, Faktorvergleich, Plausibilisierung], [Abbildungen und Ergebnistabellen in Kap. 3 bis 7 und im Anhang],
+    [Claude Code (Opus 5.5)], [Textentwürfe nach meinen inhaltlichen Vorgaben (Gliederung, Aussagen, Annahmen, Quellen), von mir in mehreren Runden kommentiert und überarbeitet; Einarbeitung des Feedbacks des Betreuers nach meinen Vorgaben], [Abstract, Kap. 2 bis 8, Anhang],
+    [Antigravity (Gemini 4 Neon)], [Erster Entwurf der Einleitung; sprachliche Überarbeitung und Straffung der Kapitel; kleinere Korrekturen], [Kap. 1; sprachlich Abstract und Kap. 1 bis 8],
+    [Claude Code (Opus 5.5)], [Kontrolle: Zahlen im Text gegen die Ergebnisse, Zitate und Seitenzahlen gegen die Originalquellen, Durchsicht der Überarbeitung durch Antigravity], [ganzer Bericht],
+    [Claude Code (Opus 5.5)], [Vorschläge für ergänzende Quellen über eine Websuche, von mir geprüft und in Zotero erfasst], [Risikobegriff in Kap. 2; Bemessungslast im NBI in Kap. 7],
+    [Claude Code (Opus 5.5, einmal Sonnet 5)], [Typst-Vorlage und Formatierung: Verzeichnisse, Glossar, Verlinkungen, Zitierstil, einheitliche Schreibweisen], [Formatierung des ganzen Berichts],
+    [Claude Code (Opus 5.5), Antigravity (Gemini 4 Neon)], [Projektorganisation: Aufgabenliste, Sitzungsnotizen, Mailentwürfe an den Betreuer, Anleitung zur Reproduktion], [nicht Teil des Berichts],
   )
 ]
 

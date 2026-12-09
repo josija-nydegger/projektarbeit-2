@@ -1,7 +1,9 @@
 # Designvarianten für die Abbildungen der Datensichtung
 
-Stand: 27.10.2026.
-Entscheid offen; im Bericht bleiben vorerst die Säulendiagramme aus `src/datensichtung.py`.
+Stand: 27.10.2026, Entscheid 09.12.2026.
+
+**Entscheid des Studenten (09.12.2026):** Titel in den Abbildungen bleiben. Baujahr als Spiegelbalken (C), Baustoff als horizontale Balken mit Werten (A), Brückentyp als Säulen mit Prozentwerten, Zustand als gestapelte 100-%-Balken (D) mit allen Prozentwerten (kleine Anteile ausserhalb mit Linie), Spannweite, Überführung und Tragsystem wie bisher.
+Umgesetzt in `src/datensichtung.py`; dieses Skript bleibt nur zur Dokumentation der Varianten.
 
 Die Varianten A–G zeichnen dieselben Daten wie die Abbildungen im Bericht, nur in anderer Form.
 Grundlage sind die Tabellen in `results/datensichtung/` (`verteilung_*.csv`).

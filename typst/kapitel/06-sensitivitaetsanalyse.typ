@@ -69,7 +69,6 @@ Im Basisfall werden sie dagegen immer als Einfeldträger mit dem ungünstigsten 
 Auf die zusätzliche 30-m-Variante aus dem Paper wird verzichtet, weil jede Brücke, die mit der Grenze von 30 m als Durchlaufträger gilt, auch mit der Grenze von 22 m als Durchlaufträger gilt.
 Sie würde daher nur eine Teilmenge jener Brücken verändern, die schon bei 22 m wechseln (A37).
 Da selbst bei 22 m lediglich 115 Brücken die Kategorie wechseln und der Median unverändert bleibt, wäre der Einfluss bei 30 m noch kleiner.
-// TODO: Prüfen, ob diese Begründung deinem Entscheid entspricht (A37), sonst in eigenen Worten ersetzen.
 Ebenfalls aus dem Paper stammen die drei Varianten für unbekannte Brückentypen (Balken, Plattenbalken oder Platte statt $K_8 = 0.4$), von denen jedoch nur 64 amerikanische Brücken betroffen sind.
 
 Eine Sonderstellung nimmt die Variante $K_8$ nach Taricska ein, die für das #gls("nbi") alle 14 Brückentypen aus Tab. 3.27 des ASTRA-Berichts entsprechend den Typen nach Taricska @taricskaCivilEngineeringGraduate verwendet.
@@ -233,6 +232,16 @@ Dennoch zeigt sich dasselbe Grundmuster: Der Abstand tritt vor allem bei den hoh
 Der Median reagiert dagegen in beiden Untersuchungen empfindlicher auf einzelne Annahmen.
 Ein direkter Vergleich ist nur eingeschränkt möglich, weil im Paper nur ein Betreiber an die Beschreibung des anderen angeglichen und variiert wurde @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
 In der vorliegenden Arbeit sind dagegen auch die Schweizer Daten von einzelnen Varianten betroffen.
+
+Für die Ersatzregel bei unbekannten Tragsystemen und die drei Annahmen zu unbekannten Brückentypen lassen sich die Ergebnisse direkt mit dem Paper vergleichen.
+Dort verschieben diese Varianten das Verhältnis der Mediane deutlich, auf 3.11 bis 5.17 oder im Fall der Plattenbrücken auf 0.12 @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
+Im #gls("nbi") betreffen die entsprechenden Varianten dagegen nur 115 bzw. 64 Brücken, und das Verhältnis bleibt bei 1.47.
+Das #gls("nbi") gibt Brückentyp und Anzahl Felder fast lückenlos an, sodass diese Ersatzregeln kaum zur Anwendung kommen; beim zweiten Betreiber im Paper dürften die entsprechenden Angaben häufiger gefehlt haben.
+Die Variante 5 des Papers, in der Verbundbrücken als Plattenbalken statt als Balken gelten (4.40), betrifft wie die Variante ohne $K_3$ bei den Tee Beams (2.03) die Zuordnung zu den Plattenbalken.
+Gemeinsam ist beiden Untersuchungen, dass sich das Verhältnis der Mediane nur unter ungünstigen Annahmen umkehrt.
+Im Paper ist dies einzig bei der Variante mit Plattenbrücken der Fall, welche die Autoren nicht für realistisch halten @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 156].
+Hier kehrt es sich in keiner Einzelvariante um, sondern nur in den Kombinationen aller ungünstigen Annahmen (0.65 bzw. 0.88).
+Der Anteil hoher Einsturzwahrscheinlichkeiten bleibt dagegen in beiden Arbeiten in allen realistischen Varianten beim selben Betreiber höher.
 
 === Stabilität der Rangliste
 

@@ -93,7 +93,6 @@ Das #gls("nbi") umfasst dagegen den gesamten öffentlichen Strassenbrückenbesta
 Alle 50 Bundesstaaten, der District of Columbia sowie die Territorien Puerto Rico, Guam und die Virgin Islands werden vollständig berücksichtigt (A13).
 Unterschiede im Ergebnis können daher auch auf diese ungleiche Abgrenzung zurückgehen und sind nicht allein als Länderunterschied zu deuten.
 Der in der Themeneingabe vorgesehene Vergleich mit deutschen Strassenbrücken wird innerhalb dieser Projektarbeit ebenso wenig durchgeführt wie der Einbezug weiterer Länder (A14).
-// TODO: Evtl. noch kürzen (Verweis auf Themeneingabe prüfen).
 Durchlässe (`STRUCTURE_TYPE_043B` = 19; 147~782 Datensätze) werden im Basisfall ausgeschlossen, weil ASTRA keine entsprechende Bauwerkskategorie führt (A12), in der Sensitivitätsanalyse jedoch als Variante geprüft (@sec:sensitivitaet).
 Räumliche Auswertungen über Koordinaten, Erdbebenvarianten sowie Teilauswertungen nach Eigentümerschaft, Klimazonen oder angeglichener Altersverteilung bleiben dem Ausblick vorbehalten (@sec:ausblick).
 

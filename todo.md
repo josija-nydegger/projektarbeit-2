@@ -146,7 +146,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Formales: Glossar um weitere Abkürzungen ergänzen (NBIS, AASHTO, LRFD, ASCE, IABSE, SBB am 08.12. ergänzt)
 - [ ] Formales: Selbständigkeitserklärung ausfüllen (~~Ort, Datum~~: Lyss, 10.12.2026, eingetragen am 09.12.; offen: Unterschrift)
 - [x] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen → 08.12.: Anhang verweist auf `ki-log.md` im Repository, KI-Hilfsmittelverzeichnis mit Einleitung und 9 Zeilen (vor Abgabe auf Aktualität prüfen; Repo öffentlich machen, sonst Link anpassen)
-- [ ] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`)
+- [x] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`) → 10.12. ausgeschlossen und neu exportiert, keine lokalen Pfade mehr in versionierten Dateien
 
 ## Phase 0 – Klären und Einrichten
 

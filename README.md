@@ -14,6 +14,8 @@ P_c = (0.7 · H1(Zustandsklasse) + 0.3 · H2(Alter)) · K_1 · K_3 · K_6 · K_7
 Beide Datensätze laufen mit demselben Faktorsatz durch dieselbe Pipeline.
 Die Ergebnisse sind als relativer Vergleich zu verstehen; die absoluten Werte gelten als überhöht.
 
+**Bericht (PDF):** [Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pdf](abgabe/Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pdf)
+
 ## Ordner
 
 | Ordner | Inhalt |
@@ -22,6 +24,7 @@ Die Ergebnisse sind als relativer Vergleich zu verstehen; die absoluten Werte ge
 | `tests/` | automatische Prüfungen mit `pytest`, darunter der Regressionstest gegen das Referenzprogramm |
 | `mappings/` | Zuordnungstabellen NBI/ASTRA → Gruppen, Faktorwerte und Klassengrenzen (CSV) |
 | `kuba/` | Steuerskripte und Patch für die Referenzrechnung mit dem Referenzprogramm |
+| `abgabe/` | abgegebener Bericht als PDF |
 | `typst/` | Bericht (`main.typ`, Kapitel in `kapitel/`, Formatierung in `vorlage/bfh.typ`) |
 | `notebooks/` | Sichtung und Exploration, keine Kernlogik |
 | `annahmen.md` | alle Annahmen mit Kennung (A01, A02, …) |

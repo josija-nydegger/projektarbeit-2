@@ -1,5 +1,6 @@
 # PDFs (Themeneingabe, kompilierte Arbeit, etc.) - nicht versionieren
 *.pdf
+!abgabe/*.pdf
 
 # Typst Build-Artefakte
 typst/**/*.pdf

@@ -6,6 +6,9 @@
 typst/**/*.pdf
 *.typstcache/
 
+# Titelseite (Word-Vorlage der BFH, nur lokal)
+typst/Titelseite.docx
+
 # Python
 __pycache__/
 *.py[cod]

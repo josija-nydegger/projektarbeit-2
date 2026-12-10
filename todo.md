@@ -34,7 +34,6 @@
 
 - [x] Rückmeldungen zur Arbeitsversion notieren und in `meetings/2026-12-08-besprechung.md` festhalten
 - [x] Antworten im Bericht umgesetzt: Proske & Gasparini in Kap. 7.1 und 7.2 zitiert (Seitenzahlen der Fahnenkorrektur, nach Erscheinen prüfen), TODOs zu Schnittgrössen, 705 Brücken, Platten/Rahmen, Rangliste, Abstract und Empfehlungen aufgelöst, H1/H2-Begründung in Kap. 7.1, Unterschied der Rangliste zu Proske & Sarokhan im Anhang, Hauptkomponentenanalyse im Ausblick
-- [ ] Präsentation: zu Beginn das Erhaltungsmanagement erwähnen (Was kann man von anderen Betreibern lernen?)
 
 ### Erledigte Fragen
 
@@ -251,7 +250,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Zustand: `LOWEST_RATING` als massgebende Note (A19) und Note 0 → Klasse 5 (A20)
 - [x] Alter (H2): nur Baujahr `027` (A16)
 - [x] Menschliche Fehler (K_1): Schweizer Klassengrenzen mit dem Baujahr (A21), in Kap. 4.3 dokumentiert
-- [ ] K_1: Vereinfachung in Kap. 7 diskutieren: KI-Entwurf in Kap. 7.3.1 (Zahlen aus `python -m src.auswertung_k1`), vom Studenten umzuformulieren
+- [x] K_1: Vereinfachung in Kap. 7 diskutieren: KI-Entwurf in Kap. 7.3.1 (Zahlen aus `python -m src.auswertung_k1`), vom Studenten umzuformulieren
 - [x] Erdbeben (K_13): kein Mapping nötig, K_13 = 1 für beide Datensätze (A10)
 - [x] Jede Mapping-Zeile begründen und in `annahmen.md` eintragen (A25–A34)
 - [x] ASTRA-Mapping (KUBA-Codes → Gruppen) mit derselben `faktoren.csv`: `baustoff_astra.csv`, `brueckentyp_astra.csv`, `ueberfuehrung_astra.csv`, `statik_astra.csv`
@@ -295,7 +294,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Abbildungen und Ergebnisse der Sensitivitätsanalyse in den Bericht übernehmen (Kap. 6): Variantentabelle, drei Abbildungen (Kopie in `typst/bilder/sensitivitaet/`) und Text als KI-Entwurf
 - [x] Kritische Durchsicht (09.11.): ein Tornado (Median NBI/ASTRA mit 95 %-Vertrauensbereichen), Taricska als einseitig gekennzeichnet, Anteil ab 10⁻³ mit Vertrauensbereich (Tabelle), ungünstige Kombinationen (A40), Differenz-Histogramme statt aller Histogramme, Rangliste in den Anhang
 - [x] ASTRA-Varianten (K_6 unbekannt A05, Baustoff unbekannt A08, Umrechnung Zustand A18): entfällt, nicht gerechnet (Entscheid Student 09.11.)
-- [ ] Kap. 6 in eigenen Worten überarbeiten und TODO-Hinweise erledigen (~~Vergleich mit Tab. 2 des Papers~~ und Umkehr des Median-Verhältnisses in der Kombination: Absatz am 08.12. ergänzt; Text zu Taricska steht bei den Varianten)
+- [x] Kap. 6 in eigenen Worten überarbeiten und TODO-Hinweise erledigen (~~Vergleich mit Tab. 2 des Papers~~ und Umkehr des Median-Verhältnisses in der Kombination: Absatz am 08.12. ergänzt; Text zu Taricska steht bei den Varianten)
 
 ## Phase 8 – Vergleich und Auswertung
 
@@ -308,9 +307,8 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Auswertung pro Baustoff: `python -m src.auswertung_gruppen` → `results/auswertung_gruppen/`, Kap. 5.3.1 (`@tab:baustoff`); auch nach Brückentyp gerechnet (`gruppen_brueckentyp.csv`, nicht im Bericht)
 - [ ] Unterauswahlen (Entscheid 17.11. wegen Abgabetermin): höchstens eine Auswertung, sonst streichen
   - [x] Optional: Bundesstaat als Choroplethenkarte (09.12.): `python -m src.auswertung_bundesstaaten` → `results/auswertung_bundesstaaten/`, Anhang 13.6.2 (`@fig:karte-bundesstaaten`, KI-Entwurf); Satz im Ausblick angepasst
-    - [ ] Text im Anhang in eigenen Worten überarbeiten
+    - [x] Text im Anhang in eigenen Worten überarbeiten
     - [x] Quelle der Umrisse (US Census Bureau, Cartographic Boundary File 2024, 1:20 Mio.) in Zotero erfasst und in der Bildunterschrift zitiert (09.12.)
-    - [ ] Karte in die Präsentation übernehmen (PNG `results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten.png` oder SVG)
   - [x] Eigentümer (`OWNER_022`), Klimazone und angeglichene Alters- und Typverteilung weglassen und im Ausblick erwähnen (Kap. 8.2) → steht im Ausblick
 - [x] Bimodalität prüfen und Ursache untersuchen: Gipfel durch K_3 (Durchlaufträger) und K_1 (vor/ab 1973), drei Gruppen erklären 65 % (NBI) bzw. 71 % (ASTRA) der Varianz von log10 P_c; Kap. 5.3.2 (`@fig:histogramm-gipfel`, `@tab:gipfel`); Unterschied NBI/ASTRA vor allem bei alten, nicht durchlaufenden Brücken (Median-Verhältnis 2.85)
 
@@ -324,9 +322,16 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Bericht schreiben (siehe `aufbau.md`) → Arbeitsversion am 06.12. verschickt; Überarbeitung siehe unten und «Bis 11.12.2026»
 - [x] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken, verschoben auf Sonntag, 6.12.2026 abends (Angebot Betreuer 28.10.)
 - [ ] Bericht abgeben: Freitag, 11.12.2026
-- [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
 - [ ] KI-Textentwürfe (u. a. Kap. 3.2, 4.1, 4.2, 4.4 und 4.5) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
 - [x] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`); SVG und Lucida Sans erledigt (06.12.); 09.12.: Titel bleiben; Baujahr als Spiegelbalken, Baustoff als horizontale Balken mit Werten, Brückentyp mit Prozentwerten, Zustand gestapelt mit allen Prozenten, übrige wie bisher (`src/datensichtung.py`)
-- [ ] Code aufräumen: ~~README, Reproduktionsanleitung~~ (`README.md`, 08.12.), Mapping-Tabellen im Anhang
+- [x] Code aufräumen: ~~README, Reproduktionsanleitung~~ (`README.md`, 08.12.), Mapping-Tabellen im Anhang (`@sec:mapping-tabellen`, sechs Tabellen; ASTRA-Zuordnungen mit Verweis auf `mappings/`)
 - [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen (Verzeichnis am 08.12. befüllt; vor Abgabe nur noch nachführen)
-- [ ] Kernergebnisse für mögliche Veröffentlichung aufbereiten
+- [ ] Optional, nach der Abgabe: Kernergebnisse für mögliche Veröffentlichung aufbereiten (nur falls vom Betreuer angeregt)
+
+## Phase 11 – Präsentation
+
+> Abgabe der Präsentation Montag, 14.12.2026; Präsentation Mittwoch, 16.12.2026.
+
+- [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
+- [ ] Zu Beginn das Erhaltungsmanagement erwähnen: Was kann man von anderen Betreibern lernen? (Besprechung 08.12., `meetings/2026-12-08-besprechung.md`)
+- [ ] Karte der Bundesstaaten übernehmen (PNG `results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten.png` oder SVG; Anhang 13.6.2)

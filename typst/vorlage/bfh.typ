@@ -235,7 +235,7 @@ Durch meine Unterschrift erkläre ich, dass
 
   = KI-Hilfsmittelverzeichnis <sec:ki-hilfsmittel>
 
-  // Zusammenfassung von ki-log.md (Stand 08.12.2026); Einzelheiten pro Einsatz in ki-log.md.
+  // Zusammenfassung von ki-log.md (Stand 10.12.2026); Einzelheiten pro Einsatz in ki-log.md.
 
   Die fachlichen Entscheide dieser Arbeit, also Abgrenzung, Zuordnungen, Annahmen und Varianten, habe ich selbst getroffen, zum Teil in Absprache mit dem Betreuer.
   Sie sind mit Kennung und Begründung in @sec:annahmen festgehalten.
@@ -254,18 +254,20 @@ Durch meine Unterschrift erkläre ich, dass
   Die Quellen habe ich selbst in Zotero geführt; Quellen, welche die KI-Werkzeuge zusätzlich vorgeschlagen haben, habe ich am Original geprüft und erst danach aufgenommen.
   Jeder Einsatz ist mit Datum, Werkzeug, Zweck, Änderung und Prüfung in der Datei `ki-log.md` protokolliert (@sec:ki-log).
 
+  // Keep each row on one page; the table itself may continue on the next page.
+  #set table.cell(breakable: false)
   #table(
     columns: (1fr, 2fr, 1.2fr),
     table.header([Hilfsmittel], [Verwendungszweck], [Betroffene Stellen der Arbeit]),
     [Claude Opus 5.5 (claude.ai)], [Einarbeitung: Erklärung des Papers von Proske und Sarokhan und des Referenzprogramms; erster Arbeitsplan und Gliederung], [Planung und Gliederung; kein Text im Bericht],
     [Claude Code (Opus 5.5)], [Python-Berechnung nach den festgelegten Annahmen: Einlesen, Bereinigen, Zuordnen, Faktoren, Einsturzwahrscheinlichkeit, Varianten; Referenzrechnung lauffähig machen; automatische Tests und Regressionstest], [Code und Zuordnungstabellen; alle Ergebnisse in Kap. 3 bis 7; @sec:code-reproduktion],
-    [Claude Code (Opus 5.5)], [Auswertungen und Abbildungen: Datensichtung, Sensitivitätsanalyse, Faktorvergleich, Plausibilisierung], [Abbildungen und Ergebnistabellen in Kap. 3 bis 7 und im Anhang],
+    [Claude Code (Opus 5.5)], [Auswertungen und Abbildungen: Datensichtung, Sensitivitätsanalyse, Faktorvergleich, Auswertung nach Baustoff, Brückentyp und Gipfeln der Verteilung, Plausibilisierung, Zusatzauswertungen zu statischer Bestimmtheit, Kolk und Verbundträgern, Karte nach Bundesstaat], [Abbildungen und Ergebnistabellen in Kap. 3 bis 7 und im Anhang],
     [Claude Code (Opus 5.5)], [Textentwürfe nach meinen inhaltlichen Vorgaben (Gliederung, Aussagen, Annahmen, Quellen), von mir in mehreren Runden kommentiert und überarbeitet; Einarbeitung des Feedbacks des Betreuers nach meinen Vorgaben], [Abstract, Kap. 2 bis 8, Anhang],
     [Antigravity (Gemini 4 Neon)], [Erster Entwurf der Einleitung; sprachliche Überarbeitung und Straffung der Kapitel; kleinere Korrekturen], [Kap. 1; sprachlich Abstract und Kap. 1 bis 8],
     [Claude Code (Opus 5.5)], [Kontrolle: Zahlen im Text gegen die Ergebnisse, Zitate und Seitenzahlen gegen die Originalquellen, Durchsicht der Überarbeitung durch Antigravity], [ganzer Bericht],
-    [Claude Code (Opus 5.5)], [Vorschläge für ergänzende Quellen über eine Websuche, von mir geprüft und in Zotero erfasst], [Risikobegriff in Kap. 2; Bemessungslast im NBI in Kap. 7],
+    [Claude Code (Opus 5.5)], [Vorschläge für ergänzende Quellen über eine Websuche oder aus den Literaturlisten anderer Arbeiten, von mir geprüft und in Zotero erfasst], [Risikobegriff in Kap. 2; Einsturzstatistiken in Kap. 7.2; Bemessungslast im NBI in Kap. 7.3],
     [Claude Code (Opus 5.5, einmal Sonnet 5)], [Typst-Vorlage und Formatierung: Verzeichnisse, Glossar, Verlinkungen, Zitierstil, einheitliche Schreibweisen], [Formatierung des ganzen Berichts],
-    [Claude Code (Opus 5.5), Antigravity (Gemini 4 Neon)], [Projektorganisation: Aufgabenliste, Sitzungsnotizen, Mailentwürfe an den Betreuer, Anleitung zur Reproduktion], [nicht Teil des Berichts],
+    [Claude Code (Opus 5.5), Antigravity (Gemini 4 Neon)], [Projektorganisation: Aufgabenliste, Sitzungsnotizen, Mailentwürfe an den Betreuer, Anleitung zur Reproduktion, Vorbereitung des öffentlichen Repositorys, Zusammenstellen des Abgabe-PDF], [nicht Teil des Berichts],
   )
 ]
 

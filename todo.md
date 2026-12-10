@@ -129,7 +129,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 
 ### Bis 11.12.2026 (Abgabe)
 
-- [ ] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
+- [x] Text in eigenen Worten überarbeiten; Kap. 2–8 im Stil an Kap. 1 angleichen (erklärende Übergänge, Einordnung der Zahlen), Kap. 1 sprachlich straffen
 - [x] Kap. 4 kürzen: Skripte, Tests, Laufzeit und KUBA-Umgebung in den Anhang „Code und Reproduktion“ verschieben (Branch `strukturelle-ueberarbeitung`)
 - [x] Wiederholte Zahlen und fast wortgleiche Standardsätze (z. B. überhöhte Absolutwerte, 79 % fehlende Überführung) in Kap. 5–8 abbauen (Diskussion verweist auf Kap. 5 statt zu wiederholen) → 08.12.: grösstenteils schon erledigt; in Kap. 7 noch zwei Doppelungen gestrichen (79 %/10.6 %/4.6 % wie Kap. 6, «überhöht» wie Kap. 7.2)
 - [x] Fazit „robust“ mit Kap. 7 abstimmen: Anteil ab 10⁻³ ist robust gegenüber den geprüften Annahmen, nicht gegenüber den Korrelationen der Faktoren → Kap. 8 und Abstract nennen die nicht geprüften Korrelationen
@@ -145,7 +145,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Offene Detail-TODOs schliessen: ~~Kap. 2.5 (Unterschied 4 551 vs. 4 336)~~ und ~~705 ASTRA-Brücken mit Baujahr vor Normjahr~~ (entfallen bzw. «nicht geklärt», Besprechung 08.12.); ~~Kap. 7.3.4 `DESIGN_LOAD_031`-Codes A/B/C~~ (im Text erklärt und mit dem FHWA-Memo vom 02.02.2011 belegt); ~~Baustoff Code 4 um `A33` ergänzen~~ (erledigt 08.12.)
 - [x] Formales: Glossar um weitere Abkürzungen ergänzen (NBIS, AASHTO, LRFD, ASCE, IABSE, SBB am 08.12. ergänzt)
 - [ ] Formales: Selbständigkeitserklärung ausfüllen (~~Ort, Datum~~: Lyss, 10.12.2026, eingetragen am 09.12.; offen: Unterschrift)
-- [x] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen → 08.12.: Anhang verweist auf `ki-log.md` im Repository, KI-Hilfsmittelverzeichnis mit Einleitung und 9 Zeilen (vor Abgabe auf Aktualität prüfen; Repo öffentlich machen, sonst Link anpassen)
+- [x] Anhang: „Code und Reproduktion“ (Branch `strukturelle-ueberarbeitung` erledigt) und KI-Log ausfüllen, KI-Hilfsmittelverzeichnis in `bfh.typ` befüllen → 08.12.: Anhang verweist auf `ki-log.md` im Repository, KI-Hilfsmittelverzeichnis mit Einleitung und 9 Zeilen (vor Abgabe auf Aktualität prüfen; Repository am 10.12. öffentlich gemacht)
 - [x] Optional: Feld `file` im Better-BibTeX-Export ausschliessen (lokale Pfade in `bibliography.bib`) → 10.12. ausgeschlossen und neu exportiert, keine lokalen Pfade mehr in versionierten Dateien
 
 ## Phase 0 – Klären und Einrichten
@@ -305,7 +305,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Kennwerte P_c für ASTRA und NBI in den Bericht aufnehmen (Median, Mittelwert, geometrisches Mittel, Anteil ab 10⁻³ und Vertrauensbereiche in Kap. 5.2; neu Standardabweichung, Variationskoeffizient, Standardfehler und Vertrauensbereiche von Mittelwert und Median in `@tab:unsicherheit-pc`, `results/faktorvergleich/unsicherheit_pc.csv`) (Mail Betreuer 07.11.: Mittelwert ASTRA deutlich über dem Median, Vertrauensbereiche relativ gross; Standardfehler des Medians etwas anders als beim Mittelwert)
 - [x] Faktorvergleich NBI / ASTRA im Basisfall (Frage Betreuer, Mail): `python -m src.faktorvergleich` → `results/faktorvergleich/` (Median, Mittelwert, geometrisches Mittel pro Faktor, Beitrag jedes Faktors zum Verhältnis von P_c, Anteile pro Faktorwert, Alter und Zustand)
 - [x] Auswertung pro Baustoff: `python -m src.auswertung_gruppen` → `results/auswertung_gruppen/`, Kap. 5.3.1 (`@tab:baustoff`); auch nach Brückentyp gerechnet (`gruppen_brueckentyp.csv`, nicht im Bericht)
-- [ ] Unterauswahlen (Entscheid 17.11. wegen Abgabetermin): höchstens eine Auswertung, sonst streichen
+- [x] Unterauswahlen (Entscheid 17.11. wegen Abgabetermin): höchstens eine Auswertung, sonst streichen
   - [x] Optional: Bundesstaat als Choroplethenkarte (09.12.): `python -m src.auswertung_bundesstaaten` → `results/auswertung_bundesstaaten/`, Anhang 13.6.2 (`@fig:karte-bundesstaaten`, KI-Entwurf); Satz im Ausblick angepasst
     - [x] Text im Anhang in eigenen Worten überarbeiten
     - [x] Quelle der Umrisse (US Census Bureau, Cartographic Boundary File 2024, 1:20 Mio.) in Zotero erfasst und in der Bildunterschrift zitiert (09.12.)
@@ -322,7 +322,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 - [x] Bericht schreiben (siehe `aufbau.md`) → Arbeitsversion am 06.12. verschickt; Überarbeitung siehe unten und «Bis 11.12.2026»
 - [x] Arbeitsversion des Berichts rund eine Woche vor Abgabe an den Betreuer schicken, verschoben auf Sonntag, 6.12.2026 abends (Angebot Betreuer 28.10.)
 - [ ] Bericht abgeben: Freitag, 11.12.2026
-- [ ] KI-Textentwürfe (u. a. Kap. 3.2, 4.1, 4.2, 4.4 und 4.5) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
+- [x] KI-Textentwürfe (u. a. Kap. 3.2, 4.1, 4.2, 4.4 und 4.5) in eigenen Worten überarbeiten; sonst als KI-generiert kennzeichnen (Selbständigkeitserklärung)
 - [x] Darstellung der Abbildungen festlegen (Varianten und Empfehlung in `notebooks/plot_designvarianten.md`); SVG und Lucida Sans erledigt (06.12.); 09.12.: Titel bleiben; Baujahr als Spiegelbalken, Baustoff als horizontale Balken mit Werten, Brückentyp mit Prozentwerten, Zustand gestapelt mit allen Prozenten, übrige wie bisher (`src/datensichtung.py`)
 - [x] Code aufräumen: ~~README, Reproduktionsanleitung~~ (`README.md`, 08.12.), Mapping-Tabellen im Anhang (`@sec:mapping-tabellen`, sechs Tabellen; ASTRA-Zuordnungen mit Verweis auf `mappings/`)
 - [ ] `ki-log.md` vervollständigen und KI-Hilfsmittelverzeichnis im Bericht daraus befüllen (Verzeichnis am 08.12. befüllt; vor Abgabe nur noch nachführen)

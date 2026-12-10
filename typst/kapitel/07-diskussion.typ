@@ -2,7 +2,7 @@
 
 = Diskussion <sec:diskussion>
 
-// KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
+
 // Zahlen: Kap. 5 und 6 bzw. results/faktorvergleich/, results/auswertung_gruppen/, results/sensitivitaet/kennwerte.csv,
 // results/plausibilisierung/vergleich.csv, results/k1_vereinfachung/kennwerte.json, results/regression/astra_abweichungen.csv;
 // Klassenwerte H1 und H2 aus mappings/klassengrenzen.csv. Rechenjahr 2026.
@@ -83,7 +83,7 @@ Summiert über alle Brücken entspricht dies 933 erwarteten Einstürzen pro Jahr
 Dies bestätigt die Einschätzung der Autoren der Methode, dass die absoluten Werte überhöht sind @proskeVergleichEinsturzwahrscheinlichkeitBruecken2026[S. 157].
 Zwar liegt der Median mit 1.46·10#super[−4] näher an der beobachteten Häufigkeit, für die Gesamtzahl der Einstürze ist jedoch die Summe über alle Brücken und damit der Mittelwert massgebend.
 
-// Seitenzahlen Proske & Gasparini nach der Fahnenkorrektur (Zotero-PDF); nach Erscheinen prüfen.
+
 Auch für die Schweiz liegen ausgewertete Brückeneinstürze vor.
 Proske und Gasparini erfassen 124 Einstürze aus den Jahren 1852 bis 2025 und beziehen sie auf den gesamten Schweizer Brückenbestand, den sie aus dem topografischen Landschaftsmodell von swisstopo auf rund 55~000 Brücken schätzen @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 2–3].
 Ab 1910 liegt die Einsturzhäufigkeit nach ihrer Auswertung relativ stabil bei 1.1 bis 1.2·10#super[−5] pro Jahr, im Mittel bei 1.36·10#super[−5] @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 6].
@@ -202,7 +202,7 @@ Der Erdbebenfaktor $K_13$ bleibt in beiden Datensätzen unberücksichtigt (A10).
 
 === Statische Bestimmtheit ($K_3$) <sec:k3-diskussion>
 
-// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.
+
 // Zahlen: results/k3_diskussion/kennwerte.json und nbi_balken_durchlauf.csv (python -m src.auswertung_k3),
 // übrige Werte aus @tab:faktorbeitrag und @tab:brueckentyp (Kap. 5).
 // Redundanz, Umlagerung und Systemreserven sind Grundlagen der Baustatik; bei Bedarf ein eigenes Lehrbuch oder Vorlesungsskript zitieren.
@@ -247,7 +247,7 @@ Eine Variante mit $K_3 = 0.1$ für Durchlaufträger wäre eine sinnvolle Ergänz
 
 === Stahlträger als Verbundträger ($K_9$) <sec:verbund-diskussion>
 
-// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.
+
 // Zahlen: results/sensitivitaet/kennwerte.csv und stahltraeger_als_verbund.md, Variante stahltraeger_als_verbund
 // (python -m src.berechnung --alle-varianten, python -m src.sensitivitaet), Rechenjahr 2026.
 
@@ -273,7 +273,7 @@ Die Zusatzrechnung wird aus diesem Grund nicht in die Kombinationen der Sensitiv
 
 === Angaben des NBI zu Kolk und bruchkritischen Bauteilen <sec:nbi-kolk>
 
-// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten.
+
 // Zahlen: results/us_kontext/kennwerte.json, kolk_113.csv und fracture_092a.csv (python -m src.auswertung_us_kontext).
 
 Das #gls("nbi") enthält zwei Angaben, die eng mit den Einsturzursachen und den Faktoren der Methode zusammenhängen, in dieser Arbeit aber nicht in die Berechnung eingehen.

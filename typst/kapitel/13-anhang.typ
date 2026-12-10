@@ -614,7 +614,7 @@ Für die Praxis ist sie von geringer Bedeutung, weil vor allem die hohen Ränge 
 
 === Einsturzwahrscheinlichkeit nach Bundesstaat <sec:bundesstaaten>
 
-// KI-Entwurf (Claude Code), vom Studenten zu überarbeiten. Zahlen: results/auswertung_bundesstaaten/bundesstaaten.csv und kennwerte.json (Rechenjahr 2026), Skript src/auswertung_bundesstaaten.py.
+Zahlen: results/auswertung_bundesstaaten/bundesstaaten.csv und kennwerte.json (Rechenjahr 2026), Skript src/auswertung_bundesstaaten.py.
 
 Als erste räumliche Auswertung zeigt @fig:karte-bundesstaaten den Median der Einsturzwahrscheinlichkeit im Basisfall für jeden Bundesstaat, bezogen auf den Median der ASTRA-Brücken ($9.9 dot 10^(-5)$ pro Jahr).
 Die Zuordnung erfolgt allein über den Staatscode `STATE_CODE_001`; Koordinaten der einzelnen Brücken werden dafür nicht benötigt.

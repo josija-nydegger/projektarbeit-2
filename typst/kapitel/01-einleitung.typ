@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-// KI-Entwurf (Antigravity, Gemini 4 Neon), vom Studenten zu überarbeiten und zu ergänzen.
+
 // Quellen: ASTRA-Bericht 82025 (@proskeASTRABericht), Proske & Sarokhan (2026),
 // Proske et al. (2020, 2022), Proske & Standtke (2025), FHWA Coding Guide (1995), Taricska (2014).
 

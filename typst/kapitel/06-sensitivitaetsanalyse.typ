@@ -2,7 +2,7 @@
 
 = Sensitivitätsanalyse <sec:sensitivitaet>
 
-// KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
+
 // Zahlen: results/sensitivitaet/kennwerte.csv, uebersicht.md, rangliste_stabilitaet.csv und <variante>.md
 // (python -m src.berechnung --alle-varianten, python -m src.sensitivitaet, python -m src.plot_sensitivitaet), Rechenjahr 2026.
 

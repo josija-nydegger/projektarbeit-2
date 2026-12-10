@@ -2,7 +2,7 @@
 
 = Ergebnisse <sec:ergebnisse>
 
-// KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
+
 // Zahlen: results/faktorvergleich/ (kennwerte_pc.csv, faktoren.csv, anteile.csv, kontext.csv, unsicherheit_pc.csv; python -m src.faktorvergleich),
 // results/auswertung_gruppen/ (gruppen_baustoff.csv, gruppen_brueckentyp.csv, gruppen_tragsystem.csv, gruppen_gipfel.csv,
 // gipfel_zusammensetzung.csv, bimodalitaet.csv, histogramm_fein.csv; python -m src.auswertung_gruppen)

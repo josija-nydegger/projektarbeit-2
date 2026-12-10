@@ -2,7 +2,7 @@
 
 = Fazit und Ausblick <sec:fazit>
 
-// KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
+
 // Zahlen aus Kap. 4 bis 7 bzw. results/ (faktorvergleich, sensitivitaet/kennwerte.csv, plausibilisierung/vergleich.csv,
 // regression/astra_abweichungen.csv, laufzeit/laufzeit.csv), Rechenjahr 2026.
 

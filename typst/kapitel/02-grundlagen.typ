@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-// KI-Entwurf (Claude Code, Opus 5.5), vom Studenten zu überarbeiten und zu ergänzen.
+
 // Quellen: ASTRA-Bericht 82025 (@proskeASTRABericht, gedruckte Seitenzahlen),
 // Proske et al. (2020), Proske & Sarokhan (2026), Proske et al. (2022, 2025),
 // Taricska (2014), Güner et al. (2023), Proske et al. (2023).

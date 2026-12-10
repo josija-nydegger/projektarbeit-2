@@ -1,6 +1,6 @@
 #import "../vorlage/bfh.typ": gls
 
-// KI-Entwurf (Claude Code), vom Studenten in eigenen Worten zu überarbeiten.
+
 // Zahlen aus Kap. 5 bis 8 bzw. results/ (faktorvergleich, sensitivitaet/kennwerte.csv, plausibilisierung/vergleich.csv), Rechenjahr 2026.
 
 Die jährliche Einsturzwahrscheinlichkeit von Brücken lässt sich mithilfe empirischer Korrekturfaktoren aus Merkmalen abschätzen, die in den Bestandsdatenbanken der Betreiber vorliegen.

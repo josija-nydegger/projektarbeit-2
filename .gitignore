@@ -9,6 +9,10 @@ typst/**/*.pdf
 # Titelseite (Word-Vorlage der BFH, nur lokal)
 typst/Titelseite.docx
 
+# Sitzungsnotizen und Mails mit dem Betreuer (nur lokal)
+/mails/
+/meetings/
+
 # Python
 __pycache__/
 *.py[cod]

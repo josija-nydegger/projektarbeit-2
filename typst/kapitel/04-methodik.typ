@@ -422,7 +422,6 @@ Wie stark sie das Ergebnis beeinflussen, zeigt die Variante ohne Strafwerte, in 
 
 == Umsetzung in Python <sec:umsetzung>
 
-// KI-Entwurf (Claude Code, 2026-12-04) nach der Gliederung des Studenten, vom Studenten zu überarbeiten.
 // Zahlen: results/laufzeit/laufzeit.csv und laufzeit_meta.json (gemessen 2026-10-29),
 // results/regression/astra_abweichungen.csv, results/pc/meta_basisfall.json; Tests: python -m pytest tests (2026-12-04).
 

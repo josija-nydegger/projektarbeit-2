@@ -54,7 +54,7 @@ Im ASTRA-Datensatz kommen sie jedoch kaum vor: Nur 11 der 4~336 Brücken sind al
 Weil der Datensatz nur die Nationalstrassen umfasst (@sec:abgrenzung), dürfte der Anteil an Holzbrücken im gesamten Schweizer Brückenbestand höher liegen, da Holzbrücken überwiegend Gemeinden gehören und auf Nebenstrecken liegen @proskeEntwicklungBrueckeneinsturzhaeufigkeitSchweiz[S. 8].
 Der Unterschied beim Baustoff besteht deshalb zwischen dem #gls("nbi") und dem Schweizer Nationalstrassennetz, nicht unbedingt zwischen den Brückenbeständen beider Länder.
 
-// KI-Entwurf (Claude Code, 2026-12-07), vom Studenten zu überarbeiten. Quelle: Taricska, Kap. 4.4.
+// Quelle: Taricska, Kap. 4.4.
 Ein bekanntes Beispiel für das Zusammentreffen solcher Merkmale ist der Einsturz der I-35W-Brücke in Minneapolis im Jahr 2007, bei dem das Hauptfeld in den Mississippi stürzte @taricskaCivilEngineeringGraduate[S. 54].
 Die 1967 eröffnete Brücke wurde über weite Teile von zwei stählernen Fachwerkträgern unter der Fahrbahn getragen @taricskaCivilEngineeringGraduate[S. 55–56].
 Ursache des Einsturzes waren nach Taricska zu dünn bemessene Knotenbleche, die unter der zusätzlichen Last von Unterhaltsarbeiten versagten; mit ihrem Bruch verlor das ganze Fachwerk seine Tragfähigkeit @taricskaCivilEngineeringGraduate[S. 56–57].

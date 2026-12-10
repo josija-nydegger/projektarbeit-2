@@ -1,6 +1,9 @@
 # PDFs (Themeneingabe, kompilierte Arbeit, etc.) - nicht versionieren
 *.pdf
 !abgabe/*.pdf
+# Unterschriebene Fassungen nur lokal (Unterschrift nicht im öffentlichen Repository)
+abgabe/*unterschr*.pdf
+abgabe/Eigenst*.pdf
 
 # Typst Build-Artefakte
 typst/**/*.pdf

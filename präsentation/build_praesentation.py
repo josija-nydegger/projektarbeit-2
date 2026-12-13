@@ -323,9 +323,11 @@ def slide_motivation(prs, n):
         x += 3.137
     notes(slide, """
         [1:00–2:15] Erhaltungsmanagement (Hinweis Betreuer): begrenzte Mittel, Priorisierung nötig.
+        Grössenordnung: Die Kunstbauten der Nationalstrassen haben rund 26.3 Mrd. Franken Wiederbeschaffungswert; in den USA war 2012 laut ASCE etwa jede neunte Brücke strukturell mangelhaft.
         Idee: von anderen Betreibern lernen – dazu muss man die Bestände mit derselben Kennzahl vergleichen.
         Einsturzwahrscheinlichkeit P_c = Wahrscheinlichkeit, dass eine Brücke innerhalb eines Jahres einstürzt.
         Zwei Bestände: rund 476 000 US-Brücken (ohne Durchlässe) gegenüber 4 336 Brücken der Schweizer Nationalstrassen – Faktor 110.
+        Ungleiche Abgrenzung offen ansprechen: ASTRA = nur Nationalstrassen (ein Betreiber), NBI = ganzes öffentliches Netz, aber erst ab 6.1 m. In welche Richtung das wirkt, ist offen.
         Hauptfrage vorlesen, Ablauf in vier Teilen.
         """)
 
@@ -519,6 +521,7 @@ def slide_histogram(prs, n, step: int):
             [7:15–8:00] Jetzt den gelben Bereich zeigen: ab 10^-3 pro Jahr = hohe Einsturzwahrscheinlichkeit.
             USA {n['high_nbi']:.1f} %, Schweiz {n['high_astra']:.1f} % → rund doppelt so viele.
             Median nur 1.47-mal so hoch: Der Unterschied liegt vor allem bei den hohen Werten.
+            Median = typische Brücke; der Mittelwert bestimmt die erwartete Zahl der Einstürze und ist 3.14-mal so hoch, weil wenige sehr hohe Werte ihn hochziehen.
             Auflösung der Umfrage (Teil 1): Wer USA gesagt hat, liegt richtig – aber warum?
             """)
     else:
@@ -550,6 +553,7 @@ def slide_material_median(prs):
     notes(slide, """
         [9:00–9:45] Kernaussage: Vergleicht man nur Betonbrücken oder nur Stahlbrücken, liegen beide Länder nahe beieinander.
         Der Gesamtunterschied entsteht, weil die USA viel mehr alte, statisch bestimmte Stahl- und Holzbrücken haben.
+        Nach Gruppen noch deutlicher: Bei Durchlaufträgern liegen die USA sogar tiefer (Median 0.73-mal); bei alten Brücken ohne Durchlaufwirkung (vor 1973) erreichen 58.6 % der US-Brücken 10^-3 oder mehr, in der Schweiz 26.1 %.
         Vorsicht: Bei ASTRA nur 25 Stahl- und 27 Holz-/Mauerwerksbrücken (n beachten).
         """)
 
@@ -562,7 +566,8 @@ def slide_map(prs, n):
     lowest = list(states["tiefste"])[:2]
     text_box(slide, 8.45, TOP + 0.4, 4.4, 4.6, [
         f"**{states['anzahl_unter_astra']} von {states['staaten_und_gebiete']}** Staaten und "
-        f"Gebieten liegen unter dem ASTRA-Median",
+        f"Gebieten liegen unter dem ASTRA-Median "
+        f"({states['anteil_bruecken_unter_astra']:.0%} der US-Brücken)".replace("%", " %"),
         "Farbe: Median des Staats / Median ASTRA – rot höher, grau gleich, blau tiefer",
         "Höchste Werte im Nordosten (DC, Massachusetts, New Jersey, Vermont)",
         f"Tiefste: {lowest[0]}, {lowest[1]}",
@@ -573,6 +578,7 @@ def slide_map(prs, n):
         [9:45–10:30] Die USA sind nicht einheitlich: Farbe = Median des Staats im Verhältnis zum ASTRA-Median.
         Grau = etwa gleich wie die Schweiz; rot = höher; blau = tiefer.
         Nordosten mit alten Brücken am höchsten, junge Staaten im Westen und Süden ähnlich wie die Schweiz.
+        Die 14 Staaten unter dem ASTRA-Median umfassen 38 % aller US-Brücken. Spanne vom 0.25-Fachen (Nevada) bis zum 15.8-Fachen (DC, nur 250 Brücken); Zusammenhang mit dem Alter (Rangkorrelation 0.74) und dem Stahlanteil (0.59).
         Ursachen nicht vertieft untersucht (Ausblick).
         """)
 
@@ -604,6 +610,7 @@ def slide_plausibility(prs):
     notes(slide, """
         [11:30–12:30] Stimmen die Zahlen absolut? Vergleich mit beobachteten US-Einstürzen 2000–2012 (Taricska 2014).
         Berechnet rund 25- bis 36-mal mehr Einstürze als beobachtet; Stahl und Holz stärker überschätzt als Beton.
+        Konkret USA: 933 berechnete gegenüber 26 beobachteten Einstürzen pro Jahr. Die Verhältnisse stimmen aber: Stahlbrücken stürzen beobachtet 5.7-mal so häufig ein wie Betonbrücken, die berechneten Mediane liegen 6.3-mal auseinander.
         Schweiz (Proske & Gasparini 2026): seit 2000 im Mittel mehr als 1 Einsturz pro Jahr bei rund 55 000 Brücken, also rund 2·10^-5; ASTRA-Mittelwert 30- bis 46-mal höher. Einstürze meist im ländlichen Raum, selten Autobahnbrücken.
         Beobachtete Zahlen eher zu tief (kleine Brücken werden kaum gemeldet).
         Folgerung: Methode nur für relative Vergleiche verwenden – wie von den Autoren der Methode festgehalten.

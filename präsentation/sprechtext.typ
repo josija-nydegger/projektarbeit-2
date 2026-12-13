@@ -87,6 +87,8 @@
 #folie(3, zeit: "1:00–2:15")[
   Jeder Brückenbetreiber hat begrenzte Mittel.
   Im Erhaltungsmanagement muss er deshalb entscheiden, welche Brücken er zuerst prüft, instand setzt oder ersetzt.
+  Und es geht um viel: Allein die Kunstbauten der Schweizer Nationalstrassen haben einen Wiederbeschaffungswert von rund 26.3 Milliarden Franken.
+  In den USA war 2012 laut dem amerikanischen Ingenieurverband ASCE etwa jede neunte Brücke strukturell mangelhaft.
   Eine naheliegende Idee ist, von anderen Betreibern zu lernen: Wo stehen unsere Brücken im Vergleich zu anderen?
   Dafür braucht es aber für beide Bestände dieselbe Kennzahl.
   In meiner Arbeit ist das die Einsturzwahrscheinlichkeit, abgekürzt P#sub[c].
@@ -96,6 +98,9 @@
   rund 476 000 Strassenbrücken aus dem amerikanischen National Bridge Inventory, kurz NBI, ohne Durchlässe –
   und 4 336 Brücken der Schweizer Nationalstrassen aus der Datenbank KUBA des Bundesamts für Strassen ASTRA.
   Die USA haben also rund 110-mal mehr Brücken.
+  Wichtig ist dabei: Die beiden Bestände sind unterschiedlich abgegrenzt.
+  Bei ASTRA sind es nur die Nationalstrassen eines einzelnen Betreibers, im NBI das ganze öffentliche Strassennetz – dafür erst ab einer Länge von 6.1 Metern.
+  In welche Richtung das den Vergleich verschiebt, ist offen.
 
   Meine Hauptfrage lautet: Wie unterscheidet sich die Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken – und warum?
   Ich gehe dazu in vier Teilen vor: zuerst die Methode, dann die beiden Bestände, dann die Ergebnisse und zum Schluss, wie belastbar diese Ergebnisse sind.
@@ -209,6 +214,8 @@
 
   Beim Median ist der Unterschied viel kleiner: Die mittlere US-Brücke liegt nur 1.47-mal so hoch wie die mittlere Schweizer Brücke.
   Der Unterschied steckt also vor allem bei den hohen Werten.
+  Der Median beschreibt dabei die typische Brücke.
+  Für die erwartete Zahl der Einstürze zählt dagegen der Mittelwert – und der ist in den USA 3.14-mal so hoch, weil wenige sehr hohe Werte ihn nach oben ziehen.
 
   Damit ist der erste Teil der Umfrage aufgelöst: Wer auf die USA getippt hat, liegt richtig.
   Die spannendere Frage ist aber: Warum?
@@ -235,6 +242,8 @@
   Der Gesamtunterschied entsteht also nicht, weil gleichartige US-Brücken schlechter abschneiden,
   sondern weil die USA viel mehr alte, statisch bestimmte Stahl- und Holzbrücken haben.
   Der Unterschied liegt in der Zusammensetzung der Bestände.
+  Teilt man die Brücken in Gruppen, wird das noch deutlicher: Bei den Durchlaufträgern liegen die USA sogar etwas tiefer als die Schweiz.
+  Bei den alten Brücken ohne Durchlaufwirkung, also vor 1973, erreichen dagegen 58.6 Prozent der US-Brücken eine hohe Einsturzwahrscheinlichkeit, in der Schweiz 26.1 Prozent.
 
   Eine Einschränkung muss ich dazu sagen: Bei ASTRA gibt es nur 25 Stahl- und 27 Holz- oder Mauerwerksbrücken.
   Für diese Gruppen beruhen die Schweizer Werte also auf wenigen Brücken.
@@ -248,6 +257,8 @@
   Am höchsten liegen Staaten im Nordosten mit alten Brücken, zum Beispiel Massachusetts, New Jersey und Vermont.
   Jüngere Staaten im Westen und Süden liegen ähnlich wie die Schweiz; 14 von 54 Staaten und Gebieten liegen sogar darunter.
   Allgemein gilt: Je älter der Bestand, desto höher der Wert.
+  Die 14 Staaten unter dem Schweizer Median umfassen immerhin 38 Prozent aller US-Brücken.
+  Neben dem Alter hängt der Wert auch mit dem Anteil an Stahlbrücken zusammen.
 
   Die genauen Ursachen pro Staat habe ich nicht vertieft untersucht; das wäre ein Thema für eine weitere Arbeit.
 ]
@@ -272,6 +283,8 @@
   Bleibt die Frage, ob die Zahlen absolut stimmen.
   Dazu habe ich die berechneten Werte mit den beobachteten Einstürzen in den USA zwischen 2000 und 2012 verglichen, nach Taricska 2014.
   Die Methode ergibt rund 25- bis 36-mal mehr Einstürze, als beobachtet wurden; Stahl- und Holzbrücken werden dabei stärker überschätzt als Betonbrücken.
+  Konkret ergibt die Rechnung 933 Einstürze pro Jahr, beobachtet wurden 26.
+  Die Verhältnisse zwischen den Baustoffen stimmen aber: Beobachtet stürzen Stahlbrücken 5.7-mal so häufig ein wie Betonbrücken, und die berechneten Mediane liegen 6.3-mal auseinander.
 
   Für die Schweiz zeigen Proske und Gasparini 2026: Seit 2000 stürzt im Mittel mehr als eine Brücke pro Jahr ein, bei rund 55 000 Brücken.
   Das sind rund 2 mal 10^-5 pro Jahr.

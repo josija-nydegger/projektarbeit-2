@@ -71,7 +71,12 @@
   let naechste = karten.at(i + 1, default: none)
   let weiter = if naechste != none [Folie #naechste.folie · #naechste.titel] else [Diskussion]
   alle.push(karte(nummer: k.folie, titel: k.titel, zeit: k.zeit, puffer: k.puffer,
-    folie: k.folie, weiter: weiter, list(..k.zeilen)))
+    folie: k.folie, weiter: weiter, {
+    // Long notes get a slightly smaller font so that they stay above the transition line.
+    let laenge = k.zeilen.map(z => z.len()).sum()
+    set text(size: if laenge > 650 { 9pt } else { 10pt })
+    list(..k.zeilen)
+  }))
 }
 
 // Overview of the time plan, to check the pace while practising.

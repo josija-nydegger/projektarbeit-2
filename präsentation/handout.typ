@@ -77,14 +77,15 @@
 
 #abschnitt(1)[Ausgangslage und Fragestellung]
 Brückenbetreiber haben begrenzte Mittel und müssen im Erhaltungsmanagement entscheiden, welche Brücken sie zuerst prüfen, instand setzen oder ersetzen.
+Allein die Kunstbauten der Schweizer Nationalstrassen haben einen Wiederbeschaffungswert von rund 26.3 Mrd. Franken; in den USA war 2012 laut ASCE etwa jede neunte Brücke strukturell mangelhaft.
 Von anderen Betreibern lernen kann nur, wer die Bestände mit derselben Kennzahl vergleicht.
 Diese Arbeit verwendet dafür die Einsturzwahrscheinlichkeit #P-c, die Wahrscheinlichkeit, dass eine Brücke innerhalb eines Jahres einstürzt.
 
 *Hauptfrage:* Wie unterscheidet sich die Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken – und warum?
 
 #grid(columns: (1fr, 1fr), column-gutter: 4mm,
-  kasten(fill: c-nbi.lighten(85%))[#text(size: 16pt, fill: c-nbi)[476 122] #h(3pt) Strassenbrücken USA \ #text(size: 7.5pt)[National Bridge Inventory (NBI) 2024, ohne Durchlässe]],
-  kasten(fill: c-astra.lighten(85%))[#text(size: 16pt, fill: c-astra)[4 336] #h(3pt) Nationalstrassenbrücken Schweiz \ #text(size: 7.5pt)[Bundesamt für Strassen (ASTRA), Datenbank KUBA]],
+  kasten(fill: c-nbi.lighten(85%))[#text(size: 16pt, fill: c-nbi)[476 122] #h(3pt) Strassenbrücken USA \ #text(size: 7.5pt)[National Bridge Inventory (NBI) 2024: ganzes öffentliches Netz, Brücken ab 6.1 m, ohne Durchlässe]],
+  kasten(fill: c-astra.lighten(85%))[#text(size: 16pt, fill: c-astra)[4 336] #h(3pt) Nationalstrassenbrücken Schweiz \ #text(size: 7.5pt)[Bundesamt für Strassen (ASTRA), Datenbank KUBA: nur Nationalstrassen]],
 )
 
 #abschnitt(2)[Methode in Kürze]
@@ -96,7 +97,7 @@ Fehlt eine Angabe, gilt der ungünstigste Wert (Strafwert).
 USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechnet.
 
 #v(2pt)
-#table(columns: (auto, auto, 1fr), align: left,
+#text(size: 7.9pt, table(columns: (auto, auto, 1fr), align: left,
   table.header([Faktor], [Merkmal], [Werte im Basisfall]),
   [Grundwert], [Zustand, Alter], [0.7 · H#sub[1]\(Zustandsklasse) + 0.3 · H#sub[2]\(Alter), Bereich #e("−6") bis 5·#e("−5")],
   [K#sub[1]], [Normjahr (NBI: Baujahr)], [vor 1967: 9 · bis 1972: 6 · bis 1978: 4 · bis 1984: 2 · bis 2002: 1 · ab 2003: 0.5],
@@ -106,7 +107,7 @@ USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechn
   [K#sub[8]], [Brückentyp], [Platte, Plattenbalken, Rahmen 0.5 · Balken 1 · Bogen 2 · Andere, Hängebrücke 3 · unbekannt 0.4],
   [K#sub[9]], [Baustoff], [Beton, Verbund 1 · Stahl 5.67 · Holz, Mauerwerk, Sonstiges 6.67],
   [K#sub[11], K#sub[13]], [Robustheit, Erdbeben], [1 (Robustheit in K#sub[1] enthalten; Erdbeben nicht betrachtet)],
-)
+))
 
 #abschnitt(3)[Übertragung auf die amerikanischen Daten]
 - Jedes NBI-Merkmal wird einer Schweizer Kategorie zugeordnet (Codes nach dem FHWA Coding Guide), z. B. Baustoff «Steel» → Stahl, Brückentyp «Tee Beam» → Plattenbalken.
@@ -121,9 +122,7 @@ USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechn
   #grid(columns: (1fr, 1fr), column-gutter: 5mm, row-gutter: 0.55em,
     [*Einsturzwahrscheinlichkeit #P-c:* Wahrscheinlichkeit eines Einsturzes innerhalb eines Jahres.],
     [*Zehnerpotenz:* #e("−4") pro Jahr = 1 zu 10 000 pro Jahr.],
-    [*Korrekturfaktor K:* Multiplikator aus Einsturzstatistiken für ein Merkmal (z. B. Baustoff).],
-    [*Median:* mittlere Brücke, wenn alle nach #P-c sortiert sind; unempfindlich gegen Ausreisser.],
-    [*Strafwert:* ungünstigster Faktorwert, wenn eine Angabe in der Datenbank fehlt.],
+    [*Median / Mittelwert:* Der Median ist die typische Brücke (alle nach #P-c sortiert); der Mittelwert bestimmt die erwartete Zahl der Einstürze.],
     [*Durchlaufträger:* Balken über mehrere Felder, statisch unbestimmt – Lasten können sich umlagern.],
   )
 ]
@@ -139,7 +138,7 @@ USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechn
   [Anteil Brücken mit #P-c ≥ #e("−3")], [23.3 %], [11.8 %], [1.97],
 )
 #v(3pt)
-#grid(columns: (116mm, 1fr), column-gutter: 5mm, align: top,
+#grid(columns: (110mm, 1fr), column-gutter: 5mm, align: top,
   [
     #image("../results/praesentation/histogramm_basisfall_2.svg", width: 100%)
     #v(-2pt)
@@ -153,32 +152,30 @@ USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechn
   ],
 )
 
-#grid(columns: (116mm, 1fr), column-gutter: 5mm, align: top,
+#grid(columns: (110mm, 1fr), column-gutter: 5mm, align: top,
   [
     #image("../results/praesentation/faktorbeitrag.svg", width: 100%)
     #v(-2pt)
     #text(size: 7.5pt, fill: slate)[Wie viel ungünstiger jeder Faktor in den USA ist (geometrisches Mittel); zusammen 2.09.]
   ],
   [
-    *Warum?* Den grössten Beitrag liefern das Tragsystem (1.80) und der Baustoff (1.50):
-    - Durchlaufträger: USA 19 %, Schweiz 33 %
-    - Stahl: USA 33 %, Schweiz 1 %
-    - vor 1967 gebaut: USA 33 %, Schweiz 17 %
+    *Warum?* Den grössten Beitrag liefern das Tragsystem (1.80) und der Baustoff (1.50): Durchlaufträger USA 19 %, Schweiz 33 %; Stahl USA 33 %, Schweiz 1 %.
     Zustand, Alter und K#sub[1] sind für die USA sogar günstiger.
 
     *Gleicher Baustoff:* Bei Beton liegt der Median der USA 1.26-mal, bei Stahl 1.03-mal so hoch wie in der Schweiz.
+    Der grosse Abstand liegt bei alten Brücken ohne Durchlaufwirkung (vor 1973): 58.6 % gegenüber 26.1 % ab #e("−3").
   ],
 )
 
-#grid(columns: (60mm, 1fr), column-gutter: 5mm, align: horizon,
+#grid(columns: (54mm, 1fr), column-gutter: 5mm, align: horizon,
   [
     #image("../results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten.svg", width: 100%)
   ],
   [
     *Bundesstaaten:* Die USA sind nicht einheitlich.
     Die Karte zeigt den Median jedes Staats im Verhältnis zum ASTRA-Median (rot höher, blau tiefer).
-    Am höchsten liegt der Nordosten mit alten Brücken; 14 von 54 Staaten und Gebieten liegen unter dem ASTRA-Median.
-    Je älter der Bestand, desto höher der Wert (Rangkorrelation 0.74).
+    Am höchsten liegt der Nordosten mit alten Brücken; 14 von 54 Staaten und Gebieten mit 38 % der US-Brücken liegen unter dem ASTRA-Median.
+    Je älter der Bestand und je höher der Stahlanteil, desto höher der Wert (Rangkorrelation 0.74 bzw. 0.59).
   ],
 )
 
@@ -191,7 +188,8 @@ USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechn
     - Nicht geprüft: Korrelationen zwischen den Faktoren.
   ],
   [
-    *Plausibilisierung:* Gegenüber beobachteten US-Einstürzen 2000–2012 (Taricska 2014) ergibt die Methode rund 25- bis 36-mal zu viele Einstürze; der ASTRA-Mittelwert liegt 30- bis 46-mal über den beobachteten Schweizer Einstürzen (Proske & Gasparini 2026).
+    *Plausibilisierung:* Gegenüber beobachteten US-Einstürzen 2000–2012 (Taricska 2014) ergibt die Methode rund 25- bis 36-mal zu viele Einstürze (933 statt 26 pro Jahr); der ASTRA-Mittelwert liegt 30- bis 46-mal über den beobachteten Schweizer Einstürzen (Proske & Gasparini 2026).
+    Die Verhältnisse stimmen aber: Stahl- gegenüber Betonbrücken beobachtet 5.7, berechnete Mediane 6.3.
     Die Methode eignet sich deshalb nur für relative Vergleiche.
   ],
 )

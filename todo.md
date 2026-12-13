@@ -333,5 +333,8 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 > Abgabe der Präsentation Montag, 14.12.2026; Präsentation Mittwoch, 16.12.2026.
 
 - [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
-- [ ] Zu Beginn das Erhaltungsmanagement erwähnen: Was kann man von anderen Betreibern lernen? (Besprechung 08.12., `meetings/2026-12-08-besprechung.md`)
-- [ ] Karte der Bundesstaaten übernehmen (PNG `results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten.png` oder SVG; Anhang 13.6.2)
+- [x] Gliederung festgelegt und Foliensatz erstellt (12.12.): `präsentation/Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pptx`, 19 Folien + 9 Backup, Sprechernotizen mit Zeiten; Grafiken aus `src/plot_praesentation.py`, Folien aus `präsentation/build_praesentation.py` (überschreibt die pptx, nach Handänderungen nicht mehr laufen lassen)
+- [ ] Foliensatz durchsehen, in eigenen Worten anpassen und Probelauf mit Stoppuhr (Ziel 15 min; Puffer: Folie 5 Rechenbeispiel, Folie 9 Zustand) – Sprechkarten `präsentation/sprechkarten.pdf` (A4 quer, 100 %, ausschneiden; nach Änderung der Notizen neu bauen mit `präsentation/build_sprechkarten.py`); ausformulierter Sprechtext zum Einüben: `präsentation/sprechtext.pdf`
+- [ ] Mögliche Fragen für die Diskussion (20 min) durchgehen; Backup-Folien 20–28 (Fragenkatalog mit Antworten: `präsentation/diskussionsfragen.md`, Spickkarte `präsentation/spickkarte.pdf` ausdrucken, 13.12.)
+- [x] Zu Beginn das Erhaltungsmanagement erwähnen (Folie 3): Was kann man von anderen Betreibern lernen? (Besprechung 08.12., `meetings/2026-12-08-besprechung.md`)
+- [x] Karte der Bundesstaaten übernehmen (Folie 14; PNG `results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten.png` oder SVG; Anhang 13.6.2)

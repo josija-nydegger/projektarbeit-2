@@ -1,0 +1,255 @@
+{
+ "karten": [
+  {
+   "folie": 1,
+   "titel": "Vergleich der Einsturzwahrscheinlichkeit",
+   "zeit": "0:00–0:20",
+   "puffer": "",
+   "zeilen": [
+    "Begrüssung, kurz vorstellen.",
+    "Bild: eingestürzte Visletto-Brücke im Maggiatal, Hochwasser 2024 – auch in der Schweiz stürzen Brücken ein.",
+    "Thema: Wie wahrscheinlich ist ein Einsturz – und wie stehen Schweizer Brücken im Vergleich zu den USA da?"
+   ]
+  },
+  {
+   "folie": 2,
+   "titel": "Umfrage mit Handzeichen",
+   "zeit": "0:20–1:00",
+   "puffer": "",
+   "zeilen": [
+    "Umfrage mit Handzeichen.",
+    "«Wer glaubt, die amerikanischen Brücken haben eine höhere Einsturzwahrscheinlichkeit? Wer glaubt die Schweizer?»",
+    "Ergebnis kurz kommentieren («Mehrheit für USA …») und merken: Auflösung bei den Ergebnissen und im Fazit.",
+    "Überleitung: Warum interessiert das einen Brückenbetreiber überhaupt?"
+   ]
+  },
+  {
+   "folie": 3,
+   "titel": "Von anderen Betreibern lernen",
+   "zeit": "1:00–2:15",
+   "puffer": "",
+   "zeilen": [
+    "Erhaltungsmanagement (Hinweis Betreuer): begrenzte Mittel, Priorisierung nötig.",
+    "Idee: von anderen Betreibern lernen – dazu muss man die Bestände mit derselben Kennzahl vergleichen.",
+    "Einsturzwahrscheinlichkeit P_c = Wahrscheinlichkeit, dass eine Brücke innerhalb eines Jahres einstürzt.",
+    "Zwei Bestände: rund 476 000 US-Brücken (ohne Durchlässe) gegenüber 4 336 Brücken der Schweizer Nationalstrassen – Faktor 110.",
+    "Hauptfrage vorlesen, Ablauf in vier Teilen."
+   ]
+  },
+  {
+   "folie": 4,
+   "titel": "Einsturzwahrscheinlichkeit aus Datenbank-Merkmalen",
+   "zeit": "2:15–3:15",
+   "puffer": "",
+   "zeilen": [
+    "Idee der Methode (Proske et al. 2020, ASTRA-Bericht): keine Nachrechnung jeder Brücke.",
+    "Grundwert aus Zustand und Alter, multipliziert mit Korrekturfaktoren aus Einsturzstatistiken.",
+    "Faktor > 1 = ungünstiger, < 1 = günstiger. Beispiele: Durchlaufträger 0.014 (sehr günstig), Stahl 5.67, Brücken vor 1967 K_1 = 9.",
+    "Robustheit K_11 und Erdbeben K_13 in dieser Arbeit = 1.",
+    "Strafwert: fehlende Angabe → ungünstigster Wert (wichtig für später!)."
+   ]
+  },
+  {
+   "folie": 5,
+   "titel": "Zwei Brücken, gleiche Methode: Faktor 11 818",
+   "zeit": "3:15–4:00",
+   "puffer": "Puffer: bei Zeitnot nur kurz zeigen",
+   "zeilen": [
+    "Rechenbeispiel, damit die Faktoren greifbar werden.",
+    "Oben eine typische Schweizer Autobahn-Überführung: Beton, Durchlaufträger, 1994 → sehr kleiner Wert 7.3·10^-7.",
+    "Unten eine alte US-Stahlbrücke über einen Fluss, Einfeldträger, 1958 → 8.7·10^-3.",
+    "Der Grundwert unterscheidet sich nur um Faktor 2 – die Korrekturfaktoren machen den Unterschied (rund 11 818-mal)."
+   ]
+  },
+  {
+   "folie": 6,
+   "titel": "Von den US-Daten zur Schweizer Methode",
+   "zeit": "4:00–5:00",
+   "puffer": "",
+   "zeilen": [
+    "Problem: Das NBI beschreibt Brücken anders als die Schweizer Datenbank KUBA.",
+    "Jedes Merkmal einer Schweizer Kategorie zuordnen – Beispiele Baustoff und Brückentyp (Codes aus dem FHWA Coding Guide).",
+    "Zustand: US-Noten 0–9 in Schweizer Klassen 1–5 umgerechnet (Umrechnung vom Betreuer).",
+    "Wichtigste Vereinfachung: Das NBI hat kein Normjahr → Schweizer Normgenerationen mit dem Baujahr.",
+    "Kontrolle der eigenen Umsetzung: für ASTRA dieselben Werte wie das Referenzprogramm; ganze USA in rund 1 s."
+   ]
+  },
+  {
+   "folie": 7,
+   "titel": "Jede dritte US-Brücke ist vor 1967 gebaut",
+   "zeit": "5:00–5:45",
+   "puffer": "",
+   "zeilen": [
+    "Ab hier: Wie unterscheiden sich die beiden Bestände?",
+    "USA: Brücken aus allen Jahrzehnten, viele sehr alte (33 % vor 1967). Schweiz: Nationalstrassen vor allem 1960–1980 gebaut (17 % vor 1967).",
+    "Im Median sind beide etwa gleich alt (48 bzw. 51 Jahre) – der Unterschied liegt bei den ganz alten Brücken."
+   ]
+  },
+  {
+   "folie": 8,
+   "titel": "USA: viel mehr Stahl, weniger Durchlaufträger",
+   "zeit": "5:45–6:45",
+   "puffer": "",
+   "zeilen": [
+    "Zwei Merkmale, die später den Unterschied erklären.",
+    "Baustoff: In den USA ein Drittel Stahlbrücken, in der Schweiz fast nur Beton. Bei 11 % der ASTRA-Brücken fehlt der Baustoff → Strafwert.",
+    "Tragsystem: Durchlaufträger sind statisch unbestimmt und sehr günstig (Faktor 0.014). In der Schweiz ein Drittel, in den USA nur ein Fünftel; dafür in den USA viele Einfeldträger.",
+    "«kein Balken» = Platten, Rahmen, Bögen usw. – dort gilt K_3 nicht."
+   ]
+  },
+  {
+   "folie": 9,
+   "titel": "US-Brücken: schlechterer Zustand – mit wenig Einfluss",
+   "zeit": "",
+   "puffer": "Puffer – bei Zeitnot weglassen",
+   "zeilen": [
+    "Zustand: USA 29 % in Klasse 3 bis 5, Schweiz 8.5 %.",
+    "Trotzdem kaum Einfluss auf P_c: Der Zustand geht nur in den Grundwert ein, und dort ist der Altersanteil meist deutlich grösser als der Zustandsanteil (Gewichtung 0.3 zu 0.7).",
+    "Vereinfachende Festlegung der Methode (Betreuer) – siehe Ausblick."
+   ]
+  },
+  {
+   "folie": 10,
+   "titel": "Einsturzwahrscheinlichkeit aller Brücken im Vergleich",
+   "zeit": "6:45–7:15",
+   "puffer": "",
+   "zeilen": [
+    "Abbildung erklären, bevor die Aussage kommt: x-Achse Zehnerpotenzen (10^-5 = 1 zu 100 000), y-Achse Anteil der Brücken.",
+    "Blau USA, orange Schweiz. Beide Verteilungen liegen grösstenteils zwischen 10^-6 und 10^-3.",
+    "«Was fällt auf?» – kurz wirken lassen, dann nächste Folie."
+   ]
+  },
+  {
+   "folie": 11,
+   "titel": "Doppelt so viele US-Brücken ab 10^-3 pro Jahr",
+   "zeit": "7:15–8:00",
+   "puffer": "",
+   "zeilen": [
+    "Jetzt den gelben Bereich zeigen: ab 10^-3 pro Jahr = hohe Einsturzwahrscheinlichkeit.",
+    "USA 23.3 %, Schweiz 11.8 % → rund doppelt so viele.",
+    "Median nur 1.47-mal so hoch: Der Unterschied liegt vor allem bei den hohen Werten.",
+    "Auflösung der Umfrage (Teil 1): Wer USA gesagt hat, liegt richtig – aber warum?"
+   ]
+  },
+  {
+   "folie": 12,
+   "titel": "Tragsystem und Baustoff machen den Unterschied",
+   "zeit": "8:00–9:00",
+   "puffer": "",
+   "zeilen": [
+    "Welcher Faktor verursacht den Unterschied? Pro Faktor: wie viel ungünstiger in den USA (geometrisches Mittel).",
+    "Grösster Beitrag: Tragsystem 1.80 (weniger Durchlaufträger) und Baustoff 1.50 (viel Stahl).",
+    "Zustand/Alter und K_1 sind für die USA sogar günstiger – in der Schweiz fallen viele Brücken über das Normjahr in die Klasse 1967–1972.",
+    "Alle Faktoren multipliziert: 2.09."
+   ]
+  },
+  {
+   "folie": 13,
+   "titel": "Gleicher Baustoff – ähnliche Einsturzwahrscheinlichkeit",
+   "zeit": "9:00–9:45",
+   "puffer": "",
+   "zeilen": [
+    "Kernaussage: Vergleicht man nur Betonbrücken oder nur Stahlbrücken, liegen beide Länder nahe beieinander.",
+    "Der Gesamtunterschied entsteht, weil die USA viel mehr alte, statisch bestimmte Stahl- und Holzbrücken haben.",
+    "Vorsicht: Bei ASTRA nur 25 Stahl- und 27 Holz-/Mauerwerksbrücken (n beachten)."
+   ]
+  },
+  {
+   "folie": 14,
+   "titel": "Grosse Unterschiede zwischen den Bundesstaaten",
+   "zeit": "9:45–10:30",
+   "puffer": "",
+   "zeilen": [
+    "Die USA sind nicht einheitlich: Farbe = Median des Staats im Verhältnis zum ASTRA-Median.",
+    "Grau = etwa gleich wie die Schweiz; rot = höher; blau = tiefer.",
+    "Nordosten mit alten Brücken am höchsten, junge Staaten im Westen und Süden ähnlich wie die Schweiz.",
+    "Ursachen nicht vertieft untersucht (Ausblick)."
+   ]
+  },
+  {
+   "folie": 15,
+   "titel": "Die Grundaussage hält, der genaue Faktor nicht",
+   "zeit": "10:30–11:30",
+   "puffer": "",
+   "zeilen": [
+    "Sensitivitätsanalyse: jede Annahme einzeln geändert (14 Varianten) plus zwei ungünstige Kombinationen.",
+    "Jeder Punkt = eine Variante; gelb = Basisfall.",
+    "Oben: Anteil der Brücken ab 10^-3 – immer rechts von 1, also robust.",
+    "Unten: Median-Verhältnis schwankt von 0.65 bis 3.50, kehrt sich in den Kombinationen sogar um.",
+    "Grösster Einfluss: Strafwerte für fehlende Angaben (treffen fast nur ASTRA), K_1-Grenzen, Zuordnung der Brückentypen.",
+    "Nicht geprüft: Korrelationen zwischen den Faktoren."
+   ]
+  },
+  {
+   "folie": 16,
+   "titel": "Absolutwerte rund 25- bis 36-mal zu hoch",
+   "zeit": "11:30–12:30",
+   "puffer": "",
+   "zeilen": [
+    "Stimmen die Zahlen absolut? Vergleich mit beobachteten US-Einstürzen 2000–2012 (Taricska 2014).",
+    "Berechnet rund 25- bis 36-mal mehr Einstürze als beobachtet; Stahl und Holz stärker überschätzt als Beton.",
+    "Schweiz (Proske & Gasparini 2026): seit 2000 im Mittel mehr als 1 Einsturz pro Jahr bei rund 55 000 Brücken, also rund 2·10^-5; ASTRA-Mittelwert 30- bis 46-mal höher. Einstürze meist im ländlichen Raum, selten Autobahnbrücken.",
+    "Beobachtete Zahlen eher zu tief (kleine Brücken werden kaum gemeldet).",
+    "Folgerung: Methode nur für relative Vergleiche verwenden – wie von den Autoren der Methode festgehalten."
+   ]
+  },
+  {
+   "folie": 17,
+   "titel": "Fazit",
+   "zeit": "12:30–14:00",
+   "puffer": "",
+   "zeilen": [
+    "Klammer zur Umfrage: «Die Mehrheit hatte recht – aber nicht, weil US-Brücken desselben Typs schlechter sind, sondern weil der Bestand anders zusammengesetzt ist.»",
+    "Drei Punkte zusammenfassen. Hinweis: Korrelationen zwischen den Faktoren nicht geprüft.",
+    "Take-Home-Message: Ein Vergleich zwischen Betreibern ist möglich – die Unterschiede liegen im Bestand, und die Datenqualität bestimmt, wie genau der Vergleich ist.",
+    "Ausblick in einem Satz: Methode an beobachtete Einstürze kalibrieren; US-Normgenerationen für K_1."
+   ]
+  },
+  {
+   "folie": 18,
+   "titel": "Danke – Diskussion",
+   "zeit": "14:00–15:00",
+   "puffer": "",
+   "zeilen": [
+    "Danke, Überleitung zur Diskussion.",
+    "Einstiegsfrage, falls niemand fragt: «Sollte man die Methode an die beobachteten Einsturzhäufigkeiten kalibrieren – und was würde sich dann am Vergleich ändern?»",
+    "Backup-Folien hinter den Quellen: Faktortabelle, Zustand, K_1, Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste."
+   ]
+  }
+ ],
+ "backup": [
+  {
+   "folie": 21,
+   "titel": "Korrekturfaktoren im Basisfall"
+  },
+  {
+   "folie": 22,
+   "titel": "Grundwert und Umrechnung der Zustandsnoten"
+  },
+  {
+   "folie": 23,
+   "titel": "K_1 mit dem Baujahr statt dem Normjahr"
+  },
+  {
+   "folie": 24,
+   "titel": "Median-Verhältnis in allen Varianten"
+  },
+  {
+   "folie": 25,
+   "titel": "Drei Gipfel – Durchlaufträger und Baujahr"
+  },
+  {
+   "folie": 26,
+   "titel": "Grenzen der Methode und der Daten"
+  },
+  {
+   "folie": 27,
+   "titel": "Empfehlungen zur Datenharmonisierung"
+  },
+  {
+   "folie": 28,
+   "titel": "Stabilität der Rangliste"
+  }
+ ],
+ "folien_pdf": "Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pdf"
+}

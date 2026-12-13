@@ -46,6 +46,7 @@ reference/betreuer/ # other files from the supervisor (e.g. condition class conv
 data/raw/        # original NBI data (not in git)
 data/processed/  # parquet files (not in git)
 results/         # computed results and figures (parquet/png/csv not in git)
+präsentation/    # slides (pptx, BFH template) and presentation guide (PDF, not in git)
 ```
 
 - Die ASTRA-Rohdaten liegen in `reference/kuba/data/` (`Bauwerksdaten aus KUBA.xlsx`, Erdbebenzonen).
@@ -88,6 +89,30 @@ Jede Anpassung oder Ergänzung durch Claude wird in `ki-log.md` festgehalten.
 - Interne Verweise auf Kapitel und Abschnitte immer über Labels (z. B. `== Ausblick <sec:ausblick>`, im Text `@sec:ausblick`), nie mit fest eingetippten Nummern, weil sich die Nummerierung verschieben kann; fehlt ein Label, dieses beim Zielabschnitt ergänzen.
 - Zahlen im Text müssen aus `results/` stammen und nachvollziehbar sein.
 - Nach Änderungen kompilieren (`typst compile`) und Fehler beheben.
+
+## Präsentation
+
+- **Termine:** Abgabe der Präsentation Montag, 14.12.2026; Präsentation Mittwoch, 16.12.2026.
+- **Dauer:** 15 Minuten Vortrag, danach 20 Minuten Diskussion.
+- **Publikum:** Bauingenieur-Studierende, aber nicht aus diesem Fachgebiet (keine Vorkenntnisse zu Einsturzwahrscheinlichkeit, Korrekturfaktoren, KUBA oder NBI).
+  Fachbegriffe und Abkürzungen (P_c, K-Faktoren, NBI, ASTRA, KUBA, Median, Zehnerpotenzen) beim ersten Auftreten kurz und anschaulich erklären.
+- **Hinweis Betreuer:** Viele Diagramme und Grafiken zeigen, damit die Zuhörer nicht abhängen; wenig Text.
+  Zu Beginn das Erhaltungsmanagement erwähnen: Was kann man von anderen Betreibern lernen? (Besprechung 08.12.).
+  Die Karte der Bundesstaaten (`results/auswertung_bundesstaaten/abbildungen/karte_bundesstaaten`, Anhang 13.6.2) übernehmen.
+- **Dateien:** `präsentation/Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pptx` (BFH-Vorlage, 16:9, Schrift Lucida Sans, Layouts u. a. Titelfolie, Kapiteltrennseite, Text/Bild, Zwei/Drei Textfelder/Bilder, Zahl und Text, Zitatfolie); Leitfaden `präsentation/Leitfaden für erfolgreiches Präsentieren - final V2.pdf` (BFH-AHB/TI).
+  Folien nur mit den Layouts der Vorlage aufbauen; die Musterfolien der Vorlage am Schluss entfernen.
+  Foliensatz wird mit `präsentation/build_praesentation.py` aus `präsentation/vorlage/BFH_Vorlage.pptx` gebaut (eigene Umgebung `präsentation/.venv` mit python-pptx und pandas); Folien-Grafiken mit `python -m src.plot_praesentation` nach `results/praesentation/`.
+  Das Build-Skript überschreibt die pptx: nach Handänderungen in PowerPoint nicht mehr laufen lassen, sondern die pptx direkt bearbeiten.
+- **Abbildungen:** aus `typst/bilder/` und `results/` übernehmen (SVG, Lucida Sans); Zahlen nur aus dem Bericht bzw. `results/`.
+  Für Folien vereinfachen, wo nötig (grössere Schrift, weniger Kategorien, Kernaussage als Folientitel); neue Abbildungen über die Skripte in `src/` erzeugen, nicht von Hand.
+- **Leitfaden (Kernpunkte):**
+  - Dreierstruktur: Einleitung ca. 10–20 %, Hauptteil ca. 70–80 %, Schluss ca. 10 %; Hauptteil mit 3–5 klar abgegrenzten Abschnitten mit je einer Kernbotschaft und klaren Übergängen (roter Faden).
+  - Packender Einstieg (Frage, überraschendes Bild, erstaunliche Zahl, Handzeichen-Umfrage), Relevanz und Ziel nennen; am Schluss Klammer zum Einstieg, Take-Home-Message, Überleitung zur Diskussion.
+  - KISS: eine Aussage pro Folie, Stichworte statt Sätze, höchstens fünf Aufzählungspunkte, Schrift ab 20 pt (Titel mindestens 4 pt grösser), höchstens vier Farben, hoher Kontrast.
+  - Diagramme korrekt und gut lesbar beschriften; komplexe Grafiken schrittweise einblenden oder mit Hervorhebungen lenken; keine «Datenfriedhöfe» in Tabellen.
+  - Quellen aller übernommenen Abbildungen angeben, mindestens auf einer Quellenfolie am Schluss.
+  - Puffer-Folien einplanen, die bei Zeitnot wegfallen; Backup-Folien für erwartete kritische Fragen in der Diskussion bereithalten.
+  - Frei sprechen mit nummerierten Stichwortkarten (Sprechernotizen), nicht ablesen.
 
 ## Python
 

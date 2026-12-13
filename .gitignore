@@ -16,6 +16,9 @@ typst/Titelseite.docx
 /mails/
 /meetings/
 
+# Eigene Arbeitsfassung der Präsentation V2 (nur lokal)
+/präsentation V2/
+
 # Python
 __pycache__/
 *.py[cod]

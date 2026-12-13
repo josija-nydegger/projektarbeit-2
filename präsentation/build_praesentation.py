@@ -40,6 +40,8 @@ FIGURES = RESULTS / "praesentation"
 TEMPLATE = HERE / "vorlage" / "BFH_Vorlage.pptx"
 OUTPUT = HERE / "Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pptx"
 PHOTO = HERE / "bilder" / "visletto_bfh.jpg"
+# QR code to the abgabe folder (report and handout), made by: typst compile ... qr_abgabe.typ
+QR_CODE = HERE / "bilder" / "qr_abgabe.png"
 
 # Colours: BFH template (slate, yellow, light grey) and the two data sets of the
 # report figures (src/plot_style.py), so slides and charts match.
@@ -634,6 +636,25 @@ def slide_conclusion(prs, n):
         """)
 
 
+def add_qr_card(slide):
+    """QR code to report and handout on the closing slide, in a white card right of the text box.
+
+    The text box of the layout is narrowed so that the card ends at the common right margin RIGHT.
+    """
+    box = next(p for p in slide.placeholders if p.placeholder_format.idx == 19)
+    # Read the inherited position first: setting one value on a placeholder resets the others.
+    left, top, height = box.left, box.top, box.height
+    gap, card_width, size = 0.25, 3.5, 2.3
+    x = RIGHT - card_width
+    box.left, box.top, box.width, box.height = left, top, Inches(x - gap) - left, height
+    y = top / 914400
+    card(slide, x, y, card_width, height / 914400, WHITE, shape=MSO_SHAPE.RECTANGLE)
+    slide.shapes.add_picture(str(QR_CODE), Inches(x + (card_width - size) / 2),
+                             Inches(y + 0.15), Inches(size), Inches(size))
+    text_box(slide, x, y + 0.15 + size + 0.05, card_width, 0.45,
+             "Bericht und Handout", size=16, color=SLATE, align=PP_ALIGN.CENTER)
+
+
 def slide_discussion(prs):
     slide = prs.slides.add_slide(prs.slide_layouts[L_PHOTO_TEXT])
     slide.placeholders[16].insert_picture(str(PHOTO))
@@ -643,6 +664,7 @@ def slide_discussion(prs):
     paragraph = body.add_paragraph()
     paragraph.space_before = Pt(14)
     add_runs(paragraph, "Sollte die Methode an beobachtete Einstürze angepasst werden?", 20, INK)
+    add_qr_card(slide)
     notes(slide, """
         [14:00–15:00] Danke, Überleitung zur Diskussion.
         Einstiegsfrage, falls niemand fragt: «Sollte man die Methode an die beobachteten Einsturzhäufigkeiten kalibrieren – und was würde sich dann am Vergleich ändern?»

@@ -333,6 +333,7 @@ Positiv vermerkt (kein Handlungsbedarf): Abstract-Ergebnis Baustoffe, Einleitung
 > Abgabe der Präsentation Montag, 14.12.2026; Präsentation Mittwoch, 16.12.2026.
 
 - [ ] Präsentation abgeben: Montag, 14.12.2026, Präsentation findet dann am Mittwoch, 16.12.2026 statt
+- [ ] Handout `abgabe/Handout_Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pdf` prüfen, beidseitig drucken; QR-Code auf Folie 18 nach dem Push mit dem Handy testen (Quelle `präsentation/handout.typ`, 13.12.)
 - [x] Gliederung festgelegt und Foliensatz erstellt (12.12.): `präsentation/Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pptx`, 19 Folien + 9 Backup, Sprechernotizen mit Zeiten; Grafiken aus `src/plot_praesentation.py`, Folien aus `präsentation/build_praesentation.py` (überschreibt die pptx, nach Handänderungen nicht mehr laufen lassen)
 - [ ] Foliensatz durchsehen, in eigenen Worten anpassen und Probelauf mit Stoppuhr (Ziel 15 min; Puffer: Folie 5 Rechenbeispiel, Folie 9 Zustand) – Sprechkarten `präsentation/sprechkarten.pdf` (A4 quer, 100 %, ausschneiden; nach Änderung der Notizen neu bauen mit `präsentation/build_sprechkarten.py`); ausformulierter Sprechtext zum Einüben: `präsentation/sprechtext.pdf`
 - [ ] Mögliche Fragen für die Diskussion (20 min) durchgehen; Backup-Folien 20–28 (Fragenkatalog mit Antworten: `präsentation/diskussionsfragen.md`, Spickkarte `präsentation/spickkarte.pdf` ausdrucken, 13.12.)

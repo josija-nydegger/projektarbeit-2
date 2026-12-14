@@ -141,7 +141,7 @@
   - mit 147 782 Durchlässen: Median 1.76, Anteil 1.58
 ]
 
-#frage([Fehlende Angaben ASTRA?], [Strafwert = ungünstigster Wert, trifft fast nur ASTRA.], folien: (24,))[
+#frage([Fehlende Angaben ASTRA?], [Strafwert = ungünstigster Wert, trifft fast nur ASTRA.], folien: (29, 24))[
   - fehlt: Überführung 79 %, Baustoff 10.6 %, Zustand 4.6 %
   - ohne Strafwerte: ASTRA-Median 0.42× → Verhältnis *3.50*
   - Basisfall vorsichtig; teils Vergleich der Datenqualität

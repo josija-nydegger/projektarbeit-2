@@ -11,7 +11,7 @@ Die Antworten sind als Sprechvorlage gedacht: zuerst die Kernaussage in einem Sa
 - Unsicherheiten offen benennen («Das habe ich nicht geprüft», «Das lässt sich mit den Daten nicht beantworten»); die Grenzen sind im Bericht dokumentiert und gehören zur Arbeit.
 - Backup-Folien nur zeigen, wenn die Frage es verlangt; die Nummer direkt eintippen und mit Enter springen (PowerPoint-Bildschirmpräsentation).
 
-**Backup-Folien:** 21 Faktortabelle · 22 Grundwert und Zustandsumrechnung · 23 K₁ und Baujahr · 24 Tornado (Varianten) · 25 drei Gipfel · 26 Grenzen · 27 Empfehlungen · 28 Rangliste.
+**Backup-Folien:** 21 Faktortabelle · 22 Grundwert und Zustandsumrechnung · 23 K₁ und Baujahr · 24 Tornado (Varianten) · 25 drei Gipfel · 26 Grenzen · 27 Empfehlungen · 28 Rangliste · 29 fehlende Angaben und Strafwerte.
 
 ---
 
@@ -137,7 +137,7 @@ Die Antworten sind als Sprechvorlage gedacht: zuerst die Kernaussage in einem Sa
 - Betroffen ist fast nur ASTRA: bei 79 % fehlt die Überführung, bei 10.6 % der Baustoff, bei 4.6 % die Zustandsklasse.
 - Ohne Strafwerte sinkt der ASTRA-Median auf das 0.42-Fache, und das Verhältnis steigt von 1.47 auf 3.50.
 - Der Basisfall ist also vorsichtig, und der Vergleich ist zum Teil auch ein Vergleich der Datenqualität.
-- → Folie 24.
+- → Folie 29 (fehlende Angaben und Wirkung der Strafwerte), Folie 24 (alle Varianten).
 
 ### C6 Viele US-Stahlbrücken sind doch Verbundbrücken. Warum Faktor 5.67 statt 1?
 

@@ -288,5 +288,5 @@
   #regie[Falls niemand fragt:] Ich gebe gerne eine Frage in die Runde:
   Sollte man die Methode an die beobachteten Einsturzhäufigkeiten kalibrieren – und was würde sich dann am Vergleich ändern?
 
-  #regie[Backup-Folien 21–28 hinter den Quellen: Faktortabelle, Zustand, K#sub[1], Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste – Nummer tippen + Enter.]
+  #regie[Backup-Folien 21–29 hinter den Quellen: Faktortabelle, Zustand, K#sub[1], Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste, fehlende Angaben – Nummer tippen + Enter.]
 ]

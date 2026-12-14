@@ -675,7 +675,7 @@ def slide_discussion(prs):
     notes(slide, """
         [14:00–15:00] Danke, Überleitung zur Diskussion.
         Einstiegsfrage, falls niemand fragt: «Sollte man die Methode an die beobachteten Einsturzhäufigkeiten kalibrieren – und was würde sich dann am Vergleich ändern?»
-        Backup-Folien hinter den Quellen: Faktortabelle, Zustand, K_1, Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste.
+        Backup-Folien hinter den Quellen: Faktortabelle, Zustand, K_1, Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste, fehlende Angaben.
         """)
 
 
@@ -804,6 +804,19 @@ def backup_recommendations(prs):
     notes(slide, "Bericht Kap. 7.4: sieben Ansatzpunkte, hier fünf zusammengefasst.")
 
 
+def backup_penalties(prs):
+    slide = content_slide(prs, "Backup: Fehlende Angaben und Strafwerte", None)
+    picture(slide, FIGURES / "strafwerte.png", LEFT, TOP + 0.1)
+    text_box(slide, LEFT, TOP + 4.6, WIDTH, 0.9, [
+        "Fehlende Angaben erhalten den ungünstigsten Wert und betreffen fast nur ASTRA "
+        "→ der Basisfall ist für den Vergleich vorsichtig",
+    ], size=18)
+    notes(slide, """Kap. 3 (fehlende Angaben) und Kap. 6 (Variante ohne Strafwerte, Zerlegung).
+        Ohne alle drei Strafwerte: ASTRA-Median 0.42-fach, Anteil ab 10^-3 von 11.8 % auf 4.2 %; NBI-Median unverändert.
+        Grösste Wirkung auf den Median: Überführung (allein 0.60-fach); auf den Anteil: Baustoff (11.8 % → 7.5 %).
+        Was die 3 439 Brücken ohne «Überquert» tatsächlich überqueren, ist unbekannt (auch dem Betreuer).""")
+
+
 def main() -> None:
     prs = Presentation(str(TEMPLATE))
     sample_slides = len(prs.slides)
@@ -848,6 +861,7 @@ def main() -> None:
                   "Anhang: bester Rang und Spannweite der Ränge pro Brücke über alle Varianten. "
                   "Unterschied zu Proske & Sarokhan: dort zufällige Variation, hier einzelne Varianten kombiniert "
                   "→ diagonale Bänder.", height=5.0)
+    backup_penalties(prs)
 
     delete_slides(prs, sample_slides)
     prs.save(str(OUTPUT))

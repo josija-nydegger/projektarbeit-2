@@ -371,6 +371,70 @@ def export_example_bridges() -> None:
     example.to_csv(OUTPUT_DIR / "beispiel_bruecken.csv", index=False)
 
 
+def plot_penalties() -> None:
+    """Backup slide: missing data per feature and the effect of the penalty values.
+
+    Left: share of bridges without a usable entry (only features with a penalty value,
+    A03, A05, A08). Right: median ratio USA / Switzerland in the base case and in the
+    variants without penalty values, with the 95 % confidence interval (report 6.x,
+    tab:zerlegung-strafwerte). Missing entries concern almost only ASTRA, so dropping the
+    penalty values lowers the Swiss values and raises the ratio.
+    """
+    missing = pd.read_csv(RESULTS / "datensichtung" / "fehlende_werte.csv")
+    # Only the cases that receive a penalty value (not the notes such as "vor 1800").
+    cases = {"Überführung": ["keine Funktion „Überquert“", "leer"],
+             "Baustoff": ["leer"],
+             "Zustand": ["leer", "Klasse 9 oder 91", "LOWEST_RATING N oder leer"]}
+    shares = {data_set: [missing[(missing.datensatz == data_set) & (missing.merkmal == feature)
+                                 & missing.fall.isin(kinds)].anteil_prozent.sum()
+                         for feature, kinds in cases.items()]
+              for data_set in [NBI, ASTRA]}
+
+    figures = pd.read_csv(RESULTS / "sensitivitaet" / "kennwerte.csv")
+    per_variant = figures[figures.datensatz == ASTRA].set_index("variante")
+    variants = {"basisfall": "Basisfall",
+                "ohne_strafwerte_nur_zustand": "ohne Strafwert Zustand",
+                "ohne_strafwerte_nur_k9": "ohne Strafwert Baustoff",
+                "ohne_strafwerte_nur_k6": "ohne Strafwert Überführung",
+                "ohne_strafwerte": "ohne alle drei"}
+
+    fig, (left, right) = plt.subplots(1, 2, figsize=(FULL_WIDTH, 4.3),
+                                      gridspec_kw={"width_ratios": [1, 1.25]})
+    y = np.arange(len(cases))[::-1]
+    height = 0.38
+    for offset, data_set, label in [(height / 2, NBI, LABEL_NBI), (-height / 2, ASTRA, LABEL_ASTRA)]:
+        values = np.array(shares[data_set])
+        left.barh(y + offset, values, height, color=COLORS[data_set], label=label, zorder=3)
+        for position, value in zip(y + offset, values):
+            left.text(value + 1.5, position, f"{value:.1f} %", va="center", fontsize=13, color=INK)
+    left.set_yticks(y, list(cases))
+    left.set_xlim(0, 100)
+    left.set_xticks([0, 25, 50, 75, 100])
+    left.set_xlabel("Brücken ohne Angabe [%]", color=INK)
+    left.set_title("Fehlende Angaben", color=INK, loc="left", pad=34)
+    left.legend(frameon=False, loc="lower center", bbox_to_anchor=(0.4, 1.0), ncol=2, fontsize=14)
+    clean_axes(left, grid_axis="x")
+
+    y = np.arange(len(variants))[::-1]
+    table = per_variant.loc[list(variants)]
+    ratio = table.median_nbi_zu_astra.to_numpy()
+    error = [ratio - table.median_nbi_zu_astra_vb_von.to_numpy(),
+             table.median_nbi_zu_astra_vb_bis.to_numpy() - ratio]
+    colors = ["#fac300"] + [INK_MUTED] * (len(variants) - 1)
+    right.barh(y, ratio, 0.55, color=colors, zorder=3)
+    right.errorbar(ratio, y, xerr=error, fmt="none", ecolor=INK, elinewidth=1.2, capsize=4, zorder=4)
+    for position, value, high in zip(y, ratio, table.median_nbi_zu_astra_vb_bis):
+        right.text(high + 0.08, position, f"{value:.2f}", va="center", fontsize=13, color=INK)
+    right.axvline(1, color=INK, linewidth=1.2, zorder=2)
+    right.set_yticks(y, list(variants.values()))
+    right.set_xlim(0, 4.6)
+    right.set_xlabel("Median USA / Schweiz", color=INK)
+    right.set_title("Wirkung der Strafwerte (Strich: 95 %-Vertrauensbereich)", color=INK, loc="right", pad=34)
+    clean_axes(right, grid_axis="x")
+    fig.tight_layout(w_pad=2.5)
+    save(fig, "strafwerte")
+
+
 def main() -> None:
     plot_year_built()
     plot_material()
@@ -381,6 +445,7 @@ def main() -> None:
     plot_material_median()
     plot_robustness()
     plot_plausibility()
+    plot_penalties()
     export_example_bridges()
     print(f"Abbildungen in {OUTPUT_DIR}")
 

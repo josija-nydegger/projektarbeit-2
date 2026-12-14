@@ -219,7 +219,7 @@
    "zeilen": [
     "Danke, Überleitung zur Diskussion.",
     "Einstiegsfrage, falls niemand fragt: «Sollte man die Methode an die beobachteten Einsturzhäufigkeiten kalibrieren – und was würde sich dann am Vergleich ändern?»",
-    "Backup-Folien hinter den Quellen: Faktortabelle, Zustand, K_1, Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste."
+    "Backup-Folien hinter den Quellen: Faktortabelle, Zustand, K_1, Sensitivität, Gipfel, Grenzen, Empfehlungen, Rangliste, fehlende Angaben."
    ]
   }
  ],
@@ -255,6 +255,10 @@
   {
    "folie": 28,
    "titel": "Stabilität der Rangliste"
+  },
+  {
+   "folie": 29,
+   "titel": "Fehlende Angaben und Strafwerte"
   }
  ],
  "folien_pdf": "Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pdf"

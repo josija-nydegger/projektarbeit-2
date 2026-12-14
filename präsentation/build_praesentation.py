@@ -40,7 +40,7 @@ FIGURES = RESULTS / "praesentation"
 TEMPLATE = HERE / "vorlage" / "BFH_Vorlage.pptx"
 OUTPUT = HERE / "Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pptx"
 PHOTO = HERE / "bilder" / "visletto_bfh.jpg"
-# QR code to the abgabe folder (report and handout), made by: typst compile ... qr_abgabe.typ
+# QR code to the project page on the personal website (report and handout), made by: typst compile ... qr_abgabe.typ
 QR_CODE = HERE / "bilder" / "qr_abgabe.png"
 
 # Colours: BFH template (slate, yellow, light grey) and the two data sets of the

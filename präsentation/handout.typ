@@ -1,11 +1,11 @@
 // Handout zum Vortrag vom 16.12.2026 (2 Seiten A4, beidseitig drucken).
 // Gestaltung nach der BFH-Vorlage (typst/vorlage/bfh.typ): Lucida Sans, Fusszeile grau-blau,
 // Tabellen mit grauem Kopf. Zahlen aus dem Bericht (Kap. 5–7) bzw. results/.
-// Kompilieren aus dem Projektordner (Ausgabe in abgabe/, dorthin führt der QR-Code):
+// Kompilieren aus dem Projektordner (Ausgabe in abgabe/; der QR-Code führt auf die Projektseite der Website):
 //   typst compile --root . --font-path typst/fonts präsentation/handout.typ abgabe/Handout_Nydegger_2026_Einsturzwahrscheinlichkeit_NBI_ASTRA.pdf
 
 #import "@preview/cades:0.3.1": qr-code
-// Link of the QR code (folder with report and handout in the public repository), kept in one place
+// Link of the QR code (project page on the personal website with report and handout), kept in one place
 // together with the QR picture for the closing slide.
 #import "qr_abgabe.typ": link-abgabe
 
@@ -221,6 +221,6 @@ USA und Schweiz werden mit demselben Faktorsatz und derselben Auswertung gerechn
   align(center)[
     #qr-code(link-abgabe, width: 27mm)
     #v(-2pt)
-    #text(size: 7pt)[Bericht und Handout \ #link(link-abgabe)[github.com/josija-nydegger/ \ projektarbeit-2 (Ordner abgabe)]]
+    #text(size: 7pt)[Bericht und Handout \ #link(link-abgabe)[josija-nydegger.ch/ \ projektarbeit]]
   ],
 )

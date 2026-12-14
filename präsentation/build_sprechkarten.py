@@ -31,6 +31,25 @@ NO_CARD = {"Quellen", "Backup"}
 FALLBACK_TITLES = {2: "Umfrage mit Handzeichen", 18: "Danke – Diskussion"}
 
 
+# Passages in italics in the notes can be left out (they are not in the 15-minute speaking
+# script). They are passed to the card layout between these two markers.
+OPTIONAL_START, OPTIONAL_END = "⟦", "⟧"
+
+
+def note_lines(slide) -> list[str]:
+    """Return the note paragraphs as text, with italic passages between the markers."""
+    if not slide.has_notes_slide:
+        return []
+    lines = []
+    for paragraph in slide.notes_slide.notes_text_frame.paragraphs:
+        line = ""
+        for run in paragraph.runs:
+            line += f"{OPTIONAL_START}{run.text}{OPTIONAL_END}" if run.font.italic else run.text
+        # Neighbouring italic runs form one passage.
+        lines.append(line.replace(OPTIONAL_END + OPTIONAL_START, ""))
+    return lines
+
+
 def read_slides(deck: Path) -> list[dict]:
     """Return title and speaker notes of every slide, in slide order."""
     slides = []
@@ -41,8 +60,7 @@ def read_slides(deck: Path) -> list[dict]:
         # write them in the same notation as the notes, the card layout formats them.
         title = re.sub(r"\b10-(\d)\b", r"10^-\1", title)
         title = re.sub(r"\bK(\d+)\b", r"K_\1", title)
-        notes = slide.notes_slide.notes_text_frame.text if slide.has_notes_slide else ""
-        lines = [line.strip() for line in notes.splitlines() if line.strip()]
+        lines = [line.strip() for line in note_lines(slide) if line.strip()]
 
         # The first note line starts with a time window in brackets, e.g. "[2:15–3:15]",
         # or with "[Puffer – ...]" for slides that can be dropped when time runs short.

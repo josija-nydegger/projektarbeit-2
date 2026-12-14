@@ -64,6 +64,19 @@
   }
 ]
 
+// Passages between ⟦ and ⟧ are italic in the notes: they can be left out
+// (not in the 15-minute speaking script). Grey and italic on the card.
+#let weglassbar(inhalt) = text(fill: grau, style: "italic", inhalt)
+#let notiz-zeile(z) = {
+  let teile = z.split("⟦")
+  let ergebnis = [#teile.at(0)]
+  for teil in teile.slice(1) {
+    let (optional, rest) = teil.split("⟧")
+    ergebnis += [#weglassbar(optional)#rest]
+  }
+  ergebnis
+}
+
 #let alle = ()
 
 // One card per spoken slide.
@@ -75,7 +88,7 @@
     // Long notes get a slightly smaller font so that they stay above the transition line.
     let laenge = k.zeilen.map(z => z.len()).sum()
     set text(size: if laenge > 650 { 9pt } else { 10pt })
-    list(..k.zeilen)
+    list(..k.zeilen.map(notiz-zeile))
   }))
 }
 
@@ -101,6 +114,8 @@
   #for b in daten.backup [
     #box(width: 8mm, text(weight: "bold", str(b.folie)))#b.titel \
   ]
+  #v(8pt)
+  Auf den Karten: #weglassbar[grau kursiv] = darf weggelassen werden (nicht im 15-Minuten-Sprechtext).
 ])
 
 // Four cards per sheet, without gaps, so that the cut lines lie between them.

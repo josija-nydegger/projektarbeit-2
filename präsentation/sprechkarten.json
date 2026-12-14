@@ -2,12 +2,12 @@
  "karten": [
   {
    "folie": 1,
-   "titel": "Vergleich der Einsturzwahrscheinlichkeit",
+   "titel": "Vergleich der Einsturzwahrscheinlichkeit amerikanischer und Schweizer Strassenbrücken",
    "zeit": "0:00–0:20",
    "puffer": "",
    "zeilen": [
     "Begrüssung, kurz vorstellen.",
-    "Bild: eingestürzte Visletto-Brücke im Maggiatal, Hochwasser 2024 – auch in der Schweiz stürzen Brücken ein.",
+    "Bild: eingestürzte Visletto-Brücke im Maggiatal, Hochwasser 2024⟦ – auch in der Schweiz stürzen Brücken ein.⟧",
     "Thema: Wie wahrscheinlich ist ein Einsturz – und wie stehen Schweizer Brücken im Vergleich zu den USA da?"
    ]
   },
@@ -30,11 +30,11 @@
    "puffer": "",
    "zeilen": [
     "Erhaltungsmanagement (Hinweis Betreuer): begrenzte Mittel, Priorisierung nötig.",
-    "Grössenordnung: Die Kunstbauten der Nationalstrassen haben rund 26.3 Mrd. Franken Wiederbeschaffungswert; in den USA war 2012 laut ASCE etwa jede neunte Brücke strukturell mangelhaft.",
+    "Grössenordnung: Die Kunstbauten der Nationalstrassen haben rund 26.3 Mrd. Franken Wiederbeschaffungswert⟦; in den USA war 2012 laut ASCE etwa jede neunte Brücke strukturell mangelhaft.⟧",
     "Idee: von anderen Betreibern lernen – dazu muss man die Bestände mit derselben Kennzahl vergleichen.",
     "Einsturzwahrscheinlichkeit P_c = Wahrscheinlichkeit, dass eine Brücke innerhalb eines Jahres einstürzt.",
-    "Zwei Bestände: rund 476 000 US-Brücken (ohne Durchlässe) gegenüber 4 336 Brücken der Schweizer Nationalstrassen – Faktor 110.",
-    "Ungleiche Abgrenzung offen ansprechen: ASTRA = nur Nationalstrassen (ein Betreiber), NBI = ganzes öffentliches Netz, aber erst ab 6.1 m. In welche Richtung das wirkt, ist offen.",
+    "Zwei Bestände: rund 476 000 US-Brücken⟦ (ohne Durchlässe)⟧ gegenüber 4 336 Brücken der Schweizer Nationalstrassen⟦ – Faktor 110.⟧",
+    "Ungleiche Abgrenzung offen ansprechen: ASTRA = nur Nationalstrassen (ein Betreiber), NBI = ganzes öffentliches Netz, aber erst ab 6.1 m.⟦ In welche Richtung das wirkt, ist offen.⟧",
     "Hauptfrage vorlesen, Ablauf in vier Teilen."
    ]
   },
@@ -46,7 +46,7 @@
    "zeilen": [
     "Idee der Methode (Proske et al. 2020, ASTRA-Bericht): keine Nachrechnung jeder Brücke.",
     "Grundwert aus Zustand und Alter, multipliziert mit Korrekturfaktoren aus Einsturzstatistiken.",
-    "Faktor > 1 = ungünstiger, < 1 = günstiger. Beispiele: Durchlaufträger 0.014 (sehr günstig), Stahl 5.67, Brücken vor 1967 K_1 = 9.",
+    "Faktor > 1 = ungünstiger, < 1 = günstiger. Beispiele: Durchlaufträger 0.014 (sehr günstig), Stahl 5.67⟦, Brücken vor 1967 K_1 = 9⟧.",
     "Robustheit K_11 und Erdbeben K_13 in dieser Arbeit = 1.",
     "Strafwert: fehlende Angabe → ungünstigster Wert (wichtig für später!)."
    ]
@@ -73,7 +73,7 @@
     "Jedes Merkmal einer Schweizer Kategorie zuordnen – Beispiele Baustoff und Brückentyp (Codes aus dem FHWA Coding Guide).",
     "Zustand: US-Noten 0–9 in Schweizer Klassen 1–5 umgerechnet (Umrechnung vom Betreuer).",
     "Wichtigste Vereinfachung: Das NBI hat kein Normjahr → Schweizer Normgenerationen mit dem Baujahr.",
-    "Kontrolle der eigenen Umsetzung: für ASTRA dieselben Werte wie das Referenzprogramm; ganze USA in rund 1 s."
+    "Kontrolle der eigenen Umsetzung: für ASTRA dieselben Werte wie das Referenzprogramm⟦; ganze USA in rund 1 s⟧."
    ]
   },
   {
@@ -129,7 +129,7 @@
    "zeilen": [
     "Jetzt den gelben Bereich zeigen: ab 10^-3 pro Jahr = hohe Einsturzwahrscheinlichkeit.",
     "USA 23.3 %, Schweiz 11.8 % → rund doppelt so viele.",
-    "Median nur 1.47-mal so hoch: Der Unterschied liegt vor allem bei den hohen Werten.",
+    "Median nur 1.47-mal so hoch⟦: Der Unterschied liegt vor allem bei den hohen Werten.⟧",
     "Median = typische Brücke; der Mittelwert bestimmt die erwartete Zahl der Einstürze und ist 3.14-mal so hoch, weil wenige sehr hohe Werte ihn hochziehen.",
     "Auflösung der Umfrage (Teil 1): Wer USA gesagt hat, liegt richtig – aber warum?"
    ]
@@ -154,7 +154,7 @@
    "zeilen": [
     "Kernaussage: Vergleicht man nur Betonbrücken oder nur Stahlbrücken, liegen beide Länder nahe beieinander.",
     "Der Gesamtunterschied entsteht, weil die USA viel mehr alte, statisch bestimmte Stahl- und Holzbrücken haben.",
-    "Nach Gruppen noch deutlicher: Bei Durchlaufträgern liegen die USA sogar tiefer (Median 0.73-mal); bei alten Brücken ohne Durchlaufwirkung (vor 1973) erreichen 58.6 % der US-Brücken 10^-3 oder mehr, in der Schweiz 26.1 %.",
+    "⟦Nach Gruppen noch deutlicher: Bei Durchlaufträgern liegen die USA sogar tiefer (Median 0.73-mal); ⟧bei alten Brücken ohne Durchlaufwirkung (vor 1973) erreichen 58.6 % der US-Brücken 10^-3 oder mehr, in der Schweiz 26.1 %.",
     "Vorsicht: Bei ASTRA nur 25 Stahl- und 27 Holz-/Mauerwerksbrücken (n beachten)."
    ]
   },
@@ -167,7 +167,7 @@
     "Die USA sind nicht einheitlich: Farbe = Median des Staats im Verhältnis zum ASTRA-Median.",
     "Grau = etwa gleich wie die Schweiz; rot = höher; blau = tiefer.",
     "Nordosten mit alten Brücken am höchsten, junge Staaten im Westen und Süden ähnlich wie die Schweiz.",
-    "Die 14 Staaten unter dem ASTRA-Median umfassen 38 % aller US-Brücken. Spanne vom 0.25-Fachen (Nevada) bis zum 15.8-Fachen (DC, nur 250 Brücken); Zusammenhang mit dem Alter (Rangkorrelation 0.74) und dem Stahlanteil (0.59).",
+    "Die 14 Staaten unter dem ASTRA-Median umfassen 38 % aller US-Brücken.⟦ Spanne vom 0.25-Fachen (Nevada) bis zum 15.8-Fachen (DC, nur 250 Brücken);⟧ Zusammenhang mit dem Alter⟦ (Rangkorrelation 0.74)⟧ und dem Stahlanteil⟦ (0.59)⟧.",
     "Ursachen nicht vertieft untersucht (Ausblick)."
    ]
   },
@@ -192,11 +192,11 @@
    "puffer": "",
    "zeilen": [
     "Stimmen die Zahlen absolut? Vergleich mit beobachteten US-Einstürzen 2000–2012 (Taricska 2014).",
-    "Berechnet rund 25- bis 36-mal mehr Einstürze als beobachtet; Stahl und Holz stärker überschätzt als Beton.",
+    "Berechnet rund 25- bis 36-mal mehr Einstürze als beobachtet⟦; Stahl und Holz stärker überschätzt als Beton.⟧",
     "Konkret USA: 933 berechnete gegenüber 26 beobachteten Einstürzen pro Jahr. Die Verhältnisse stimmen aber: Stahlbrücken stürzen beobachtet 5.7-mal so häufig ein wie Betonbrücken, die berechneten Mediane liegen 6.3-mal auseinander.",
-    "Schweiz (Proske & Gasparini 2026): seit 2000 im Mittel mehr als 1 Einsturz pro Jahr bei rund 55 000 Brücken, also rund 2·10^-5; ASTRA-Mittelwert 30- bis 46-mal höher. Einstürze meist im ländlichen Raum, selten Autobahnbrücken.",
+    "Schweiz (Proske & Gasparini 2026): seit 2000 im Mittel mehr als 1 Einsturz pro Jahr bei rund 55 000 Brücken, also rund 2·10^-5; ASTRA-Mittelwert 30- bis 46-mal höher.⟦ Einstürze meist im ländlichen Raum, selten Autobahnbrücken.⟧",
     "Beobachtete Zahlen eher zu tief (kleine Brücken werden kaum gemeldet).",
-    "Folgerung: Methode nur für relative Vergleiche verwenden – wie von den Autoren der Methode festgehalten."
+    "Folgerung: Methode nur für relative Vergleiche verwenden⟦ – wie von den Autoren der Methode festgehalten.⟧"
    ]
   },
   {
@@ -206,7 +206,7 @@
    "puffer": "",
    "zeilen": [
     "Klammer zur Umfrage: «Die Mehrheit hatte recht – aber nicht, weil US-Brücken desselben Typs schlechter sind, sondern weil der Bestand anders zusammengesetzt ist.»",
-    "Drei Punkte zusammenfassen. Hinweis: Korrelationen zwischen den Faktoren nicht geprüft.",
+    "Drei Punkte zusammenfassen.⟦ Hinweis: Korrelationen zwischen den Faktoren nicht geprüft.⟧",
     "Take-Home-Message: Ein Vergleich zwischen Betreibern ist möglich – die Unterschiede liegen im Bestand, und die Datenqualität bestimmt, wie genau der Vergleich ist.",
     "Ausblick in einem Satz: Methode an beobachtete Einstürze kalibrieren; US-Normgenerationen für K_1."
    ]

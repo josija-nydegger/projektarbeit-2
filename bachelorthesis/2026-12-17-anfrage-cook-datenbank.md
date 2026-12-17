@@ -28,6 +28,14 @@ Kind regards,
 BSc Civil Engineering student, Bern University of Applied Sciences (BFH)
 [E-Mail]
 
+P.S. I could not find full texts of some of your conference papers. If you could share them, I would be very grateful:
+
+- Cook, Barr & Halling: "Bridge Failure Rate Analysis" (TRB 92nd Annual Meeting, 2013)
+- Cook, Barr & Halling: "Segregation of Bridge Failure Causes and Consequences" (TRB 93rd Annual Meeting, 2014)
+- Cook & Barr: "Pre-Collapse Bridge Condition Ratings and Appraisals" (TRB 95th Annual Meeting, 2016)
+- Montalvo & Cook: "Trends Among Collapsed Bridges in the United States" (TRB 96th Annual Meeting, 2017)
+- Montalvo & Cook: "Validating Common Collapse Conjectures in U.S. Bridges" (11th International Bridge and Structure Management Conference, 2017); I have only found the presentation slides.
+
 ---
 
 **Vor dem Senden:**
@@ -35,3 +43,4 @@ BSc Civil Engineering student, Bern University of Applied Sciences (BFH)
 - Adresse: Stammt aus dem Paper von 2018. Kurz auf der Website der New Mexico Tech prüfen, ob Cook noch dort ist.
 - Cc an Dirk: Gibt der Anfrage Gewicht. Vorher fragen, ob er einverstanden ist oder die Mail lieber selbst schickt.
 - ESREL-Paper: Neutral als „paper based on this work“ formuliert. Bei Mitautorschaft ausdrücklich erwähnen.
+- Nachsatz: Nur die Beiträge ohne frei verfügbaren Volltext (Suche 17.12.2026, siehe `reference/literatur_einstuerze_usa/_downloads_cook_scholar.md`). Die ASCE-Artikel (Cook & Barr 2017, Cook et al. 2015, Montalvo et al. 2020) nicht erfragen, sondern über die BFH-Bibliothek beschaffen. Was du bis zum Senden selbst gefunden hast, aus der Liste streichen.

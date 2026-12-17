@@ -188,6 +188,51 @@ Vorschlag für den Aufbau einer Bachelorarbeit:
 
 Cox und Bayes'sche Netze wären schöne Ausblicke, aber für ein Semester zu viel auf einmal.
 
+---
+
+## 5. Methoden kombinieren
+
+Die Methoden sind keine Kette, bei der jede Stufe die nächste braucht. Sie sind eher **verschiedene Blickwinkel auf dieselben Daten**, und ein Teil davon baut tatsächlich aufeinander auf.
+
+### Wie sie zusammenhängen
+
+- **Poisson-GLM und Bayes** sind kein Entweder-oder. Bayes ist eine andere *Art, dasselbe Modell zu schätzen*. Das Modell bleibt gleich (log λ = β₀ + β₁·Stahl + …); einmal wird es klassisch geschätzt, einmal mit Prior. Das ist eine natürliche Abfolge.
+- **Poisson und Cox** sind nahe Verwandte. Ein Poisson-Modell mit Altersklassen ist fast ein Überlebensmodell. Das Cox-Modell ist die Verfeinerung, wenn speziell der Altersverlauf interessiert.
+- **ML** steht daneben, nicht darauf. Es dient als Vergleich („findet ein flexibles Modell mehr?“) oder als Werkzeug davor, etwa um Einstürze dem NBI zuzuordnen oder fehlende Werte zu schätzen.
+- **Bayes'sche Netze** sind ein eigener Modelltyp. Sie lassen sich nicht einfach an die anderen anhängen.
+
+### Sinnvolle Reihenfolge
+
+1. **Daten aufbereiten:** Einstürze dem NBI zuordnen (eventuell mit ML) und Brückenjahre berechnen.
+2. **Beschreibende Auswertung:** einfache Raten pro Gruppe, wie Cook (2014) es gemacht hat.
+3. **Poisson-GLM, klassisch:** Alle Faktoren gemeinsam schätzen. Das ist der Kern, und er ist schon für sich ein Ergebnis.
+4. **Dasselbe Modell mit Bayes:** Proske-Werte als Prior, danach vergleichen: Wie stark verschieben die Daten die Faktoren?
+5. **Erweiterungen, je nach Zeit:**
+   - hierarchisch für Bundesstaaten und die Schweiz
+   - getrennte Modelle pro Ursache, um den Altersverlauf wie in der Überlebensanalyse zu untersuchen
+   - ML als Benchmark
+
+Der Vorteil dieser Abfolge: Jede Stufe ist ein abgeschlossenes Ergebnis. Wird die Zeit knapp, hört man nach Stufe 3 oder 4 auf und hat trotzdem eine vollständige Arbeit.
+
+### Worauf achten
+
+**1. Daten nicht doppelt verwenden.** Das ist hier ein echtes Problem. K_9 stammt aus Taricska (2014), und Taricska beruht auf der NYSDOT-Datenbank. Nimmt man K_9 als Prior und aktualisiert ihn dann mit NYSDOT-Daten, zählen dieselben Einstürze zweimal. Das Ergebnis wirkt dann sicherer, als es ist. Dasselbe gilt für K_6 aus Cook (2014). Mögliche Auswege:
+
+- einen bewusst breiten, „schwach informativen“ Prior verwenden
+- die Daten zeitlich aufteilen: Prior aus der Zeit bis 2012 (Taricska), Aktualisierung mit späteren Einstürzen
+- als Sensitivitätsanalyse zeigen, wie stark das Ergebnis vom Prior abhängt
+
+**2. Nicht so lange Modelle probieren, bis eines „passt“.** Vor der Auswertung festlegen, welches das Hauptmodell ist, und die anderen als Vergleich oder Robustheitsprüfung zeigen. Sonst findet man bei wenigen hundert Einstürzen fast immer irgendeinen „signifikanten“ Effekt.
+
+**3. Modelle fair vergleichen.** Varianten nur mit klaren Kriterien nebeneinanderstellen:
+
+- Informationskriterien (AIC bei klassischer Schätzung, WAIC bei Bayes)
+- Kreuzvalidierung, also schätzen auf einem Teil der Daten und prüfen auf dem Rest
+
+Ein einfaches Modell, das fast so gut ist wie ein komplexes, ist für die Praxis meist das bessere.
+
+**Kurz:** Kombinieren ja. Am stärksten ist eine klare Hauptlinie (Poisson, dann Bayes) mit den anderen Methoden als Prüfung und Ergänzung, nicht fünf gleichwertige Methoden nebeneinander.
+
 ## Zum Einlesen
 
 - *An Introduction to Statistical Learning* (James et al., gratis online): GLM und ML.

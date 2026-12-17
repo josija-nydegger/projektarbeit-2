@@ -92,6 +92,8 @@ Jede Anpassung oder Ergänzung durch Claude wird in `ki-log.md` festgehalten.
 
 ## Präsentation
 
+- **Definitiv abgegeben:** Die Präsentation (pptx, Build-Skript, Folien-Grafiken, Sprechkarten) wird nicht mehr geändert, und es werden keine Änderungsvorschläge dazu gemacht.
+  Fragen zu den Folien nur noch inhaltlich beantworten (z. B. zur Vorbereitung auf die Diskussion).
 - **Termine:** Abgabe der Präsentation Montag, 14.12.2026; Präsentation Mittwoch, 16.12.2026.
 - **Dauer:** 15 Minuten Vortrag, danach 20 Minuten Diskussion.
 - **Publikum:** Bauingenieur-Studierende, aber nicht aus diesem Fachgebiet (keine Vorkenntnisse zu Einsturzwahrscheinlichkeit, Korrekturfaktoren, KUBA oder NBI).
